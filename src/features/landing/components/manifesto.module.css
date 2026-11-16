@@ -1,0 +1,42 @@
+.section { position: relative; background: var(--paper); overflow: hidden; }
+.words {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem clamp(1.25rem, 0.4rem + 3.6vw, 4rem);
+  pointer-events: none;
+  user-select: none;
+  container-type: inline-size;
+}
+/* Sized from the container width so each full phrase always fits on one line */
+.words span {
+  font-family: var(--font-serif);
+  font-size: 8.4cqi;
+  line-height: 0.95;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(22, 34, 79, 0.1);
+}
+.words span:last-child { align-self: flex-end; }
+
+.grid { position: relative; display: grid; gap: 3rem; align-items: center; }
+.title { max-width: 18ch; }
+.lead { margin-top: 1.75rem; }
+
+.cutout { max-width: 26rem; width: 100%; justify-self: center; }
+.cutout svg { display: block; width: 100%; filter: drop-shadow(0 14px 24px rgba(11, 17, 48, 0.12)); }
+.cutoutCaption {
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+@media (min-width: 56.25rem) {
+  .grid { grid-template-columns: 1.3fr 1fr; gap: 5rem; }
+  .cutout { justify-self: end; }
+}

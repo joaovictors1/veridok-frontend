@@ -1,0 +1,50 @@
+.section { background: var(--surface); }
+.header { max-width: 46rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fiber-strong); }
+.item { border-bottom: 1px solid var(--fiber-strong); }
+
+.row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "num name arrow"
+    ". desc desc";
+  gap: 0.5rem 1.25rem;
+  align-items: start;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 1.75rem 0.75rem;
+  cursor: pointer;
+  color: var(--ink);
+  min-height: 7.5rem;
+  transition: background-color 250ms;
+}
+.number { grid-area: num; font-family: var(--font-mono); font-size: 0.875rem; color: var(--blue); padding-top: 0.5rem; }
+.name {
+  grid-area: name;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+  line-height: 1.15;
+}
+.description { grid-area: desc; color: var(--graphite); font-size: 1rem; line-height: 1.6; max-width: 46ch; }
+.arrow { grid-area: arrow; color: var(--navy); transition: transform 250ms var(--ease), color 250ms; padding-top: 0.25rem; }
+
+@media (hover: hover) and (pointer: fine) {
+  .row:hover { background: rgba(255, 255, 255, 0.7); }
+  .row:hover .arrow { transform: translate(5px, -5px); color: var(--blue); }
+}
+.row:focus-visible { outline-offset: -3px; background: rgba(255, 255, 255, 0.7); }
+
+@media (min-width: 56.25rem) {
+  .row {
+    grid-template-columns: 4rem minmax(0, 1.1fr) minmax(0, 1fr) 3rem;
+    grid-template-areas: "num name desc arrow";
+    align-items: center;
+    padding-inline: 1rem;
+    min-height: 8.5rem;
+  }
+  .number { padding-top: 0; }
+  .arrow { justify-self: end; padding-top: 0; }
+}

@@ -1,0 +1,60 @@
+/* Layout primitives shared by every landing section */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 0.4rem + 3.6vw, 4rem);
+}
+.section {
+  padding-block: clamp(4rem, 2.5rem + 6vw, 8rem);
+  scroll-margin-top: 4.5rem;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  margin-bottom: 1.25rem;
+}
+.title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 1.2rem + 3.2vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.lead {
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.65;
+  color: var(--graphite);
+  max-width: 56ch;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-button);
+  font-weight: 500;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color 200ms,
+    border-color 200ms,
+    color 200ms,
+    transform 200ms var(--ease);
+}
+.btnPrimary { background: var(--blue); color: #fff; }
+.btnPrimary:hover { background: var(--blue-dark); }
+.btnGhostLight { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+.btnGhostLight:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+.btnOutline { color: var(--navy); border-color: var(--fiber-strong); background: #fff; }
+.btnOutline:hover { border-color: var(--navy); }
+.arrow { transition: transform 200ms var(--ease); display: inline-block; }
+.btn:hover .arrow { transform: translateX(4px); }

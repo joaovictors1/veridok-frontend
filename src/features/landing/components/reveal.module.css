@@ -1,0 +1,13 @@
+.reveal {
+  transition:
+    opacity 700ms var(--ease),
+    transform 700ms var(--ease);
+}
+.reveal[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.reveal[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+}
