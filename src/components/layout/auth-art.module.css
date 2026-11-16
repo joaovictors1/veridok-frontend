@@ -1,0 +1,55 @@
+.art { position: relative; margin: auto 0; padding: 1rem 0; width: min(100%, 28rem); min-height: 0; }
+.eyebrow, .caption { text-align: center; }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9db5ee;
+  margin-bottom: 1.5rem;
+  animation: rise 700ms var(--ease) both;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* Large handwriting drawn on the navy surface */
+.signature { display: block; width: 100%; height: auto; max-height: 12rem; overflow: visible; }
+.draw { stroke-dasharray: 1300; stroke-dashoffset: 1300; animation: draw 2400ms var(--ease) 300ms forwards; }
+.draw2 { stroke-dasharray: 500; stroke-dashoffset: 500; animation: draw 1400ms var(--ease) 1800ms forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.mark { opacity: 0; animation: fade 700ms var(--ease) 2200ms forwards; }
+@keyframes fade { to { opacity: 1; } }
+
+.stages {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.stages li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #8995bd;
+  animation: rise 600ms var(--ease) both;
+}
+.stages span {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.stages .done { color: #c6cfe6; }
+.stages .done span { background: rgba(30, 142, 90, 0.9); border-color: transparent; color: #fff; }
+.stages .current { color: #fff; }
+.stages .current span { background: var(--blue); border-color: transparent; color: #fff; box-shadow: 0 0 0 5px rgba(21, 83, 232, 0.28); }
+
+.caption { margin-top: 1.25rem; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6f7da8; }
