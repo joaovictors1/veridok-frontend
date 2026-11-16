@@ -1,0 +1,61 @@
+"use client";
+
+import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import type { ReactNode } from "react";
+import styles from "./toast.module.css";
+
+export type ToastTone = "ok" | "warning" | "error";
+
+interface ToastItem {
+  id: number;
+  message: string;
+  tone: ToastTone;
+}
+
+type ToastFn = (message: string, tone?: ToastTone) => void;
+
+const ToastContext = createContext<ToastFn>(() => undefined);
+
+export function ToastProvider({ children }: { children: ReactNode }) {
+  const [items, setItems] = useState<ToastItem[]>([]);
+
+  const toast = useCallback<ToastFn>((message, tone = "ok") => {
+    const id = Date.now() + Math.random();
+    setItems((prev) => [...prev, { id, message, tone }]);
+    setTimeout(() => setItems((prev) => prev.filter((t) => t.id !== id)), 4500);
+  }, []);
+
+  const value = useMemo(() => toast, [toast]);
+
+  return (
+    <ToastContext.Provider value={value}>
+      {children}
+      <div className={styles.region} aria-live="polite">
+        {items.map((t) => (
+          <div key={t.id} className={`${styles.toast} ${styles[t.tone]}`}>
+            {t.message}
+          </div>
+        ))}
+      </div>
+    </ToastContext.Provider>
+  );
+}
+
+export function useToast(): ToastFn {
+  return useContext(ToastContext);
+}
+
+/** Runs an action and surfaces thrown errors as an error toast. */
+export function useSafeAction() {
+  const toast = useToast();
+  return useCallback(
+    (action: () => void) => {
+      try {
+        action();
+      } catch (err) {
+        toast(err instanceof Error ? err.message : "Não foi possível concluir a ação", "error");
+      }
+    },
+    [toast],
+  );
+}

@@ -1,0 +1,25 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-serif);
+  color: var(--navy);
+  text-decoration: none;
+  min-height: 2.75rem;
+}
+.md { font-size: 1.5rem; }
+.sm { font-size: 1.3rem; }
+.word b { font-weight: 600; color: var(--blue); }
+.word span { font-weight: 600; }
+.suffix {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  margin-left: 0.25rem;
+}
+.dark { color: #fff; }
+.dark .word b { color: #8fa1d6; }
+.dark .suffix { color: #8fa1d6; }

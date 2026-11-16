@@ -1,0 +1,9 @@
+.empty {
+  background: #fff;
+  border: 1px solid var(--fiber);
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+.empty h1 { font-family: var(--font-serif); font-weight: 400; font-size: 1.6rem; margin-bottom: 0.5rem; }
+.empty p { color: var(--graphite); }
+.action { margin-top: 1.25rem; }

@@ -1,0 +1,19 @@
+.list { list-style: none; margin: 0; padding: 0; }
+.list li {
+  display: flex;
+  gap: 0.25rem 1rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px dashed var(--fiber);
+  font-size: var(--text-sm);
+  flex-wrap: wrap;
+}
+.list li:last-child { border-bottom: 0; }
+.when {
+  color: var(--graphite);
+  width: 10.5rem;
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  padding-top: 0.125rem;
+}
+.list li > span:last-child { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; }

@@ -1,0 +1,98 @@
+import { FILE_TYPE_LABELS } from "@/lib/constants";
+import { formatDate, shortHash } from "@/lib/format";
+import type { CaseFile, IntegrityCheck } from "@/types/domain";
+import { TextButton } from "@/components/ui";
+import styles from "./file-list.module.css";
+
+interface FileListProps {
+  files: CaseFile[];
+  /**
+   * client: short hash + integrity seal.
+   * admin: short hash + received date + verification result.
+   * admin-detailed: full hash, copy/download actions and timestamp seal.
+   */
+  mode: "client" | "admin" | "admin-detailed";
+  checks?: Record<string, IntegrityCheck>;
+  verifying?: Record<string, boolean>;
+  onDownload?: (fileId: string) => void;
+  onCopyHash?: (hash: string) => void;
+}
+
+export function FileList({ files, mode, checks = {}, verifying = {}, onDownload, onCopyHash }: FileListProps) {
+  const detailed = mode === "admin-detailed";
+  const hashHeader = mode === "client" ? "Integridade" : "SHA-256 · recebimento";
+
+  return (
+    <div className={styles.wrapper} role="region" aria-label="Lista de arquivos" tabIndex={0}>
+      <table className={styles.table}>
+        <thead>
+          <tr>
+            <th scope="col">Arquivo</th>
+            <th scope="col">Tipo</th>
+            <th scope="col">Tamanho</th>
+            <th scope="col">{hashHeader}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {files.map((file) => {
+            const check = checks[file.id];
+            return (
+              <tr key={file.id}>
+                <td>
+                  <strong>{file.name}</strong>
+                  {detailed && file.type !== "report" && onDownload && (
+                    <div>
+                      <TextButton onClick={() => onDownload(file.id)}>Baixar original</TextButton>
+                    </div>
+                  )}
+                </td>
+                <td>{FILE_TYPE_LABELS[file.type]}</td>
+                <td>{file.size}</td>
+                <td>
+                  {detailed ? (
+                    <>
+                      <code className={styles.fullHash}>{file.sha256}</code>
+                      <div className={styles.inline}>
+                        <TextButton onClick={() => onCopyHash?.(file.sha256)}>Copiar hash</TextButton>
+                        <span className={styles.seal}>
+                          Carimbo do tempo · {formatDate(file.receivedAt, true)} (ilustrativo)
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <span className={styles.hash} title={file.sha256}>
+                        SHA-256 {shortHash(file.sha256)}
+                      </span>
+                      {mode === "client" ? (
+                        <span className={styles.ok}>✓ Íntegro · recebido em {formatDate(file.receivedAt, true)}</span>
+                      ) : (
+                        <span className={styles.note}> · {formatDate(file.receivedAt, true)}</span>
+                      )}
+                    </>
+                  )}
+                  {mode !== "client" && verifying[file.id] && <div className={styles.calc}>Recalculando hash…</div>}
+                  {mode !== "client" && !verifying[file.id] && check && (
+                    check.ok ? (
+                      <div className={styles.ok}>
+                        ✓ Íntegro · idêntico ao recebido em {formatDate(file.receivedAt, true)}
+                      </div>
+                    ) : (
+                      <>
+                        <div className={styles.fail}>
+                          ✕ Divergência: o hash atual não corresponde ao registrado no recebimento
+                        </div>
+                        <span className={styles.note}>Hash atual:</span>
+                        <code className={styles.fullHash}>{check.currentHash}</code>
+                      </>
+                    )
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}

@@ -1,0 +1,16 @@
+.alert {
+  padding: 0.875rem 1rem;
+  border-left: 3px solid;
+  font-size: 0.9375rem;
+  margin: 0.875rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  line-height: 1.5;
+}
+.alert > :global(a) { color: inherit; font-weight: 500; }
+.amber { background: var(--amber-bg); border-color: var(--amber-line); color: var(--amber-ink); }
+.red { background: var(--red-bg); border-color: var(--red); color: var(--red-ink); }
+.blue { background: var(--blue-light); border-color: var(--blue); color: var(--navy); }
+.green { background: var(--green-bg); border-color: var(--green); color: var(--green-ink); }

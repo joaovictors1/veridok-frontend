@@ -1,0 +1,15 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem 1.75rem;
+  margin: 0;
+}
+.field { min-width: 0; }
+.field dt {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--graphite);
+  margin-bottom: 0.125rem;
+}
+.field dd { margin: 0; font-size: var(--text-base); overflow-wrap: anywhere; }

@@ -1,0 +1,30 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 17, 48, 0.5);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: 1rem;
+}
+.modal {
+  background: #fff;
+  width: min(34rem, 100%);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-pop);
+  max-height: 92vh;
+  overflow: auto;
+}
+.header { padding: 1.125rem 1.5rem; border-bottom: 1px solid var(--fiber); }
+.header h2 { font-family: var(--font-serif); font-weight: 400; font-size: 1.3rem; }
+.body { padding: 1.25rem 1.5rem; font-size: 1rem; }
+.body > :global(p) { margin-bottom: 0.75rem; }
+.error { color: var(--red); font-size: var(--text-sm); min-height: 1.25rem; }
+.footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--fiber);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}

@@ -1,0 +1,38 @@
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--fiber);
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  overflow-y: hidden; /* the -1px link overlap must not create a vertical scrollbar */
+  scrollbar-width: thin;
+}
+.tabs a {
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  color: var(--graphite);
+  font-size: 0.9375rem;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+}
+.tabs a { position: relative; transition: color 220ms var(--ease); }
+.tabs a::after {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: -1px;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms var(--ease);
+}
+.tabs a:hover { color: var(--blue); }
+.tabs a:hover::after { transform: scaleX(1); }
+.tabs a.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 500; }
+.count { font-size: var(--text-xs); background: var(--surface); border-radius: 999px; padding: 0.0625rem 0.5rem; margin-left: 0.5rem; color: var(--graphite); }
