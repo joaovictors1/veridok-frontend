@@ -1,0 +1,77 @@
+"use client";
+
+import Link from "next/link";
+import { Alert, Button, StatusPill, useToast } from "@/components/ui";
+import { CLIENT_CASE_STATUS } from "@/lib/constants";
+import { caseDetail, caseTitle } from "@/lib/client-case";
+import { formatDate } from "@/lib/format";
+import type { CaseRecord } from "@/types/domain";
+import { useDemoStore } from "@/store/use-demo-store";
+import { CaseTrack } from "./case-track";
+import styles from "./case-card.module.css";
+
+interface CaseCardProps {
+  record: CaseRecord;
+  /** In lists, shows a "Ver detalhes" action and links the title. */
+  inList?: boolean;
+  onSupplement: (caseId: string) => void;
+}
+
+export function CaseCard({ record, inList = false, onSupplement }: CaseCardProps) {
+  const store = useDemoStore();
+  const toast = useToast();
+  const report = store.reportOfCase(record.id);
+  const dateText =
+    record.status === "delivered"
+      ? `entregue em ${formatDate(record.deliveredAt)}`
+      : `enviado em ${formatDate(record.sentAt)}`;
+
+  return (
+    <article className={styles.card}>
+      <div className={styles.head}>
+        <div>
+          <h3>
+            {inList ? (
+              <Link href={`/client/cases/${record.id}`}>
+                #{record.id} — {caseTitle(record)}
+              </Link>
+            ) : (
+              <>
+                #{record.id} — {caseTitle(record)}
+              </>
+            )}
+          </h3>
+          <span className={styles.meta}>
+            {caseDetail(record)} · {dateText}
+          </span>
+        </div>
+        <StatusPill status={CLIENT_CASE_STATUS[record.status]} />
+      </div>
+
+      <CaseTrack record={record} />
+
+      {record.clientNote && <Alert tone="red">{record.clientNote}</Alert>}
+
+      <div className={styles.actions}>
+        {record.status === "insufficient" && (
+          <Button size="sm" onClick={() => onSupplement(record.id)}>
+            Enviar documento complementar
+          </Button>
+        )}
+        {report && (
+          <Button
+            size="sm"
+            onClick={() => toast("Arquivo de exemplo — o protótipo não inclui o PDF.", "warning")}
+          >
+            Baixar laudo (PDF)
+          </Button>
+        )}
+        {inList && (
+          <Button size="sm" variant="outline" href={`/client/cases/${record.id}`}>
+            Ver detalhes
+          </Button>
+        )}
+      </div>
+    </article>
+  );
+}

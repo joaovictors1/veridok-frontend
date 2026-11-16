@@ -1,0 +1,13 @@
+.cta {
+  background: var(--navy);
+  color: #fff;
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.cta h2 { font-family: var(--font-serif); font-weight: 400; font-size: 1.4rem; margin-bottom: 0.25rem; }
+.cta p { color: #c6cfe6; max-width: 52ch; }

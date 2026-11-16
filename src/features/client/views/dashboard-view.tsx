@@ -1,0 +1,91 @@
+"use client";
+
+import { Alert, Button, Panel, PageHeader, StatCard, StatGrid, useToast } from "@/components/ui";
+import { DEMO_CLIENT_ID } from "@/data/seed";
+import { pluralize } from "@/lib/format";
+import { useDemoStore } from "@/store/use-demo-store";
+import { CaseCard } from "../components/case-card";
+import { useSupplementDialog } from "../components/supplement-dialog";
+import styles from "./dashboard-view.module.css";
+
+export function DashboardView() {
+  const store = useDemoStore();
+  const toast = useToast();
+  const supplement = useSupplementDialog();
+
+  const user = store.user(DEMO_CLIENT_ID)!;
+  const cases = store.db.cases.filter((c) => c.userId === user.id).sort((a, b) => b.sentAt.localeCompare(a.sentAt));
+  const requests = store.db.requests.filter((r) => r.userId === user.id);
+  const awaiting = requests.filter((r) => r.status === "awaitingConfirmation");
+  const insufficient = cases.find((c) => c.status === "insufficient");
+
+  const inProgress = cases.filter((c) => c.status !== "delivered").length;
+  const pendingCount = cases.filter((c) => c.status === "insufficient").length + awaiting.length;
+  const reports = cases.filter((c) => store.reportOfCase(c.id)).length;
+  const pendingHref = insufficient ? `/client/cases/${insufficient.id}` : "/client/requests";
+
+  return (
+    <>
+      <PageHeader
+        eyebrow="Painel do cliente"
+        title={`Olá, ${user.name.split(" ")[0]}.`}
+        description="Acompanhe suas perícias, envie novos casos sem preencher o cadastro outra vez e gerencie seus dados."
+      />
+
+      <StatGrid>
+        <StatCard value={inProgress} label="casos em andamento" href="/client/cases" />
+        <StatCard
+          value={pendingCount}
+          label={pendingCount === 1 ? "pendência sua" : "pendências suas"}
+          href={pendingCount ? pendingHref : "/client/cases"}
+          highlight={pendingCount > 0}
+        />
+        <StatCard value={reports} label={pluralize(reports, "laudo disponível", "laudos disponíveis")} href="/client/cases" />
+      </StatGrid>
+
+      {awaiting.map((r) => (
+        <Alert key={r.id} tone="blue">
+          <span>
+            <strong>Confirme seu novo e-mail.</strong> Enviamos um link para {r.after}. Seu login só muda depois da
+            confirmação.
+          </span>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => {
+              store.confirmEmailChange(r.id);
+              toast("E-mail confirmado. Seu novo login já está valendo.");
+            }}
+          >
+            Simular clique no link
+          </Button>
+        </Alert>
+      ))}
+
+      <section className={styles.cta}>
+        <div>
+          <h2>Enviar um novo caso</h2>
+          <p>Seus dados de cadastro já estarão preenchidos. Basta descrever o novo caso e enviar os documentos.</p>
+        </div>
+        <Button variant="light" href="/#solicitar">
+          Enviar novo caso
+        </Button>
+      </section>
+
+      <Panel
+        title="Casos recentes"
+        padded={false}
+        actions={
+          <Button size="sm" variant="outline" href="/client/cases">
+            Ver todos
+          </Button>
+        }
+      >
+        {cases.map((c) => (
+          <CaseCard key={c.id} record={c} inList onSupplement={supplement.open} />
+        ))}
+      </Panel>
+      {supplement.dialog}
+    </>
+  );
+}
