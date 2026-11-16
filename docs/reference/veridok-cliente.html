@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área do Cliente — Veridok</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Spectral:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#0B1130; --marinho:#16224F; --azul:#1553E8; --azul-claro:#E8EFFD;
+  --papel:#FFFFFF; --fundo:#F4F6FB; --fibra:#E1E6F0; --grafite:#5A6478;
+  --verde:#1E8E5A; --verde-fundo:#E7F5EE; --ambar:#8A6412; --ambar-fundo:#FDF6E4;
+  --vermelho:#B3261E; --vermelho-fundo:#FDECEA; --roxo:#5B3FA6; --roxo-fundo:#EDE7FB;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--fundo); color:var(--tinta); font-family:"IBM Plex Sans",sans-serif; font-size:15px; line-height:1.55}
+h1,h2,h3{margin:0}
+a{color:var(--azul)}
+.mono{font-family:"IBM Plex Mono",monospace}
+.aviso-mock{background:var(--ambar-fundo); border-bottom:1px solid #EBD9A0; color:var(--ambar); padding:9px 20px; font-size:.82rem; text-align:center}
+.wrap{max-width:1040px; margin:0 auto; padding:0 24px}
+
+/* Cabeçalho */
+header{background:#fff; border-bottom:1px solid var(--fibra); position:sticky; top:0; z-index:20}
+.barra{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 24px 0; max-width:1040px; margin:0 auto; flex-wrap:wrap}
+.marca{display:flex; align-items:center; gap:10px; font-family:Spectral,serif; font-size:1.35rem; color:var(--marinho); text-decoration:none}
+.marca b{font-weight:600; color:var(--azul)}
+.marca span{font-weight:600}
+.marca small{font-size:.62rem; font-family:"IBM Plex Sans",sans-serif; color:var(--grafite); font-weight:500; margin-left:4px; letter-spacing:.04em; text-transform:uppercase}
+.quem{display:flex; align-items:center; gap:12px; font-size:.84rem}
+.quem a{color:var(--grafite); text-decoration:none}
+.quem a:hover{color:var(--azul)}
+.avatar{width:32px; height:32px; border-radius:50%; background:var(--marinho); color:#fff; display:grid; place-items:center; font-size:.74rem; font-weight:600}
+nav.abas-topo{display:flex; gap:4px; max-width:1040px; margin:10px auto 0; padding:0 18px; overflow-x:auto}
+nav.abas-topo a{padding:10px 12px; text-decoration:none; color:var(--grafite); font-size:.9rem; border-bottom:2px solid transparent; white-space:nowrap}
+nav.abas-topo a.ativo{color:var(--azul); border-bottom-color:var(--azul); font-weight:500}
+nav.abas-topo .badge{background:var(--azul); color:#fff; font-size:.66rem; border-radius:9px; padding:1px 6px; margin-left:4px; font-weight:600}
+main{padding:30px 0 70px}
+
+/* Blocos */
+.topo{display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:22px}
+.olho{font-size:.76rem; letter-spacing:.06em; color:var(--grafite); font-weight:500; margin-bottom:4px; text-transform:uppercase}
+.topo h1{font-family:Spectral,serif; font-weight:400; font-size:1.9rem; line-height:1.2}
+.topo p{color:var(--grafite); margin:6px 0 0; max-width:62ch}
+.migalha{font-size:.8rem; color:var(--grafite); margin-bottom:6px}
+.migalha a{color:var(--grafite); text-decoration:none}
+.cartoes{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:22px}
+.cartao{background:#fff; border:1px solid var(--fibra); padding:16px 18px; text-decoration:none; color:inherit; display:block}
+a.cartao:hover{border-color:#B8C6E6}
+.cartao .n{font-family:Spectral,serif; font-size:1.8rem; display:block; line-height:1.2}
+.cartao .r{font-size:.82rem; color:var(--grafite)}
+.cartao.alerta-borda{border-left:3px solid var(--vermelho)}
+.cta{background:var(--marinho); color:#fff; padding:24px 26px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:22px}
+.cta h2{font-family:Spectral,serif; font-weight:400; font-size:1.3rem; margin-bottom:4px}
+.cta p{color:#C6CFE6; margin:0; max-width:52ch; font-size:.9rem}
+.cta .btn{background:#fff; color:var(--marinho); border-color:#fff}
+.cta .btn:hover{background:#E9EEFB}
+.bloco{background:#fff; border:1px solid var(--fibra); margin-bottom:20px}
+.bloco>.cabecalho{padding:15px 20px; border-bottom:1px solid var(--fibra); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap}
+.bloco>.cabecalho h2{font-family:Spectral,serif; font-weight:400; font-size:1.12rem}
+.bloco>.cabecalho .sub{font-size:.8rem; color:var(--grafite)}
+.corpo{padding:18px 20px}
+.grade-campos{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px 26px}
+.campo .k{display:block; font-size:.7rem; text-transform:uppercase; letter-spacing:.04em; color:var(--grafite); margin-bottom:2px}
+.campo .v{font-size:.93rem}
+
+/* Botões e status */
+.btn{display:inline-flex; align-items:center; gap:6px; background:var(--azul); color:#fff; border:1px solid var(--azul); padding:9px 16px; border-radius:4px; text-decoration:none; font-size:.86rem; font-weight:500; cursor:pointer; font-family:inherit; white-space:nowrap}
+.btn:hover{background:#0E42BE}
+.btn.linha{background:#fff; color:var(--marinho); border-color:var(--fibra)}
+.btn.linha:hover{background:var(--fundo)}
+.btn.pequeno{padding:6px 12px; font-size:.8rem}
+.acoes{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.status{display:inline-block; padding:3px 10px; border-radius:20px; font-size:.72rem; font-weight:600; white-space:nowrap}
+.st-ambar{background:var(--ambar-fundo); color:var(--ambar)} .st-azul{background:var(--azul-claro); color:var(--marinho)}
+.st-roxo{background:var(--roxo-fundo); color:var(--roxo)} .st-verde{background:var(--verde-fundo); color:var(--verde)}
+.st-vermelho{background:var(--vermelho-fundo); color:var(--vermelho)} .st-cinza{background:#EEF0F4; color:var(--grafite)}
+.alerta{padding:12px 14px; border-left:3px solid; font-size:.86rem; margin:12px 0}
+.alerta.ambar{background:var(--ambar-fundo); border-color:#D9A93A; color:#6E5010}
+.alerta.vermelho{background:var(--vermelho-fundo); border-color:var(--vermelho); color:#7A2A24}
+.alerta.azul{background:var(--azul-claro); border-color:var(--azul); color:var(--marinho)}
+.alerta.verde{background:var(--verde-fundo); border-color:var(--verde); color:#175E3E}
+.nota-pequena{font-size:.8rem; color:var(--grafite)}
+
+/* Casos */
+.caso{border-bottom:1px solid var(--fibra); padding:20px}
+.caso:last-child{border-bottom:0}
+.caso-cab{display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap}
+.caso-cab h3{font-size:1rem; font-weight:600}
+.caso-cab h3 a{color:inherit; text-decoration:none}
+.caso-cab h3 a:hover{color:var(--azul)}
+.caso-meta{font-size:.82rem; color:var(--grafite)}
+.trilha{display:flex; align-items:center; margin:16px 0 4px}
+.trilha .no{width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-size:.66rem; font-weight:700; flex:none; border:2px solid var(--fibra); color:var(--grafite); background:#fff}
+.trilha .no.feito{background:var(--verde); border-color:var(--verde); color:#fff}
+.trilha .no.atual{background:var(--azul); border-color:var(--azul); color:#fff}
+.trilha .no.parado{background:var(--vermelho-fundo); border-color:var(--vermelho); color:var(--vermelho)}
+.trilha .linha{flex:1; height:2px; background:var(--fibra)}
+.trilha .linha.feita{background:var(--verde)}
+.trilha-rot{display:flex; font-size:.66rem; color:var(--grafite); margin-top:5px}
+.trilha-rot span{flex:1; text-align:center}
+.trilha-rot span:first-child{text-align:left}
+.trilha-rot span:last-child{text-align:right}
+@media(max-width:560px){.trilha-rot{display:none}}
+.arq{display:grid; grid-template-columns:minmax(160px,1.6fr) 1fr 70px minmax(150px,1.2fr); gap:12px; padding:11px 14px; border-bottom:1px solid var(--fibra); font-size:.84rem; align-items:center}
+.arq:last-child{border-bottom:0}
+.arq.cab{background:var(--fundo); color:var(--grafite); font-weight:600; text-transform:uppercase; font-size:.68rem; letter-spacing:.03em}
+.arq-lista{border:1px solid var(--fibra); border-radius:4px; overflow-x:auto}
+.arq-lista>div{min-width:600px}
+.hash{font-family:"IBM Plex Mono",monospace; font-size:.76rem; color:var(--grafite)}
+.integro{color:var(--verde); font-size:.74rem; font-weight:600; display:block}
+.linha-tempo{list-style:none; margin:0; padding:0}
+.linha-tempo li{display:flex; gap:12px; padding:9px 0; border-bottom:1px dashed var(--fibra); font-size:.85rem}
+.linha-tempo li:last-child{border-bottom:0}
+.linha-tempo .quando{color:var(--grafite); width:140px; flex:none; font-family:"IBM Plex Mono",monospace; font-size:.74rem; padding-top:2px}
+
+/* Pedidos */
+.pedido{border-bottom:1px solid var(--fibra); padding:18px 20px}
+.pedido:last-child{border-bottom:0}
+.pedido-cab{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.pedido-cab h3{font-size:.98rem; font-weight:600}
+.antes-depois{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:10px 0 2px; font-size:.92rem}
+.antes-depois .antes{color:var(--grafite); text-decoration:line-through; text-decoration-color:#B0B7C6}
+.antes-depois .depois{color:var(--azul); font-weight:600}
+.anexo{display:inline-flex; gap:6px; align-items:center; font-size:.8rem; background:var(--fundo); border:1px solid var(--fibra); padding:4px 9px; border-radius:4px; margin-top:8px}
+
+/* Formulários, toast, modal */
+.campo-form{display:flex; flex-direction:column; gap:4px; margin-bottom:12px}
+.campo-form label{font-size:.8rem; color:var(--grafite); font-weight:500}
+.campo-form input,.campo-form select,.campo-form textarea{border:1px solid var(--fibra); border-radius:4px; padding:8px 10px; font-size:.88rem; font-family:inherit; background:var(--fundo); color:var(--tinta)}
+.campo-form textarea{min-height:80px; resize:vertical}
+.campo-form .dica{font-size:.76rem; color:var(--grafite)}
+.erro-form{color:var(--vermelho); font-size:.82rem; min-height:1em}
+#toasts{position:fixed; right:20px; bottom:20px; display:flex; flex-direction:column; gap:8px; z-index:60; max-width:380px}
+.toast{background:var(--tinta); color:#fff; padding:11px 15px; border-radius:6px; font-size:.85rem; box-shadow:0 8px 24px rgba(11,17,48,.25); border-left:4px solid #33B27B; animation:entra .2s ease-out}
+.toast.alerta{border-left-color:#E0A526}
+.toast.erro{border-left-color:#E5484D}
+@keyframes entra{from{transform:translateY(8px); opacity:0}}
+.fundo-modal{position:fixed; inset:0; background:rgba(11,17,48,.45); display:grid; place-items:center; z-index:50; padding:20px}
+.modal{background:#fff; width:min(520px,100%); border-radius:6px; box-shadow:0 20px 50px rgba(11,17,48,.3); max-height:90vh; overflow:auto}
+.modal .m-cab{padding:16px 20px; border-bottom:1px solid var(--fibra)}
+.modal .m-cab h2{font-family:Spectral,serif; font-weight:400; font-size:1.18rem}
+.modal .m-corpo{padding:18px 20px; font-size:.9rem}
+.modal .m-rod{padding:14px 20px; border-top:1px solid var(--fibra); display:flex; justify-content:flex-end; gap:8px}
+.vazio-pagina{background:#fff; border:1px solid var(--fibra); padding:50px 30px; text-align:center}
+.vazio-pagina h1{font-family:Spectral,serif; font-weight:400; font-size:1.5rem; margin-bottom:8px}
+footer{padding:10px 0 50px; text-align:center; font-size:.82rem; color:var(--grafite)}
+.demo{display:inline-flex; gap:6px; align-items:center; font-size:.78rem; border:1px dashed #C9D2E4; padding:4px 10px; border-radius:6px; color:var(--grafite); text-decoration:none; background:#fff}
+@media(max-width:600px){.wrap{padding:0 16px} .barra{padding:12px 16px 0} nav.abas-topo{padding:0 10px} .topo h1{font-size:1.55rem}}
+</style>
+</head>
+<body>
+
+<div class="aviso-mock">Protótipo da área do cliente, com dados fictícios ilustrativos — não representa casos reais.</div>
+
+<header>
+  <div class="barra">
+    <a class="marca" href="#painel">
+      <svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true">
+        <path d="M13 1 25 5v11c0 7-5 11.5-12 13C6 27.5 1 23 1 16V5z" fill="#1553E8"/>
+        <path d="M13 1 25 5v11c0 7-5 11.5-12 13z" fill="#16224F"/>
+        <path d="M7 15.5l4.5 4.5L22 6.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span><b>Veri</b>dok</span><small>área do cliente</small>
+    </a>
+    <div class="quem" id="quem"></div>
+  </div>
+  <nav class="abas-topo" id="abas"></nav>
+</header>
+
+<main><div class="wrap" id="conteudo"></div></main>
+
+<footer><div class="wrap">Veridok — perícia grafotécnica e documentoscopia · <a href="veridok.html">Site institucional</a> · <a class="demo" href="veridok-admin.html#pedidos">Ver pedidos no admin (demonstração) ↗</a></div></footer>
+<div id="toasts" aria-live="polite"></div>
+<div id="modal-raiz"></div>
+
+<script>
+/* =====================================================================
+   NÚCLEO
+   ===================================================================== */
+const VC = window.VC = {};
+VC.HOJE = '2026-11-13';
+VC.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+VC.brl = n => 'R$ ' + Number(n).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+VC.data = (iso, comHora) => { if (!iso) return '—'; const [d, h] = iso.split('T'); const [a, m, dia] = d.split('-'); return `${dia}/${m}/${a}` + (comHora && h ? ' ' + h.slice(0, 5) : ''); };
+VC.agora = () => VC.HOJE + 'T' + new Date().toTimeString().slice(0, 8);
+function hashFake(seed) {
+  let h = 0x811c9dc5;
+  for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+  let x = h || 1, s = '';
+  while (s.length < 64) { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; s += x.toString(16).padStart(8, '0'); }
+  return s.slice(0, 64);
+}
+VC.hashCurto = h => h.slice(0, 4) + '…' + h.slice(-4);
+
+VC.STATUS = {
+  caso: { triagem: ['Triagem', 'ambar'], exame: ['Em exame', 'roxo'], entregue: ['Entregue', 'verde'], pendente: ['Material insuficiente', 'vermelho'] },
+  pedido: { analise: ['Em análise', 'ambar'], aguardando: ['Aguardando sua confirmação', 'azul'], concluido: ['Concluído', 'verde'], recusado: ['Recusado', 'vermelho'] }
+};
+VC.pill = (t, k) => { const [r, c] = VC.STATUS[t][k]; return `<span class="status st-${c}">${r}</span>`; };
+VC.CAMPOS = { telefone: 'Telefone com WhatsApp', email: 'E-mail (login)', qualificacao: 'Qualificação', oab: 'Inscrição na OAB', nome: 'Nome completo', doc: 'CPF / CNPJ', senha: 'Senha' };
+VC.EXIGE_ANEXO = ['nome', 'doc'];
+VC.TIPOS_ARQ = { questionada: 'Peça questionada', padrao: 'Padrão de confronto', teste: 'Peça de teste', laudo: 'Laudo assinado (PDF)', complemento: 'Complemento' };
+
+/* =====================================================================
+   DADOS FICTÍCIOS (coerentes com o admin, usuário u-001)
+   ===================================================================== */
+VC.dados = {
+  usuario: { nome: 'Marcos A. Teles', doc: '052.114.398-10', qualificacao: 'Advogado(a) — atuando em processo judicial', oab: 'OAB/SE 8.812', telefone: '(79) 99812-4410', email: 'marcos.teles@escritorio.adv.br', cadastro: '2026-02-11' },
+  casos: [
+    { id: 'VD-1042', titulo: 'Laudo pericial grafotécnico', detalhe: '3 escritas', envio: '2026-09-07T14:12:03', status: 'exame', etapa: 5, valor: 850, processo: '8001234-55.2026.8.25.0001 — 3ª Vara Cível de Aracaju/SE', perito: 'José Barbosa Silva Neto',
+      arquivos: [['contrato_assinado_pg3.pdf', 'questionada', '4,1 MB', '2026-09-07T14:13:41'], ['procuracao_2022.pdf', 'padrao', '2,3 MB', '2026-09-07T14:15:09'], ['ficha_assinatura_banco.jpg', 'padrao', '1,8 MB', '2026-09-07T14:15:09'], ['peca_teste_coletada.pdf', 'teste', '3,0 MB', '2026-09-07T14:16:52']],
+      eventos: [['2026-09-07T14:12:03', 'Caso cadastrado'], ['2026-09-07T14:16:52', '4 arquivos recebidos — hash registrado para cada um'], ['2026-09-07T14:18:00', 'Pagamento confirmado (Pix)'], ['2026-09-07T15:02:17', 'Perito designado: José Barbosa Silva Neto'], ['2026-09-08T09:30:44', 'Exame iniciado']] },
+    { id: 'VD-1046', titulo: 'Impugnação de laudo', detalhe: 'Contraexame do material', envio: '2026-09-05T10:22:47', status: 'pendente', etapa: 4, valor: 850, processo: '8001190-21.2026.8.25.0001 — 2ª Vara Cível de Aracaju/SE', perito: '',
+      nota: 'A triagem identificou que o laudo impugnado foi enviado sem as pranchas fotográficas completas. Envie o arquivo complementar para que o exame prossiga — nenhum valor foi cobrado até a complementação.',
+      arquivos: [['laudo_impugnado.pdf', 'questionada', '6,3 MB', '2026-09-05T10:26:47']],
+      eventos: [['2026-09-05T10:22:47', 'Caso cadastrado'], ['2026-09-05T10:26:47', '1 arquivo recebido — hash registrado'], ['2026-09-05T12:01:47', 'Triagem: material insuficiente — aguardando complemento']] },
+    { id: 'VD-1020', titulo: 'Laudo pericial grafotécnico', detalhe: '1 escrita', envio: '2026-08-18T10:04:12', status: 'entregue', etapa: 8, valor: 450, processo: '8000419-12.2026.8.25.0001 — 1ª Vara Cível de Aracaju/SE', perito: 'José Barbosa Silva Neto', laudo: 'L-2026-020', entregue: '2026-08-28T16:40:00',
+      arquivos: [['nota_promissoria_2024.pdf', 'questionada', '1,2 MB', '2026-08-18T10:06:12'], ['contrato_locacao_2021.pdf', 'padrao', '2,6 MB', '2026-08-18T10:08:12'], ['rg_copia_autenticada.jpg', 'padrao', '0,9 MB', '2026-08-18T10:09:12'], ['laudo_L-2026-020.pdf', 'laudo', '8,4 MB', '2026-08-28T16:40:00']],
+      eventos: [['2026-08-18T10:04:12', 'Caso cadastrado'], ['2026-08-18T10:09:12', '3 arquivos recebidos — hash registrado para cada um'], ['2026-08-18T10:15:12', 'Pagamento confirmado (Pix)'], ['2026-08-19T06:09:12', 'Exame iniciado'], ['2026-08-28T16:40:00', 'Laudo L-2026-020 emitido e assinado digitalmente']] }
+  ],
+  pedidos: [
+    { id: 'P-201', tipo: 'email', antes: 'marcos.teles@escritorio.adv.br', depois: 'marcos@telesadvocacia.adv.br', motivo: 'Saí do escritório anterior; o e-mail antigo será desativado no fim do mês.', criadoEm: '2026-11-12T19:05:40', status: 'aguardando' },
+    { id: 'P-174', tipo: 'telefone', antes: '(79) 3214-0099', depois: '(79) 99812-4410', motivo: 'Prefiro contato pelo celular com WhatsApp.', criadoEm: '2026-05-06T09:14:00', status: 'concluido', decididoEm: '2026-05-06T11:02:00' }
+  ]
+};
+// Mesmo identificador de arquivo usado no admin, para o hash ser idêntico nas duas telas
+VC.dados.casos.forEach(c => c.arquivos = c.arquivos.map(([nome, tipo, tamanho, recebidoEm], i) => ({ nome, tipo, tamanho, recebidoEm, sha256: hashFake((tipo === 'laudo' ? `a-${c.id}-laudo` : `a-${c.id}-${i + 1}`) + nome) })));
+VC.caso = id => VC.dados.casos.find(c => c.id === id);
+
+/* =====================================================================
+   REGRAS
+   ===================================================================== */
+let _seq = 230;
+VC.solicitarAlteracao = ({ campo, depois, motivo, anexo }) => {
+  if (!VC.CAMPOS[campo] || campo === 'senha') throw new Error('Escolha o dado a alterar');
+  if (!depois || !String(depois).trim()) throw new Error('Informe o novo valor');
+  if (!motivo || !String(motivo).trim()) throw new Error('Explique o motivo da alteração');
+  if (VC.EXIGE_ANEXO.includes(campo) && !anexo) throw new Error('Para alterar nome ou CPF/CNPJ, anexe um documento comprobatório');
+  const atual = VC.dados.usuario[campo];
+  if (String(depois).trim() === atual) throw new Error('O novo valor é igual ao atual');
+  if (VC.dados.pedidos.some(p => p.tipo === campo && (p.status === 'analise' || p.status === 'aguardando'))) throw new Error('Já existe um pedido em aberto para este dado');
+  const p = { id: 'P-' + (++_seq), tipo: campo, antes: atual, depois: String(depois).trim(), motivo: String(motivo).trim(), anexo: anexo || null, criadoEm: VC.agora(), status: 'analise' };
+  VC.dados.pedidos.unshift(p);
+  VC.atualizar();
+  return p;
+};
+VC.solicitarSenha = () => {
+  if (VC.dados.pedidos.some(p => p.tipo === 'senha' && p.status === 'analise')) { VC.toast('Você já tem um pedido de troca de senha em análise.', 'alerta'); return VC.dados.pedidos.find(p => p.tipo === 'senha' && p.status === 'analise'); }
+  const p = { id: 'P-' + (++_seq), tipo: 'senha', antes: '', depois: '', motivo: 'Troca de senha solicitada pelo cliente', anexo: null, criadoEm: VC.agora(), status: 'analise' };
+  VC.dados.pedidos.unshift(p);
+  VC.toast(`Pedido enviado. Após a conferência, você receberá um link de redefinição em ${VC.dados.usuario.email.replace(/^(.).*(@.*)$/, '$1***$2')}.`);
+  VC.atualizar();
+  return p;
+};
+VC.confirmarEmail = id => {
+  const p = VC.dados.pedidos.find(x => x.id === id);
+  if (!p || p.status !== 'aguardando') throw new Error('Pedido não aguarda confirmação');
+  VC.dados.usuario.email = p.depois; p.status = 'concluido'; p.decididoEm = VC.agora();
+  VC.atualizar();
+  return p;
+};
+VC.enviarComplemento = (casoId, nomeArquivo) => {
+  if (!nomeArquivo) throw new Error('Selecione o arquivo complementar');
+  const c = VC.caso(casoId);
+  const a = { nome: nomeArquivo, tipo: 'complemento', tamanho: '—', recebidoEm: VC.agora(), sha256: hashFake(casoId + nomeArquivo + Date.now()) };
+  c.arquivos.push(a);
+  c.eventos.push([a.recebidoEm, `Complemento recebido: ${nomeArquivo} — hash registrado (o arquivo original continua preservado)`]);
+  c.status = 'triagem'; c.etapa = 4; c.nota = null;
+  VC.atualizar();
+  return a;
+};
+
+/* =====================================================================
+   UI BASE
+   ===================================================================== */
+VC.toast = (msg, tipo = 'ok') => { const t = document.createElement('div'); t.className = 'toast ' + tipo; t.textContent = msg; document.getElementById('toasts').appendChild(t); setTimeout(() => t.remove(), 4500); };
+let _fim = null, _cfg = {};
+VC.fecharModal = () => { document.getElementById('modal-raiz').innerHTML = ''; if (_fim) { const f = _fim; _fim = null; f({ ok: false }); } };
+VC.modal = ({ titulo, corpo, textoConfirmar = 'Confirmar', aoConfirmar }) => new Promise(res => {
+  if (_fim) VC.fecharModal();
+  _fim = res; _cfg = { aoConfirmar };
+  document.getElementById('modal-raiz').innerHTML = `<div class="fundo-modal" onclick="if(event.target===this)VC.fecharModal()"><form class="modal" role="dialog" aria-modal="true" onsubmit="event.preventDefault();VC._confirmar(this)">
+    <div class="m-cab"><h2>${titulo}</h2></div><div class="m-corpo">${corpo}<div class="erro-form" id="m-erro"></div></div>
+    <div class="m-rod"><button type="button" class="btn linha" onclick="VC.fecharModal()">Cancelar</button><button class="btn" type="submit">${textoConfirmar}</button></div></form></div>`;
+  const f = document.querySelector('#modal-raiz select, #modal-raiz input, #modal-raiz textarea'); if (f) f.focus();
+});
+VC._confirmar = form => {
+  const dados = Object.fromEntries([...new FormData(form).entries()].map(([k, v]) => [k, v instanceof File ? (v.name || '') : v]));
+  try { const r = _cfg.aoConfirmar ? _cfg.aoConfirmar(dados) : null; document.getElementById('modal-raiz').innerHTML = ''; const f = _fim; _fim = null; f({ ok: true, dados, r }); }
+  catch (e) { document.getElementById('m-erro').textContent = e.message; }
+};
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && _fim) VC.fecharModal(); });
+const campo = (k, v) => `<div class="campo"><span class="k">${k}</span><span class="v">${v || '—'}</span></div>`;
+const cabecalho = (olho, titulo, texto, acoes = '', migalha = '') => `<div class="topo"><div>${migalha ? `<div class="migalha">${migalha}</div>` : ''}${olho ? `<p class="olho">${olho}</p>` : ''}<h1>${titulo}</h1>${texto ? `<p>${texto}</p>` : ''}</div>${acoes ? `<div class="acoes">${acoes}</div>` : ''}</div>`;
+
+/* =====================================================================
+   ROTEADOR
+   ===================================================================== */
+const ROTAS = {};
+const ABAS = [['painel', 'Painel'], ['casos', 'Meus casos'], ['dados', 'Meus dados'], ['pedidos', 'Meus pedidos']];
+function render() {
+  const [nome, param] = location.hash.replace(/^#/, '').split('/').map(decodeURIComponent);
+  const r = ROTAS[nome];
+  if (!r) { if (location.hash !== '#painel') location.replace('#painel'); return; }
+  const ativo = r.aba || nome, abertos = VC.dados.pedidos.filter(p => p.status === 'aguardando').length;
+  document.getElementById('abas').innerHTML = ABAS.map(([k, t]) => `<a href="#${k}" class="${k === ativo ? 'ativo' : ''}">${t}${k === 'pedidos' && abertos ? `<span class="badge">${abertos}</span>` : ''}</a>`).join('');
+  const u = VC.dados.usuario;
+  document.getElementById('quem').innerHTML = `<span class="avatar">MT</span><span><strong>${VC.esc(u.nome)}</strong></span><a href="veridok.html#faq">Ajuda</a><a href="veridok.html">Sair</a>`;
+  let html = r.render(param);
+  if (html == null) html = `<div class="vazio-pagina"><h1>Não encontrado</h1><p class="nota-pequena">Este caso não existe ou não pertence ao seu cadastro.</p><p><a class="btn linha" href="#casos">Voltar aos meus casos</a></p></div>`;
+  document.getElementById('conteudo').innerHTML = html;
+  document.title = (r.titulo || 'Área do Cliente') + ' — Veridok';
+}
+VC.atualizar = render;
+let _ult = null;
+window.addEventListener('hashchange', () => { render(); if (_ult !== location.hash) { window.scrollTo(0, 0); _ult = location.hash; } });
+
+/* =====================================================================
+   TELAS
+   ===================================================================== */
+const ETAPAS = ['Cadastro', 'Formulário', 'Envio', 'Triagem', 'Exame', 'Revisão', 'Entrega'];
+function trilha(c) {
+  let h = '<div class="trilha">';
+  ETAPAS.forEach((_, i) => {
+    const n = i + 1, feito = n < c.etapa || c.status === 'entregue', atual = n === c.etapa && c.status !== 'pendente' && c.status !== 'entregue', parado = n === c.etapa && c.status === 'pendente';
+    h += `<div class="no ${feito ? 'feito' : atual ? 'atual' : parado ? 'parado' : ''}">${feito ? '&#10003;' : parado ? '!' : n}</div>`;
+    if (n < 7) h += `<div class="linha ${n < c.etapa - (c.status === 'pendente' ? 1 : 0) || c.status === 'entregue' ? 'feita' : ''}"></div>`;
+  });
+  return h + `</div><div class="trilha-rot">${ETAPAS.map(e => `<span>${e}</span>`).join('')}</div>`;
+}
+function cartaoCaso(c, resumido) {
+  const acoes = [];
+  if (c.status === 'pendente') acoes.push(`<button class="btn pequeno" onclick="VC.ui.complemento('${c.id}')">Enviar documento complementar</button>`);
+  if (c.laudo) acoes.push(`<button class="btn pequeno" onclick="VC.toast('Arquivo de exemplo — o protótipo não inclui o PDF.','alerta')">Baixar laudo (PDF)</button>`);
+  if (resumido) acoes.push(`<a class="btn linha pequeno" href="#caso/${c.id}">Ver detalhes</a>`);
+  return `<div class="caso"><div class="caso-cab"><div><h3><a href="#caso/${c.id}">#${c.id} — ${c.titulo}</a></h3><span class="caso-meta">${c.detalhe} · ${c.status === 'entregue' ? 'entregue em ' + VC.data(c.entregue) : 'enviado em ' + VC.data(c.envio)}</span></div>${VC.pill('caso', c.status)}</div>
+    ${trilha(c)}${c.nota ? `<div class="alerta vermelho">${c.nota}</div>` : ''}${acoes.length ? `<div class="acoes" style="margin-top:14px">${acoes.join('')}</div>` : ''}</div>`;
+}
+ROTAS.painel = {
+  titulo: 'Painel',
+  render() {
+    const cs = VC.dados.casos, u = VC.dados.usuario;
+    const andamento = cs.filter(c => c.status !== 'entregue').length;
+    const pend = cs.filter(c => c.status === 'pendente').length + VC.dados.pedidos.filter(p => p.status === 'aguardando').length;
+    const laudos = cs.filter(c => c.laudo).length;
+    const aguardando = VC.dados.pedidos.filter(p => p.status === 'aguardando');
+    return cabecalho('Painel do cliente', `Olá, ${VC.esc(u.nome.split(' ')[0])}.`, 'Acompanhe suas perícias, envie novos casos sem preencher o cadastro outra vez e gerencie seus dados.')
+      + `<div class="cartoes"><a class="cartao" href="#casos"><span class="n">${andamento}</span><span class="r">casos em andamento</span></a>
+        <a class="cartao ${pend ? 'alerta-borda' : ''}" href="${pend ? (cs.some(c => c.status === 'pendente') ? '#caso/' + cs.find(c => c.status === 'pendente').id : '#pedidos') : '#casos'}"><span class="n">${pend}</span><span class="r">${pend === 1 ? 'pendência sua' : 'pendências suas'}</span></a>
+        <a class="cartao" href="#casos"><span class="n">${laudos}</span><span class="r">laudos disponíveis</span></a></div>`
+      + aguardando.map(p => `<div class="alerta azul"><strong>Confirme seu novo e-mail.</strong> Enviamos um link para ${VC.esc(p.depois)}. Seu login só muda depois da confirmação. <button class="btn pequeno" style="margin-left:8px" onclick="VC.ui.confirmarEmail('${p.id}')">Simular clique no link</button></div>`).join('')
+      + `<div class="cta"><div><h2>Enviar um novo caso</h2><p>Seus dados de cadastro já estarão preenchidos. Basta descrever o novo caso e enviar os documentos.</p></div><a class="btn" href="veridok.html?cliente=1&nome=Marcos%20A.%20Teles#solicitar">Enviar novo caso</a></div>`
+      + `<div class="bloco"><div class="cabecalho"><h2>Casos recentes</h2><a href="#casos" class="nota-pequena">Ver todos</a></div>${cs.map(c => cartaoCaso(c, true)).join('')}</div>`;
+  }
+};
+ROTAS.casos = {
+  titulo: 'Meus casos',
+  render() {
+    return cabecalho('', 'Meus casos', 'Cada arquivo que você envia recebe um registro de integridade (hash SHA-256) no momento do recebimento. O original nunca é alterado.')
+      + `<div class="bloco"><div class="cabecalho"><h2>Todos os casos</h2><span class="sub">${VC.dados.casos.length} casos</span></div>${VC.dados.casos.map(c => cartaoCaso(c, true)).join('')}</div>`;
+  }
+};
+ROTAS.caso = {
+  titulo: 'Caso', aba: 'casos',
+  render(id) {
+    const c = VC.caso(id); if (!c) return null;
+    return cabecalho('', `#${c.id} — ${c.titulo}`, `${c.detalhe} · enviado em ${VC.data(c.envio, true)}`, VC.pill('caso', c.status), `<a href="#casos">Meus casos</a> / #${c.id}`)
+      + `<div class="bloco">${cartaoCaso(c, false)}</div>`
+      + `<div class="bloco"><div class="cabecalho"><h2>Dados do caso</h2></div><div class="corpo"><div class="grade-campos">${campo('Processo', `<span class="mono" style="font-size:.84rem">${VC.esc(c.processo)}</span>`)}${campo('Valor', c.status === 'pendente' ? 'Nada cobrado até a complementação' : VC.brl(c.valor))}${campo('Perito responsável', c.perito || 'Designado após a triagem')}${c.laudo ? campo('Laudo', c.laudo + ' · assinado digitalmente') : ''}</div></div></div>`
+      + `<div class="bloco"><div class="cabecalho"><h2>Arquivos enviados</h2><span class="sub">Registro de integridade de cada arquivo</span></div><div class="corpo"><div class="arq-lista"><div><div class="arq cab"><span>Arquivo</span><span>Tipo</span><span>Tamanho</span><span>Integridade</span></div>
+        ${c.arquivos.map(a => `<div class="arq"><span>${VC.esc(a.nome)}</span><span>${VC.TIPOS_ARQ[a.tipo]}</span><span>${a.tamanho}</span><span><span class="hash" title="${a.sha256}">SHA-256 ${VC.hashCurto(a.sha256)}</span><span class="integro">✓ Íntegro · recebido em ${VC.data(a.recebidoEm, true)}</span></span></div>`).join('')}</div></div>
+        <p class="nota-pequena" style="margin:12px 0 0">Se você precisar contestar algo, a Veridok consegue provar, pelo hash, que o arquivo examinado é exatamente o que você enviou.</p></div></div>`
+      + `<div class="bloco"><div class="cabecalho"><h2>Andamento</h2></div><div class="corpo"><ul class="linha-tempo">${c.eventos.map(([q, t]) => `<li><span class="quando">${VC.data(q, true)}</span><span>${VC.esc(t)}</span></li>`).join('')}</ul></div></div>`;
+  }
+};
+ROTAS.dados = {
+  titulo: 'Meus dados',
+  render() {
+    const u = VC.dados.usuario, abertos = VC.dados.pedidos.filter(p => p.status === 'analise' || p.status === 'aguardando');
+    return cabecalho('', 'Meus dados', 'Por segurança, alterações no cadastro são feitas por pedido e conferidas pela equipe da Veridok antes de valer.',
+      `<button class="btn" onclick="VC.ui.solicitar()">Solicitar alteração</button><button class="btn linha" onclick="VC.ui.senha()">Solicitar troca de senha</button>`)
+      + (abertos.length ? `<div class="alerta azul">Você tem ${abertos.length} pedido(s) em aberto. <a href="#pedidos">Acompanhar em Meus pedidos</a></div>` : '')
+      + `<div class="bloco"><div class="cabecalho"><h2>Dados cadastrais</h2><span class="sub">Cliente desde ${VC.data(u.cadastro)}</span></div><div class="corpo"><div class="grade-campos">
+        ${campo('Nome completo', VC.esc(u.nome))}${campo('CPF', `<span class="mono">${u.doc}</span>`)}${campo('Qualificação', VC.esc(u.qualificacao))}${campo('Inscrição na OAB', u.oab)}${campo('Telefone com WhatsApp', u.telefone)}${campo('E-mail (login)', VC.esc(u.email))}${campo('Senha', '•••••••• · troca por pedido, com link enviado ao seu e-mail')}
+        </div></div></div>
+        <div class="alerta ambar">Alterações no cadastro não modificam laudos já emitidos — eles continuam com os dados da data de emissão. Para alterar nome ou CPF/CNPJ, anexe um documento comprobatório.</div>`;
+  }
+};
+ROTAS.pedidos = {
+  titulo: 'Meus pedidos',
+  render() {
+    const ps = VC.dados.pedidos;
+    return cabecalho('', 'Meus pedidos', 'Pedidos de alteração de cadastro e de troca de senha, com a situação de cada um.', `<button class="btn" onclick="VC.ui.solicitar()">Novo pedido</button>`)
+      + `<div class="bloco">${ps.length ? ps.map(p => `<div class="pedido"><div class="pedido-cab"><div><h3>${VC.CAMPOS[p.tipo]}</h3><span class="nota-pequena">${p.id} · solicitado em ${VC.data(p.criadoEm, true)}</span></div>${VC.pill('pedido', p.status)}</div>
+        ${p.tipo === 'senha' ? '<div class="antes-depois"><span class="depois">Troca de senha</span></div>' : `<div class="antes-depois"><span class="antes">${VC.esc(p.antes || '—')}</span><span>→</span><span class="depois">${VC.esc(p.depois)}</span></div>`}
+        <p class="nota-pequena" style="margin:4px 0 0">Motivo: ${VC.esc(p.motivo)}</p>${p.anexo ? `<span class="anexo">📎 ${VC.esc(p.anexo)}</span>` : ''}
+        ${p.status === 'analise' ? `<p class="nota-pequena" style="margin:8px 0 0">A equipe da Veridok vai conferir o pedido.${p.tipo === 'senha' ? ' Depois disso, você recebe um link para criar a nova senha — ninguém da Veridok vê ou define sua senha.' : ''}</p>` : ''}
+        ${p.status === 'aguardando' ? `<div class="alerta azul">Pedido aprovado. Abra o link enviado para <strong>${VC.esc(p.depois)}</strong> para concluir. <button class="btn pequeno" style="margin-left:8px" onclick="VC.ui.confirmarEmail('${p.id}')">Simular clique no link</button></div>` : ''}
+        ${p.status === 'recusado' ? `<div class="alerta vermelho">Motivo da recusa: ${VC.esc(p.motivoRecusa)}</div>` : ''}
+        ${p.status === 'concluido' ? `<p class="nota-pequena" style="margin:8px 0 0">Concluído em ${VC.data(p.decididoEm, true)}.</p>` : ''}</div>`).join('') : '<div class="corpo nota-pequena">Nenhum pedido.</div>'}</div>`;
+  }
+};
+
+/* =====================================================================
+   AÇÕES DE INTERFACE
+   ===================================================================== */
+VC.ui = {
+  async solicitar() {
+    const u = VC.dados.usuario;
+    const ops = Object.entries(VC.CAMPOS).filter(([k]) => k !== 'senha').map(([k, r]) => `<option value="${k}">${r}</option>`).join('');
+    const r = await VC.modal({ titulo: 'Solicitar alteração de cadastro', textoConfirmar: 'Enviar pedido',
+      corpo: `<div class="campo-form"><label for="s-campo">Dado a alterar</label><select id="s-campo" name="campo" onchange="document.getElementById('s-atual').textContent='Valor atual: '+(VC.dados.usuario[this.value]||'—'); document.getElementById('s-anexo-dica').textContent=VC.EXIGE_ANEXO.includes(this.value)?'Obrigatório para nome e CPF/CNPJ.':'Opcional.'">${ops}</select><span class="dica" id="s-atual">Valor atual: ${VC.esc(u.telefone)}</span></div>
+        <div class="campo-form"><label for="s-novo">Novo valor</label><input id="s-novo" name="depois" autocomplete="off"></div>
+        <div class="campo-form"><label for="s-motivo">Motivo</label><textarea id="s-motivo" name="motivo"></textarea></div>
+        <div class="campo-form"><label for="s-anexo">Documento comprobatório</label><input id="s-anexo" name="anexo" type="file"><span class="dica" id="s-anexo-dica">Opcional.</span></div>
+        <p class="nota-pequena">O pedido é conferido pela equipe antes de valer. Alterações não modificam laudos já emitidos.</p>`,
+      aoConfirmar: d => VC.solicitarAlteracao(d) });
+    if (r.ok) { VC.toast(r.dados.campo === 'email' ? 'Pedido enviado. Se aprovado, você receberá um link de confirmação no novo e-mail.' : 'Pedido enviado para conferência.'); location.hash = '#pedidos'; }
+  },
+  async senha() {
+    const r = await VC.modal({ titulo: 'Solicitar troca de senha', textoConfirmar: 'Solicitar',
+      corpo: `<p>Após a conferência, enviaremos um link para <strong>${VC.esc(VC.dados.usuario.email)}</strong>. Pelo link, você mesmo cria a nova senha.</p><p class="nota-pequena">Ninguém da Veridok vê ou define a sua senha.</p>` });
+    if (r.ok) VC.solicitarSenha();
+  },
+  confirmarEmail(id) { VC.confirmarEmail(id); VC.toast('E-mail confirmado. Seu novo login já está valendo.'); },
+  async complemento(id) {
+    const r = await VC.modal({ titulo: 'Enviar documento complementar', textoConfirmar: 'Enviar',
+      corpo: `<p>Caso #${id}. O arquivo entra como complemento, com data e hash próprios — o que você já enviou continua preservado sem alteração.</p><div class="campo-form"><label for="c-arq">Arquivo</label><input id="c-arq" type="file" name="arquivo"></div>`,
+      aoConfirmar: d => VC.enviarComplemento(id, d.arquivo) });
+    if (r.ok) VC.toast('Complemento recebido. Hash registrado e caso devolvido à triagem.');
+  }
+};
+
+if (!location.hash) history.replaceState(null, '', '#painel');
+_ult = location.hash;
+render();
+</script>
+</body>
+</html>
