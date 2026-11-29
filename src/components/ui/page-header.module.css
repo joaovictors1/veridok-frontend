@@ -4,26 +4,34 @@
   align-items: flex-end;
   gap: 1rem 1.5rem;
   flex-wrap: wrap;
-  margin-bottom: 1.75rem;
+  margin-bottom: 2rem;
 }
 .text { min-width: 0; }
 .text h1 {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: var(--title-page);
-  line-height: 1.2;
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   overflow-wrap: anywhere;
 }
-.description { color: var(--graphite); margin-top: 0.5rem; max-width: 68ch; }
+.description { color: var(--graphite); margin-top: 0.625rem; max-width: 68ch; }
 .eyebrow {
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  letter-spacing: 0.1em;
   color: var(--graphite);
   font-weight: 500;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.5rem;
   text-transform: uppercase;
 }
-.crumbs { font-size: var(--text-sm); color: var(--graphite); margin-bottom: 0.5rem; }
+.crumbs {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--graphite);
+  margin-bottom: 0.75rem;
+}
 .crumbs a { color: var(--graphite); text-decoration: none; }
 .crumbs a:hover { color: var(--blue); text-decoration: underline; }
 .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }

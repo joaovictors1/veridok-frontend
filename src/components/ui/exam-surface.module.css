@@ -1,0 +1,30 @@
+/* "Sala de exame": the dark, lit surface used only for special moments. */
+.surface {
+  position: relative;
+  isolation: isolate;
+  background: var(--exam-bg);
+  color: var(--exam-ink);
+  overflow: hidden;
+}
+.grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(70% 70% at 75% 15%, #000, transparent);
+  mask-image: radial-gradient(70% 70% at 75% 15%, #000, transparent);
+  pointer-events: none;
+}
+.panel {
+  position: relative;
+  background: var(--exam-panel);
+  border: 1px solid var(--exam-line);
+  border-radius: var(--radius-card);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.muted { color: var(--exam-muted); }

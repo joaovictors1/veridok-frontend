@@ -4,6 +4,7 @@ export { Button, TextButton } from "./button";
 export { DataTable, TableFooter } from "./data-table";
 export type { Column } from "./data-table";
 export { EmptyState } from "./empty-state";
+export { ExamSurface } from "./exam-surface";
 export { Field, FieldGrid } from "./field";
 export { FilterBar, FormField, Input, Select, Textarea, selectOptions } from "./form";
 export { Logo } from "./logo";
