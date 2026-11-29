@@ -2,11 +2,11 @@
 
 import { FolderOpen, LayoutDashboard, ListChecks, LogOut, Menu, UserRound, X, CircleHelp } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { PageTransition } from "@/components/motion";
+import { PageTransition, useSafeReducedMotion } from "@/components/motion";
 import { Avatar, Logo } from "@/components/ui";
 import { DEMO_CLIENT_ID } from "@/data/seed";
 import { useDemoStore } from "@/store/use-demo-store";
@@ -23,8 +23,14 @@ const NAV: { href: string; label: string; icon: LucideIcon }[] = [
 export function ClientShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const store = useDemoStore();
-  const reduce = useReducedMotion();
-  const { open: menuOpen, setOpen: setMenuOpen, button: menuButton } = useMobileMenu();
+  const reduce = useSafeReducedMotion();
+  const {
+    open: menuOpen,
+    setOpen: setMenuOpen,
+    button: menuButton,
+    closeButton: menuCloseButton,
+    content: menuContent,
+  } = useMobileMenu();
   const user = store.user(DEMO_CLIENT_ID)!;
   const awaiting = store.db.requests.filter((r) => r.userId === user.id && r.status === "awaitingConfirmation").length;
 
@@ -44,12 +50,10 @@ export function ClientShell({ children }: { children: ReactNode }) {
           <div className={styles.brand}>
             <Logo href="/client/dashboard" variant="dark" size="sm" />
             <button
+              ref={menuCloseButton}
               type="button"
               className={styles.close}
-              onClick={() => {
-                setMenuOpen(false);
-                menuButton.current?.focus();
-              }}
+              onClick={() => setMenuOpen(false)}
               aria-label="Fechar menu"
             >
               <X size={18} />
@@ -97,7 +101,7 @@ export function ClientShell({ children }: { children: ReactNode }) {
           </div>
         </aside>
 
-        <div className={styles.content}>
+        <div ref={menuContent} className={styles.content}>
           <header className={styles.topbar}>
             <button
               ref={menuButton}

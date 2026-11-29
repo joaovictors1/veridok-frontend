@@ -1,6 +1,7 @@
 "use client";
 
-import { useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { useSafeReducedMotion } from "@/components/motion/use-safe-reduced-motion";
+import { useMotionValueEvent, useScroll } from "motion/react";
 import { useRef, useState } from "react";
 import { litWords } from "@/lib/highlight";
 import { IMAGES } from "../content";
@@ -18,7 +19,7 @@ const STRONG = "traço";
  * as it crosses the middle of the screen; it runs back on the way up.
  */
 export function Statement() {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const [lit, setLit] = useState(reduce ? WORDS.length : 0);
@@ -26,11 +27,7 @@ export function Statement() {
   const shown = reduce ? WORDS.length : lit;
 
   return (
-    <section
-      ref={ref}
-      className={`${shared.section} ${shared.screen}`}
-      aria-labelledby="statement-title"
-    >
+    <section ref={ref} className={`${shared.section} ${shared.screen}`} aria-labelledby="statement-title">
       <div className={`${shared.container} wrap ${shared.split} ${styles.grid}`}>
         <div>
           <p className={styles.heading}>A verdade está nos detalhes</p>

@@ -1,12 +1,12 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
-import { PageTransition } from "@/components/motion";
+import { PageTransition, useSafeReducedMotion } from "@/components/motion";
 import { Avatar, Logo, Select, selectOptions, useToast } from "@/components/ui";
 import { ROLE_LABELS } from "@/lib/constants";
 import { ADMIN_NAV, ADMIN_NAV_ITEMS, navKeyFromPath } from "@/features/admin/nav";
@@ -23,8 +23,14 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const toast = useToast();
   const store = useDemoStore();
-  const reduce = useReducedMotion();
-  const { open: menuOpen, setOpen: setMenuOpen, button: menuButton } = useMobileMenu();
+  const reduce = useSafeReducedMotion();
+  const {
+    open: menuOpen,
+    setOpen: setMenuOpen,
+    button: menuButton,
+    closeButton: menuCloseButton,
+    content: menuContent,
+  } = useMobileMenu();
 
   const activeKey = navKeyFromPath(pathname);
   const activeItem = ADMIN_NAV_ITEMS.find((i) => i.key === activeKey);
@@ -53,12 +59,10 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <div className={styles.brand}>
             <Logo href="/admin/overview" variant="dark" suffix="admin" size="sm" />
             <button
+              ref={menuCloseButton}
               type="button"
               className={styles.close}
-              onClick={() => {
-                setMenuOpen(false);
-                menuButton.current?.focus();
-              }}
+              onClick={() => setMenuOpen(false)}
               aria-label="Fechar menu"
             >
               <X size={18} />
@@ -112,7 +116,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </div>
         </aside>
 
-        <div className={styles.content}>
+        <div ref={menuContent} className={styles.content}>
           <header className={styles.topbar}>
             <button
               ref={menuButton}

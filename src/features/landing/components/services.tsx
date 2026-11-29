@@ -1,7 +1,10 @@
 "use client";
 
-import { useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { useSafeReducedMotion } from "@/components/motion/use-safe-reduced-motion";
+import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
+import type { MotionValue } from "motion/react";
 import { useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { chapterState } from "@/lib/chapters";
 import type { ServiceKey } from "@/types/domain";
 import { LANDING_SERVICES } from "../content";
@@ -17,11 +20,13 @@ const COUNT = LANDING_SERVICES.length;
  * Reduced motion: the four chapters as a plain list.
  */
 export function Services({ onSelect }: { onSelect: (key: ServiceKey) => void }) {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const track = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
-  const [state, setState] = useState(() => chapterState(0, COUNT));
-  useMotionValueEvent(scrollYProgress, "change", (p) => setState(chapterState(p, COUNT)));
+  // Only the active chapter is React state (a number, so scrolling inside a chapter re-renders nothing);
+  // the photographs' wipe and zoom run on motion values.
+  const [active, setActive] = useState(0);
+  useMotionValueEvent(scrollYProgress, "change", (p) => setActive(chapterState(p, COUNT).active));
 
   const heading = (
     <div className={shared.container}>
@@ -34,7 +39,7 @@ export function Services({ onSelect }: { onSelect: (key: ServiceKey) => void }) 
 
   if (reduce) {
     return (
-      <section id="servicos" className={shared.section} aria-labelledby="services-title">
+      <section id="servicos" ref={track} className={shared.section} aria-labelledby="services-title">
         {heading}
         <ol className={`${shared.container} wrap ${styles.list}`}>
           {LANDING_SERVICES.map((s, i) => (
@@ -49,12 +54,7 @@ export function Services({ onSelect }: { onSelect: (key: ServiceKey) => void }) 
   }
 
   return (
-    <section
-      id="servicos"
-      ref={track}
-      className={styles.section}
-      aria-labelledby="services-title"
-    >
+    <section id="servicos" ref={track} className={styles.section} aria-labelledby="services-title">
       {LANDING_SERVICES.map((s, i) => (
         <span
           key={s.key}
@@ -68,26 +68,16 @@ export function Services({ onSelect }: { onSelect: (key: ServiceKey) => void }) 
         <div className={styles.head}>{heading}</div>
         <div className={`${shared.container} wrap ${styles.frameWrap}`}>
           <div className={styles.frame}>
-            {LANDING_SERVICES.map((s, i) => {
-              const w = state.wipes[i];
-              return (
-                <div
-                  key={s.key}
-                  className={styles.layer}
-                  style={{ clipPath: `inset(${(1 - w) * 100}% 0 0 0)`, zIndex: i }}
-                  aria-hidden={i !== state.active}
-                >
-                  <div className={styles.zoom} style={{ transform: `scale(${1.06 - 0.06 * w})` }}>
-                    <LandingPhoto src={s.image} alt={s.alt} sizes="(max-width: 62rem) 360vw, 100vw" />
-                  </div>
-                </div>
-              );
-            })}
+            {LANDING_SERVICES.map((s, i) => (
+              <Layer key={s.key} index={i} progress={scrollYProgress} hidden={i !== active}>
+                <LandingPhoto src={s.image} alt={s.alt} sizes="(max-width: 62rem) 360vw, 100vw" />
+              </Layer>
+            ))}
             <div className={styles.panel} aria-live="polite">
-              <Chapter key={state.active} index={state.active} onSelect={onSelect} />
+              <Chapter key={active} index={active} onSelect={onSelect} />
               <ol className={styles.dots} aria-hidden="true">
                 {LANDING_SERVICES.map((s, i) => (
-                  <li key={s.key} className={i === state.active ? styles.dotOn : undefined} />
+                  <li key={s.key} className={i === active ? styles.dotOn : undefined} />
                 ))}
               </ol>
             </div>
@@ -95,6 +85,27 @@ export function Services({ onSelect }: { onSelect: (key: ServiceKey) => void }) 
         </div>
       </div>
     </section>
+  );
+}
+
+interface LayerProps {
+  index: number;
+  progress: MotionValue<number>;
+  hidden: boolean;
+  children: ReactNode;
+}
+
+/** One chapter's photograph: uncovered from its foot upward and settling from a slight zoom. */
+function Layer({ index, progress, hidden, children }: LayerProps) {
+  const wipe = useTransform(progress, (p) => chapterState(p, COUNT).wipes[index]);
+  const clipPath = useTransform(wipe, (w) => `inset(${(1 - w) * 100}% 0 0 0)`);
+  const scale = useTransform(wipe, (w) => 1.06 - 0.06 * w);
+  return (
+    <motion.div className={styles.layer} style={{ clipPath, zIndex: index }} aria-hidden={hidden}>
+      <motion.div className={styles.zoom} style={{ scale }}>
+        {children}
+      </motion.div>
+    </motion.div>
   );
 }
 

@@ -1,9 +1,8 @@
 "use client";
 
 import { ShieldCheck } from "lucide-react";
-import { useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
-import { CountUp, Stagger, StaggerItem } from "@/components/motion";
+import { CountUp, Stagger, StaggerItem, useSafeReducedMotion } from "@/components/motion";
 import { Button, DataTable, ExamSurface, Panel, StatusPill, useToast } from "@/components/ui";
 import { FILE_TYPE_LABELS } from "@/lib/constants";
 import { formatDate, shortHash } from "@/lib/format";
@@ -18,7 +17,7 @@ const STEP_MS = 80;
 export function IntegrityView() {
   const store = useDemoStore();
   const toast = useToast();
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const files = store.db.files.slice().sort((a, b) => b.receivedAt.localeCompare(a.receivedAt));
   const running = Object.keys(store.verifying).length > 0;
 

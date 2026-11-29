@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
+import { useSafeReducedMotion } from "./use-safe-reduced-motion";
 
 type Tag = "div" | "ul" | "ol" | "section" | "li" | "article" | "header";
 
@@ -25,31 +26,24 @@ interface Props {
 
 /**
  * Cascades its <StaggerItem> children in once, on mount — never on scroll.
- * With reduced motion the content renders in its final state.
+ * The same element renders on the server and the client (no hydration mismatch); with reduced motion
+ * the items start in their final state, and the CSS guard on [data-motion="enter"] shows them even
+ * before hydration.
  */
 export function Stagger({ as = "div", className, children }: Props) {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const Tag = motion[as];
-  if (reduce) {
-    const Plain = as;
-    return <Plain className={className}>{children}</Plain>;
-  }
   return (
-    <Tag className={className} variants={container} initial="hidden" animate="shown">
+    <Tag className={className} variants={container} initial={reduce ? false : "hidden"} animate="shown">
       {children}
     </Tag>
   );
 }
 
 export function StaggerItem({ as = "div", className, children }: Props) {
-  const reduce = useReducedMotion();
   const Tag = motion[as];
-  if (reduce) {
-    const Plain = as;
-    return <Plain className={className}>{children}</Plain>;
-  }
   return (
-    <Tag className={className} variants={item}>
+    <Tag className={className} variants={item} data-motion="enter">
       {children}
     </Tag>
   );

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useSafeReducedMotion } from "@/components/motion/use-safe-reduced-motion";
+import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 import { CASE_STAGES, stageOf } from "@/lib/client-case";
@@ -18,7 +19,7 @@ interface CaseTrackProps {
 
 /** The case's stages drawn as a pen stroke that writes itself up to the current stage. */
 export function CaseTrack({ record, size = "md" }: CaseTrackProps) {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const canvas = useRef<HTMLDivElement>(null);
   const W = useWidth(canvas, 700);
   const stage = stageOf(record);
@@ -39,7 +40,6 @@ export function CaseTrack({ record, size = "md" }: CaseTrackProps) {
           {done && (
             <motion.path
               d={done}
-              key={`${W}-${done.length}`}
               className={styles.donePath}
               initial={reduce ? false : { pathLength: 0 }}
               animate={{ pathLength: 1 }}
@@ -66,7 +66,9 @@ export function CaseTrack({ record, size = "md" }: CaseTrackProps) {
         {CASE_STAGES.map((label, i) => {
           const n = i + 1;
           const state = nodeState(n, stage, delivered, stopped);
-          const stateText = { done: "concluída", current: "em andamento", halted: "com pendência", todo: "a fazer" }[state];
+          const stateText = { done: "concluída", current: "em andamento", halted: "com pendência", todo: "a fazer" }[
+            state
+          ];
           return (
             <li key={label} className={styles[state]}>
               <span aria-hidden="true">{label}</span>

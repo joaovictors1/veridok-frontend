@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useSafeReducedMotion } from "@/components/motion/use-safe-reduced-motion";
+import { motion } from "motion/react";
 import Link from "next/link";
 import { useId } from "react";
 import styles from "./tab-nav.module.css";
@@ -13,7 +14,7 @@ export interface TabItem {
 }
 
 export function TabNav({ items, label }: { items: TabItem[]; label: string }) {
-  const reduce = useReducedMotion();
+  const reduce = useSafeReducedMotion();
   const indicatorId = useId();
   return (
     <nav className={styles.tabs} aria-label={label}>

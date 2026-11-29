@@ -98,4 +98,9 @@ textarea {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  /* Entrance items render at opacity 0 on the server; show them before hydration */
+  [data-motion="enter"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
