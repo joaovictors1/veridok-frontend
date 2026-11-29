@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Logo } from "@/components/ui";
+import { ExamSurface, Logo } from "@/components/ui";
 import { AuthArt } from "./auth-art";
 import styles from "./auth-shell.module.css";
 
@@ -17,7 +17,7 @@ export function AuthShell({ variant, title, description, children, footer }: Aut
   const admin = variant === "admin";
   return (
     <div className={`${styles.page} ${admin ? styles.admin : ""}`}>
-      <aside className={styles.side}>
+      <ExamSurface as="aside" className={styles.side}>
         <Logo href="/" variant="dark" suffix={admin ? "admin" : undefined} />
 
         <AuthArt variant={variant} />
@@ -30,7 +30,7 @@ export function AuthShell({ variant, title, description, children, footer }: Aut
             ? "Ambiente interno de demonstração, com dados fictícios."
             : "Acompanhe seus casos, arquivos e laudos com clareza em cada etapa."}
         </p>
-      </aside>
+      </ExamSurface>
 
       <main id="main-content" className={styles.main}>
         <Link href="/" className={styles.back}>
@@ -40,7 +40,7 @@ export function AuthShell({ variant, title, description, children, footer }: Aut
           {admin && <span className={styles.badge}>Acesso interno</span>}
           <h1>{title}</h1>
           <p className={styles.description}>{description}</p>
-          <div className={styles.demo}>
+          <div className={styles.demo} role="note">
             Acesso demonstrativo: nenhuma credencial é verificada, enviada ou armazenada.
           </div>
           {children}

@@ -9,19 +9,17 @@
 .page { height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--surface); overflow: hidden; }
 
 .side {
-  display: none;
-  background: var(--navy);
+  display: flex;
   color: #fff;
-  padding: 1.75rem clamp(2rem, 4vw, 4rem);
+  padding: 1rem var(--gutter);
   flex-direction: column;
   align-items: center;
   position: relative;
   overflow: hidden;
   min-height: 0;
 }
-.admin .side { background: var(--ink); }
-.quote { font-family: var(--font-serif); font-size: 2.125rem; line-height: 1.15; max-width: 16ch; }
-.sideNote { margin-top: 0.75rem; color: #b9c3de; max-width: 34ch; line-height: 1.55; }
+.quote { font-family: var(--font-serif); font-size: 2.125rem; line-height: 1.12; letter-spacing: -0.01em; max-width: 16ch; animation: rise 800ms var(--ease) 200ms both; }
+.sideNote { margin-top: 0.75rem; color: var(--exam-muted); max-width: 34ch; line-height: 1.55; }
 .quote, .sideNote { text-align: center; margin-inline: auto; }
 
 .main {
@@ -39,10 +37,13 @@
   margin-block: auto;
   background: #fff;
   border: 1px solid var(--fiber);
-  border-radius: var(--radius-card);
-  padding: 1.75rem 2rem;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-raised), 0 30px 60px -40px rgba(11, 17, 48, 0.35);
+  padding: 2rem 2.125rem;
+  animation: rise 700ms var(--ease) both;
 }
-.card h1 { font-family: var(--font-serif); font-weight: 400; font-size: 1.75rem; line-height: 1.15; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.card h1 { font-family: var(--font-serif); font-weight: 400; font-size: 2rem; line-height: 1.1; letter-spacing: -0.015em; }
 .description { color: var(--graphite); margin-top: 0.375rem; line-height: 1.5; font-size: 0.9375rem; }
 .badge {
   display: inline-block;
@@ -59,7 +60,9 @@
 .demo {
   margin: 0.875rem 0 1rem;
   background: var(--amber-bg);
+  border: 1px solid #f1dfb2;
   border-left: 3px solid var(--amber-line);
+  border-radius: 8px;
   color: var(--amber-ink);
   padding: 0.5rem 0.75rem;
   font-size: 0.8125rem;
@@ -80,7 +83,17 @@
 }
 .back:hover { color: var(--blue); text-decoration: underline; }
 
+/* Phones and tablets: the exam surface becomes a compact band above the form. */
+.page { grid-template-rows: auto minmax(0, 1fr); }
+.side { flex-direction: row; justify-content: space-between; gap: 1rem; }
+.side .quote { font-size: 0.95rem; max-width: 24ch; text-align: right; margin: 0; }
+.back { position: static !important; align-self: flex-end; }
+.side > :not(a):not(.quote) { display: none; }
+
 @media (min-width: 62.5rem) {
-  .page { grid-template-columns: 5fr 6fr; }
-  .side { display: flex; }
+  .page { grid-template-columns: 5fr 6fr; grid-template-rows: none; }
+  .side { flex-direction: column; justify-content: flex-start; padding: 1.75rem clamp(2rem, 4vw, 4rem); }
+  .side .quote { font-size: 2.125rem; max-width: 16ch; text-align: center; margin-inline: auto; }
+  .side > :not(a):not(.quote) { display: revert; }
+  .back { position: absolute !important; align-self: auto; }
 }
