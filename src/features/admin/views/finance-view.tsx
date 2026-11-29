@@ -43,6 +43,7 @@ export function FinanceView() {
   return (
     <>
       <PageHeader
+        eyebrow="Operação"
         title="Financeiro"
         description="Recebimentos por caso, com valores calculados pela tabela pública (preço por escrita; urgência +50%)."
       />
@@ -178,9 +179,7 @@ function RevenueChart({ payments }: { payments: Payment[] }) {
         return (
           <g key={MONTHS[i][0]}>
             <rect x={x} y={base - h} width={barW} height={h} rx="2" fill={current ? "#1553E8" : "#9DB5EE"}>
-              <title>
-                {MONTHS[i][1]}: {formatCurrency(v)}
-              </title>
+              <title>{`${MONTHS[i][1]}: ${formatCurrency(v)}`}</title>
             </rect>
             <text x={x + barW / 2} y={base - h - 8} textAnchor="middle" fontSize="13" fill="#0B1130">
               {(v / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} mil
