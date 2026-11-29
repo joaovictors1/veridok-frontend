@@ -1,3 +1,4 @@
+import { FileText, ImageIcon } from "lucide-react";
 import { FILE_TYPE_LABELS } from "@/lib/constants";
 import { formatDate, shortHash } from "@/lib/format";
 import type { CaseFile, IntegrityCheck } from "@/types/domain";
@@ -39,7 +40,12 @@ export function FileList({ files, mode, checks = {}, verifying = {}, onDownload,
             return (
               <tr key={file.id}>
                 <td>
-                  <strong>{file.name}</strong>
+                  <span className={styles.name}>
+                    <span className={styles.fileIcon} aria-hidden="true">
+                      {/\.(jpe?g|png|webp)$/i.test(file.name) ? <ImageIcon size={15} /> : <FileText size={15} />}
+                    </span>
+                    <strong>{file.name}</strong>
+                  </span>
                   {detailed && file.type !== "report" && onDownload && (
                     <div>
                       <TextButton onClick={() => onDownload(file.id)}>Baixar original</TextButton>
@@ -65,7 +71,10 @@ export function FileList({ files, mode, checks = {}, verifying = {}, onDownload,
                         SHA-256 {shortHash(file.sha256)}
                       </span>
                       {mode === "client" ? (
-                        <span className={styles.ok}>✓ Íntegro · recebido em {formatDate(file.receivedAt, true)}</span>
+                        <span className={styles.ok}>
+                          <span className={styles.okBadge}>✓ Registrado</span> recebido em{" "}
+                          {formatDate(file.receivedAt, true)}
+                        </span>
                       ) : (
                         <span className={styles.note}> · {formatDate(file.receivedAt, true)}</span>
                       )}

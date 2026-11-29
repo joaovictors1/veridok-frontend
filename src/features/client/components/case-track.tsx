@@ -32,7 +32,7 @@ export function CaseTrack({ record, size = "md" }: CaseTrackProps) {
   const currentLabel = delivered ? "Concluído" : CASE_STAGES[stage - 1];
 
   return (
-    <div className={`${styles.track} ${styles[size]} ${delivered ? styles.delivered : ""}`}>
+    <div className={`${styles.track} ${size === "lg" ? styles.lg : ""} ${delivered ? styles.delivered : ""}`}>
       <div ref={canvas} className={styles.canvas} aria-hidden="true">
         <svg viewBox={`0 0 ${W} ${H}`} className={styles.svg}>
           {todo && <path d={todo} className={styles.todoPath} />}

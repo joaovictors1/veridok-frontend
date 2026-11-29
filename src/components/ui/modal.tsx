@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { FormEvent, ReactNode } from "react";
 import { Button } from "./button";
 import { Textarea, FormField } from "./form";
@@ -73,7 +74,9 @@ export function Modal({ title, children, submitLabel = "Confirmar", danger, onCl
     }
   }
 
-  return (
+  // Portal to <body>: animated ancestors keep a transform, which would trap position: fixed inside them.
+  if (typeof document === "undefined") return null;
+  return createPortal(
     <div
       className={styles.backdrop}
       onMouseDown={(e) => {
@@ -107,7 +110,8 @@ export function Modal({ title, children, submitLabel = "Confirmar", danger, onCl
           </Button>
         </footer>
       </form>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -144,11 +148,7 @@ export function ConfirmDialog({
       }}
     >
       {children}
-      {reasonLabel && (
-        <FormField label={reasonLabel}>
-          {(id) => <Textarea id={id} name="reason" />}
-        </FormField>
-      )}
+      {reasonLabel && <FormField label={reasonLabel}>{(id) => <Textarea id={id} name="reason" />}</FormField>}
     </Modal>
   );
 }
