@@ -1,15 +1,20 @@
 "use client";
 
+import { Menu, X } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import type { ReactNode } from "react";
+import { PageTransition } from "@/components/motion";
 import { Avatar, Logo, Select, selectOptions, useToast } from "@/components/ui";
 import { ROLE_LABELS } from "@/lib/constants";
 import { ADMIN_NAV, ADMIN_NAV_ITEMS, navKeyFromPath } from "@/features/admin/nav";
 import { useDemoStore } from "@/store/use-demo-store";
 import type { Role } from "@/types/domain";
-import styles from "./admin-shell.module.css";
+import styles from "./shell.module.css";
+import admin from "./admin-shell.module.css";
+import { useMobileMenu } from "./use-mobile-menu";
 
 const ROLE_OPTIONS = (Object.keys(ROLE_LABELS) as Role[]).map((r) => [r, ROLE_LABELS[r]] as const);
 
@@ -18,8 +23,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const toast = useToast();
   const store = useDemoStore();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
+  const reduce = useReducedMotion();
+  const { open: menuOpen, setOpen: setMenuOpen, button: menuButton } = useMobileMenu();
 
   const activeKey = navKeyFromPath(pathname);
   const activeItem = ADMIN_NAV_ITEMS.find((i) => i.key === activeKey);
@@ -32,18 +37,6 @@ export function AdminShell({ children }: { children: ReactNode }) {
       router.replace("/admin/overview");
     }
   }, [forbidden, router, toast]);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMenuOpen(false);
-        menuButton.current?.focus();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [menuOpen]);
 
   // The login screen renders full-bleed, without the admin chrome
   if (pathname === "/admin/login") return <>{children}</>;
@@ -59,6 +52,17 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <aside id="admin-sidebar" className={`${styles.sidebar} ${menuOpen ? styles.open : ""}`}>
           <div className={styles.brand}>
             <Logo href="/admin/overview" variant="dark" suffix="admin" size="sm" />
+            <button
+              type="button"
+              className={styles.close}
+              onClick={() => {
+                setMenuOpen(false);
+                menuButton.current?.focus();
+              }}
+              aria-label="Fechar menu"
+            >
+              <X size={18} />
+            </button>
           </div>
           <nav aria-label="Painel administrativo" className={styles.nav}>
             {ADMIN_NAV.map((group) => {
@@ -69,30 +73,31 @@ export function AdminShell({ children }: { children: ReactNode }) {
                   {group.title && <p className={styles.groupTitle}>{group.title}</p>}
                   {items.map((item) => {
                     const active = item.key === activeKey;
+                    const Icon = item.icon;
                     return (
                       <Link
                         key={item.key}
                         href={item.href ?? `/admin/${item.key}`}
-                        className={active ? styles.active : undefined}
+                        className={`${styles.link} ${active ? styles.active : ""}`}
                         aria-current={active ? "page" : undefined}
                         onClick={() => setMenuOpen(false)}
                       >
-                        <svg
-                          width="18"
-                          height="18"
-                          viewBox="0 0 18 18"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.4"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                        >
-                          {item.icon}
-                        </svg>
+                        {active && (
+                          <motion.span
+                            className={styles.activeBg}
+                            layoutId={reduce ? undefined : "admin-nav-active"}
+                            transition={{ type: "spring", stiffness: 520, damping: 40 }}
+                          />
+                        )}
+                        <Icon size={17} strokeWidth={1.6} aria-hidden="true" />
                         {item.label}
                         {item.key === "change-requests" && pendingRequests > 0 && (
-                          <span className={styles.badge}>{pendingRequests}</span>
+                          <span
+                            className={`${styles.badge} ${styles.badgeAlert}`}
+                            aria-label={`${pendingRequests} pendentes`}
+                          >
+                            {pendingRequests}
+                          </span>
                         )}
                       </Link>
                     );
@@ -101,14 +106,13 @@ export function AdminShell({ children }: { children: ReactNode }) {
               );
             })}
           </nav>
-          <div className={styles.sideFooter}>
-            Mockup visual · dados fictícios
-            <br />
+          <div className={styles.sideFoot}>
+            <span>Mockup visual · dados fictícios</span>
             <Link href="/client/dashboard">Abrir área do cliente →</Link>
           </div>
         </aside>
 
-        <div className={styles.area}>
+        <div className={styles.content}>
           <header className={styles.topbar}>
             <button
               ref={menuButton}
@@ -116,15 +120,16 @@ export function AdminShell({ children }: { children: ReactNode }) {
               className={styles.menuButton}
               aria-expanded={menuOpen}
               aria-controls="admin-sidebar"
-              onClick={() => setMenuOpen((o) => !o)}
+              onClick={() => setMenuOpen(true)}
             >
-              <span className="sr-only">Menu</span>
-              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-                <path d="M3 6h14M3 14h14" />
-              </svg>
+              <Menu size={18} aria-hidden="true" />
+              Menu
             </button>
             <div className={styles.topRight}>
-              <label className={styles.viewAs} title="Simula o painel como cada perfil o veria — apenas para demonstração">
+              <label
+                className={admin.viewAs}
+                title="Simula o painel como cada perfil o veria — apenas para demonstração"
+              >
                 <span>Ver como</span>
                 <Select
                   value={store.session.role}
@@ -138,13 +143,13 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 <Avatar name={store.session.actor} />
                 <div>
                   <strong>{store.session.actor}</strong>
-                  <span>{ROLE_LABELS[store.session.role]}</span>
+                  <small>{ROLE_LABELS[store.session.role]}</small>
                 </div>
               </div>
             </div>
           </header>
           <main id="main-content" className={styles.main}>
-            {forbidden ? null : children}
+            <PageTransition className={`${styles.wrap} ${admin.wide}`}>{forbidden ? null : children}</PageTransition>
           </main>
         </div>
       </div>

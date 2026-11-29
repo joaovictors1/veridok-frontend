@@ -1,7 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Button, PageHeader, Panel, StatCard, StatGrid, Timeline } from "@/components/ui";
+import { AlertTriangle, Banknote, FileCheck2, ListChecks, Microscope, Search, Wallet } from "lucide-react";
+import type { ReactNode } from "react";
+import { CountUp, Stagger, StaggerItem } from "@/components/motion";
+import { Button, ExamSurface, Panel, Timeline } from "@/components/ui";
 import { REQUEST_TYPE_LABELS } from "@/lib/constants";
 import { formatCurrency, formatCurrencyCompact, formatDate, pluralize, TODAY } from "@/lib/format";
 import { useDemoStore } from "@/store/use-demo-store";
@@ -73,91 +76,145 @@ export function OverviewView() {
 
   const recent = store.db.accessLog.slice(-6).reverse();
 
+  const firstName = store.session.actor.split(" ")[0];
+
   return (
-    <>
-      <PageHeader
-        title={`Bom dia, ${store.session.actor.split(" ")[0]}.`}
-        description={`Resumo de ${formatDate(TODAY)} — o que mudou e o que precisa da sua decisão.`}
-      />
+    <Stagger>
+      <StaggerItem>
+        <ExamSurface as="section" className={styles.hero}>
+          <p className={styles.eyebrow}>Visão geral · {formatDate(TODAY)}</p>
+          <h1 className={styles.greeting}>
+            Bom dia, <em>{firstName}.</em>
+          </h1>
+          <p className={`${ExamSurface.mutedClass} ${styles.lede}`}>O que mudou e o que precisa da sua decisão.</p>
 
-      <StatGrid>
-        {store.can("view.cases") && (
-          <>
-            <StatCard value={cases.filter((c) => c.status === "triage").length} label="casos em triagem" href="/admin/cases" />
-            <StatCard value={cases.filter((c) => c.status === "examination").length} label="em exame" href="/admin/cases" />
-          </>
-        )}
-        {store.can("view.reports") && (
-          <StatCard
-            value={visibleReports(store).filter((r) => r.issuedAt.startsWith(month)).length}
-            label="laudos emitidos no mês"
-            href="/admin/reports"
-          />
-        )}
-        {store.can("view.requests") && (
-          <StatCard
-            value={pendingRequests.length}
-            label="pedidos de alteração pendentes"
-            href="/admin/change-requests/pending"
-            highlight={pendingRequests.length > 0}
-          />
-        )}
-        {store.can("view.finance") && (
-          <>
-            <StatCard value={formatCurrencyCompact(finance.billed)} label="faturado em novembro" href="/admin/finance" />
-            <StatCard
-              value={formatCurrencyCompact(finance.receivable + finance.overdue)}
-              label="a receber (inclui atrasos)"
-              href="/admin/finance"
-              highlight={finance.overdue > 0}
-            />
-          </>
-        )}
-      </StatGrid>
+          <div className={styles.kpis}>
+            {store.can("view.cases") && (
+              <>
+                <Kpi
+                  value={cases.filter((c) => c.status === "triage").length}
+                  label="casos em triagem"
+                  href="/admin/cases"
+                  icon={<Search />}
+                />
+                <Kpi
+                  value={cases.filter((c) => c.status === "examination").length}
+                  label="em exame"
+                  href="/admin/cases"
+                  icon={<Microscope />}
+                />
+              </>
+            )}
+            {store.can("view.reports") && (
+              <Kpi
+                value={visibleReports(store).filter((r) => r.issuedAt.startsWith(month)).length}
+                label="laudos emitidos no mês"
+                href="/admin/reports"
+                icon={<FileCheck2 />}
+              />
+            )}
+            {store.can("view.requests") && (
+              <Kpi
+                value={pendingRequests.length}
+                label="pedidos de alteração pendentes"
+                href="/admin/change-requests/pending"
+                icon={<ListChecks />}
+                alert={pendingRequests.length > 0}
+              />
+            )}
+            {store.can("view.finance") && (
+              <>
+                <Kpi
+                  value={formatCurrencyCompact(finance.billed)}
+                  label="faturado em novembro"
+                  href="/admin/finance"
+                  icon={<Banknote />}
+                />
+                <Kpi
+                  value={formatCurrencyCompact(finance.receivable + finance.overdue)}
+                  label="a receber (inclui atrasos)"
+                  href="/admin/finance"
+                  icon={finance.overdue > 0 ? <AlertTriangle /> : <Wallet />}
+                  alert={finance.overdue > 0}
+                />
+              </>
+            )}
+          </div>
+        </ExamSurface>
+      </StaggerItem>
 
-      <div className={styles.columns}>
-        <Panel
-          title="Precisa da sua atenção"
-          subtitle={`${items.length} ${pluralize(items.length, "item", "itens")}`}
-          padded={false}
-        >
-          {items.length === 0 ? (
-            <p className={styles.none}>Nada pendente para o seu perfil.</p>
-          ) : (
-            <ul className={styles.attention}>
-              {items.map((item, i) => (
-                <li key={`${item.tag}-${i}`}>
-                  <div>
-                    <span className={styles.tag}>{item.tag}</span>
-                    {item.text}
-                  </div>
-                  <Button size="sm" variant="outline" href={item.href}>
-                    {item.action}
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Panel>
-
-        {store.can("view.custody") && (
+      <StaggerItem>
+        <div className={styles.columns}>
           <Panel
-            title="Atividade recente"
-            actions={<Link href="/admin/access-log">Ver registro completo</Link>}
+            title="Precisa da sua atenção"
+            subtitle={`${items.length} ${pluralize(items.length, "item", "itens")}`}
+            padded={false}
           >
-            <Timeline
-              items={recent.map((a) => ({
-                when: formatDate(a.at, true),
-                content: (
-                  <>
-                    <strong>{a.actor}</strong> — {a.action} · {a.detail}
-                  </>
-                ),
-              }))}
-            />
+            {items.length === 0 ? (
+              <p className={styles.none}>Nada pendente para o seu perfil.</p>
+            ) : (
+              <ul className={styles.attention}>
+                {items.map((item, i) => (
+                  <li key={`${item.tag}-${i}`}>
+                    <span className={styles.dot} data-tone={toneOf(item.tag)} aria-hidden="true" />
+                    <div className={styles.attentionText}>
+                      <span className={styles.tag}>{item.tag}</span>
+                      {item.text}
+                    </div>
+                    <Button size="sm" variant="outline" href={item.href}>
+                      {item.action}
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </Panel>
-        )}
-      </div>
-    </>
+
+          {store.can("view.custody") && (
+            <Panel title="Atividade recente" actions={<Link href="/admin/access-log">Ver registro completo</Link>}>
+              <Timeline
+                items={recent.map((a) => ({
+                  when: formatDate(a.at, true),
+                  content: (
+                    <>
+                      <strong>{a.actor}</strong> — {a.action} · {a.detail}
+                    </>
+                  ),
+                }))}
+              />
+            </Panel>
+          )}
+        </div>
+      </StaggerItem>
+    </Stagger>
   );
+}
+
+interface KpiProps {
+  value: string | number;
+  label: string;
+  href: string;
+  icon: ReactNode;
+  alert?: boolean;
+}
+
+/** Indicator tile on the dark overview header. */
+function Kpi({ value, label, href, icon, alert }: KpiProps) {
+  return (
+    <Link href={href} className={`${ExamSurface.panelClass} ${styles.kpi} ${alert ? styles.kpiAlert : ""}`}>
+      <span className={styles.kpiIcon} aria-hidden="true">
+        {icon}
+      </span>
+      <span className={styles.kpiValue}>
+        <CountUp value={value} />
+      </span>
+      <span className={styles.kpiLabel}>{label}</span>
+    </Link>
+  );
+}
+
+function toneOf(tag: string): "amber" | "red" | "blue" {
+  if (tag.startsWith("Pagamento") || tag.startsWith("Divergência")) return "red";
+  if (tag.startsWith("Material")) return "amber";
+  return "blue";
 }
