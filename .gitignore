@@ -45,3 +45,6 @@ next-env.d.ts
 
 # brainstorming mockups
 /.superpowers/
+
+# taste-skill gate state
+/.taste-skill/

@@ -1,0 +1,24 @@
+.grid { display: grid; gap: 2.5rem; align-items: start; }
+.heading {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 1.5rem;
+}
+.line {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  max-width: 20ch;
+}
+.word { color: rgba(11, 17, 48, 0.38); transition: color 380ms var(--ease); }
+.word.on { color: var(--ink); }
+.word.strong.on { color: var(--blue); font-style: italic; }
+.photo { border-radius: var(--radius-panel); max-height: 72svh; }
+
+@media (min-width: 62rem) {
+}

@@ -1,95 +1,67 @@
+import { FileText } from "lucide-react";
 import Link from "next/link";
-import { Reveal } from "./reveal";
+import { CaseTrack } from "@/features/client/components/case-track";
+import type { CaseRecord } from "@/types/domain";
 import shared from "./shared.module.css";
 import styles from "./client-area-section.module.css";
 
-const POINTS = ["Etapas do caso", "Arquivos e laudos", "Solicitações de complemento"] as const;
-const STEPS = ["Cadastro", "Formulário", "Envio", "Triagem", "Exame", "Revisão", "Entrega"] as const;
+/** Only the fields the track reads; the panel shows the real client-area component. */
+const PREVIEW_CASE = { id: "VD-1042", status: "examination" } as CaseRecord;
+
 const FILES = [
-  ["documento_questionado.pdf", "Peça questionada"],
-  ["padrao_de_confronto_01.pdf", "Padrão de confronto"],
-  ["padrao_de_confronto_02.jpg", "Padrão de confronto"],
+  ["documento_questionado.pdf", "806e…c358"],
+  ["padrao_de_confronto_01.pdf", "5dde…3996"],
+  ["padrao_de_confronto_02.jpg", "eb3d…2ce4"],
 ] as const;
 
+/** Dealt rhythm "dark-band": the page's one dark section, showing the client area's own UI. */
 export function ClientAreaSection() {
   return (
-    <section id="area-do-cliente" className={`${styles.section} ${shared.section}`} aria-labelledby="client-title">
-      <div className={`${shared.container} ${styles.grid}`}>
-        <div className={styles.text}>
-          <Reveal as="p" className={shared.eyebrow}>
-            04 / Área do cliente
-          </Reveal>
-          <Reveal as="h2" index={1} className={shared.title}>
-            <span id="client-title">Seu caso, com mais clareza em cada etapa.</span>
-          </Reveal>
-          <Reveal as="p" index={2} className={`${shared.lead} ${styles.lead}`}>
-            Uma área dedicada para acompanhar o andamento, consultar documentos e organizar as informações
-            relacionadas à sua solicitação.
-          </Reveal>
-          <Reveal as="div" index={3}>
-            <ul className={styles.points}>
-              {POINTS.map((p) => (
-                <li key={p}>
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <circle cx="10" cy="10" r="8.5" />
-                    <path d="m6.5 10.2 2.5 2.5 4.5-5" />
-                  </svg>
-                  {p}
+    <section
+      id="area-do-cliente"
+      className={`${shared.section} ${shared.screen} ${styles.band}`}
+      aria-labelledby="client-title"
+    >
+      <div className={`${shared.container} wrap ${shared.split} ${styles.grid}`}>
+        <div>
+          <h2 id="client-title" className={`${shared.title} ${styles.title}`}>
+            Acompanhamento do caso na área do cliente
+          </h2>
+          <p className={`${shared.lead} ${styles.lead}`}>
+            Etapas, arquivos e laudos em um só lugar. Cada arquivo enviado recebe data, hora e um código de integridade.
+          </p>
+          <Link href="/client/login" className={`${shared.btn} ${shared.btnOutline} ${styles.cta}`}>
+            Entrar na área do cliente <span className={shared.arrow}>→</span>
+          </Link>
+        </div>
+
+        <div className={`${styles.app} app-frame`} aria-hidden="true">
+          <div className={styles.appBar}>
+            <span />
+            <span />
+            <span />
+          </div>
+          <div className={styles.appBody}>
+            <div className={styles.caseHead}>
+              <div>
+                <span className={styles.caseId}>VD-1042</span>
+                <strong>Laudo pericial grafotécnico</strong>
+              </div>
+              <span className={styles.pill}>Em exame</span>
+            </div>
+            <CaseTrack record={PREVIEW_CASE} />
+            <ul className={styles.files}>
+              {FILES.map(([name, hash]) => (
+                <li key={name}>
+                  <FileText size={15} />
+                  <span className={styles.fileName}>{name}</span>
+                  <span className={styles.hash}>{hash}</span>
+                  <span className={styles.ok}>✓ Registrado</span>
                 </li>
               ))}
             </ul>
-            <Link href="/client/login" className={`${shared.btn} ${shared.btnPrimary}`}>
-              Acessar área do cliente <span className={shared.arrow} aria-hidden="true">→</span>
-            </Link>
-          </Reveal>
-        </div>
-
-        <Reveal index={1} className={styles.previewWrap}>
-          <div className={styles.preview} role="img" aria-label="Prévia ilustrativa da área do cliente, mostrando um caso demonstrativo com etapas, arquivos e status.">
-            <div className={styles.chrome} aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className={styles.app} aria-hidden="true">
-              <div className={styles.appBar}>
-                <span className={styles.brand}>
-                  <b>Veri</b>dok <small>área do cliente</small>
-                </span>
-                <span className={styles.avatar} />
-              </div>
-              <div className={styles.caseHead}>
-                <div>
-                  <strong>Caso demonstrativo</strong>
-                  <span>Laudo pericial grafotécnico</span>
-                </div>
-                <span className={styles.status}>Em exame</span>
-              </div>
-              <div className={styles.track}>
-                {STEPS.map((s, i) => (
-                  <span key={s} className={`${styles.node} ${i < 4 ? styles.done : i === 4 ? styles.current : ""}`}>
-                    {i < 4 ? "✓" : i + 1}
-                  </span>
-                ))}
-              </div>
-              <ul className={styles.files}>
-                {FILES.map(([name, type]) => (
-                  <li key={name}>
-                    <span>{name}</span>
-                    <em>{type}</em>
-                    <span className={styles.ok}>✓ Registrado</span>
-                  </li>
-                ))}
-              </ul>
-              <div className={styles.request}>Solicitação de complemento disponível quando necessário</div>
-            </div>
           </div>
-          <p className={styles.caption}>Prévia ilustrativa da área do cliente</p>
-          <p className={styles.explain}>
-            Cada arquivo enviado é registrado com data e identificador, para que o histórico do material possa ser
-            consultado depois.
-          </p>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

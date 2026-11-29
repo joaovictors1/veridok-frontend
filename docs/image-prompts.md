@@ -115,3 +115,5 @@ envie a A ao GPT e peça a edição descrita.
 ## Imagem de compartilhamento (opcional)
 Quando o herói estiver pronto, eu gero a imagem de compartilhamento (1200×630, usada no
 WhatsApp/LinkedIn) a partir dele. Não precisa gerar separado.
+
+> **Trocar uma imagem:** gere de novo, converta para WebP (largura até 2400px, `stroke-macro` e `exam-*` até 1600px) e salve em `public/images/landing/` com o mesmo nome e extensão `.webp`.

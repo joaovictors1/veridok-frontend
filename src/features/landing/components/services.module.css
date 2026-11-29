@@ -1,50 +1,67 @@
-.section { background: var(--surface); }
-.header { max-width: 46rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
-.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fiber-strong); }
-.item { border-bottom: 1px solid var(--fiber-strong); }
+/* The whole section is the moment: exactly four screens, the stage held for three of them */
+.section { position: relative; height: 400vh; scroll-margin-top: 0; }
+.head { margin-bottom: 1.25rem; }
+.head h2 { font-size: clamp(2rem, 1.3rem + 2.2vw, 3.25rem); }
+.head p { margin-top: 0.5rem; }
 
-.row {
-  width: 100%;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  grid-template-areas:
-    "num name arrow"
-    ". desc desc";
-  gap: 0.5rem 1.25rem;
-  align-items: start;
-  text-align: left;
-  background: transparent;
-  border: 0;
-  padding: 1.75rem 0.75rem;
-  cursor: pointer;
-  color: var(--ink);
-  min-height: 7.5rem;
-  transition: background-color 250ms;
+/* The scroll track; the stage sticks for its whole height */
+.track { position: relative; }
+.anchor { position: absolute; left: 0; width: 1px; height: 1px; scroll-margin-top: 0; }
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-block: 6rem 2rem;
 }
-.number { grid-area: num; font-family: var(--font-mono); font-size: 0.875rem; color: var(--blue); padding-top: 0.5rem; }
-.name {
-  grid-area: name;
+.frameWrap { flex: 1; min-height: 0; }
+.frame {
+  position: relative;
+  height: 100%;
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  background: var(--navy);
+  box-shadow: 0 40px 80px -48px rgba(8, 13, 36, 0.6);
+}
+.layer { position: absolute; inset: 0; will-change: clip-path; }
+.zoom { position: absolute; inset: 0; will-change: transform; }
+.zoom > div { position: absolute; inset: 0; }
+
+/* The chapter panel, in the page's ground, on the photograph's lower left */
+.panel {
+  position: absolute;
+  left: clamp(1rem, 0.5rem + 2vw, 2rem);
+  bottom: clamp(1rem, 0.5rem + 2vw, 2rem);
+  z-index: 10;
+  width: min(30rem, calc(100% - 2rem));
+  background: var(--paper);
+  border-radius: var(--radius-card);
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  box-shadow: 0 24px 48px -24px rgba(8, 13, 36, 0.55);
+}
+.chapter { animation: swap 520ms var(--ease) both; }
+@keyframes swap { from { opacity: 0; transform: translateY(8px); } }
+.number { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; color: var(--blue); }
+.number span { color: var(--graphite); }
+.chapterTitle {
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
-  line-height: 1.15;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0.5rem 0 0.5rem;
 }
-.description { grid-area: desc; color: var(--graphite); font-size: 1rem; line-height: 1.6; max-width: 46ch; }
-.arrow { grid-area: arrow; color: var(--navy); transition: transform 250ms var(--ease), color 250ms; padding-top: 0.25rem; }
+.chapterText { color: var(--graphite); line-height: 1.55; }
+.select { margin-top: 1.25rem; min-height: 2.75rem; }
+.dots { list-style: none; margin: 1.25rem 0 0; padding: 0; display: flex; gap: 0.375rem; }
+.dots li { width: 1.5rem; height: 3px; border-radius: 3px; background: var(--fiber); transition: background-color var(--dur) var(--ease), width var(--dur) var(--ease); }
+.dots .dotOn { width: 2.5rem; background: var(--blue); }
 
-@media (hover: hover) and (pointer: fine) {
-  .row:hover { background: rgba(255, 255, 255, 0.7); }
-  .row:hover .arrow { transform: translate(5px, -5px); color: var(--blue); }
-}
-.row:focus-visible { outline-offset: -3px; background: rgba(255, 255, 255, 0.7); }
-
-@media (min-width: 56.25rem) {
-  .row {
-    grid-template-columns: 4rem minmax(0, 1.1fr) minmax(0, 1fr) 3rem;
-    grid-template-areas: "num name desc arrow";
-    align-items: center;
-    padding-inline: 1rem;
-    min-height: 8.5rem;
-  }
-  .number { padding-top: 0; }
-  .arrow { justify-self: end; padding-top: 0; }
+/* Reduced motion: a plain list */
+.list { list-style: none; margin-top: 2.5rem; display: grid; gap: 3rem; }
+.listItem { display: grid; gap: 1.5rem; align-items: center; }
+.listItem > div:first-child { border-radius: var(--radius-panel); }
+@media (min-width: 62rem) {
+  .listItem { grid-template-columns: 1fr 1fr; }
 }
