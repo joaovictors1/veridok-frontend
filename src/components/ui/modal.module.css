@@ -1,30 +1,37 @@
 .backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(11, 17, 48, 0.5);
+  background: rgba(8, 13, 36, 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
   display: grid;
   place-items: center;
   z-index: 50;
   padding: 1rem;
+  animation: fade 200ms var(--ease) both;
 }
 .modal {
   background: #fff;
   width: min(34rem, 100%);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-pop);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 30px 80px -20px rgba(8, 13, 36, 0.55), 0 0 0 1px rgba(11, 17, 48, 0.06);
   max-height: 92vh;
   overflow: auto;
+  animation: pop 420ms cubic-bezier(0.34, 1.36, 0.64, 1) both;
 }
-.header { padding: 1.125rem 1.5rem; border-bottom: 1px solid var(--fiber); }
-.header h2 { font-family: var(--font-serif); font-weight: 400; font-size: 1.3rem; }
+.header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--fiber); }
+.header h2 { font-family: var(--font-serif); font-weight: 400; font-size: 1.4rem; letter-spacing: -0.01em; }
 .body { padding: 1.25rem 1.5rem; font-size: 1rem; }
 .body > :global(p) { margin-bottom: 0.75rem; }
 .error { color: var(--red); font-size: var(--text-sm); min-height: 1.25rem; }
 .footer {
   padding: 1rem 1.5rem;
   border-top: 1px solid var(--fiber);
+  background: #fbfcfe;
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
   flex-wrap: wrap;
 }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.97); } }

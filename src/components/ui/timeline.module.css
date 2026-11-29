@@ -1,13 +1,34 @@
-.list { list-style: none; margin: 0; padding: 0; }
+.list { list-style: none; margin: 0; padding: 0 0 0 1.25rem; position: relative; }
+/* A thin vertical rule with a dot per event */
+.list::before {
+  content: "";
+  position: absolute;
+  left: 0.3125rem;
+  top: 0.95rem;
+  bottom: 0.95rem;
+  width: 1px;
+  background: var(--fiber);
+}
 .list li {
+  position: relative;
   display: flex;
   gap: 0.25rem 1rem;
   padding: 0.625rem 0;
-  border-bottom: 1px dashed var(--fiber);
   font-size: var(--text-sm);
   flex-wrap: wrap;
 }
-.list li:last-child { border-bottom: 0; }
+.list li::before {
+  content: "";
+  position: absolute;
+  left: -1.125rem;
+  top: 0.95rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1.5px solid var(--blue);
+}
+.list li:first-child::before { background: var(--blue); }
 .when {
   color: var(--graphite);
   width: 10.5rem;
