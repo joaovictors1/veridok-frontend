@@ -9,7 +9,6 @@
 html {
   font-size: 100%;
   -webkit-text-size-adjust: 100%;
-  /* Animations always play, regardless of the OS "reduce motion" setting (product decision). */
   scroll-behavior: smooth;
 }
 
@@ -41,6 +40,11 @@ select,
 textarea {
   font: inherit;
   color: inherit;
+}
+
+::selection {
+  background: var(--blue-light);
+  color: var(--ink);
 }
 
 :focus-visible {
@@ -79,4 +83,18 @@ textarea {
 
 .skip-link:focus {
   top: 1rem;
+}
+
+/* Reduced motion: everything rests in its final state. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

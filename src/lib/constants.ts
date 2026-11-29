@@ -12,7 +12,7 @@ import type {
   UserStatus,
 } from "@/types/domain";
 
-export type Tone = "amber" | "blue" | "purple" | "green" | "red" | "gray";
+export type Tone = "amber" | "blue" | "green" | "red" | "gray";
 type Labeled = readonly [label: string, tone: Tone];
 
 export const SERVICE_LABELS: Record<ServiceKey, string> = {
@@ -39,7 +39,7 @@ export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
 export const CASE_STATUS: Record<CaseStatus, Labeled> = {
   triage: ["Triagem", "amber"],
   paid: ["Pago, aguardando exame", "blue"],
-  examination: ["Em exame", "purple"],
+  examination: ["Em exame", "blue"],
   delivered: ["Entregue", "green"],
   insufficient: ["Material insuficiente", "red"],
 };
@@ -47,7 +47,7 @@ export const CASE_STATUS: Record<CaseStatus, Labeled> = {
 /** Client-side wording differs slightly from the internal one. */
 export const CLIENT_CASE_STATUS: Record<CaseStatus, Labeled> = {
   ...CASE_STATUS,
-  paid: ["Em exame", "purple"],
+  paid: ["Em exame", "blue"],
 };
 
 export const REQUEST_STATUS: Record<ChangeRequestStatus, Labeled> = {
