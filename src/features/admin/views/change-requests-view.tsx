@@ -75,6 +75,7 @@ export function ChangeRequestsView() {
   return (
     <>
       <PageHeader
+        eyebrow="Operação"
         title="Pedidos de alteração"
         description="Alterações cadastrais solicitadas pelos clientes. Nada muda no cadastro sem aprovação, e toda decisão fica no histórico do usuário e no registro de acessos."
       />
