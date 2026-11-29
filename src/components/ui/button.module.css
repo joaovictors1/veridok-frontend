@@ -35,13 +35,13 @@
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 8px 18px -8px rgba(21, 83, 232, 0.6);
 }
 
-.outline { background: #fff; color: var(--navy); border-color: var(--fiber-strong); box-shadow: var(--shadow-card); }
-.outline:hover:not(:disabled) { border-color: var(--navy); box-shadow: 0 6px 14px -10px rgba(11, 17, 48, 0.45); }
+.outline { background: var(--paper); color: var(--ink); border-color: var(--fiber-strong); box-shadow: var(--shadow-card); }
+.outline:hover:not(:disabled) { border-color: var(--ink); box-shadow: 0 6px 14px -10px rgba(11, 17, 48, 0.45); }
 
-.danger { background: #fff; color: var(--red); border-color: var(--red-line); }
+.danger { background: var(--paper); color: var(--red); border-color: var(--red-line); }
 .danger:hover:not(:disabled) { background: var(--red-bg); }
 
-.light { background: #fff; color: var(--navy); border-color: #fff; }
+.light { background: #fff; color: #16224f; border-color: #fff; }
 .light:hover:not(:disabled) { background: #eef3ff; box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.5); }
 
 .button:disabled { opacity: 0.45; cursor: not-allowed; }

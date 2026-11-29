@@ -35,7 +35,7 @@
   width: 100%;
   max-width: 30rem;
   margin-block: auto;
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--fiber);
   border-radius: var(--radius-panel);
   box-shadow: var(--shadow-raised), 0 30px 60px -40px rgba(11, 17, 48, 0.35);

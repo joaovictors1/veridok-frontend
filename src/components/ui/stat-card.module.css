@@ -57,3 +57,9 @@
   font-variant-numeric: tabular-nums lining-nums;
 }
 .label { font-size: var(--text-sm); color: var(--graphite); margin-top: 0.25rem; }
+
+.valueRow { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.trend { font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.up { color: var(--green); }
+.down { color: var(--red); }
+.flat { color: var(--graphite); }

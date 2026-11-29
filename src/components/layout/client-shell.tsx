@@ -11,6 +11,7 @@ import { Avatar, Logo } from "@/components/ui";
 import { DEMO_CLIENT_ID } from "@/data/seed";
 import { useDemoStore } from "@/store/use-demo-store";
 import styles from "./shell.module.css";
+import { ThemeToggle } from "./theme-toggle";
 import { useMobileMenu } from "./use-mobile-menu";
 
 const NAV: { href: string; label: string; icon: LucideIcon }[] = [
@@ -115,6 +116,7 @@ export function ClientShell({ children }: { children: ReactNode }) {
               Menu
             </button>
             <div className={styles.topRight}>
+              <ThemeToggle />
               <Link href="/#duvidas" className={styles.topLink}>
                 <CircleHelp size={16} aria-hidden="true" />
                 Ajuda

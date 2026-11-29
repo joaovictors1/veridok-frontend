@@ -11,7 +11,7 @@
   animation: fade 200ms var(--ease) both;
 }
 .modal {
-  background: #fff;
+  background: var(--paper);
   width: min(34rem, 100%);
   border-radius: var(--radius-panel);
   box-shadow: 0 30px 80px -20px rgba(8, 13, 36, 0.55), 0 0 0 1px rgba(11, 17, 48, 0.06);
@@ -27,7 +27,7 @@
 .footer {
   padding: 1rem 1.5rem;
   border-top: 1px solid var(--fiber);
-  background: #fbfcfe;
+  background: var(--paper-2);
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;

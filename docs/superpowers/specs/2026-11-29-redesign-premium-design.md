@@ -202,3 +202,13 @@ cartões de vidro, régua, granulação e grade); "01 / O olhar técnico" com a 
 lente de aumento real (×3); "02 / Serviços" em fundo escuro com quatro cartões de foto; "03 / Exame
 visual" com o comparador de luz comum × luz rasante; método, área do cliente, dúvidas e formulário
 da versão anterior. As regras de contenção da skill taste deixam de valer para a landing.
+
+## 10. Painéis um nível acima (29/11/2026)
+
+Direção aprovada em mockup: **"Dossiê vivo" (claro, com dados) + botão de modo escuro**. Gráficos
+SVG próprios (`src/components/charts`: tendência, barras, anel, funil, mapa de atividade) com dados
+reais do store; indicadores com variação (▲▼) e mini-gráfico; visão geral do admin com faturamento de
+6 meses, funil de casos, laudos por mês, anel de integridade, arquivos recentes com miniatura e mapa de
+acessos; painel do cliente com "Seus arquivos" (anel + miniaturas). Modo escuro nos painéis
+(`data-theme="dark"` em `<html>` enquanto um painel está aberto), lembrado no navegador e aplicado antes
+da primeira pintura; a landing não muda de tema.

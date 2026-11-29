@@ -3,7 +3,7 @@
 .table th {
   text-align: left;
   padding: 0.7rem 1rem;
-  background: #f8f9fc;
+  background: var(--paper-2);
   color: var(--graphite);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
@@ -11,9 +11,9 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
-.table td { padding: 0.875rem 1rem; border-top: 1px solid #edf0f6; vertical-align: top; }
+.table td { padding: 0.875rem 1rem; border-top: 1px solid var(--line-soft); vertical-align: top; }
 .table tbody tr { transition: background-color var(--dur-fast) var(--ease); }
-.table tbody tr:hover { background: #f7f9ff; }
+.table tbody tr:hover { background: var(--hover); }
 .name { display: inline-flex; align-items: flex-start; gap: 0.625rem; }
 .fileIcon {
   flex: none;

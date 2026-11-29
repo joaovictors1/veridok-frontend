@@ -66,11 +66,11 @@
   align-items: center;
   gap: 0.75rem 1rem;
   padding: 0.95rem 1.375rem;
-  border-bottom: 1px solid #edf0f6;
+  border-bottom: 1px solid var(--line-soft);
   font-size: 0.9375rem;
   transition: background-color var(--dur-fast) var(--ease);
 }
-.attention li:hover { background: #f9fbff; }
+.attention li:hover { background: var(--hover); }
 .attention li:last-child { border-bottom: 0; }
 .attentionText { flex: 1; min-width: 0; }
 .dot { flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px var(--blue-light); }
@@ -86,3 +86,16 @@
   margin-bottom: 0.125rem;
 }
 .none { padding: 1.375rem; color: var(--graphite); font-size: var(--text-sm); }
+
+/* Hero: greeting on the left, revenue trend on the right */
+.hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; flex-wrap: wrap; }
+.heroChart { flex: 0 1 26rem; min-width: 16rem; }
+.heroChartLabel { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--exam-muted); margin-bottom: 0.5rem; }
+.heroChart figcaption { color: var(--exam-muted); }
+
+.insights { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 1.5rem; align-items: start; }
+@media (min-width: 62.5rem) { .insights { grid-template-columns: 1.3fr 1fr; } }
+.subChart { margin-top: 1.75rem; }
+.subChartLabel { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--graphite); margin-top: 1.25rem; }
+.subChart .subChartLabel { margin: 0 0 0.75rem; }
+

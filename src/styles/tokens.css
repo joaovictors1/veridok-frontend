@@ -61,6 +61,14 @@
 
   /* Shell */
   --sidebar-w: 248px;
+  --topbar-bg: rgba(244, 246, 251, 0.82);
+
+  /* Surfaces the panels theme between light and dark */
+  --paper-2: #f8f9fc;
+  --hover: #f7f9ff;
+  --line-soft: #edf0f6;
+  --chart-muted: #c9d2e4;
+  --chart-track: #eef1f6;
   --sidebar-ink: #aab4d4;
   --sidebar-active: #6f97ff;
 
@@ -71,4 +79,37 @@
   --exam-ink: #e8ecf8;
   --exam-muted: #8a95b8;
   --exam-accent: #8fb0ff;
+}
+
+/* Dark mode for the client area and the admin panel (set on <html> while a panel is open). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e8ecf8;
+  --graphite: #9aa5c6;
+  --paper: #0f1631;
+  --paper-2: #121a3a;
+  --surface: #080c20;
+  --hover: #16204a;
+  --line-soft: rgba(255, 255, 255, 0.06);
+  --fiber: rgba(255, 255, 255, 0.09);
+  --fiber-strong: rgba(255, 255, 255, 0.18);
+  --blue-light: rgba(111, 151, 255, 0.16);
+  --blue-dark: #b9cbff;
+  --gray-bg: rgba(255, 255, 255, 0.07);
+  --green: #4cc38a;
+  --green-bg: rgba(76, 195, 138, 0.14);
+  --green-ink: #8fe0b8;
+  --amber: #f3c766;
+  --amber-bg: rgba(224, 165, 38, 0.13);
+  --amber-ink: #f3d58f;
+  --red: #ff6b70;
+  --red-bg: rgba(229, 72, 77, 0.14);
+  --red-ink: #ffa3a6;
+  --red-line: rgba(229, 72, 77, 0.35);
+  --navy: #0b1130;
+  --topbar-bg: rgba(8, 12, 32, 0.8);
+  --chart-muted: #2a3767;
+  --chart-track: rgba(255, 255, 255, 0.08);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 40px -24px rgba(0, 0, 0, 0.8);
 }

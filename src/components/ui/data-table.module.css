@@ -4,7 +4,7 @@
 .table th {
   text-align: left;
   padding: 0.75rem 1.125rem;
-  background: #f8f9fc;
+  background: var(--paper-2);
   color: var(--graphite);
   font-family: var(--font-mono);
   font-weight: 500;
@@ -16,13 +16,13 @@
 }
 .table td {
   padding: 0.875rem 1.125rem;
-  border-bottom: 1px solid #edf0f6;
+  border-bottom: 1px solid var(--line-soft);
   vertical-align: top;
   white-space: nowrap;
   transition: background-color var(--dur-fast) var(--ease);
 }
 .table td.wrap { white-space: normal; min-width: 14rem; }
-.table tbody tr:hover td { background: #f7f9ff; }
+.table tbody tr:hover td { background: var(--hover); }
 .table tbody tr:last-child td { border-bottom: 0; }
 .empty { text-align: center; color: var(--graphite); padding: 2.5rem 1rem !important; white-space: normal !important; }
 .footer {
@@ -34,5 +34,5 @@
   gap: 1rem;
   flex-wrap: wrap;
   border-top: 1px solid var(--fiber);
-  background: #fbfcfe;
+  background: var(--paper-2);
 }

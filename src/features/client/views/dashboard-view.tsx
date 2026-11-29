@@ -2,6 +2,7 @@
 
 import { AlertCircle, ArrowRight, FileCheck2, Search } from "lucide-react";
 import { Stagger, StaggerItem } from "@/components/motion";
+import { CustodySummary } from "@/components/shared/custody-summary";
 import { Alert, Button, Panel, PageHeader, StatCard, StatGrid, useToast } from "@/components/ui";
 import { DEMO_CLIENT_ID } from "@/data/seed";
 import { pluralize } from "@/lib/format";
@@ -77,17 +78,33 @@ export function DashboardView() {
       ))}
 
       <StaggerItem>
-        <section className={styles.cta}>
-          <div>
-            <p className={styles.ctaEyebrow}>Nova solicitação</p>
-            <h2>Enviar um novo caso</h2>
-            <p>Seus dados de cadastro já estarão preenchidos. Basta descrever o novo caso e enviar os documentos.</p>
-          </div>
-          <Button variant="light" href="/#solicitar">
-            Enviar novo caso
-            <ArrowRight size={16} aria-hidden="true" />
-          </Button>
-        </section>
+        <div className={styles.split}>
+          <Panel
+            title="Seus arquivos"
+            subtitle="Cada envio recebe data, hora e código de integridade"
+            actions={
+              <Button size="sm" variant="outline" href="/client/cases">
+                Ver casos
+              </Button>
+            }
+          >
+            <CustodySummary
+              files={cases.flatMap((c) => c.fileIds.map((id) => store.fileById(id)!))}
+              caption="arquivos idênticos ao que você enviou"
+            />
+          </Panel>
+          <section className={styles.cta}>
+            <div>
+              <p className={styles.ctaEyebrow}>Nova solicitação</p>
+              <h2>Enviar um novo caso</h2>
+              <p>Seus dados de cadastro já estarão preenchidos. Basta descrever o novo caso e enviar os documentos.</p>
+            </div>
+            <Button variant="light" href="/#solicitar">
+              Enviar novo caso
+              <ArrowRight size={16} aria-hidden="true" />
+            </Button>
+          </section>
+        </div>
       </StaggerItem>
 
       <StaggerItem>

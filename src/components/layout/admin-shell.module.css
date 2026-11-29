@@ -10,7 +10,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--graphite);
-  background: #fff;
+  background: var(--paper);
   border: 1px dashed var(--fiber-strong);
   padding: 0.25rem 0.375rem 0.25rem 0.75rem;
   border-radius: 10px;

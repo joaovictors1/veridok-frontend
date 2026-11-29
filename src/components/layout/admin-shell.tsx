@@ -14,6 +14,7 @@ import { useDemoStore } from "@/store/use-demo-store";
 import type { Role } from "@/types/domain";
 import styles from "./shell.module.css";
 import admin from "./admin-shell.module.css";
+import { ThemeToggle } from "./theme-toggle";
 import { useMobileMenu } from "./use-mobile-menu";
 
 const ROLE_OPTIONS = (Object.keys(ROLE_LABELS) as Role[]).map((r) => [r, ROLE_LABELS[r]] as const);
@@ -130,6 +131,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               Menu
             </button>
             <div className={styles.topRight}>
+              <ThemeToggle />
               <label
                 className={admin.viewAs}
                 title="Simula o painel como cada perfil o veria — apenas para demonstração"

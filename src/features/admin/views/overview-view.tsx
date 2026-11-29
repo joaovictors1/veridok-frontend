@@ -1,12 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { AlertTriangle, Banknote, FileCheck2, ListChecks, Microscope, Search, Wallet } from "lucide-react";
-import type { ReactNode } from "react";
-import { CountUp, Stagger, StaggerItem } from "@/components/motion";
-import { Button, ExamSurface, Panel, Timeline } from "@/components/ui";
+import { AlertTriangle, Banknote, ListChecks, Microscope, Search, Wallet } from "lucide-react";
+import { AreaChart, BarChart, Funnel, Heatmap } from "@/components/charts";
+import { CustodySummary } from "@/components/shared/custody-summary";
+import { Stagger, StaggerItem } from "@/components/motion";
+import { Button, ExamSurface, Panel, StatCard, StatGrid, Timeline } from "@/components/ui";
+import { dailyCounts, monthKeys, sumByMonth, weeklyCounts } from "@/lib/charts";
 import { REQUEST_TYPE_LABELS } from "@/lib/constants";
 import { formatCurrency, formatCurrencyCompact, formatDate, pluralize, TODAY } from "@/lib/format";
+
+const MONTH_SHORT = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 import { useDemoStore } from "@/store/use-demo-store";
 import { visibleCases, visibleReports } from "../helpers";
 import styles from "./overview-view.module.css";
@@ -78,69 +82,155 @@ export function OverviewView() {
 
   const firstName = store.session.actor.split(" ")[0];
 
+  // ---- Real figures from the demo store for the charts ----
+  const months = monthKeys(TODAY, 6);
+  const monthLabels = months.map((m) => MONTH_SHORT[Number(m.slice(5, 7)) - 1]);
+  const paid = store.db.payments.filter((p) => p.status === "paid");
+  const billedByMonth = sumByMonth(
+    paid.map((p) => ({ date: p.date, amount: p.amount })),
+    months,
+  );
+  const thisMonth = billedByMonth[5];
+  const lastMonth = billedByMonth[4];
+  const billedTrend = lastMonth > 0 ? Math.round(((thisMonth - lastMonth) / lastMonth) * 100) : 0;
+  const newCasesWeekly = weeklyCounts(
+    cases.map((c) => c.sentAt),
+    TODAY,
+    6,
+  );
+  const requestsWeekly = weeklyCounts(
+    store.db.requests.map((r) => r.createdAt),
+    TODAY,
+    6,
+  );
+  const reportsByMonth = months.map((m) => visibleReports(store).filter((r) => r.issuedAt.startsWith(m)).length);
+  const files = store.db.files;
+  const activity = dailyCounts(
+    store.db.accessLog.map((a) => a.at),
+    TODAY,
+    28,
+  );
+  const byStatus = (st: string[]) => cases.filter((c) => st.includes(c.status)).length;
+
   return (
     <Stagger>
       <StaggerItem>
         <ExamSurface as="section" className={styles.hero}>
-          <p className={styles.eyebrow}>Visão geral · {formatDate(TODAY)}</p>
-          <h1 className={styles.greeting}>
-            Bom dia, <em>{firstName}.</em>
-          </h1>
-          <p className={`${ExamSurface.mutedClass} ${styles.lede}`}>O que mudou e o que precisa da sua decisão.</p>
-
-          <div className={styles.kpis}>
-            {store.can("view.cases") && (
-              <>
-                <Kpi
-                  value={cases.filter((c) => c.status === "triage").length}
-                  label="casos em triagem"
-                  href="/admin/cases"
-                  icon={<Search />}
-                />
-                <Kpi
-                  value={cases.filter((c) => c.status === "examination").length}
-                  label="em exame"
-                  href="/admin/cases"
-                  icon={<Microscope />}
-                />
-              </>
-            )}
-            {store.can("view.reports") && (
-              <Kpi
-                value={visibleReports(store).filter((r) => r.issuedAt.startsWith(month)).length}
-                label="laudos emitidos no mês"
-                href="/admin/reports"
-                icon={<FileCheck2 />}
-              />
-            )}
-            {store.can("view.requests") && (
-              <Kpi
-                value={pendingRequests.length}
-                label="pedidos de alteração pendentes"
-                href="/admin/change-requests/pending"
-                icon={<ListChecks />}
-                alert={pendingRequests.length > 0}
-              />
-            )}
-            {store.can("view.finance") && (
-              <>
-                <Kpi
-                  value={formatCurrencyCompact(finance.billed)}
-                  label="faturado em novembro"
-                  href="/admin/finance"
-                  icon={<Banknote />}
-                />
-                <Kpi
-                  value={formatCurrencyCompact(finance.receivable + finance.overdue)}
-                  label="a receber (inclui atrasos)"
-                  href="/admin/finance"
-                  icon={finance.overdue > 0 ? <AlertTriangle /> : <Wallet />}
-                  alert={finance.overdue > 0}
-                />
-              </>
-            )}
+          <div>
+            <p className={styles.eyebrow}>Visão geral · {formatDate(TODAY)}</p>
+            <h1 className={styles.greeting}>
+              Bom dia, <em>{firstName}.</em>
+            </h1>
+            <p className={`${ExamSurface.mutedClass} ${styles.lede}`}>O que mudou e o que precisa da sua decisão.</p>
           </div>
+          {store.can("view.finance") && (
+            <div className={styles.heroChart}>
+              <p className={styles.heroChartLabel}>Faturamento · 6 meses</p>
+              <AreaChart
+                values={billedByMonth}
+                labels={monthLabels}
+                tone="light"
+                height={90}
+                label={`Faturamento dos últimos 6 meses: ${billedByMonth.map((v, i) => `${monthLabels[i]} ${formatCurrency(v)}`).join(", ")}`}
+              />
+            </div>
+          )}
         </ExamSurface>
+      </StaggerItem>
+
+      <StaggerItem>
+        <StatGrid>
+          {store.can("view.cases") && (
+            <>
+              <StatCard
+                value={byStatus(["triage", "insufficient"])}
+                label="casos em triagem"
+                href="/admin/cases"
+                icon={<Search />}
+                spark={newCasesWeekly}
+              />
+              <StatCard
+                value={byStatus(["paid", "examination"])}
+                label="em exame"
+                href="/admin/cases"
+                icon={<Microscope />}
+              />
+            </>
+          )}
+          {store.can("view.requests") && (
+            <StatCard
+              value={pendingRequests.length}
+              label="pedidos de alteração pendentes"
+              href="/admin/change-requests/pending"
+              icon={<ListChecks />}
+              tone="amber"
+              highlight={pendingRequests.length > 0}
+              spark={requestsWeekly}
+            />
+          )}
+          {store.can("view.finance") && (
+            <StatCard
+              value={formatCurrencyCompact(finance.billed)}
+              label="faturado em novembro"
+              href="/admin/finance"
+              icon={<Banknote />}
+              trend={{
+                label: `${Math.abs(billedTrend)}% vs. outubro`,
+                direction: billedTrend > 0 ? "up" : billedTrend < 0 ? "down" : "flat",
+              }}
+              spark={billedByMonth}
+            />
+          )}
+          {store.can("view.finance") && (
+            <StatCard
+              value={formatCurrencyCompact(finance.receivable + finance.overdue)}
+              label="a receber (inclui atrasos)"
+              href="/admin/finance"
+              icon={finance.overdue > 0 ? <AlertTriangle /> : <Wallet />}
+              tone={finance.overdue > 0 ? "red" : "blue"}
+              highlight={finance.overdue > 0}
+            />
+          )}
+        </StatGrid>
+      </StaggerItem>
+
+      <StaggerItem>
+        <div className={styles.insights}>
+          {store.can("view.cases") && (
+            <Panel title="Funil de casos" subtitle={`${cases.length} casos no total`}>
+              <Funnel
+                label="Casos por etapa"
+                segments={[
+                  { label: "Triagem", value: byStatus(["triage"]), tone: "muted" },
+                  { label: "Material insuficiente", value: byStatus(["insufficient"]), tone: "amber" },
+                  { label: "Em exame", value: byStatus(["paid", "examination"]), tone: "blue" },
+                  { label: "Entregues", value: byStatus(["delivered"]), tone: "green" },
+                ]}
+              />
+              {store.can("view.reports") && (
+                <div className={styles.subChart}>
+                  <p className={styles.subChartLabel}>Laudos emitidos por mês</p>
+                  <BarChart
+                    values={reportsByMonth}
+                    labels={monthLabels}
+                    label={`Laudos emitidos por mês: ${reportsByMonth.map((v, i) => `${monthLabels[i]} ${v}`).join(", ")}`}
+                  />
+                </div>
+              )}
+            </Panel>
+          )}
+
+          {store.can("view.custody") && (
+            <Panel title="Cadeia de custódia" actions={<Link href="/admin/integrity">Ver integridade</Link>}>
+              <CustodySummary files={files} caption="arquivos com hash idêntico ao do recebimento" />
+              <p className={styles.subChartLabel}>Acessos ao painel · 4 semanas</p>
+              <Heatmap
+                counts={activity}
+                label={`Acessos por dia nas últimas 4 semanas, total ${activity.reduce((a, b) => a + b, 0)}`}
+              />
+            </Panel>
+          )}
+        </div>
       </StaggerItem>
 
       <StaggerItem>
@@ -187,29 +277,6 @@ export function OverviewView() {
         </div>
       </StaggerItem>
     </Stagger>
-  );
-}
-
-interface KpiProps {
-  value: string | number;
-  label: string;
-  href: string;
-  icon: ReactNode;
-  alert?: boolean;
-}
-
-/** Indicator tile on the dark overview header. */
-function Kpi({ value, label, href, icon, alert }: KpiProps) {
-  return (
-    <Link href={href} className={`${ExamSurface.panelClass} ${styles.kpi} ${alert ? styles.kpiAlert : ""}`}>
-      <span className={styles.kpiIcon} aria-hidden="true">
-        {icon}
-      </span>
-      <span className={styles.kpiValue}>
-        <CountUp value={value} />
-      </span>
-      <span className={styles.kpiLabel}>{label}</span>
-    </Link>
   );
 }
 
