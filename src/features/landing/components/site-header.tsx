@@ -1,100 +1,120 @@
 "use client";
 
-import { ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui";
-import { LANDING_SERVICES, NAV_LINKS } from "../content";
-import { LandingPhoto } from "./landing-photo";
-import shared from "./shared.module.css";
+import { NAV_LINKS } from "../content";
 import styles from "./site-header.module.css";
 
+const FOCUSABLE = 'a[href], button:not([disabled])';
+
 export function SiteHeader() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [megaOpen, setMegaOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
-  const megaButton = useRef<HTMLButtonElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!menuOpen && !megaOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      if (menuOpen) {
-        setMenuOpen(false);
-        menuButton.current?.focus();
-      } else {
-        setMegaOpen(false);
-        megaButton.current?.focus();
+    const onScroll = () => setScrolled(window.scrollY > 48);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Menu: Escape closes, focus stays inside the overlay and returns to the button.
+  useEffect(() => {
+    if (!open) return;
+    const button = buttonRef.current;
+    const overlay = overlayRef.current;
+    document.body.style.overflow = "hidden";
+    overlay?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab" || !overlay || !button) return;
+      const items = [button, ...Array.from(overlay.querySelectorAll<HTMLElement>(FOCUSABLE))];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [menuOpen, megaOpen]);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "";
+      button?.focus();
+    };
+  }, [open]);
 
-  const close = () => {
-    setMenuOpen(false);
-    setMegaOpen(false);
-  };
+  const compact = scrolled && !open;
 
   return (
-    <header className={styles.header} onMouseLeave={() => setMegaOpen(false)}>
-      <a href="#main-content" className="skip-link">
-        Pular para o conteúdo
-      </a>
-      <div className={`${shared.container} wrap ${styles.bar}`}>
-        <Logo href="/" />
+    <>
+      <header className={`${styles.header} ${compact ? styles.compact : ""} ${open ? styles.menuOpen : ""}`}>
+        <div className={styles.inner}>
+          <Logo href="/" variant={compact ? "light" : "dark"} />
 
-        <nav aria-label="Principal" className={`${styles.nav} ${menuOpen ? styles.navOpen : ""}`} id="site-nav">
+          <nav className={styles.nav} aria-label="Principal">
+            {NAV_LINKS.map((l) => (
+              <a key={l.href} href={l.href}>
+                {l.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className={styles.actions}>
+            <Link href="/client/login" className={styles.clientLink}>
+              Área do cliente
+            </Link>
+            <a href="#solicitar" className={styles.cta}>
+              Solicitar análise
+            </a>
+          </div>
+
           <button
-            ref={megaButton}
+            ref={buttonRef}
             type="button"
-            className={styles.navLink}
-            aria-expanded={megaOpen}
-            aria-controls="mega-servicos"
-            onClick={() => setMegaOpen((o) => !o)}
-            onMouseEnter={() => setMegaOpen(true)}
+            className={styles.menuButton}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((o) => !o)}
           >
-            Serviços
-            <ChevronDown size={15} aria-hidden="true" className={megaOpen ? styles.chevronOpen : styles.chevron} />
+            <span className="sr-only">{open ? "Fechar menu" : "Abrir menu"}</span>
+            <span className={styles.bars} aria-hidden="true">
+              <i />
+              <i />
+            </span>
           </button>
+        </div>
+      </header>
+
+      <div
+        id="mobile-menu"
+        ref={overlayRef}
+        className={`${styles.overlay} ${open ? styles.overlayOpen : ""}`}
+        aria-hidden={!open}
+        inert={!open}
+      >
+        <nav aria-label="Menu móvel">
           {NAV_LINKS.map((l) => (
-            <a key={l.href} href={l.href} className={styles.navLink} onClick={close}>
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
               {l.label}
             </a>
           ))}
-          <Link href="/client/login" className={`${styles.navLink} ${styles.login}`} onClick={close}>
-            Entrar
-          </Link>
-          <a href="#solicitar" className={`${shared.btn} ${shared.btnPrimary} ${styles.cta}`} onClick={close}>
+          <Link href="/client/login">Área do cliente</Link>
+          <a href="#solicitar" className={styles.overlayCta} onClick={() => setOpen(false)}>
             Solicitar análise
           </a>
         </nav>
-
-        <button
-          ref={menuButton}
-          type="button"
-          className={styles.menuButton}
-          aria-expanded={menuOpen}
-          aria-controls="site-nav"
-          onClick={() => setMenuOpen((o) => !o)}
-        >
-          {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-          <span className="sr-only">{menuOpen ? "Fechar menu" : "Abrir menu"}</span>
-        </button>
       </div>
-
-      <div id="mega-servicos" className={`${styles.mega} ${megaOpen ? styles.megaOpen : ""}`} hidden={!megaOpen}>
-        <div className={`${shared.container} wrap ${styles.megaGrid}`}>
-          {LANDING_SERVICES.map((s, i) => (
-            <a key={s.key} href={`#servico-${s.key}`} className={styles.megaCard} onClick={close}>
-              <LandingPhoto src={s.image} alt="" ratio="16/10" sizes="18rem" hoverZoom className={styles.megaPhoto} />
-              <span className={styles.megaNumber}>0{i + 1}</span>
-              <strong>{s.title}</strong>
-              <span>{s.description}</span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </header>
+    </>
   );
 }

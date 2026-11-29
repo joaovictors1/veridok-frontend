@@ -1,22 +1,27 @@
-.footer { background: var(--ink); color: #c6cfe6; padding-block: 4rem 2rem; }
-.grid { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
-.brand p { margin-top: 0.75rem; color: var(--exam-muted); max-width: 28ch; }
-.col { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; font-size: 0.9375rem; }
-.col a { color: #e8ecf8; min-height: 1.75rem; display: inline-flex; align-items: center; }
-.colTitle { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--exam-muted); margin-bottom: 0.25rem; }
-.legal {
+.frame { padding: 0 0.5rem 0.5rem; background: var(--surface); }
+.panel { background: var(--ink); color: #fff; border-radius: var(--radius-panel); padding-top: clamp(3rem, 2rem + 4vw, 5rem); }
+.grid { display: grid; gap: 2.5rem; padding-bottom: clamp(2.5rem, 4vw, 4rem); }
+.tagline { margin-top: 1rem; color: #b9c3de; }
+.phrase { margin-top: 1.5rem; font-family: var(--font-serif); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); line-height: 1.2; max-width: 20ch; }
+.nav { display: flex; flex-direction: column; gap: 0.125rem; }
+.nav a { color: #fff; text-decoration: none; min-height: 2.75rem; display: inline-flex; align-items: center; font-size: 1.0625rem; width: fit-content; }
+.nav a:hover { color: #9db5ee; text-decoration: underline; text-underline-offset: 0.3em; }
+.bottom {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 0.5rem 1.5rem;
   flex-wrap: wrap;
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.8125rem;
-  color: var(--exam-muted);
+  padding-block: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.875rem;
+  color: #a4b0d0;
 }
+.internal { color: #a4b0d0; min-height: 2.75rem; display: inline-flex; align-items: center; font-size: 0.875rem; }
+.internal:hover { color: #fff; }
+.panel :focus-visible { outline-color: #9db5ee; }
 
-@media (max-width: 40rem) {
-  .col a { min-height: 2.75rem; }
-  .col { gap: 0; }
+@media (min-width: 40rem) { .frame { padding: 0 0.75rem 0.75rem; } }
+@media (min-width: 56.25rem) {
+  .grid { grid-template-columns: 1.4fr 1fr; align-items: end; }
 }

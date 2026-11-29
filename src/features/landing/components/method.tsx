@@ -1,37 +1,44 @@
-import { IMAGES, METHOD_STEPS } from "../content";
-import { LandingPhoto } from "./landing-photo";
+"use client";
+
+import { METHOD_STEPS } from "../content";
+import { Reveal, useInViewOnce } from "./reveal";
 import shared from "./shared.module.css";
 import styles from "./method.module.css";
 
 export function Method() {
+  const listRef = useInViewOnce<HTMLOListElement>();
+
   return (
-    <section id="como-funciona" className={`${shared.section} ${shared.screen}`} aria-labelledby="method-title">
-      <div className={`${shared.container} wrap ${shared.split} ${styles.grid}`}>
-        <div>
-          <h2 id="method-title" className={shared.title}>
-            Como funciona a perícia
-          </h2>
-          <p className={shared.lead}>Escopo, prazo e valor são definidos depois da triagem do material.</p>
-          <ol className={styles.steps}>
-            {METHOD_STEPS.map((step) => (
-              <li key={step.number} className={styles.step}>
-                <span className={styles.number}>{step.number}</span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <LandingPhoto
-          src={IMAGES.method}
-          alt="Bancada de perícia vista de cima: envelopes lacrados, documentos em fila, lupa, régua de escala e luvas."
-          ratio="4/5"
-          sizes="(min-width: 62rem) 90vw, 220vw"
-          position="30% 50%"
-          className={styles.photo}
-        />
+    <section id="como-funciona" className={`${styles.section} ${shared.section}`} aria-labelledby="method-title">
+      <div className={shared.container}>
+        <header className={styles.header}>
+          <Reveal as="p" className={`${shared.eyebrow} ${styles.eyebrow}`}>
+            04 / Método
+          </Reveal>
+          <Reveal as="h2" index={1} className={`${shared.title} ${styles.title}`}>
+            <span id="method-title">Do primeiro documento à entrega técnica.</span>
+          </Reveal>
+        </header>
+
+        <ol ref={listRef} className={styles.steps}>
+          {METHOD_STEPS.map((step, i) => (
+            <li key={step.number} className={styles.step} style={{ ["--i" as string]: i }}>
+              <span className={styles.line} aria-hidden="true" />
+              <span className={styles.number} aria-hidden="true">
+                {step.number}
+              </span>
+              <h3>
+                <span className="sr-only">{step.number} / </span>
+                {step.title}
+              </h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+
+        <Reveal as="p" className={styles.note}>
+          Escopo, prazo e condições são definidos após a avaliação do material.
+        </Reveal>
       </div>
     </section>
   );

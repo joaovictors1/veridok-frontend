@@ -1,24 +1,24 @@
 import { FAQ_ITEMS } from "../content";
+import { Reveal } from "./reveal";
 import shared from "./shared.module.css";
 import styles from "./faq.module.css";
 
 export function Faq() {
   return (
-    <section
-      id="duvidas"
-      className={`${styles.section} ${shared.section} ${shared.screen}`}
-      aria-labelledby="faq-title"
-    >
-      <div className={`${shared.container} wrap ${shared.split} ${shared.split57} ${styles.grid}`}>
+    <section id="duvidas" className={`${styles.section} ${shared.section}`} aria-labelledby="faq-title">
+      <div className={`${shared.container} ${styles.grid}`}>
         <header>
-          <h2 id="faq-title" className={shared.title}>
-            Dúvidas frequentes
-          </h2>
+          <Reveal as="p" className={shared.eyebrow}>
+            06 / Dúvidas
+          </Reveal>
+          <Reveal as="h2" index={1} className={shared.title}>
+            <span id="faq-title">Antes de começar.</span>
+          </Reveal>
         </header>
 
         <div className={styles.list}>
-          {FAQ_ITEMS.map((item) => (
-            <div key={item.question}>
+          {FAQ_ITEMS.map((item, i) => (
+            <Reveal key={item.question} index={i}>
               <details className={styles.item}>
                 <summary>
                   <span>{item.question}</span>
@@ -26,7 +26,7 @@ export function Faq() {
                 </summary>
                 <p>{item.answer}</p>
               </details>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

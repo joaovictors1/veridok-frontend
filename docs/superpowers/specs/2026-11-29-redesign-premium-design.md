@@ -191,3 +191,14 @@ exame visual, método, área do cliente, dúvidas, formulário), ajustados ao qu
   o que funcionar melhor com o App Router desta versão.
 - Pequenos ajustes de API dos componentes `ui` quando o redesenho exigir, atualizando as telas
   que os usam.
+
+## 9. Revisão de direção da landing (29/11/2026, após a primeira entrega)
+
+O dono avaliou a landing feita sob as regras "service" da skill taste (fundos lisos, sem herói
+escuro, sem efeitos, uma seção por tela) como **pior e mais simples** que a anterior. Nova direção,
+aprovada em mockup: **a landing anterior volta como base e é elevada**. Herói azul-marinho editorial
+com a foto do dono como "lâmina de exame" (anotações desenhadas, etiquetas Traço/Pressão/Ritmo,
+cartões de vidro, régua, granulação e grade); "01 / O olhar técnico" com a macro do traço e uma
+lente de aumento real (×3); "02 / Serviços" em fundo escuro com quatro cartões de foto; "03 / Exame
+visual" com o comparador de luz comum × luz rasante; método, área do cliente, dúvidas e formulário
+da versão anterior. As regras de contenção da skill taste deixam de valer para a landing.

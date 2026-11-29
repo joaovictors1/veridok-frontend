@@ -1,0 +1,97 @@
+.section { position: relative; background: var(--paper); overflow: hidden; }
+.words {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem clamp(1.25rem, 0.4rem + 3.6vw, 4rem);
+  pointer-events: none;
+  user-select: none;
+  container-type: inline-size;
+}
+/* Sized from the container width so each full phrase always fits on one line */
+.words span {
+  font-family: var(--font-serif);
+  font-size: 8.4cqi;
+  line-height: 0.95;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(22, 34, 79, 0.1);
+}
+.words span:last-child { align-self: flex-end; }
+
+.grid { position: relative; display: grid; gap: 3rem; align-items: center; }
+.title { max-width: 18ch; }
+.lead { margin-top: 1.75rem; }
+
+.cutout { max-width: 26rem; width: 100%; justify-self: center; }
+.cutout svg { display: block; width: 100%; filter: drop-shadow(0 14px 24px rgba(11, 17, 48, 0.12)); }
+.cutoutCaption {
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+@media (min-width: 56.25rem) {
+  .grid { grid-template-columns: 1.3fr 1fr; gap: 5rem; }
+  .cutout { justify-self: end; }
+}
+
+.title em { font-style: italic; color: var(--blue); }
+.bigNumber {
+  position: absolute;
+  right: -1rem;
+  top: 2rem;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(12rem, 8rem + 14vw, 22rem);
+  line-height: 1;
+  color: rgba(21, 83, 232, 0.05);
+  pointer-events: none;
+}
+.macro { position: relative; width: 100%; max-width: 30rem; justify-self: center; aspect-ratio: 4 / 5; container-type: size; }
+.macroPhoto {
+  position: absolute !important;
+  inset: 0;
+  border-radius: 22px;
+  box-shadow: 0 50px 90px -50px rgba(11, 17, 48, 0.6);
+}
+.lens {
+  position: absolute;
+  left: 44%;
+  top: 58%;
+  width: 11rem;
+  height: 11rem;
+  margin: -5.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(11, 17, 48, 0.2), 0 24px 50px -10px rgba(7, 11, 31, 0.6);
+  animation: lens-in 1s var(--ease) both 0.3s;
+}
+/* The enlarged copy: the whole photograph, placed so the lens centre sits on the same point, then scaled 3x */
+.lensPhoto {
+  position: absolute !important;
+  width: 100cqw;
+  height: 100cqh;
+  left: calc(5.5rem - 44cqw);
+  top: calc(5.5rem - 58cqh);
+  transform: scale(3);
+  transform-origin: 44cqw 58cqh;
+}
+.lensTag {
+  position: absolute;
+  right: 0.6rem;
+  top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  background: #fff;
+  color: var(--ink);
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+}
+@keyframes lens-in { from { opacity: 0; transform: scale(0.8); } }

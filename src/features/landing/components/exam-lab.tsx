@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { IMAGES } from "../content";
 import { LandingPhoto } from "./landing-photo";
+import { Reveal } from "./reveal";
 import shared from "./shared.module.css";
 import styles from "./exam-lab.module.css";
 
@@ -14,11 +15,14 @@ export function ExamLab() {
   const sliderId = `${uid}-slider`;
 
   return (
-    <section id="exame" className={`${shared.section} ${shared.screen}`} aria-labelledby="exam-title">
-      <div className={`${shared.container} wrap ${shared.split} ${styles.grid}`}>
+    <section id="exame" className={`${shared.section} ${styles.section}`} aria-labelledby="exam-title">
+      <div className={`${shared.container} ${styles.grid}`}>
         <div className={styles.text}>
+          <Reveal as="p" className={shared.eyebrow}>
+            03 / Exame visual
+          </Reveal>
           <h2 id="exam-title" className={shared.title}>
-            Exame sob luz rasante
+            Um traço sob duas luzes.
           </h2>
           <p className={shared.lead}>
             A luz rasante mostra sulcos de pressão e retomadas do traço que a luz comum esconde. Arraste o controle para
