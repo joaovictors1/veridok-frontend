@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { EmptyIllustration } from "./empty-illustration";
 import styles from "./data-table.module.css";
 
 export interface Column<T> {
@@ -42,6 +43,7 @@ export function DataTable<T>({
           {rows.length === 0 ? (
             <tr>
               <td className={styles.empty} colSpan={columns.length}>
+                <EmptyIllustration size="sm" />
                 {empty}
               </td>
             </tr>

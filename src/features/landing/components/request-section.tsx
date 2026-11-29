@@ -2,7 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent, RefObject } from "react";
-import { PROFILE_OPTIONS, SERVICE_OPTIONS } from "../content";
+import { IMAGES, PROFILE_OPTIONS, SERVICE_OPTIONS } from "../content";
+import { LandingPhoto } from "./landing-photo";
 import type { RequestedService } from "../content";
 import { Reveal } from "./reveal";
 import shared from "./shared.module.css";
@@ -28,9 +29,12 @@ export function RequestSection({ service, onServiceChange, serviceFieldRef }: Re
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const resultRef = useRef<HTMLHeadingElement>(null);
 
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     if (phase === "done") resultRef.current?.focus();
@@ -85,6 +89,12 @@ export function RequestSection({ service, onServiceChange, serviceFieldRef }: Re
       <div className={shared.container}>
         <Reveal className={styles.panel}>
           <div className={styles.side}>
+            <LandingPhoto
+              src={IMAGES.close}
+              alt="Mão desliza uma pasta de documentos sobre a mesa em direção a quem fará o exame."
+              sizes="(min-width: 62.5rem) 36vw, 100vw"
+              className={styles.sidePhoto}
+            />
             <p className={`${shared.eyebrow} ${styles.sideEyebrow}`}>Comece pelo contexto</p>
             <h2 className={`${shared.title} ${styles.sideTitle}`} id="request-title">
               O próximo passo começa com uma pergunta.
@@ -99,8 +109,8 @@ export function RequestSection({ service, onServiceChange, serviceFieldRef }: Re
                   Demonstração concluída
                 </h3>
                 <p>
-                  Nenhuma solicitação foi enviada. Esta interface mostra como poderá funcionar o primeiro contato
-                  com a Veridok.
+                  Nenhuma solicitação foi enviada. Esta interface mostra como poderá funcionar o primeiro contato com a
+                  Veridok.
                 </p>
                 {name && <p className={styles.resultName}>Preenchido por: {name}</p>}
                 <button type="button" className={`${shared.btn} ${shared.btnOutline}`} onClick={reset}>
@@ -116,12 +126,26 @@ export function RequestSection({ service, onServiceChange, serviceFieldRef }: Re
                 <div className={styles.row}>
                   <div className={styles.field}>
                     <label htmlFor={`${uid}-name`}>Nome</label>
-                    <input id={`${uid}-name`} name="name" type="text" autoComplete="name" required {...fieldProps("name")} />
+                    <input
+                      id={`${uid}-name`}
+                      name="name"
+                      type="text"
+                      autoComplete="name"
+                      required
+                      {...fieldProps("name")}
+                    />
                     {error("name")}
                   </div>
                   <div className={styles.field}>
                     <label htmlFor={`${uid}-email`}>E-mail</label>
-                    <input id={`${uid}-email`} name="email" type="email" autoComplete="email" required {...fieldProps("email")} />
+                    <input
+                      id={`${uid}-email`}
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      {...fieldProps("email")}
+                    />
                     {error("email")}
                   </div>
                 </div>
@@ -175,7 +199,11 @@ export function RequestSection({ service, onServiceChange, serviceFieldRef }: Re
                   {error("context")}
                 </div>
 
-                <button type="submit" className={`${shared.btn} ${shared.btnPrimary} ${styles.submit}`} disabled={phase === "preparing"}>
+                <button
+                  type="submit"
+                  className={`${shared.btn} ${shared.btnPrimary} ${styles.submit}`}
+                  disabled={phase === "preparing"}
+                >
                   {phase === "preparing" ? "Preparando demonstração…" : "Simular solicitação"}
                 </button>
               </form>

@@ -61,3 +61,10 @@
 
 @media (min-width: 40rem) { .row { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 62.5rem) { .panel { grid-template-columns: 5fr 7fr; } }
+
+/* The closing photograph at the top of the navy column, bleeding to its edges */
+.sidePhoto {
+  aspect-ratio: 3 / 2;
+  margin: calc(-1 * clamp(1.75rem, 1rem + 3vw, 3.5rem)) calc(-1 * clamp(1.75rem, 1rem + 3vw, 3.5rem)) 2rem;
+}
+.sidePhoto :global(img) { filter: saturate(0.9); }

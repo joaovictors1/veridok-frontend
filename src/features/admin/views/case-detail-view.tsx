@@ -2,6 +2,7 @@
 
 import { useParams } from "next/navigation";
 import { Button, EmptyState, Field, FieldGrid, PageHeader, Panel, StatusPill, Timeline } from "@/components/ui";
+import { DocumentViewer } from "@/components/shared/document-viewer";
 import { FileList } from "@/components/shared/file-list";
 import { CASE_STATUS, PAYMENT_METHOD_LABELS, SERVICE_LABELS } from "@/lib/constants";
 import { formatCurrency, formatDate, maskIp } from "@/lib/format";
@@ -86,6 +87,10 @@ export function CaseDetailView() {
             {formatDate(record.sentAt, true)} · IP {maskIp(record.ip, 1)}
           </Field>
         </FieldGrid>
+      </Panel>
+
+      <Panel title="Bancada de exame" subtitle="Pré-visualização, zoom e selo de integridade de cada arquivo">
+        <DocumentViewer files={record.fileIds.map((f) => store.fileById(f)!)} />
       </Panel>
 
       <Panel title="Arquivos recebidos e hash SHA-256" subtitle="Originais armazenados sem alteração">

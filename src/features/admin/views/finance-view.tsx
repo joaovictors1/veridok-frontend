@@ -17,6 +17,7 @@ import {
   useSafeAction,
   useToast,
 } from "@/components/ui";
+import { BarChart } from "@/components/charts";
 import { MONTHS, PAYMENT_METHOD_LABELS, PAYMENT_STATUS, SERVICE_LABELS } from "@/lib/constants";
 import { downloadText } from "@/lib/download";
 import { formatCurrency, formatDate, TODAY } from "@/lib/format";
@@ -35,7 +36,10 @@ export function FinanceView() {
 
   const summary = store.financeSummary(TODAY.slice(0, 7));
   const rows = store.db.payments
-    .filter((p) => (!period || p.date.startsWith(period)) && (!status || p.status === status) && (!method || p.method === method))
+    .filter(
+      (p) =>
+        (!period || p.date.startsWith(period)) && (!status || p.status === status) && (!method || p.method === method),
+    )
     .sort((a, b) => b.date.localeCompare(a.date));
   const total = rows.reduce((s, p) => s + p.amount, 0);
   const canOperate = store.can("finance.operate");
@@ -84,10 +88,18 @@ export function FinanceView() {
       >
         <FilterBar>
           <Select aria-label="Período" value={period} onChange={(e) => setPeriod(e.target.value)}>
-            {selectOptions([["", "Todo o período"], ...MONTHS.slice().reverse().map(([m, l]) => [m, `${l}/2026`] as const)])}
+            {selectOptions([
+              ["", "Todo o período"],
+              ...MONTHS.slice()
+                .reverse()
+                .map(([m, l]) => [m, `${l}/2026`] as const),
+            ])}
           </Select>
           <Select aria-label="Status" value={status} onChange={(e) => setStatus(e.target.value)}>
-            {selectOptions([["", "Todos os status"], ...Object.entries(PAYMENT_STATUS).map(([k, v]) => [k, v[0]] as const)])}
+            {selectOptions([
+              ["", "Todos os status"],
+              ...Object.entries(PAYMENT_STATUS).map(([k, v]) => [k, v[0]] as const),
+            ])}
           </Select>
           <Select aria-label="Forma de pagamento" value={method} onChange={(e) => setMethod(e.target.value)}>
             {selectOptions([["", "Todas as formas"], ...Object.entries(PAYMENT_METHOD_LABELS)])}
@@ -139,7 +151,9 @@ export function FinanceView() {
                         </Button>
                       )}
                     </div>
-                    {p.slipReissuedAt && <span className={styles.note}>Reemitido em {formatDate(p.slipReissuedAt, true)}</span>}
+                    {p.slipReissuedAt && (
+                      <span className={styles.note}>Reemitido em {formatDate(p.slipReissuedAt, true)}</span>
+                    )}
                   </>
                 ) : p.confirmedAt ? (
                   <span className={styles.note}>Confirmado em {formatDate(p.confirmedAt, true)}</span>
@@ -158,39 +172,20 @@ export function FinanceView() {
   );
 }
 
+/** Paid revenue per month, drawn with the panels' chart kit (the current month in the accent colour). */
 function RevenueChart({ payments }: { payments: Payment[] }) {
   const values = MONTHS.map(([m]) =>
     payments.filter((p) => p.date.startsWith(m) && p.status === "paid").reduce((s, p) => s + p.amount, 0),
   );
-  const max = Math.max(...values, 1);
-  const W = 560;
-  const H = 220;
-  const base = 186;
-  const barW = 54;
-  const gap = (W - barW * MONTHS.length) / (MONTHS.length + 1);
-
+  const labels = MONTHS.map(([, l]) => l);
+  const total = values.reduce((s, v) => s + v, 0);
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Faturamento dos últimos 6 meses">
-      <line x1="0" y1={base} x2={W} y2={base} stroke="#E1E6F0" />
-      {values.map((v, i) => {
-        const h = Math.round((v / max) * 140);
-        const x = gap + i * (barW + gap);
-        const current = i === MONTHS.length - 1;
-        return (
-          <g key={MONTHS[i][0]}>
-            <rect x={x} y={base - h} width={barW} height={h} rx="2" fill={current ? "#1553E8" : "#9DB5EE"}>
-              <title>{`${MONTHS[i][1]}: ${formatCurrency(v)}`}</title>
-            </rect>
-            <text x={x + barW / 2} y={base - h - 8} textAnchor="middle" fontSize="13" fill="#0B1130">
-              {(v / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} mil
-            </text>
-            <text x={x + barW / 2} y={base + 20} textAnchor="middle" fontSize="13" fill="#5A6478">
-              {MONTHS[i][1]}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
+    <div>
+      <p className={styles.chartTotal}>
+        {formatCurrency(total)} <span>no período</span>
+      </p>
+      <BarChart values={values} labels={labels} label="Faturamento por mês em barras" />
+    </div>
   );
 }
 

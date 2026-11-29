@@ -15,7 +15,7 @@ import {
   Timeline,
   useToast,
 } from "@/components/ui";
-import { FileList } from "@/components/shared/file-list";
+import { DocumentViewer } from "@/components/shared/document-viewer";
 import { DEMO_CLIENT_ID } from "@/data/seed";
 import { CLIENT_CASE_STATUS } from "@/lib/constants";
 import { caseDetail, caseTitle, clientTimeline } from "@/lib/client-case";
@@ -107,7 +107,7 @@ export function CaseDetailView() {
         </Panel>
 
         <Panel title="Arquivos enviados" subtitle="Registro de integridade de cada arquivo">
-          <FileList files={files} mode="client" />
+          <DocumentViewer files={files} />
           <p className={styles.hashNote}>
             Se você precisar contestar algo, a Veridok consegue provar, pelo hash, que o arquivo examinado é exatamente
             o que você enviou.

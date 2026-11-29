@@ -5,6 +5,8 @@ export { DataTable, TableFooter } from "./data-table";
 export type { Column } from "./data-table";
 export { EmptyState } from "./empty-state";
 export { ExamSurface } from "./exam-surface";
+export { EmptyIllustration } from "./empty-illustration";
+export { PageSkeleton, Skeleton } from "./skeleton";
 export { Field, FieldGrid } from "./field";
 export { FilterBar, FormField, Input, Select, Textarea, selectOptions } from "./form";
 export { Logo } from "./logo";
