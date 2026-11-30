@@ -117,7 +117,7 @@ export function ChangeRequestsView() {
       <DialogPresence>
         {dialog?.kind === "approve" && dialogRequest && (
           <ConfirmDialog
-            key="approve"
+            key={`approve-${dialogRequest.id}`}
             title={`Aprovar ${REQUEST_TYPE_LABELS[dialogRequest.type].toLowerCase()}`}
             confirmLabel="Aprovar"
             onClose={() => setDialog(null)}
@@ -149,7 +149,7 @@ export function ChangeRequestsView() {
 
         {dialog?.kind === "refuse" && dialogRequest && (
           <ConfirmDialog
-            key="refuse"
+            key={`refuse-${dialogRequest.id}`}
             title="Recusar pedido"
             confirmLabel="Recusar pedido"
             danger

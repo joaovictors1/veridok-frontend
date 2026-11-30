@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -71,6 +71,41 @@ describe("Dialog exit", () => {
     await user.keyboard("{Escape}");
     await user.keyboard("{Escape}");
     expect(onClose).toHaveBeenCalled();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("ignores submit and keys while exiting", async () => {
+    const user = userEvent.setup();
+    const onConfirm = vi.fn();
+    const onClose = vi.fn();
+    function Host() {
+      const [open, setOpen] = useState(true);
+      return (
+        <DialogPresence>
+          {open && (
+            <ConfirmDialog
+              key="d"
+              title="Confirmar"
+              onClose={() => {
+                onClose();
+                setOpen(false);
+              }}
+              onConfirm={onConfirm}
+            />
+          )}
+        </DialogPresence>
+      );
+    }
+    render(<Host />);
+    const dialog = screen.getByRole("dialog");
+    await user.keyboard("{Escape}");
+    expect(onClose).toHaveBeenCalledTimes(1);
+    if (document.body.contains(dialog)) {
+      fireEvent.submit(dialog);
+      await user.keyboard("{Escape}");
+    }
+    expect(onConfirm).not.toHaveBeenCalled();
+    expect(onClose).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 });

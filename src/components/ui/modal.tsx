@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { motion, useIsPresent } from "motion/react";
 import { createPortal } from "react-dom";
 import type { FormEvent, ReactNode } from "react";
 import { DUR, EASE } from "@/components/motion/tokens";
@@ -27,6 +27,10 @@ export function Modal({ title, children, submitLabel = "Confirmar", danger, onCl
   const titleId = useId();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  // While the exit animation plays the dialog is inert: no keys, no submit, no pointer events.
+  const isPresent = useIsPresent();
+  const presentRef = useRef(true);
+  presentRef.current = isPresent;
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
@@ -36,6 +40,7 @@ export function Modal({ title, children, submitLabel = "Confirmar", danger, onCl
     document.body.style.overflow = "hidden";
 
     function onKeyDown(e: KeyboardEvent) {
+      if (!presentRef.current) return;
       if (e.key === "Escape") {
         e.preventDefault();
         onClose();
@@ -65,11 +70,13 @@ export function Modal({ title, children, submitLabel = "Confirmar", danger, onCl
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!presentRef.current) return;
     setError("");
     setBusy(true);
     try {
       await onSubmit(new FormData(e.currentTarget));
       onClose();
+      setBusy(false); // a dialog re-opened during its exit animation reuses this instance
     } catch (err) {
       setError(err instanceof Error ? err.message : "Não foi possível concluir a ação");
       setBusy(false);
@@ -81,6 +88,7 @@ export function Modal({ title, children, submitLabel = "Confirmar", danger, onCl
   return createPortal(
     <motion.div
       className={styles.backdrop}
+      style={isPresent ? undefined : { pointerEvents: "none" }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: DUR.fast, ease: EASE } }}
