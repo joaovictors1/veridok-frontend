@@ -30,7 +30,9 @@ export function Modal({ title, children, submitLabel = "Confirmar", danger, onCl
   // While the exit animation plays the dialog is inert: no keys, no submit, no pointer events.
   const isPresent = useIsPresent();
   const presentRef = useRef(true);
-  presentRef.current = isPresent;
+  useEffect(() => {
+    presentRef.current = isPresent;
+  }, [isPresent]);
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
