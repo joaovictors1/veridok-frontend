@@ -48,3 +48,6 @@ next-env.d.ts
 
 # taste-skill gate state
 /.taste-skill/
+
+# original photographs (only the WebP derivatives are committed)
+/images/
