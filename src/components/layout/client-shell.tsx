@@ -7,6 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { PageTransition, useSafeReducedMotion } from "@/components/motion";
+import { SPRING } from "@/components/motion/tokens";
 import { Avatar, Logo } from "@/components/ui";
 import { DEMO_CLIENT_ID } from "@/data/seed";
 import { useDemoStore } from "@/store/use-demo-store";
@@ -79,7 +80,7 @@ export function ClientShell({ children }: { children: ReactNode }) {
                       <motion.span
                         className={styles.activeBg}
                         layoutId={reduce ? undefined : "client-nav-active"}
-                        transition={{ type: "spring", stiffness: 520, damping: 40 }}
+                        transition={SPRING}
                       />
                     )}
                     <Icon size={17} strokeWidth={1.6} aria-hidden="true" />

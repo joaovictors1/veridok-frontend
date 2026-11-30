@@ -1,6 +1,7 @@
 "use client";
 
 import { useSafeReducedMotion } from "@/components/motion/use-safe-reduced-motion";
+import { EASE } from "@/components/motion/tokens";
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
@@ -43,7 +44,7 @@ export function CaseTrack({ record, size = "md" }: CaseTrackProps) {
               className={styles.donePath}
               initial={reduce ? false : { pathLength: 0 }}
               animate={{ pathLength: 1 }}
-              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+              transition={{ duration: 1.4, ease: EASE, delay: 0.15 }}
             />
           )}
         </svg>

@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { PageTransition, useSafeReducedMotion } from "@/components/motion";
+import { SPRING } from "@/components/motion/tokens";
 import { Avatar, Logo, Select, selectOptions, useToast } from "@/components/ui";
 import { ROLE_LABELS } from "@/lib/constants";
 import { ADMIN_NAV, ADMIN_NAV_ITEMS, navKeyFromPath } from "@/features/admin/nav";
@@ -91,7 +92,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                           <motion.span
                             className={styles.activeBg}
                             layoutId={reduce ? undefined : "admin-nav-active"}
-                            transition={{ type: "spring", stiffness: 520, damping: 40 }}
+                            transition={SPRING}
                           />
                         )}
                         <Icon size={17} strokeWidth={1.6} aria-hidden="true" />
