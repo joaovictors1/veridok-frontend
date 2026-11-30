@@ -4,7 +4,7 @@ import { PanelLeftClose, X } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
-import type { ReactNode, RefObject } from "react";
+import type { ReactNode, RefObject, SyntheticEvent } from "react";
 import { useSafeReducedMotion } from "@/components/motion";
 import { SPRING } from "@/components/motion/tokens";
 import { Logo } from "@/components/ui";
@@ -38,6 +38,13 @@ interface ShellSidebarProps {
 }
 
 /** The panels' navy sidebar: a drawer on small screens, an always-visible (collapsible) column on desktop. */
+/** Parks the collapsed-state tooltip beside the item (CSS variables, no React state). */
+function placeTip(e: SyntheticEvent<HTMLElement>) {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--tip-x", `${r.right + 8}px`);
+  e.currentTarget.style.setProperty("--tip-y", `${r.top + r.height / 2}px`);
+}
+
 export function ShellSidebar({
   area,
   brand,
@@ -78,6 +85,8 @@ export function ShellSidebar({
                   className={`${styles.link} ${item.active ? styles.active : ""}`}
                   aria-current={item.active ? "page" : undefined}
                   data-tooltip={item.label}
+                  onPointerEnter={placeTip}
+                  onFocus={placeTip}
                   onClick={onCloseMenu}
                 >
                   {item.active && (
@@ -113,6 +122,8 @@ export function ShellSidebar({
         aria-expanded={!collapsed}
         aria-controls={`${area}-sidebar`}
         data-tooltip={collapsed ? "Expandir menu" : undefined}
+        onPointerEnter={placeTip}
+        onFocus={placeTip}
       >
         <PanelLeftClose size={17} strokeWidth={1.6} aria-hidden="true" />
         <span className={styles.label}>Recolher menu</span>
