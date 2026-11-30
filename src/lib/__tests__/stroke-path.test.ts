@@ -36,6 +36,12 @@ describe("buildStrokePath", () => {
     expect(r.point).toBeNull();
   });
 
+  it("returns the y of every stage centre, matching the current point", () => {
+    const r = buildStrokePath({ ...base, reached: 5, seed: 2 });
+    expect(r.ys).toHaveLength(7);
+    expect(r.ys[4]).toBeCloseTo(r.point!.y);
+  });
+
   it("stays inside the box and is deterministic", () => {
     const a = buildStrokePath({ ...base, reached: 4, seed: 3 });
     const b = buildStrokePath({ ...base, reached: 4, seed: 3 });

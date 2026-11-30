@@ -29,8 +29,7 @@ export function CaseTrack({ record, size = "md" }: CaseTrackProps) {
   const steps = CASE_STAGES.length;
   const reached = delivered ? steps : Math.min(stage, steps);
   const seed = Number(record.id.replace(/\D/g, "")) % 7;
-  const { done, todo, xs } = buildStrokePath({ steps, reached, width: W, height: H, seed });
-  const ys = nodeYs(xs.length, seed, W);
+  const { done, todo, xs, ys } = buildStrokePath({ steps, reached, width: W, height: H, seed });
   const currentLabel = delivered ? "Concluído" : CASE_STAGES[stage - 1];
 
   return (
@@ -95,19 +94,6 @@ function nodeState(n: number, stage: number, delivered: boolean, stopped: boolea
   if (delivered || n < stage) return "done";
   if (n === stage) return stopped ? "halted" : "current";
   return "todo";
-}
-
-/** The y of each stage centre, read from the same geometry the stroke uses. */
-function nodeYs(steps: number, seed: number, width: number): number[] {
-  return Array.from({ length: steps }, (_, i) => {
-    const p = buildStrokePath({ steps, reached: i + 1, width, height: H, seed });
-    return p.point?.y ?? lastY(p.done);
-  });
-}
-
-function lastY(d: string): number {
-  const nums = d.match(/-?\d+(?:\.\d+)?/g) ?? ["0", String(H / 2)];
-  return Number(nums[nums.length - 1]);
 }
 
 /** Tracks an element's rendered width so the stroke is drawn at true size (no distortion). */
