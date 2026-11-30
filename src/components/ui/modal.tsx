@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { motion } from "motion/react";
 import { createPortal } from "react-dom";
 import type { FormEvent, ReactNode } from "react";
+import { DUR, EASE } from "@/components/motion/tokens";
 import { Button } from "./button";
 import { Textarea, FormField } from "./form";
 import styles from "./modal.module.css";
@@ -77,15 +79,23 @@ export function Modal({ title, children, submitLabel = "Confirmar", danger, onCl
   // Portal to <body>: animated ancestors keep a transform, which would trap position: fixed inside them.
   if (typeof document === "undefined") return null;
   return createPortal(
-    <div
+    <motion.div
       className={styles.backdrop}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, transition: { duration: DUR.fast, ease: EASE } }}
+      transition={{ duration: DUR.base, ease: EASE }}
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <form
+      <motion.form
         ref={formRef}
         className={styles.modal}
+        initial={{ opacity: 0, y: 10, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 10, scale: 0.97, transition: { duration: DUR.fast, ease: EASE } }}
+        transition={{ duration: DUR.base, ease: EASE }}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -109,8 +119,8 @@ export function Modal({ title, children, submitLabel = "Confirmar", danger, onCl
             {submitLabel}
           </Button>
         </footer>
-      </form>
-    </div>,
+      </motion.form>
+    </motion.div>,
     document.body,
   );
 }

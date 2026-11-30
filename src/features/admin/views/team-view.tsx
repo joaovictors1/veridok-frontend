@@ -8,6 +8,7 @@ import {
   DataTable,
   FormField,
   Input,
+  DialogPresence,
   Modal,
   PageHeader,
   Panel,
@@ -107,40 +108,45 @@ export function TeamView() {
         </p>
       </Panel>
 
-      {inviting && (
-        <Modal
-          title="Convidar pessoa para a equipe"
-          submitLabel="Enviar convite"
-          onClose={() => setInviting(false)}
-          onSubmit={(data) => {
-            const email = String(data.get("email") ?? "");
-            store.inviteMember({
-              name: String(data.get("name") ?? ""),
-              email,
-              role: String(data.get("role")) as Role,
-              license: String(data.get("license") ?? ""),
-            });
-            toast(`Convite enviado para ${email}.`);
-          }}
-        >
-          <FormField label="Nome completo">{(id) => <Input id={id} name="name" autoComplete="off" />}</FormField>
-          <FormField label="E-mail">{(id) => <Input id={id} name="email" type="email" autoComplete="off" />}</FormField>
-          <FormField label="Perfil base">
-            {(id) => (
-              <Select id={id} name="role" defaultValue="expert">
-                {selectOptions(INVITABLE_ROLES)}
-              </Select>
-            )}
-          </FormField>
-          <FormField label="Registro profissional (para peritos)">
-            {(id) => <Input id={id} name="license" placeholder="CONPEJ 00.000.0000" />}
-          </FormField>
-          <p style={{ fontSize: "0.875rem", color: "var(--graphite)" }}>
-            A pessoa recebe um link por e-mail e cria a própria senha. As permissões podem ser ajustadas depois, na
-            ficha.
-          </p>
-        </Modal>
-      )}
+      <DialogPresence>
+        {inviting && (
+          <Modal
+            key="invite"
+            title="Convidar pessoa para a equipe"
+            submitLabel="Enviar convite"
+            onClose={() => setInviting(false)}
+            onSubmit={(data) => {
+              const email = String(data.get("email") ?? "");
+              store.inviteMember({
+                name: String(data.get("name") ?? ""),
+                email,
+                role: String(data.get("role")) as Role,
+                license: String(data.get("license") ?? ""),
+              });
+              toast(`Convite enviado para ${email}.`);
+            }}
+          >
+            <FormField label="Nome completo">{(id) => <Input id={id} name="name" autoComplete="off" />}</FormField>
+            <FormField label="E-mail">
+              {(id) => <Input id={id} name="email" type="email" autoComplete="off" />}
+            </FormField>
+            <FormField label="Perfil base">
+              {(id) => (
+                <Select id={id} name="role" defaultValue="expert">
+                  {selectOptions(INVITABLE_ROLES)}
+                </Select>
+              )}
+            </FormField>
+            <FormField label="Registro profissional (para peritos)">
+              {(id) => <Input id={id} name="license" placeholder="CONPEJ 00.000.0000" />}
+            </FormField>
+            <p style={{ fontSize: "0.875rem", color: "var(--graphite)" }}>
+              A pessoa recebe um link por e-mail e cria a própria senha. As permissões podem ser ajustadas depois, na
+              ficha.
+            </p>
+          </Modal>
+        )}
+      </DialogPresence>
     </>
   );
 }

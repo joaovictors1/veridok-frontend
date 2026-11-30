@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { FormField, Input, Modal, Select, Textarea, selectOptions, useToast } from "@/components/ui";
+import { DialogPresence, FormField, Input, Modal, Select, Textarea, selectOptions, useToast } from "@/components/ui";
 import { CLIENT_FIELD_LABELS, FIELDS_REQUIRING_ATTACHMENT } from "@/lib/constants";
 import { maskEmail } from "@/lib/format";
 import { DEMO_CLIENT_ID } from "@/data/seed";
@@ -109,12 +109,12 @@ type Kind = "change" | "password" | null;
 export function useChangeRequestDialogs() {
   const [kind, setKind] = useState<Kind>(null);
   const close = () => setKind(null);
-  const dialog =
-    kind === "change" ? (
-      <RequestChangeDialog onClose={close} />
-    ) : kind === "password" ? (
-      <PasswordDialog onClose={close} />
-    ) : null;
+  const dialog = (
+    <DialogPresence>
+      {kind === "change" && <RequestChangeDialog key="change" onClose={close} />}
+      {kind === "password" && <PasswordDialog key="password" onClose={close} />}
+    </DialogPresence>
+  );
   return {
     openChange: () => setKind("change"),
     openPassword: () => setKind("password"),

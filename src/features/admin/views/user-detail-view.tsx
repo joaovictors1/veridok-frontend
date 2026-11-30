@@ -7,6 +7,7 @@ import {
   Alert,
   Button,
   ConfirmDialog,
+  DialogPresence,
   DataTable,
   EmptyState,
   Field,
@@ -206,40 +207,44 @@ export function UserDetailView() {
         </Panel>
       )}
 
-      {dialog === "suspend" && (
-        <ConfirmDialog
-          title="Suspender conta"
-          confirmLabel="Suspender"
-          danger
-          reasonLabel="Motivo (fica registrado no histórico)"
-          onClose={() => setDialog(null)}
-          onConfirm={(reason) => {
-            store.suspendUser(user.id, reason);
-            toast("Conta suspensa e registrada no histórico.");
-          }}
-        >
-          <p>
-            A conta de <strong>{user.name}</strong> ficará sem acesso à área do cliente. Casos e laudos continuam
-            preservados.
-          </p>
-        </ConfirmDialog>
-      )}
-      {dialog === "reactivate" && (
-        <ConfirmDialog
-          title="Reativar conta"
-          confirmLabel="Reativar"
-          reasonLabel="Motivo (fica registrado no histórico)"
-          onClose={() => setDialog(null)}
-          onConfirm={(reason) => {
-            store.reactivateUser(user.id, reason);
-            toast("Conta reativada.");
-          }}
-        >
-          <p>
-            A conta de <strong>{user.name}</strong> volta a ter acesso.
-          </p>
-        </ConfirmDialog>
-      )}
+      <DialogPresence>
+        {dialog === "suspend" && (
+          <ConfirmDialog
+            key="suspend"
+            title="Suspender conta"
+            confirmLabel="Suspender"
+            danger
+            reasonLabel="Motivo (fica registrado no histórico)"
+            onClose={() => setDialog(null)}
+            onConfirm={(reason) => {
+              store.suspendUser(user.id, reason);
+              toast("Conta suspensa e registrada no histórico.");
+            }}
+          >
+            <p>
+              A conta de <strong>{user.name}</strong> ficará sem acesso à área do cliente. Casos e laudos continuam
+              preservados.
+            </p>
+          </ConfirmDialog>
+        )}
+        {dialog === "reactivate" && (
+          <ConfirmDialog
+            key="reactivate"
+            title="Reativar conta"
+            confirmLabel="Reativar"
+            reasonLabel="Motivo (fica registrado no histórico)"
+            onClose={() => setDialog(null)}
+            onConfirm={(reason) => {
+              store.reactivateUser(user.id, reason);
+              toast("Conta reativada.");
+            }}
+          >
+            <p>
+              A conta de <strong>{user.name}</strong> volta a ter acesso.
+            </p>
+          </ConfirmDialog>
+        )}
+      </DialogPresence>
     </>
   );
 }

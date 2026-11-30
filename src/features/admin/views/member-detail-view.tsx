@@ -7,6 +7,7 @@ import {
   Alert,
   Button,
   ConfirmDialog,
+  DialogPresence,
   DataTable,
   EmptyState,
   PageHeader,
@@ -167,23 +168,26 @@ export function MemberDetailView() {
         </div>
       </div>
 
-      {deactivating && (
-        <ConfirmDialog
-          title="Desativar acesso"
-          confirmLabel="Desativar"
-          danger
-          reasonLabel="Motivo (fica registrado no histórico)"
-          onClose={() => setDeactivating(false)}
-          onConfirm={(reason) => {
-            store.deactivateMember(member.id, reason);
-            toast("Acesso desativado.", "warning");
-          }}
-        >
-          <p>
-            <strong>{member.name}</strong> perde o acesso ao painel. O histórico de ações dessa pessoa é preservado.
-          </p>
-        </ConfirmDialog>
-      )}
+      <DialogPresence>
+        {deactivating && (
+          <ConfirmDialog
+            key="deactivate"
+            title="Desativar acesso"
+            confirmLabel="Desativar"
+            danger
+            reasonLabel="Motivo (fica registrado no histórico)"
+            onClose={() => setDeactivating(false)}
+            onConfirm={(reason) => {
+              store.deactivateMember(member.id, reason);
+              toast("Acesso desativado.", "warning");
+            }}
+          >
+            <p>
+              <strong>{member.name}</strong> perde o acesso ao painel. O histórico de ações dessa pessoa é preservado.
+            </p>
+          </ConfirmDialog>
+        )}
+      </DialogPresence>
     </>
   );
 }
