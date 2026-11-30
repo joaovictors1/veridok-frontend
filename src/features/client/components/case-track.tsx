@@ -3,10 +3,11 @@
 import { useSafeReducedMotion } from "@/components/motion/use-safe-reduced-motion";
 import { EASE } from "@/components/motion/tokens";
 import { motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, ViewTransition } from "react";
 import type { RefObject } from "react";
 import { CASE_STAGES, stageOf } from "@/lib/client-case";
 import { buildStrokePath } from "@/lib/stroke-path";
+import { caseTrackName } from "@/lib/view-transitions";
 import type { CaseRecord } from "@/types/domain";
 import styles from "./case-track.module.css";
 
@@ -16,10 +17,12 @@ interface CaseTrackProps {
   record: CaseRecord;
   /** "lg" for the case detail page. */
   size?: "md" | "lg";
+  /** Let the track travel between the list and the detail page (off for previews that never navigate). */
+  share?: boolean;
 }
 
 /** The case's stages drawn as a pen stroke that writes itself up to the current stage. */
-export function CaseTrack({ record, size = "md" }: CaseTrackProps) {
+export function CaseTrack({ record, size = "md", share = true }: CaseTrackProps) {
   const reduce = useSafeReducedMotion();
   const canvas = useRef<HTMLDivElement>(null);
   const W = useWidth(canvas, 700);
@@ -32,7 +35,7 @@ export function CaseTrack({ record, size = "md" }: CaseTrackProps) {
   const { done, todo, xs, ys } = buildStrokePath({ steps, reached, width: W, height: H, seed });
   const currentLabel = delivered ? "Concluído" : CASE_STAGES[stage - 1];
 
-  return (
+  const track = (
     <div className={`${styles.track} ${size === "lg" ? styles.lg : ""} ${delivered ? styles.delivered : ""}`}>
       <div ref={canvas} className={styles.canvas} aria-hidden="true">
         <svg viewBox={`0 0 ${W} ${H}`} className={styles.svg}>
@@ -85,6 +88,13 @@ export function CaseTrack({ record, size = "md" }: CaseTrackProps) {
         {stopped ? " · aguardando seu complemento" : ""}
       </p>
     </div>
+  );
+
+  if (!share) return track;
+  return (
+    <ViewTransition name={caseTrackName(record.id)} share="morph" default="none">
+      {track}
+    </ViewTransition>
   );
 }
 

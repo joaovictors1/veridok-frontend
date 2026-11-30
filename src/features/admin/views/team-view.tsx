@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { NAV_FORWARD } from "@/lib/view-transitions";
 import { useState } from "react";
 import {
   Avatar,
@@ -73,7 +74,11 @@ export function TeamView() {
             {
               header: "",
               cell: (m) => (
-                <Link href={`/admin/team/${m.id}`} style={{ fontWeight: 500, textDecoration: "none" }}>
+                <Link
+                  href={`/admin/team/${m.id}`}
+                  transitionTypes={[NAV_FORWARD]}
+                  style={{ fontWeight: 500, textDecoration: "none" }}
+                >
                   Abrir
                 </Link>
               ),

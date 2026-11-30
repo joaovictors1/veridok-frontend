@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { NAV_FORWARD } from "@/lib/view-transitions";
 import { useState } from "react";
 import {
   DataTable,
@@ -92,7 +93,11 @@ export function CasesView() {
             {
               header: "",
               cell: (c) => (
-                <Link href={`/admin/cases/${c.id}`} style={{ fontWeight: 500, textDecoration: "none" }}>
+                <Link
+                  href={`/admin/cases/${c.id}`}
+                  transitionTypes={[NAV_FORWARD]}
+                  style={{ fontWeight: 500, textDecoration: "none" }}
+                >
                   Abrir
                 </Link>
               ),

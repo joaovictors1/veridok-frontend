@@ -57,7 +57,7 @@ export function CaseDetailView() {
       />
 
       <Panel title="Andamento">
-        <CaseTrack record={record} size="lg" />
+        <CaseTrack record={record} size="lg" share={false} />
       </Panel>
 
       <Panel title="Dados do caso">

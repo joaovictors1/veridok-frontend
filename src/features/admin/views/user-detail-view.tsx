@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { NAV_FORWARD } from "@/lib/view-transitions";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import {
@@ -161,7 +162,11 @@ export function UserDetailView() {
                 header: "",
                 cell: (c) =>
                   store.can("view.cases") ? (
-                    <Link href={`/admin/cases/${c.id}`} style={{ fontWeight: 500, textDecoration: "none" }}>
+                    <Link
+                      href={`/admin/cases/${c.id}`}
+                      transitionTypes={[NAV_FORWARD]}
+                      style={{ fontWeight: 500, textDecoration: "none" }}
+                    >
                       Abrir
                     </Link>
                   ) : null,

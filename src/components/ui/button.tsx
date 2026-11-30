@@ -18,6 +18,8 @@ type NativeButtonProps = CommonProps &
 type LinkButtonProps = CommonProps & {
   href: string;
   external?: boolean;
+  /** View-transition types for the navigation (see `lib/view-transitions`). */
+  transitionTypes?: string[];
 };
 
 export function Button(props: NativeButtonProps | LinkButtonProps) {
@@ -33,7 +35,7 @@ export function Button(props: NativeButtonProps | LinkButtonProps) {
       );
     }
     return (
-      <Link className={classes} href={props.href}>
+      <Link className={classes} href={props.href} transitionTypes={props.transitionTypes}>
         {children}
       </Link>
     );

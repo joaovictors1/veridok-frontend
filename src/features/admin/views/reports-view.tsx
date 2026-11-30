@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { NAV_FORWARD } from "@/lib/view-transitions";
 import { DataTable, PageHeader, Panel, StatusPill } from "@/components/ui";
 import { CONCLUSION_LABELS, CONCLUSION_TONE } from "@/lib/constants";
 import { formatDate, shortHash } from "@/lib/format";
@@ -56,7 +57,11 @@ export function ReportsView() {
             {
               header: "",
               cell: (r) => (
-                <Link href={`/admin/reports/${r.id}`} style={{ fontWeight: 500, textDecoration: "none" }}>
+                <Link
+                  href={`/admin/reports/${r.id}`}
+                  transitionTypes={[NAV_FORWARD]}
+                  style={{ fontWeight: 500, textDecoration: "none" }}
+                >
                   Abrir
                 </Link>
               ),

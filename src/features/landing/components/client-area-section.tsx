@@ -86,7 +86,7 @@ export function ClientAreaSection() {
                 <span className={styles.status}>Em exame</span>
               </div>
               <div className={styles.realTrack}>
-                <CaseTrack record={PREVIEW_CASE} />
+                <CaseTrack record={PREVIEW_CASE} share={false} />
               </div>
               <ul className={styles.files}>
                 {FILES.map(([name, type]) => (

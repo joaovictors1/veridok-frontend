@@ -29,6 +29,9 @@
   margin-right: 0.5rem;
   letter-spacing: 0.02em;
 }
+.title {
+  display: inline-block;
+}
 .head h3 a {
   color: inherit;
   text-decoration: none;

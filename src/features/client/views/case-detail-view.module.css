@@ -40,3 +40,6 @@
   color: var(--graphite);
   max-width: 70ch;
 }
+.title {
+  display: inline-block;
+}

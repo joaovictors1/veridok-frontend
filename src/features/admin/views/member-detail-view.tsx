@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { NAV_FORWARD } from "@/lib/view-transitions";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import {
@@ -145,6 +146,7 @@ export function MemberDetailView() {
                     <Link
                       className="mono"
                       href={`/admin/cases/${c.id}`}
+                      transitionTypes={[NAV_FORWARD]}
                       style={{ color: "var(--blue)", textDecoration: "none" }}
                     >
                       #{c.id}
