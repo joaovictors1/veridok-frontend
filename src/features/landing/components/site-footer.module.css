@@ -1,11 +1,48 @@
-.frame { padding: 0 0.5rem 0.5rem; background: var(--surface); }
-.panel { background: var(--ink); color: #fff; border-radius: var(--radius-panel); padding-top: clamp(3rem, 2rem + 4vw, 5rem); }
-.grid { display: grid; gap: 2.5rem; padding-bottom: clamp(2.5rem, 4vw, 4rem); }
-.tagline { margin-top: 1rem; color: #b9c3de; }
-.phrase { margin-top: 1.5rem; font-family: var(--font-serif); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); line-height: 1.2; max-width: 20ch; }
-.nav { display: flex; flex-direction: column; gap: 0.125rem; }
-.nav a { color: #fff; text-decoration: none; min-height: 2.75rem; display: inline-flex; align-items: center; font-size: 1.0625rem; width: fit-content; }
-.nav a:hover { color: #9db5ee; text-decoration: underline; text-underline-offset: 0.3em; }
+.frame {
+  padding: 0 0.5rem 0.5rem;
+  background: var(--surface);
+}
+.panel {
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--radius-panel);
+  padding-top: clamp(3rem, 2rem + 4vw, 5rem);
+}
+.grid {
+  display: grid;
+  gap: 2.5rem;
+  padding-bottom: clamp(2.5rem, 4vw, 4rem);
+}
+.tagline {
+  margin-top: 1rem;
+  color: #b9c3de;
+}
+.phrase {
+  margin-top: 1.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  line-height: 1.2;
+  max-width: 20ch;
+}
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.0625rem;
+  width: fit-content;
+}
+.nav a:hover {
+  color: #9db5ee;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
 .bottom {
   display: flex;
   justify-content: space-between;
@@ -17,11 +54,28 @@
   font-size: 0.875rem;
   color: #a4b0d0;
 }
-.internal { color: #a4b0d0; min-height: 2.75rem; display: inline-flex; align-items: center; font-size: 0.875rem; }
-.internal:hover { color: #fff; }
-.panel :focus-visible { outline-color: #9db5ee; }
+.internal {
+  color: #a4b0d0;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.875rem;
+}
+.internal:hover {
+  color: #fff;
+}
+.panel :focus-visible {
+  outline-color: #9db5ee;
+}
 
-@media (min-width: 40rem) { .frame { padding: 0 0.75rem 0.75rem; } }
+@media (min-width: 40rem) {
+  .frame {
+    padding: 0 0.75rem 0.75rem;
+  }
+}
 @media (min-width: 56.25rem) {
-  .grid { grid-template-columns: 1.4fr 1fr; align-items: end; }
+  .grid {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: end;
+  }
 }

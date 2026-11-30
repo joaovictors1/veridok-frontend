@@ -20,7 +20,7 @@ export function Manifesto() {
           <Reveal as="p" className={shared.eyebrow}>
             01 / O olhar técnico
           </Reveal>
-          <Reveal as="h2" index={1} className={`${shared.title} ${styles.title}`} >
+          <Reveal as="h2" index={1} className={`${shared.title} ${styles.title}`}>
             <span id="manifesto-title">
               Onde um olhar vê uma assinatura, a perícia investiga <em>cada traço.</em>
             </span>

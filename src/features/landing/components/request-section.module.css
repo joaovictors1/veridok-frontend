@@ -1,4 +1,6 @@
-.section { background: var(--surface); }
+.section {
+  background: var(--surface);
+}
 .panel {
   display: grid;
   background: #fff;
@@ -6,7 +8,12 @@
   border-radius: var(--radius-panel);
   overflow: hidden;
 }
-.side { background: var(--navy); color: #fff; padding: clamp(1.75rem, 1rem + 3vw, 3.5rem); position: relative; }
+.side {
+  background: var(--navy);
+  color: #fff;
+  padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+  position: relative;
+}
 .side::after {
   content: "";
   position: absolute;
@@ -17,11 +24,23 @@
   border-radius: 50%;
   pointer-events: none;
 }
-.sideEyebrow { color: #9db5ee; }
-.sideTitle { color: #fff; font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3.25rem); }
-.sideText { margin-top: 1.5rem; color: #c6cfe6; line-height: 1.65; max-width: 30ch; }
+.sideEyebrow {
+  color: #9db5ee;
+}
+.sideTitle {
+  color: #fff;
+  font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3.25rem);
+}
+.sideText {
+  margin-top: 1.5rem;
+  color: #c6cfe6;
+  line-height: 1.65;
+  max-width: 30ch;
+}
 
-.formArea { padding: clamp(1.5rem, 1rem + 2.5vw, 3.5rem); }
+.formArea {
+  padding: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
+}
 .demoNotice {
   background: var(--amber-bg);
   border-left: 3px solid var(--amber-line);
@@ -30,10 +49,24 @@
   font-size: 0.9375rem;
   margin-bottom: 1.5rem;
 }
-.row { display: grid; gap: 0 1.25rem; }
-.field { display: flex; flex-direction: column; gap: 0.375rem; margin-bottom: 1.25rem; min-width: 0; }
-.field label { font-size: 0.9375rem; font-weight: 500; }
-.field input, .field select, .field textarea {
+.row {
+  display: grid;
+  gap: 0 1.25rem;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-bottom: 1.25rem;
+  min-width: 0;
+}
+.field label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.field input,
+.field select,
+.field textarea {
   width: 100%;
   min-height: 3rem;
   border: 1px solid var(--fiber-strong);
@@ -43,28 +76,80 @@
   font-size: 1rem;
   font-family: inherit;
   color: var(--ink);
-  transition: border-color 200ms, background-color 200ms;
+  transition:
+    border-color 200ms,
+    background-color 200ms;
 }
-.field textarea { resize: vertical; min-height: 8rem; }
-.field input:focus, .field select:focus, .field textarea:focus { background: #fff; border-color: var(--blue); }
-.field [aria-invalid="true"] { border-color: var(--red); background: var(--red-bg); }
-.hint { font-size: 0.875rem; color: var(--graphite); }
-.error { font-size: 0.875rem; color: var(--red); font-weight: 500; }
-.submit { width: 100%; }
-.submit:disabled { opacity: 0.7; cursor: progress; }
+.field textarea {
+  resize: vertical;
+  min-height: 8rem;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  background: #fff;
+  border-color: var(--blue);
+}
+.field [aria-invalid="true"] {
+  border-color: var(--red);
+  background: var(--red-bg);
+}
+.hint {
+  font-size: 0.875rem;
+  color: var(--graphite);
+}
+.error {
+  font-size: 0.875rem;
+  color: var(--red);
+  font-weight: 500;
+}
+.submit {
+  width: 100%;
+}
+.submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
 
-.result { padding-block: 1rem; }
-.result h3 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); margin-bottom: 1rem; outline: none; }
-.result p { color: var(--graphite); line-height: 1.65; max-width: 46ch; }
-.resultName { margin: 0.75rem 0 1.75rem; font-size: 0.9375rem; }
-.result button { margin-top: 1.25rem; }
+.result {
+  padding-block: 1rem;
+}
+.result h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  margin-bottom: 1rem;
+  outline: none;
+}
+.result p {
+  color: var(--graphite);
+  line-height: 1.65;
+  max-width: 46ch;
+}
+.resultName {
+  margin: 0.75rem 0 1.75rem;
+  font-size: 0.9375rem;
+}
+.result button {
+  margin-top: 1.25rem;
+}
 
-@media (min-width: 40rem) { .row { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 62.5rem) { .panel { grid-template-columns: 5fr 7fr; } }
+@media (min-width: 40rem) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 62.5rem) {
+  .panel {
+    grid-template-columns: 5fr 7fr;
+  }
+}
 
 /* The closing photograph at the top of the navy column, bleeding to its edges */
 .sidePhoto {
   aspect-ratio: 3 / 2;
   margin: calc(-1 * clamp(1.75rem, 1rem + 3vw, 3.5rem)) calc(-1 * clamp(1.75rem, 1rem + 3vw, 3.5rem)) 2rem;
 }
-.sidePhoto :global(img) { filter: saturate(0.9); }
+.sidePhoto :global(img) {
+  filter: saturate(0.9);
+}

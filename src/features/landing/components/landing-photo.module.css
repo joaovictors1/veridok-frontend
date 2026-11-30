@@ -9,7 +9,9 @@
   transition: transform 700ms var(--ease);
 }
 .zoom:hover .img,
-:global(a):hover > .zoom .img { transform: scale(1.025); }
+:global(a):hover > .zoom .img {
+  transform: scale(1.025);
+}
 .fallback {
   position: absolute;
   inset: 0;

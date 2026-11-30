@@ -56,13 +56,22 @@ export function ChangeRequestsView() {
   const status = SEGMENT_STATUS[segment];
   if (!status) {
     return (
-      <EmptyState title="Não encontrado" action={<Button variant="outline" href="/admin/change-requests/pending">Voltar</Button>}>
+      <EmptyState
+        title="Não encontrado"
+        action={
+          <Button variant="outline" href="/admin/change-requests/pending">
+            Voltar
+          </Button>
+        }
+      >
         O registro solicitado não existe ou foi removido desta demonstração.
       </EmptyState>
     );
   }
 
-  const list = store.db.requests.filter((r) => r.status === status).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const list = store.db.requests
+    .filter((r) => r.status === status)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const dialogRequest = dialog ? store.requestById(dialog.id) : undefined;
 
   function approveToast(r: ChangeRequest) {

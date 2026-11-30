@@ -87,7 +87,11 @@ export function TeamView() {
           rows={[
             { role: "Dono", sees: "Tudo", can: "Tudo, inclusive gerenciar a equipe" },
             { role: "Perito", sees: "Casos atribuídos a ele, laudos que emitiu", can: "Registrar exame, emitir laudo" },
-            { role: "Atendimento", sees: "Usuários, casos, pedidos de alteração", can: "Aprovar pedidos simples (telefone, e-mail, senha)" },
+            {
+              role: "Atendimento",
+              sees: "Usuários, casos, pedidos de alteração",
+              can: "Aprovar pedidos simples (telefone, e-mail, senha)",
+            },
             { role: "Financeiro", sees: "Financeiro e cobrança", can: "Confirmar pagamento, reemitir boleto" },
           ]}
           rowKey={(r) => r.role}

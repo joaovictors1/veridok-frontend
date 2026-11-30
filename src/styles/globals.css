@@ -105,4 +105,6 @@ textarea {
   }
 }
 
-:root[data-theme="dark"] body { background: var(--surface); }
+:root[data-theme="dark"] body {
+  background: var(--surface);
+}

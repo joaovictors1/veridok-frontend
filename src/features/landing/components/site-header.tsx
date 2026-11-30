@@ -6,7 +6,7 @@ import { Logo } from "@/components/ui";
 import { NAV_LINKS } from "../content";
 import styles from "./site-header.module.css";
 
-const FOCUSABLE = 'a[href], button:not([disabled])';
+const FOCUSABLE = "a[href], button:not([disabled])";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);

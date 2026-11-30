@@ -1,7 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { Alert, Button, FormField, PageHeader, Panel, Select, selectOptions, useSafeAction, useToast } from "@/components/ui";
+import {
+  Alert,
+  Button,
+  FormField,
+  PageHeader,
+  Panel,
+  Select,
+  selectOptions,
+  useSafeAction,
+  useToast,
+} from "@/components/ui";
 import { MONTHS } from "@/lib/constants";
 import { downloadText } from "@/lib/download";
 import { useDemoStore } from "@/store/use-demo-store";
@@ -24,7 +34,12 @@ export function AuditExportView() {
           <FormField label="Período">
             {(id) => (
               <Select id={id} value={period} onChange={(e) => setPeriod(e.target.value)}>
-                {selectOptions([["", "Todo o período"], ...MONTHS.slice().reverse().map(([m, l]) => [m, `${l}/2026`] as const)])}
+                {selectOptions([
+                  ["", "Todo o período"],
+                  ...MONTHS.slice()
+                    .reverse()
+                    .map(([m, l]) => [m, `${l}/2026`] as const),
+                ])}
               </Select>
             )}
           </FormField>

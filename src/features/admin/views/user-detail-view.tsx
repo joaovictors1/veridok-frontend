@@ -127,7 +127,13 @@ export function UserDetailView() {
               {user.validationDocuments.map((d) => (
                 <span
                   key={d}
-                  style={{ border: "1px solid var(--fiber)", background: "var(--surface)", borderRadius: 4, padding: "0.25rem 0.625rem", fontSize: "0.875rem" }}
+                  style={{
+                    border: "1px solid var(--fiber)",
+                    background: "var(--surface)",
+                    borderRadius: 4,
+                    padding: "0.25rem 0.625rem",
+                    fontSize: "0.875rem",
+                  }}
                 >
                   📎 {d}
                 </span>

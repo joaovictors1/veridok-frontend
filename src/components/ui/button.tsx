@@ -39,7 +39,15 @@ export function Button(props: NativeButtonProps | LinkButtonProps) {
     );
   }
 
-  const { variant: _variant, size: _size, className: _className, children: _children, href: _href, type, ...rest } = props;
+  const {
+    variant: _variant,
+    size: _size,
+    className: _className,
+    children: _children,
+    href: _href,
+    type,
+    ...rest
+  } = props;
   void [_variant, _size, _className, _children, _href];
   return (
     <button className={classes} type={type ?? "button"} {...rest}>

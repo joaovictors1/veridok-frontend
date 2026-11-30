@@ -7,10 +7,21 @@
   text-decoration: none;
   min-height: 2.75rem;
 }
-.md { font-size: 1.4rem; }
-.sm { font-size: 1.2rem; }
-.word { font-weight: 700; letter-spacing: -0.025em; line-height: 1; }
-.word b { font-weight: 700; color: var(--blue); }
+.md {
+  font-size: 1.4rem;
+}
+.sm {
+  font-size: 1.2rem;
+}
+.word {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+.word b {
+  font-weight: 700;
+  color: var(--blue);
+}
 .suffix {
   font-family: var(--font-mono);
   font-size: 0.65rem;
@@ -23,6 +34,13 @@
   border: 1px solid var(--fiber);
   border-radius: 4px;
 }
-.dark { color: #fff; }
-.dark .word b { color: #6f97ff; }
-.dark .suffix { color: var(--sidebar-ink); border-color: rgba(255, 255, 255, 0.14); }
+.dark {
+  color: #fff;
+}
+.dark .word b {
+  color: #6f97ff;
+}
+.dark .suffix {
+  color: var(--sidebar-ink);
+  border-color: rgba(255, 255, 255, 0.14);
+}

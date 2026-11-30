@@ -20,12 +20,7 @@ import {
 } from "@/components/ui";
 import { CASE_STATUS, MEMBER_STATUS, ROLE_LABELS, SERVICE_LABELS } from "@/lib/constants";
 import { formatDate } from "@/lib/format";
-import {
-  OWNER_ONLY_PERMISSIONS,
-  PERMISSION_GROUPS,
-  PERMISSION_LABELS,
-  permissionsOf,
-} from "@/lib/permissions";
+import { OWNER_ONLY_PERMISSIONS, PERMISSION_GROUPS, PERMISSION_LABELS, permissionsOf } from "@/lib/permissions";
 import { useDemoStore } from "@/store/use-demo-store";
 import type { Permission, Role } from "@/types/domain";
 import styles from "./member-detail-view.module.css";
@@ -44,7 +39,14 @@ export function MemberDetailView() {
   const member = store.memberById(id);
   if (!member) {
     return (
-      <EmptyState title="Não encontrado" action={<Button variant="outline" href="/admin/team">Voltar</Button>}>
+      <EmptyState
+        title="Não encontrado"
+        action={
+          <Button variant="outline" href="/admin/team">
+            Voltar
+          </Button>
+        }
+      >
         O registro solicitado não existe ou foi removido desta demonstração.
       </EmptyState>
     );
@@ -54,7 +56,10 @@ export function MemberDetailView() {
   const isOwner = member.role === "owner";
   const canManage = store.can("team.manage");
   const cases = store.db.cases.filter((c) => c.expert === member.name);
-  const activity = store.db.accessLog.filter((a) => a.actor === member.name).slice(-8).reverse();
+  const activity = store.db.accessLog
+    .filter((a) => a.actor === member.name)
+    .slice(-8)
+    .reverse();
 
   return (
     <>
@@ -76,8 +81,8 @@ export function MemberDetailView() {
 
       {member.status === "invited" && (
         <Alert tone="blue">
-          Convite enviado para {member.email}. A pessoa cria a própria senha ao aceitar — ninguém da equipe a define
-          ou vê.
+          Convite enviado para {member.email}. A pessoa cria a própria senha ao aceitar — ninguém da equipe a define ou
+          vê.
         </Alert>
       )}
 
@@ -136,7 +141,11 @@ export function MemberDetailView() {
                 {
                   header: "Caso",
                   cell: (c) => (
-                    <Link className="mono" href={`/admin/cases/${c.id}`} style={{ color: "var(--blue)", textDecoration: "none" }}>
+                    <Link
+                      className="mono"
+                      href={`/admin/cases/${c.id}`}
+                      style={{ color: "var(--blue)", textDecoration: "none" }}
+                    >
                       #{c.id}
                     </Link>
                   ),

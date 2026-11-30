@@ -1,5 +1,7 @@
 /* Admin-only additions on top of shell.module.css */
-.wide { max-width: 90rem; }
+.wide {
+  max-width: 90rem;
+}
 
 .viewAs {
   display: flex;
@@ -26,6 +28,11 @@
 }
 
 @media (max-width: 39.99rem) {
-  .viewAs { padding: 0.25rem; border-style: solid; }
-  .viewAs > span { display: none; }
+  .viewAs {
+    padding: 0.25rem;
+    border-style: solid;
+  }
+  .viewAs > span {
+    display: none;
+  }
 }

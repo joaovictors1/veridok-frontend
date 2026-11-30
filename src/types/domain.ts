@@ -8,14 +8,7 @@ export type PaymentStatus = "paid" | "pending" | "overdue" | "refunded";
 export type UserStatus = "active" | "pendingValidation" | "suspended";
 export type MemberStatus = "active" | "invited" | "deactivated";
 
-export type ChangeRequestType =
-  | "email"
-  | "password"
-  | "phone"
-  | "name"
-  | "document"
-  | "qualification"
-  | "barId";
+export type ChangeRequestType = "email" | "password" | "phone" | "name" | "document" | "qualification" | "barId";
 
 export type EditableUserField = Exclude<ChangeRequestType, "password">;
 

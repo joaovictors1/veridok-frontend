@@ -55,8 +55,8 @@ export function ProfileView() {
       </Panel>
 
       <Alert tone="amber">
-        Alterações no cadastro não modificam laudos já emitidos — eles continuam com os dados da data de emissão.
-        Para alterar nome ou CPF/CNPJ, anexe um documento comprobatório.
+        Alterações no cadastro não modificam laudos já emitidos — eles continuam com os dados da data de emissão. Para
+        alterar nome ou CPF/CNPJ, anexe um documento comprobatório.
       </Alert>
       {dialogs.dialog}
     </>

@@ -4,7 +4,9 @@
   gap: 1.25rem 2rem;
   margin: 0;
 }
-.field { min-width: 0; }
+.field {
+  min-width: 0;
+}
 .field dt {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
@@ -13,4 +15,8 @@
   color: var(--graphite);
   margin-bottom: 0.25rem;
 }
-.field dd { margin: 0; font-size: var(--text-base); overflow-wrap: anywhere; }
+.field dd {
+  margin: 0;
+  font-size: var(--text-base);
+  overflow-wrap: anywhere;
+}

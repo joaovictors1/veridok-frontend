@@ -34,11 +34,15 @@ export function Hero() {
               </span>
             </h1>
             <p className={`${styles.lead} ${styles.fade}`} style={{ animationDelay: "450ms" }}>
-              Análise técnica de assinaturas e documentos para advogados, escritórios e empresas: do exame comparativo à revisão de um laudo no processo.
+              Análise técnica de assinaturas e documentos para advogados, escritórios e empresas: do exame comparativo à
+              revisão de um laudo no processo.
             </p>
             <div className={`${styles.ctas} ${styles.fade}`} style={{ animationDelay: "600ms" }}>
               <a href="#solicitar" className={`${shared.btn} ${shared.btnPrimary}`}>
-                Solicitar análise <span className={shared.arrow} aria-hidden="true">→</span>
+                Solicitar análise{" "}
+                <span className={shared.arrow} aria-hidden="true">
+                  →
+                </span>
               </a>
               <a href="#servicos" className={`${shared.btn} ${shared.btnGhostLight}`}>
                 Conhecer os serviços

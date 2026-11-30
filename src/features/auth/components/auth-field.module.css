@@ -1,6 +1,16 @@
-.field { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.75rem; min-width: 0; }
-.field label { font-size: 0.875rem; font-weight: 500; }
-.field input, .field select {
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+  min-width: 0;
+}
+.field label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.field input,
+.field select {
   width: 100%;
   min-height: 2.75rem;
   border: 1px solid var(--fiber-strong);
@@ -11,16 +21,40 @@
   font-size: 1rem;
   font-family: inherit;
   color: var(--ink);
-  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur) var(--ease);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur) var(--ease);
 }
-.field input:hover, .field select:hover { border-color: #aebad3; }
-.field input:focus, .field select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(21, 83, 232, 0.14); }
-.field [aria-invalid="true"] { border-color: var(--red); background: var(--red-bg); }
-.hint { font-size: 0.8125rem; color: var(--graphite); }
-.error { font-size: 0.8125rem; color: var(--red); font-weight: 500; }
+.field input:hover,
+.field select:hover {
+  border-color: #aebad3;
+}
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(21, 83, 232, 0.14);
+}
+.field [aria-invalid="true"] {
+  border-color: var(--red);
+  background: var(--red-bg);
+}
+.hint {
+  font-size: 0.8125rem;
+  color: var(--graphite);
+}
+.error {
+  font-size: 0.8125rem;
+  color: var(--red);
+  font-weight: 500;
+}
 
-.passwordWrap { position: relative; }
-.passwordWrap input { padding-right: 3.25rem; }
+.passwordWrap {
+  position: relative;
+}
+.passwordWrap input {
+  padding-right: 3.25rem;
+}
 .passwordWrap button {
   position: absolute;
   right: 0.25rem;
@@ -35,6 +69,12 @@
   border-radius: var(--radius-button);
   color: var(--graphite);
   cursor: pointer;
-  transition: color 200ms, background-color 200ms;
+  transition:
+    color 200ms,
+    background-color 200ms;
 }
-.passwordWrap button:hover, .passwordWrap button[aria-pressed="true"] { color: var(--blue); background: var(--blue-light); }
+.passwordWrap button:hover,
+.passwordWrap button[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--blue-light);
+}

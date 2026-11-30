@@ -26,7 +26,11 @@ export function HeroLamina() {
         <path className={styles.draw} d="M318 262 L352 300 L400 300" style={{ animationDelay: "1600ms" }} />
       </svg>
 
-      <span className={styles.tag} style={{ right: "-1.75rem", top: "16%", animationDelay: "1700ms" }} aria-hidden="true">
+      <span
+        className={styles.tag}
+        style={{ right: "-1.75rem", top: "16%", animationDelay: "1700ms" }}
+        aria-hidden="true"
+      >
         <i />
         Traço
       </span>
@@ -34,7 +38,11 @@ export function HeroLamina() {
         <i />
         Pressão
       </span>
-      <span className={styles.tag} style={{ right: "-1.9rem", top: "56%", animationDelay: "2000ms" }} aria-hidden="true">
+      <span
+        className={styles.tag}
+        style={{ right: "-1.9rem", top: "56%", animationDelay: "2000ms" }}
+        aria-hidden="true"
+      >
         <i />
         Ritmo
       </span>

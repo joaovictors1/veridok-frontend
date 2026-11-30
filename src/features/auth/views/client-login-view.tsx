@@ -51,14 +51,19 @@ export function ClientLoginView() {
         <PasswordField label="Senha" name="password" autoComplete="current-password" error={errors.password} />
 
         <div className={styles.inline}>
-          <button type="button" className={styles.linkButton} onClick={() => setRecovery((r) => !r)} aria-expanded={recovery}>
+          <button
+            type="button"
+            className={styles.linkButton}
+            onClick={() => setRecovery((r) => !r)}
+            aria-expanded={recovery}
+          >
             Esqueci minha senha
           </button>
         </div>
         {recovery && (
           <p className={styles.notice} role="status">
-            Nesta demonstração não há recuperação de senha. Em produção, a troca é feita por pedido, com um link
-            enviado ao e-mail cadastrado.
+            Nesta demonstração não há recuperação de senha. Em produção, a troca é feita por pedido, com um link enviado
+            ao e-mail cadastrado.
           </p>
         )}
 

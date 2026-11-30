@@ -81,8 +81,10 @@ export function FileList({ files, mode, checks = {}, verifying = {}, onDownload,
                     </>
                   )}
                   {mode !== "client" && verifying[file.id] && <div className={styles.calc}>Recalculando hash…</div>}
-                  {mode !== "client" && !verifying[file.id] && check && (
-                    check.ok ? (
+                  {mode !== "client" &&
+                    !verifying[file.id] &&
+                    check &&
+                    (check.ok ? (
                       <div className={styles.ok}>
                         ✓ Íntegro · idêntico ao recebido em {formatDate(file.receivedAt, true)}
                       </div>
@@ -94,8 +96,7 @@ export function FileList({ files, mode, checks = {}, verifying = {}, onDownload,
                         <span className={styles.note}>Hash atual:</span>
                         <code className={styles.fullHash}>{check.currentHash}</code>
                       </>
-                    )
-                  )}
+                    ))}
                 </td>
               </tr>
             );

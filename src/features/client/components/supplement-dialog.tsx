@@ -23,12 +23,10 @@ export function useSupplementDialog() {
       }}
     >
       <p>
-        Caso #{caseId}. O arquivo entra como complemento, com data e hash próprios — o que você já enviou
-        continua preservado sem alteração.
+        Caso #{caseId}. O arquivo entra como complemento, com data e hash próprios — o que você já enviou continua
+        preservado sem alteração.
       </p>
-      <FormField label="Arquivo">
-        {(id) => <input id={id} name="file" type="file" />}
-      </FormField>
+      <FormField label="Arquivo">{(id) => <input id={id} name="file" type="file" />}</FormField>
     </Modal>
   ) : null;
 

@@ -2,7 +2,17 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { DataTable, FilterBar, Input, PageHeader, Panel, Select, StatusPill, TableFooter, selectOptions } from "@/components/ui";
+import {
+  DataTable,
+  FilterBar,
+  Input,
+  PageHeader,
+  Panel,
+  Select,
+  StatusPill,
+  TableFooter,
+  selectOptions,
+} from "@/components/ui";
 import { CASE_STATUS, SERVICE_LABELS } from "@/lib/constants";
 import { formatCurrency, formatDateTimeShort, maskDocument, maskIp, normalizeText } from "@/lib/format";
 import { useDemoStore } from "@/store/use-demo-store";
@@ -45,7 +55,10 @@ export function CasesView() {
             onChange={(e) => setSearch(e.target.value)}
           />
           <Select aria-label="Filtrar por status" value={status} onChange={(e) => setStatus(e.target.value)}>
-            {selectOptions([["", "Todos os status"], ...Object.entries(CASE_STATUS).map(([k, v]) => [k, v[0]] as const)])}
+            {selectOptions([
+              ["", "Todos os status"],
+              ...Object.entries(CASE_STATUS).map(([k, v]) => [k, v[0]] as const),
+            ])}
           </Select>
           <Select aria-label="Filtrar por serviço" value={service} onChange={(e) => setService(e.target.value)}>
             {selectOptions([["", "Todos os serviços"], ...Object.entries(SERVICE_LABELS)])}
@@ -58,7 +71,10 @@ export function CasesView() {
           columns={[
             { header: "Caso", cell: (c) => <span className="mono">#{c.id}</span> },
             { header: "Solicitante", cell: (c) => store.user(c.userId)?.name },
-            { header: "CPF/CNPJ", cell: (c) => <span className="mono">{maskDocument(store.user(c.userId)!.document)}</span> },
+            {
+              header: "CPF/CNPJ",
+              cell: (c) => <span className="mono">{maskDocument(store.user(c.userId)!.document)}</span>,
+            },
             { header: "Serviço", cell: (c) => SERVICE_LABELS[c.service] },
             { header: "Escritas", cell: (c) => c.signatures ?? "—" },
             { header: "Envio", cell: (c) => <span className="mono">{formatDateTimeShort(c.sentAt)}</span> },

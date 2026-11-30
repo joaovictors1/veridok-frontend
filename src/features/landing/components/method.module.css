@@ -8,14 +8,30 @@
     linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 44px 44px,
     radial-gradient(60% 70% at 90% 30%, #22377f 0%, #101a45 45%, #070b1f 85%);
 }
-.body { display: grid; gap: 3rem; align-items: center; }
-@media (min-width: 62rem) { .body { grid-template-columns: 1fr 1fr; gap: 5rem; } }
-.bench { position: relative; aspect-ratio: 4 / 5; max-height: 40rem; width: 100%; }
+.body {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+@media (min-width: 62rem) {
+  .body {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+}
+.bench {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 40rem;
+  width: 100%;
+}
 .benchPhoto {
   position: absolute !important;
   inset: 0;
   border-radius: 22px;
-  box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 50px 100px -40px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 .benchTag {
   position: absolute;
@@ -33,13 +49,33 @@
   text-transform: uppercase;
   color: #dfe6ff;
 }
-.header { max-width: 44rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
-.eyebrow { color: #9db5ee; }
-.title { color: #fff; }
+.header {
+  max-width: 44rem;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+.eyebrow {
+  color: #9db5ee;
+}
+.title {
+  color: #fff;
+}
 
-.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: step; }
-.step { position: relative; padding: 0 0 2.5rem 4.5rem; min-width: 0; }
-.step:last-child { padding-bottom: 0; }
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  counter-reset: step;
+}
+.step {
+  position: relative;
+  padding: 0 0 2.5rem 4.5rem;
+  min-width: 0;
+}
+.step:last-child {
+  padding-bottom: 0;
+}
 
 /* Vertical track on mobile, horizontal on desktop; drawn when the list enters the viewport */
 .line {
@@ -54,8 +90,12 @@
   transition: transform 900ms var(--ease);
   transition-delay: calc(var(--i) * 250ms);
 }
-.step:last-child .line { display: none; }
-.steps[data-inview="true"] .line { transform: scaleY(1); }
+.step:last-child .line {
+  display: none;
+}
+.steps[data-inview="true"] .line {
+  transform: scaleY(1);
+}
 
 .number {
   position: absolute;
@@ -68,8 +108,23 @@
   color: transparent;
   -webkit-text-stroke: 1px #9db5ee;
 }
-.step h3 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); margin-bottom: 0.5rem; }
-.step p { color: #c6cfe6; max-width: 32ch; line-height: 1.6; }
-.note { margin-top: clamp(2.5rem, 5vw, 4rem); font-size: 0.9375rem; color: #b9c3de; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.step h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  margin-bottom: 0.5rem;
+}
+.step p {
+  color: #c6cfe6;
+  max-width: 32ch;
+  line-height: 1.6;
+}
+.note {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  font-size: 0.9375rem;
+  color: #b9c3de;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
 
 /* The steps stay stacked beside the bench photograph, joined by the vertical line */

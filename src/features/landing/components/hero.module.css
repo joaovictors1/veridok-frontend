@@ -1,4 +1,6 @@
-.frame { padding: 0.5rem; }
+.frame {
+  padding: 0.5rem;
+}
 .panel {
   position: relative;
   overflow: hidden;
@@ -33,9 +35,15 @@
   animation: grain 1s steps(4) infinite;
 }
 @keyframes grain {
-  25% { transform: translate(-2%, 1%); }
-  50% { transform: translate(1%, -2%); }
-  75% { transform: translate(2%, 2%); }
+  25% {
+    transform: translate(-2%, 1%);
+  }
+  50% {
+    transform: translate(1%, -2%);
+  }
+  75% {
+    transform: translate(2%, 2%);
+  }
 }
 .facts {
   display: flex;
@@ -46,9 +54,25 @@
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   max-width: 36rem;
 }
-.facts div { display: flex; flex-direction: column; gap: 0.4rem; }
-.facts dt { font-family: var(--font-serif); font-weight: 300; font-size: 2.1rem; line-height: 1; white-space: nowrap; }
-.facts dd { margin: 0; font-size: 0.8125rem; color: #8a95b8; line-height: 1.4; max-width: 14ch; }
+.facts div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.facts dt {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 2.1rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.facts dd {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #8a95b8;
+  line-height: 1.4;
+  max-width: 14ch;
+}
 .grid {
   flex: 1;
   display: grid;
@@ -57,7 +81,14 @@
   padding-top: 7.5rem;
   padding-bottom: 1.5rem;
 }
-.text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; container-type: inline-size; width: 100%; }
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  container-type: inline-size;
+  width: 100%;
+}
 
 .eyebrow {
   font-family: var(--font-mono);
@@ -76,16 +107,42 @@
   letter-spacing: -0.02em;
 }
 /* Masked line reveal; padding keeps accents and descenders from being clipped */
-.line { display: block; overflow: hidden; padding: 0.06em 0 0.12em; margin-bottom: -0.06em; }
+.line {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0 0.12em;
+  margin-bottom: -0.06em;
+}
 .line > span {
   display: block;
   animation: line-in 900ms var(--ease) both;
 }
-.title em { font-style: italic; color: #9db5ee; }
-@keyframes line-in { from { transform: translateY(110%); } to { transform: none; } }
+.title em {
+  font-style: italic;
+  color: #9db5ee;
+}
+@keyframes line-in {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
 
-.fade { animation: fade-up 700ms var(--ease) both; }
-@keyframes fade-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.fade {
+  animation: fade-up 700ms var(--ease) both;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 
 .lead {
   font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
@@ -94,10 +151,25 @@
   max-width: 34rem;
   margin-top: 1.75rem;
 }
-.ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-.support { margin-top: 1.5rem; font-size: 0.9375rem; color: #9ea9c9; }
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.support {
+  margin-top: 1.5rem;
+  font-size: 0.9375rem;
+  color: #9ea9c9;
+}
 
-.figure { margin: 0; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
 .plate {
   width: min(100%, 30rem);
   padding: 0 2rem 2.5rem;
@@ -105,10 +177,18 @@
   will-change: transform;
 }
 /* Keep the parallax offset while the entrance animation runs */
-.plate.fade { animation-name: plate-in; }
+.plate.fade {
+  animation-name: plate-in;
+}
 @keyframes plate-in {
-  from { opacity: 0; transform: translateY(30px) scale(0.97); }
-  to { opacity: 1; transform: translateY(var(--parallax, 0px)); }
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(var(--parallax, 0px));
+  }
 }
 .caption {
   margin-top: 0.75rem;
@@ -150,14 +230,34 @@
   animation: grow 900ms var(--ease) 1.2s both;
   transition: width 250ms var(--ease);
 }
-.scroll:hover i { width: 4rem; }
-@keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
+.scroll:hover i {
+  width: 4rem;
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
 
 @media (min-width: 40rem) {
-  .frame { padding: 0.75rem; }
-  .line { white-space: nowrap; }
+  .frame {
+    padding: 0.75rem;
+  }
+  .line {
+    white-space: nowrap;
+  }
 }
 @media (min-width: 56.25rem) {
-  .grid { grid-template-columns: 11fr 9fr; align-items: center; gap: 1rem; padding-top: 8rem; }
-  .plate { width: min(100%, 31rem); }
+  .grid {
+    grid-template-columns: 11fr 9fr;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 8rem;
+  }
+  .plate {
+    width: min(100%, 31rem);
+  }
 }
