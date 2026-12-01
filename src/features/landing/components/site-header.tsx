@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Magnetic } from "@/components/motion";
 import { Logo } from "@/components/ui";
 import { NAV_LINKS } from "../content";
 import styles from "./site-header.module.css";
@@ -74,9 +75,11 @@ export function SiteHeader() {
             <Link href="/client/login" className={styles.clientLink}>
               Área do cliente
             </Link>
-            <a href="#solicitar" className={styles.cta}>
-              Solicitar análise
-            </a>
+            <Magnetic>
+              <a href="#solicitar" className={styles.cta}>
+                Solicitar análise
+              </a>
+            </Magnetic>
           </div>
 
           <button

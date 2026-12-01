@@ -168,6 +168,30 @@ textarea {
   }
 }
 
+/* Pointer spotlight: --spot-x/--spot-y are written by useSpotlight; shown only on hover with a fine pointer */
+@media (hover: hover) and (pointer: fine) {
+  [data-spotlight] {
+    position: relative;
+  }
+  [data-spotlight]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      color-mix(in srgb, var(--blue) 12%, transparent),
+      transparent 70%
+    );
+    transition: opacity var(--dur) var(--ease);
+  }
+  [data-spotlight]:hover::after {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(*),
   ::view-transition-new(*),

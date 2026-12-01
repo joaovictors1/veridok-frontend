@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Sparkline } from "@/components/charts";
-import { CountUp } from "@/components/motion";
+import { CountUp, useSpotlight } from "@/components/motion";
 import styles from "./stat-card.module.css";
 
 type StatTone = "blue" | "amber" | "green" | "red";
@@ -47,9 +47,10 @@ export function StatCard({ value, label, href, highlight, icon, tone = "blue", t
       {spark && spark.length > 1 && <Sparkline values={spark} tone={trend?.direction === "down" ? "red" : "blue"} />}
     </>
   );
+  const { ref: spotRef, onPointerMove } = useSpotlight<HTMLAnchorElement>();
   const cls = `${styles.card} ${highlight ? styles.highlight : ""} ${href ? styles.link : ""}`;
   return href ? (
-    <Link href={href} className={cls}>
+    <Link href={href} className={cls} ref={spotRef} onPointerMove={onPointerMove} data-spotlight="">
       {content}
     </Link>
   ) : (

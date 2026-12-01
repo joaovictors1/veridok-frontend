@@ -1,5 +1,6 @@
 "use client";
 
+import { Magnetic } from "@/components/motion";
 import { useParallax } from "../lib/use-parallax";
 import { HeroLamina } from "./hero-lamina";
 import shared from "./shared.module.css";
@@ -38,15 +39,19 @@ export function Hero() {
               revisão de um laudo no processo.
             </p>
             <div className={`${styles.ctas} ${styles.fade}`} style={{ animationDelay: "600ms" }}>
-              <a href="#solicitar" className={`${shared.btn} ${shared.btnPrimary}`}>
-                Solicitar análise{" "}
-                <span className={shared.arrow} aria-hidden="true">
-                  →
-                </span>
-              </a>
-              <a href="#servicos" className={`${shared.btn} ${shared.btnGhostLight}`}>
-                Conhecer os serviços
-              </a>
+              <Magnetic>
+                <a href="#solicitar" className={`${shared.btn} ${shared.btnPrimary}`}>
+                  Solicitar análise{" "}
+                  <span className={shared.arrow} aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <a href="#servicos" className={`${shared.btn} ${shared.btnGhostLight}`}>
+                  Conhecer os serviços
+                </a>
+              </Magnetic>
             </div>
             <dl className={`${styles.facts} ${styles.fade}`} style={{ animationDelay: "750ms" }}>
               <div>

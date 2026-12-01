@@ -1,6 +1,8 @@
 "use client";
 
+import { useSpotlight } from "@/components/motion";
 import type { ServiceKey } from "@/types/domain";
+import type { LandingService } from "../content";
 import { LANDING_SERVICES } from "../content";
 import { LandingPhoto } from "./landing-photo";
 import { Reveal } from "./reveal";
@@ -33,26 +35,48 @@ export function Services({ onSelect }: ServicesProps) {
         <ul className={styles.cards}>
           {LANDING_SERVICES.map((service, i) => (
             <Reveal as="li" key={service.key} index={i}>
-              <button type="button" className={styles.card} onClick={() => onSelect(service.key)}>
-                <LandingPhoto
-                  src={service.image}
-                  alt={service.alt}
-                  sizes="(min-width: 62rem) 25vw, (min-width: 40rem) 50vw, 100vw"
-                  className={styles.photo}
-                />
-                <span className={styles.number}>{String(i + 1).padStart(2, "0")}</span>
-                <span className={styles.body}>
-                  <span className={styles.name}>{service.title}</span>
-                  <span className={styles.description}>{service.description}</span>
-                  <span className={styles.go}>
-                    Solicitar este serviço <span aria-hidden="true">→</span>
-                  </span>
-                </span>
-              </button>
+              <ServiceCard service={service} number={i + 1} onSelect={onSelect} />
             </Reveal>
           ))}
         </ul>
       </div>
     </section>
+  );
+}
+
+function ServiceCard({
+  service,
+  number,
+  onSelect,
+}: {
+  service: LandingService;
+  number: number;
+  onSelect: (service: ServiceKey) => void;
+}) {
+  const { ref: spotRef, onPointerMove } = useSpotlight<HTMLButtonElement>();
+  return (
+    <button
+      ref={spotRef}
+      type="button"
+      className={styles.card}
+      data-spotlight=""
+      onPointerMove={onPointerMove}
+      onClick={() => onSelect(service.key)}
+    >
+      <LandingPhoto
+        src={service.image}
+        alt={service.alt}
+        sizes="(min-width: 62rem) 25vw, (min-width: 40rem) 50vw, 100vw"
+        className={styles.photo}
+      />
+      <span className={styles.number}>{String(number).padStart(2, "0")}</span>
+      <span className={styles.body}>
+        <span className={styles.name}>{service.title}</span>
+        <span className={styles.description}>{service.description}</span>
+        <span className={styles.go}>
+          Solicitar este serviço <span aria-hidden="true">→</span>
+        </span>
+      </span>
+    </button>
   );
 }
