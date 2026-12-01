@@ -40,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="pt-BR"
+      data-scroll-behavior="smooth"
       className={`${spectral.variable} ${plexSans.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >

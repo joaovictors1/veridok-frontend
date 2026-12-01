@@ -182,6 +182,8 @@
   -webkit-backdrop-filter: saturate(1.4) blur(10px);
   backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid rgba(225, 230, 240, 0.8);
+  /* Own snapshot group, so route-slide snapshots of the page never paint over the sticky bar. */
+  view-transition-name: shell-topbar;
 }
 .menuButton {
   display: inline-flex;
