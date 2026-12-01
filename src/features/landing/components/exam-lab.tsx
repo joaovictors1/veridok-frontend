@@ -96,6 +96,9 @@ export function ExamLab() {
           onPointerMove={onPointerMove}
           onPointerUp={onPointerEnd}
           onPointerCancel={onPointerEnd}
+          onLostPointerCapture={() => {
+            dragging.current = false;
+          }}
         >
           <div className={`${styles.layers} ${zoomed ? styles.zoomed : ""}`}>
             <LandingPhoto

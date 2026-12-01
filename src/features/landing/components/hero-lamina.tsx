@@ -28,7 +28,7 @@ export function HeroLamina() {
     const t = tiltFromPointer(ref.current.getBoundingClientRect(), e.clientX, e.clientY, 6);
     // tiltFromPointer's rotateX already leans the near edge toward the viewer; rotateY is mirrored to match.
     tiltX.set(t.rotateX);
-    tiltY.set(-t.rotateY + 0);
+    tiltY.set(-t.rotateY);
   };
   const onPointerLeave = () => {
     tiltX.set(0);

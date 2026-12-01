@@ -126,3 +126,11 @@
   user-select: none;
   -webkit-user-select: none;
 }
+/* A drag that starts on a photo must reach the stage, not start the browser's image drag-and-drop */
+.layers {
+  pointer-events: none;
+}
+.stage img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
