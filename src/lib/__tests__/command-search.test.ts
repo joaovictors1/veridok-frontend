@@ -43,6 +43,16 @@ describe("searchCommands", () => {
     expect(result.map((i) => i.id)).toEqual(["page-cases", "page-users", "page-reports"]);
   });
 
+  it("lists every page for an empty query, even past the default limit", () => {
+    const many: CommandItem[] = Array.from({ length: 11 }, (_, i) => ({
+      id: `p${i}`,
+      label: `Página ${i}`,
+      group: "Páginas",
+      href: `/p${i}`,
+    }));
+    expect(searchCommands("", many)).toHaveLength(11);
+  });
+
   it("ranks word starts above substrings and keeps order within a level", () => {
     const list: CommandItem[] = [
       { id: "a", label: "Descasos", group: "Páginas", href: "/a" },

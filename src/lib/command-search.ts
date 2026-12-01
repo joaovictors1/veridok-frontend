@@ -27,10 +27,10 @@ function rank(item: CommandItem, query: string): number | null {
   return null;
 }
 
-/** Filters and ranks commands for a query; an empty query lists the pages in the given order. */
+/** Filters and ranks commands for a query; an empty query lists every page in the given order (the list scrolls). */
 export function searchCommands(query: string, items: CommandItem[], limit = 8): CommandItem[] {
   const q = normalize(query).trim();
-  if (!q) return items.filter((i) => i.group === "Páginas").slice(0, limit);
+  if (!q) return items.filter((i) => i.group === "Páginas");
 
   return items
     .map((item, index) => ({ item, index, level: rank(item, q) }))

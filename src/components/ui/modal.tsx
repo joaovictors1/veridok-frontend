@@ -42,7 +42,8 @@ export function Modal({ title, children, submitLabel = "Confirmar", danger, onCl
     document.body.style.overflow = "hidden";
 
     function onKeyDown(e: KeyboardEvent) {
-      if (!presentRef.current) return;
+      // A palette (or anything else) above the modal already handled this key.
+      if (e.defaultPrevented || !presentRef.current) return;
       if (e.key === "Escape") {
         e.preventDefault();
         onClose();

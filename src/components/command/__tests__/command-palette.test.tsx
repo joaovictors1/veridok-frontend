@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { CommandItem } from "@/lib/command-search";
 import { NAV_FORWARD } from "@/lib/view-transitions";
 import { routerPush } from "@/test/next-mocks";
+import { Modal } from "@/components/ui/modal";
 import { CommandPalette } from "../command-palette";
 
 const fixture: CommandItem[] = [
@@ -87,6 +88,31 @@ describe("CommandPalette", () => {
     expect(before).toHaveFocus();
     await waitFor(() => expect(screen.queryByRole("combobox")).toBeNull());
     expect(routerPush).not.toHaveBeenCalled();
+  });
+
+  it("keeps the focus in the dialog when a non-focusable part is clicked, so Escape still closes", async () => {
+    const { user } = setup();
+    await user.keyboard("{Control>}k{/Control}");
+    await user.click(screen.getByRole("dialog"));
+    expect(screen.getByRole("combobox")).toHaveFocus();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("combobox")).toBeNull());
+  });
+
+  it("closes only the palette, not the modal underneath, when Escape is pressed over a modal", async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+    render(
+      <>
+        <Modal title="Confirmar" onClose={onClose} onSubmit={() => {}} />
+        <CommandPalette items={fixture} />
+      </>,
+    );
+    await user.click(screen.getByRole("button", { name: /Buscar/ }));
+    expect(screen.getByRole("combobox")).toHaveFocus();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("combobox")).toBeNull());
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   it("opens from the Buscar button", async () => {

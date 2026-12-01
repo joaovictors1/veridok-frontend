@@ -80,6 +80,10 @@ function Palette({ items, onClose, onSelect }: PaletteProps) {
         animate={{ opacity: 1, y: 0, scale: 1, transition: SPRING }}
         exit={{ opacity: 0, y: -8, scale: 0.98, transition: { duration: DUR.fast, ease: EASE } }}
         onKeyDown={onKeyDown}
+        // Clicks on padding or plain text must not drop the focus to <body> (keys would go dead).
+        onMouseDown={(e) => {
+          if (e.target !== inputRef.current) e.preventDefault();
+        }}
       >
         <div className={styles.field}>
           <Search size={18} aria-hidden="true" />
