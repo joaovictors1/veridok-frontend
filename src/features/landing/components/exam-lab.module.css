@@ -120,3 +120,9 @@
 .text > p:not(:first-child) {
   margin-top: 1.25rem;
 }
+.stage {
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}

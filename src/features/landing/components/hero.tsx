@@ -1,23 +1,21 @@
 "use client";
 
-import { Magnetic } from "@/components/motion";
-import { useParallax } from "../lib/use-parallax";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
+import { CountUp, Magnetic, useSafeReducedMotion } from "@/components/motion";
 import { HeroLamina } from "./hero-lamina";
 import shared from "./shared.module.css";
 import styles from "./hero.module.css";
 
 export function Hero() {
-  const { hostRef, targetRef } = useParallax<HTMLDivElement>(24);
+  const hostRef = useRef<HTMLElement | null>(null);
+  const reduce = useSafeReducedMotion();
+  const { scrollYProgress } = useScroll({ target: hostRef, offset: ["start start", "end start"] });
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 40]);
 
   return (
     <div className={styles.frame}>
-      <section
-        ref={(el) => {
-          hostRef.current = el;
-        }}
-        className={styles.panel}
-        aria-labelledby="hero-title"
-      >
+      <section ref={hostRef} className={styles.panel} aria-labelledby="hero-title">
         <span className={styles.grain} aria-hidden="true" />
         <div className={`${shared.container} ${styles.grid}`}>
           <div className={styles.text}>
@@ -55,7 +53,9 @@ export function Hero() {
             </div>
             <dl className={`${styles.facts} ${styles.fade}`} style={{ animationDelay: "750ms" }}>
               <div>
-                <dt>4</dt>
+                <dt>
+                  <CountUp value={4} duration={1200} />
+                </dt>
                 <dd>serviços periciais</dd>
               </div>
               <div>
@@ -63,16 +63,20 @@ export function Hero() {
                 <dd>registro de cada arquivo recebido</dd>
               </div>
               <div>
-                <dt>7</dt>
+                <dt>
+                  <CountUp value={7} duration={1200} />
+                </dt>
                 <dd>etapas acompanhadas na área do cliente</dd>
               </div>
             </dl>
           </div>
 
           <div className={styles.figure}>
-            <div ref={targetRef} className={`${styles.plate} ${styles.fade}`} style={{ animationDelay: "300ms" }}>
-              <HeroLamina />
-            </div>
+            <motion.div className={styles.parallax} style={{ y: reduce ? 0 : parallaxY }}>
+              <div className={`${styles.plate} ${styles.fade}`} style={{ animationDelay: "300ms" }}>
+                <HeroLamina />
+              </div>
+            </motion.div>
           </div>
         </div>
 

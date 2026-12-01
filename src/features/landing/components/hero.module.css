@@ -170,13 +170,16 @@
   align-items: center;
   min-width: 0;
 }
+/* Scroll parallax lives on this wrapper (motion sets its transform), so the entrance animation below can own .plate */
+.parallax {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
 .plate {
   width: min(100%, 30rem);
   padding: 0 2rem 2.5rem;
-  transform: translateY(var(--parallax, 0px));
-  will-change: transform;
 }
-/* Keep the parallax offset while the entrance animation runs */
 .plate.fade {
   animation-name: plate-in;
 }
@@ -187,7 +190,7 @@
   }
   to {
     opacity: 1;
-    transform: translateY(var(--parallax, 0px));
+    transform: none;
   }
 }
 .caption {

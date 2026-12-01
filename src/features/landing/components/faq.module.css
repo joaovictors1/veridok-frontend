@@ -58,13 +58,9 @@
   width: 2px;
   height: 1.125rem;
   transform: translate(-50%, -50%);
-  transition: transform 300ms var(--ease);
-}
-.item[open] .plus::after {
-  transform: translate(-50%, -50%) scaleY(0);
 }
 .item[open] .plus {
-  transform: rotate(180deg);
+  transform: rotate(45deg);
 }
 
 .item p {
@@ -72,22 +68,37 @@
   line-height: 1.7;
   max-width: 60ch;
   padding-bottom: 1.5rem;
-  animation: open 400ms var(--ease);
-}
-@keyframes open {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 @media (min-width: 56.25rem) {
   .grid {
     grid-template-columns: 4fr 7fr;
     gap: 5rem;
+  }
+}
+
+/* Progressive enhancement: where supported, answers open and close by animating their height */
+@supports selector(::details-content) {
+  .section {
+    interpolate-size: allow-keywords;
+  }
+  .item::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size var(--dur) var(--ease),
+      opacity var(--dur) var(--ease),
+      content-visibility var(--dur) allow-discrete;
+  }
+  .item[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plus,
+  .item::details-content {
+    transition: none;
   }
 }

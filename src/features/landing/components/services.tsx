@@ -6,6 +6,7 @@ import type { LandingService } from "../content";
 import { LANDING_SERVICES } from "../content";
 import { LandingPhoto } from "./landing-photo";
 import { Reveal } from "./reveal";
+import { RevealLines } from "./reveal-lines";
 import shared from "./shared.module.css";
 import styles from "./services.module.css";
 
@@ -23,9 +24,9 @@ export function Services({ onSelect }: ServicesProps) {
             <Reveal as="p" className={`${shared.eyebrow} ${styles.eyebrow}`}>
               02 / Serviços
             </Reveal>
-            <Reveal as="h2" index={1} className={`${shared.title} ${styles.title}`}>
-              <span id="services-title">Apoio técnico à atuação jurídica</span>
-            </Reveal>
+            <RevealLines id="services-title" className={`${shared.title} ${styles.title}`}>
+              Apoio técnico à atuação jurídica
+            </RevealLines>
           </div>
           <Reveal as="p" index={2} className={styles.intro}>
             Quatro serviços, do exame da assinatura à revisão de um laudo já apresentado no processo.

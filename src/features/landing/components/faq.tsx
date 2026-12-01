@@ -1,5 +1,6 @@
 import { FAQ_ITEMS } from "../content";
 import { Reveal } from "./reveal";
+import { RevealLines } from "./reveal-lines";
 import shared from "./shared.module.css";
 import styles from "./faq.module.css";
 
@@ -11,9 +12,9 @@ export function Faq() {
           <Reveal as="p" className={shared.eyebrow}>
             06 / Dúvidas
           </Reveal>
-          <Reveal as="h2" index={1} className={shared.title}>
-            <span id="faq-title">Antes de começar.</span>
-          </Reveal>
+          <RevealLines id="faq-title" className={shared.title}>
+            Antes de começar.
+          </RevealLines>
         </header>
 
         <div className={styles.list}>

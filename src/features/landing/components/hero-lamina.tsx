@@ -1,3 +1,10 @@
+"use client";
+
+import { motion, useMotionValue, useSpring } from "motion/react";
+import { useRef, type PointerEvent } from "react";
+import { useFinePointer } from "@/components/motion";
+import { SPRING_SOFT } from "@/components/motion/tokens";
+import { tiltFromPointer } from "@/lib/pointer";
 import { IMAGES } from "../content";
 import { LandingPhoto } from "./landing-photo";
 import styles from "./hero-lamina.module.css";
@@ -9,8 +16,33 @@ const TICKS = Array.from({ length: 41 });
  * labelled marks, crop corners, a measuring rule and two glass chips from the client area.
  */
 export function HeroLamina() {
+  const fine = useFinePointer();
+  const ref = useRef<HTMLDivElement | null>(null);
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const rotateX = useSpring(tiltX, SPRING_SOFT);
+  const rotateY = useSpring(tiltY, SPRING_SOFT);
+
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!fine || !ref.current) return;
+    const t = tiltFromPointer(ref.current.getBoundingClientRect(), e.clientX, e.clientY, 6);
+    // tiltFromPointer's rotateX already leans the near edge toward the viewer; rotateY is mirrored to match.
+    tiltX.set(t.rotateX);
+    tiltY.set(-t.rotateY + 0);
+  };
+  const onPointerLeave = () => {
+    tiltX.set(0);
+    tiltY.set(0);
+  };
+
   return (
-    <div className={styles.lamina}>
+    <motion.div
+      ref={ref}
+      className={styles.lamina}
+      style={fine ? { rotateX, rotateY, transformPerspective: 1100 } : undefined}
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
+    >
       <LandingPhoto
         src={IMAGES.hero}
         alt="Assinatura em tinta azul ampliada por uma lupa de aro dourado sobre papel de algodão, com marcações de exame."
@@ -72,6 +104,6 @@ export function HeroLamina() {
           <span key={i} />
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 }

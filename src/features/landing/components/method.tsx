@@ -3,6 +3,7 @@
 import { IMAGES, METHOD_STEPS } from "../content";
 import { LandingPhoto } from "./landing-photo";
 import { Reveal, useInViewOnce } from "./reveal";
+import { RevealLines } from "./reveal-lines";
 import shared from "./shared.module.css";
 import styles from "./method.module.css";
 
@@ -16,9 +17,9 @@ export function Method() {
           <Reveal as="p" className={`${shared.eyebrow} ${styles.eyebrow}`}>
             04 / Método
           </Reveal>
-          <Reveal as="h2" index={1} className={`${shared.title} ${styles.title}`}>
-            <span id="method-title">Do primeiro documento à entrega técnica.</span>
-          </Reveal>
+          <RevealLines id="method-title" className={`${shared.title} ${styles.title}`}>
+            Do primeiro documento à entrega técnica.
+          </RevealLines>
         </header>
 
         <div className={styles.body}>
