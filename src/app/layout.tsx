@@ -25,12 +25,14 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://veridok.vercel.app"),
   title: {
     default: "Veridok — Perícia grafotécnica e documentoscopia",
     template: "%s — Veridok",
   },
   description:
     "Veridok — perícia grafotécnica e documentoscopia. Apoio técnico para advogados, escritórios e pessoas que precisam esclarecer questões sobre assinaturas e documentos.",
+  twitter: { card: "summary_large_image" },
 };
 
 const THEME_SCRIPT = `try{var p=location.pathname;if((p.indexOf('/client')===0||p.indexOf('/admin')===0)&&!/\/login$|\/register$/.test(p)&&localStorage.getItem('veridok-theme')==='dark'){document.documentElement.dataset.theme='dark'}}catch(e){}`;

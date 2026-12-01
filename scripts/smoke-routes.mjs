@@ -32,6 +32,7 @@ const ROUTES = [
   "/admin/team",
   "/admin/team/e-01",
   "/admin/settings",
+  "/opengraph-image.jpg",
 ];
 
 const server = spawn("npx", ["next", "start", "-p", String(PORT)], {
@@ -66,7 +67,11 @@ try {
   for (const route of ROUTES) {
     const res = await fetch(BASE + route);
     const html = await res.text();
-    const broken = !res.ok || html.includes("Application error");
+    let broken = !res.ok || html.includes("Application error");
+    if (route === "/" && !html.includes('property="og:image"')) {
+      broken = true;
+      console.log('     missing property="og:image" in /');
+    }
     if (broken) failed++;
     console.log(`${broken ? "FAIL" : "ok  "} ${res.status} ${route}`);
   }
