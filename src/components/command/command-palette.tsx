@@ -1,0 +1,184 @@
+"use client";
+
+import { Search } from "lucide-react";
+import { motion, useIsPresent } from "motion/react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
+import { createPortal } from "react-dom";
+import { DUR, EASE, SPRING } from "@/components/motion/tokens";
+import { DialogPresence } from "@/components/ui/dialog-presence";
+import { searchCommands } from "@/lib/command-search";
+import type { CommandItem } from "@/lib/command-search";
+import { NAV_FORWARD } from "@/lib/view-transitions";
+import styles from "./command-palette.module.css";
+
+interface PaletteProps {
+  items: CommandItem[];
+  onClose: () => void;
+  onSelect: (item: CommandItem) => void;
+}
+
+function Palette({ items, onClose, onSelect }: PaletteProps) {
+  const baseId = useId();
+  const listId = `${baseId}-list`;
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  // While the exit animation plays the palette is inert: no keys, no clicks.
+  const isPresent = useIsPresent();
+
+  const results = searchCommands(query, items);
+  const activeItem = results[active];
+  const optionId = (index: number) => `${baseId}-option-${index}`;
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    document.getElementById(`${baseId}-option-${active}`)?.scrollIntoView?.({ block: "nearest" });
+  }, [active, baseId]);
+
+  function onKeyDown(e: KeyboardEvent) {
+    if (!isPresent) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      onClose();
+    } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (results.length === 0) return;
+      const step = e.key === "ArrowDown" ? 1 : -1;
+      setActive((active + step + results.length) % results.length);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (activeItem) onSelect(activeItem);
+    } else if (e.key === "Tab") {
+      e.preventDefault(); // the input is the only stop inside the dialog
+    }
+  }
+
+  if (typeof document === "undefined") return null;
+  return createPortal(
+    <motion.div
+      className={styles.backdrop}
+      style={isPresent ? undefined : { pointerEvents: "none" }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, transition: { duration: DUR.fast, ease: EASE } }}
+      transition={{ duration: DUR.base, ease: EASE }}
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <motion.div
+        className={styles.panel}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Busca rápida"
+        initial={{ opacity: 0, y: -12, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1, transition: SPRING }}
+        exit={{ opacity: 0, y: -8, scale: 0.98, transition: { duration: DUR.fast, ease: EASE } }}
+        onKeyDown={onKeyDown}
+      >
+        <div className={styles.field}>
+          <Search size={18} aria-hidden="true" />
+          <input
+            ref={inputRef}
+            className={styles.input}
+            type="text"
+            role="combobox"
+            aria-label="Buscar páginas, casos e usuários"
+            aria-expanded="true"
+            aria-controls={listId}
+            aria-autocomplete="list"
+            aria-activedescendant={activeItem ? optionId(active) : undefined}
+            placeholder="Buscar páginas, casos, usuários…"
+            autoComplete="off"
+            spellCheck={false}
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setActive(0);
+            }}
+          />
+          <kbd className={styles.esc}>Esc</kbd>
+        </div>
+
+        <ul id={listId} role="listbox" aria-label="Resultados" className={styles.list}>
+          {results.map((item, index) => (
+            <li
+              key={item.id}
+              id={optionId(index)}
+              role="option"
+              aria-selected={index === active}
+              className={styles.option}
+              data-active={index === active}
+              onMouseMove={() => index !== active && setActive(index)}
+              onMouseDown={(e) => e.preventDefault()} // keep the focus in the input
+              onClick={() => isPresent && onSelect(item)}
+            >
+              <span className={styles.label}>{item.label}</span>
+              {item.hint && <span className={styles.hint}>{item.hint}</span>}
+              <span className={styles.group}>{item.group}</span>
+            </li>
+          ))}
+        </ul>
+        {results.length === 0 && (
+          <p className={styles.empty} role="status">
+            Nenhum resultado
+          </p>
+        )}
+      </motion.div>
+    </motion.div>,
+    document.body,
+  );
+}
+
+/** "Buscar" button plus the Ctrl+K / ⌘K dialog. Owns its open state and the global shortcut. */
+export function CommandPalette({ items }: { items: CommandItem[] }) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const previous = useRef<HTMLElement | null>(null);
+
+  const openPalette = useCallback(() => {
+    previous.current = document.activeElement as HTMLElement | null;
+    setOpen(true);
+  }, []);
+
+  const close = useCallback(() => {
+    setOpen(false);
+    previous.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    function onKeyDown(e: globalThis.KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (!open) openPalette();
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open, openPalette]);
+
+  function select(item: CommandItem) {
+    router.push(item.href, { transitionTypes: [NAV_FORWARD] });
+    close();
+  }
+
+  return (
+    <>
+      <button type="button" className={styles.trigger} onClick={openPalette} aria-haspopup="dialog">
+        <Search size={16} aria-hidden="true" />
+        <span>Buscar</span>
+        <kbd className={styles.shortcut} aria-hidden="true">
+          Ctrl K
+        </kbd>
+      </button>
+      <DialogPresence>
+        {open && <Palette key="palette" items={items} onClose={close} onSelect={select} />}
+      </DialogPresence>
+    </>
+  );
+}

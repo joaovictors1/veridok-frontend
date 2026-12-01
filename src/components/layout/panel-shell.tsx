@@ -2,7 +2,9 @@
 
 import { Menu } from "lucide-react";
 import type { ReactNode } from "react";
+import { CommandPalette } from "@/components/command/command-palette";
 import { PageTransition } from "@/components/motion";
+import type { CommandItem } from "@/lib/command-search";
 import styles from "./shell.module.css";
 import { ShellSidebar } from "./shell-sidebar";
 import type { ShellNavGroup } from "./shell-sidebar";
@@ -18,6 +20,7 @@ interface PanelShellProps {
   brand: { href: string; suffix?: string };
   navLabel: string;
   groups: ShellNavGroup[];
+  commands: CommandItem[];
   sideFooter: ReactNode;
   topbar: ReactNode;
   /** Extra class for the page wrapper (e.g. a wider max-width). */
@@ -32,6 +35,7 @@ export function PanelShell({
   brand,
   navLabel,
   groups,
+  commands,
   sideFooter,
   topbar,
   wrapClassName,
@@ -74,6 +78,7 @@ export function PanelShell({
               Menu
             </button>
             <div className={styles.topRight}>
+              <CommandPalette items={commands} />
               <ThemeToggle />
               {topbar}
             </div>

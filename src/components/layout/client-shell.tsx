@@ -1,22 +1,16 @@
 "use client";
 
-import { CircleHelp, FolderOpen, LayoutDashboard, ListChecks, LogOut, UserRound } from "lucide-react";
+import { CircleHelp, LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Avatar } from "@/components/ui";
+import { buildClientCommands, CLIENT_NAV } from "@/features/client/commands";
 import { DEMO_CLIENT_ID } from "@/data/seed";
 import { useDemoStore } from "@/store/use-demo-store";
 import { PanelShell } from "./panel-shell";
 import type { ShellNavGroup } from "./panel-shell";
 import styles from "./shell.module.css";
-
-const NAV = [
-  { href: "/client/dashboard", label: "Painel", icon: LayoutDashboard },
-  { href: "/client/cases", label: "Meus casos", icon: FolderOpen },
-  { href: "/client/profile", label: "Meus dados", icon: UserRound },
-  { href: "/client/requests", label: "Meus pedidos", icon: ListChecks },
-];
 
 export function ClientShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -30,7 +24,7 @@ export function ClientShell({ children }: { children: ReactNode }) {
   const groups: ShellNavGroup[] = [
     {
       title: "Área do cliente",
-      items: NAV.map((item) => ({
+      items: CLIENT_NAV.map((item) => ({
         key: item.href,
         ...item,
         active: pathname.startsWith(item.href),
@@ -49,6 +43,7 @@ export function ClientShell({ children }: { children: ReactNode }) {
       brand={{ href: "/client/dashboard" }}
       navLabel="Área do cliente"
       groups={groups}
+      commands={buildClientCommands(store, user.id)}
       sideFooter={
         <>
           <span>Veridok — perícia grafotécnica e documentoscopia</span>

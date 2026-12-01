@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { Avatar, Select, selectOptions, useToast } from "@/components/ui";
 import { ROLE_LABELS } from "@/lib/constants";
+import { buildAdminCommands } from "@/features/admin/commands";
 import { ADMIN_NAV, ADMIN_NAV_ITEMS, navKeyFromPath } from "@/features/admin/nav";
 import { useDemoStore } from "@/store/use-demo-store";
 import type { Role } from "@/types/domain";
@@ -61,6 +62,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
       brand={{ href: "/admin/overview", suffix: "admin" }}
       navLabel="Painel administrativo"
       groups={groups}
+      commands={buildAdminCommands(store)}
       wrapClassName={admin.wide}
       sideFooter={
         <>

@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { ToastProvider } from "@/components/ui";
+import { DEMO_CLIENT_ID } from "@/data/seed";
 import { demoStore } from "@/store/demo-store";
 import { setPathname } from "@/test/next-mocks";
 import { AdminShell } from "../admin-shell";
@@ -61,5 +62,50 @@ describe("AdminShell", () => {
     );
     expect(screen.queryByRole("link", { name: /Financeiro/ })).toBeNull();
     expect(screen.getByRole("link", { name: /Visão geral/ })).toBeInTheDocument();
+  });
+});
+
+describe("Command palette in the shells", () => {
+  afterEach(() => act(() => demoStore.setRole("owner")));
+
+  it("does not offer Financeiro to the support role, but does to the owner", () => {
+    setPathname("/admin/overview");
+    act(() => demoStore.setRole("support"));
+    const { unmount } = render(
+      <ToastProvider>
+        <AdminShell>
+          <p>Conteúdo</p>
+        </AdminShell>
+      </ToastProvider>,
+    );
+    fireEvent.keyDown(document, { key: "k", ctrlKey: true });
+    fireEvent.change(screen.getByRole("combobox", { name: /Buscar páginas/ }), { target: { value: "financeiro" } });
+    expect(
+      within(screen.getByRole("listbox"))
+        .queryAllByRole("option")
+        .filter((o) => o.textContent?.startsWith("Financeiro")),
+    ).toHaveLength(0);
+    unmount();
+
+    act(() => demoStore.setRole("owner"));
+    render(
+      <ToastProvider>
+        <AdminShell>
+          <p>Conteúdo</p>
+        </AdminShell>
+      </ToastProvider>,
+    );
+    fireEvent.keyDown(document, { key: "k", ctrlKey: true });
+    fireEvent.change(screen.getByRole("combobox", { name: /Buscar páginas/ }), { target: { value: "financeiro" } });
+    expect(within(screen.getByRole("listbox")).getAllByRole("option")[0]).toHaveTextContent("Financeiro");
+  });
+
+  it("finds the client's cases by id", () => {
+    setPathname("/client/dashboard");
+    renderClient();
+    fireEvent.keyDown(document, { key: "k", metaKey: true });
+    const first = demoStore.db.cases.find((c) => c.userId === DEMO_CLIENT_ID) ?? demoStore.db.cases[0];
+    fireEvent.change(screen.getByRole("combobox", { name: /Buscar páginas/ }), { target: { value: first.id } });
+    expect(within(screen.getByRole("listbox")).getAllByRole("option")[0]).toHaveTextContent(first.id);
   });
 });
