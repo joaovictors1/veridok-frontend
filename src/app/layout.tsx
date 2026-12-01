@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Spectral } from "next/font/google";
 import { Providers } from "./providers";
 import "@/styles/globals.css";
+import { THEME_SCRIPT } from "./theme-script";
 
 const spectral = Spectral({
   variable: "--font-spectral",
@@ -35,8 +36,6 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-const THEME_SCRIPT = `try{var p=location.pathname;if((p.indexOf('/client')===0||p.indexOf('/admin')===0)&&!/\/login$|\/register$/.test(p)&&localStorage.getItem('veridok-theme')==='dark'){document.documentElement.dataset.theme='dark'}if((p.indexOf('/client')===0||p.indexOf('/admin')===0)&&!/\/login$|\/register$/.test(p)&&localStorage.getItem('veridok-sidebar')==='collapsed'){document.documentElement.dataset.sidebar='collapsed'}}catch(e){}`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -45,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
-        {/* Applies the panels' saved dark theme before the first paint (no light flash on reload). */}
+        {/* Applies the panels' saved dark theme and collapsed sidebar before the first paint (no light flash on reload). */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
