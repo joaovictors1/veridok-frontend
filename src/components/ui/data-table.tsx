@@ -1,4 +1,8 @@
+"use client";
+
+import { AnimatePresence, motion } from "motion/react";
 import type { ReactNode } from "react";
+import { DUR } from "@/components/motion/tokens";
 import { EmptyIllustration } from "./empty-illustration";
 import styles from "./data-table.module.css";
 
@@ -40,24 +44,40 @@ export function DataTable<T>({
           </tr>
         </thead>
         <tbody>
-          {rows.length === 0 ? (
-            <tr>
-              <td className={styles.empty} colSpan={columns.length}>
-                <EmptyIllustration size="sm" />
-                {empty}
-              </td>
-            </tr>
-          ) : (
-            rows.map((row) => (
-              <tr key={rowKey(row)} {...rowAttributes?.(row)}>
-                {columns.map((c, i) => (
-                  <td key={c.header || i} className={c.wrap ? styles.wrap : undefined}>
-                    {c.cell(row)}
-                  </td>
-                ))}
-              </tr>
-            ))
-          )}
+          <AnimatePresence initial={false}>
+            {rows.length === 0 ? (
+              <motion.tr
+                key="__empty"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: DUR.fast }}
+              >
+                <td className={styles.empty} colSpan={columns.length}>
+                  <EmptyIllustration size="sm" />
+                  {empty}
+                </td>
+              </motion.tr>
+            ) : (
+              rows.map((row) => (
+                <motion.tr
+                  key={rowKey(row)}
+                  layout="position"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: DUR.fast }}
+                  {...rowAttributes?.(row)}
+                >
+                  {columns.map((c, i) => (
+                    <td key={c.header || i} className={c.wrap ? styles.wrap : undefined}>
+                      {c.cell(row)}
+                    </td>
+                  ))}
+                </motion.tr>
+              ))
+            )}
+          </AnimatePresence>
         </tbody>
       </table>
     </div>
