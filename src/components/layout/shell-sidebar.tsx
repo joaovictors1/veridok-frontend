@@ -37,7 +37,6 @@ interface ShellSidebarProps {
   closeButton: RefObject<HTMLButtonElement | null>;
 }
 
-/** The panels' navy sidebar: a drawer on small screens, an always-visible (collapsible) column on desktop. */
 /** Parks the collapsed-state tooltip beside the item (CSS variables, no React state). */
 function placeTip(e: SyntheticEvent<HTMLElement>) {
   const r = e.currentTarget.getBoundingClientRect();
@@ -45,6 +44,7 @@ function placeTip(e: SyntheticEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--tip-y", `${r.top + r.height / 2}px`);
 }
 
+/** The panels' navy sidebar: a drawer on small screens, an always-visible (collapsible) column on desktop. */
 export function ShellSidebar({
   area,
   brand,

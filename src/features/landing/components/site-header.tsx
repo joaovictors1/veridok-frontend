@@ -24,7 +24,13 @@ export function SiteHeader() {
   const lastY = useRef(0);
   const sections = useRef<{ id: string; top: number }[]>([]);
   const { scrollY, scrollYProgress } = useScroll();
+  const activeRef = useRef<string | null>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const updateActive = (next: string | null) => {
+    if (activeRef.current === next) return;
+    activeRef.current = next;
+    setActiveId(next);
+  };
   const overlayRef = useRef<HTMLDivElement>(null);
 
   // Section tops are measured once per layout change, not per scroll frame.
@@ -34,7 +40,7 @@ export function SiteHeader() {
         const el = document.getElementById(id);
         return el ? [{ id, top: el.getBoundingClientRect().top + window.scrollY }] : [];
       });
-      setActiveId(pickActiveSection(sections.current, window.scrollY, ACTIVE_OFFSET));
+      updateActive(pickActiveSection(sections.current, window.scrollY, ACTIVE_OFFSET));
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -47,7 +53,7 @@ export function SiteHeader() {
     const next = openRef.current ? "visible" : headerMode(mode, lastY.current, y, 80, reduce);
     lastY.current = y;
     setMode((prev) => (prev === next ? prev : next));
-    setActiveId(pickActiveSection(sections.current, y, ACTIVE_OFFSET));
+    updateActive(pickActiveSection(sections.current, y, ACTIVE_OFFSET));
   });
 
   // Menu: Escape closes, focus stays inside the overlay and returns to the button.

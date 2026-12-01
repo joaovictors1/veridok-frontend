@@ -2,7 +2,7 @@
 
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { useRef, type PointerEvent } from "react";
-import { useFinePointer } from "@/components/motion";
+import { useFinePointer, useSafeReducedMotion } from "@/components/motion";
 import { SPRING_SOFT } from "@/components/motion/tokens";
 import { tiltFromPointer } from "@/lib/pointer";
 import { IMAGES } from "../content";
@@ -17,6 +17,8 @@ const TICKS = Array.from({ length: 41 });
  */
 export function HeroLamina() {
   const fine = useFinePointer();
+  const reduce = useSafeReducedMotion();
+  const active = fine && !reduce;
   const ref = useRef<HTMLDivElement | null>(null);
   const tiltX = useMotionValue(0);
   const tiltY = useMotionValue(0);
@@ -24,7 +26,7 @@ export function HeroLamina() {
   const rotateY = useSpring(tiltY, SPRING_SOFT);
 
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (!fine || !ref.current) return;
+    if (!active || !ref.current) return;
     const t = tiltFromPointer(ref.current.getBoundingClientRect(), e.clientX, e.clientY, 6);
     // tiltFromPointer's rotateX already leans the near edge toward the viewer; rotateY is mirrored to match.
     tiltX.set(t.rotateX);
@@ -39,7 +41,7 @@ export function HeroLamina() {
     <motion.div
       ref={ref}
       className={styles.lamina}
-      style={fine ? { rotateX, rotateY, transformPerspective: 1100 } : undefined}
+      style={active ? { rotateX, rotateY, transformPerspective: 1100 } : undefined}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >

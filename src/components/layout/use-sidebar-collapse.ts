@@ -13,12 +13,22 @@ function read(): boolean {
   }
 }
 
+/** Mirrors the state on <html> so the CSS (and the pre-paint script in the root layout) agree with React. */
+function syncAttribute() {
+  if (read()) document.documentElement.dataset.sidebar = "collapsed";
+  else delete document.documentElement.dataset.sidebar;
+}
+
 function subscribe(onChange: () => void) {
+  const onStorage = () => {
+    syncAttribute();
+    onChange();
+  };
   listeners.add(onChange);
-  window.addEventListener("storage", onChange);
+  window.addEventListener("storage", onStorage);
   return () => {
     listeners.delete(onChange);
-    window.removeEventListener("storage", onChange);
+    window.removeEventListener("storage", onStorage);
   };
 }
 
@@ -32,6 +42,7 @@ export function useSidebarCollapse() {
     } catch {
       /* private mode: the sidebar stays as it is */
     }
+    syncAttribute();
     listeners.forEach((l) => l());
   }, []);
 

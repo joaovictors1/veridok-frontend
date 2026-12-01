@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-const THEME_SCRIPT = `try{var p=location.pathname;if((p.indexOf('/client')===0||p.indexOf('/admin')===0)&&!/\/login$|\/register$/.test(p)&&localStorage.getItem('veridok-theme')==='dark'){document.documentElement.dataset.theme='dark'}}catch(e){}`;
+const THEME_SCRIPT = `try{var p=location.pathname;if((p.indexOf('/client')===0||p.indexOf('/admin')===0)&&!/\/login$|\/register$/.test(p)&&localStorage.getItem('veridok-theme')==='dark'){document.documentElement.dataset.theme='dark'}if((p.indexOf('/client')===0||p.indexOf('/admin')===0)&&!/\/login$|\/register$/.test(p)&&localStorage.getItem('veridok-sidebar')==='collapsed'){document.documentElement.dataset.sidebar='collapsed'}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

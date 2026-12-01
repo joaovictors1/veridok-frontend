@@ -333,7 +333,7 @@
   .shell {
     transition: grid-template-columns var(--dur) var(--ease);
   }
-  .shell[data-collapsed="true"] {
+  :is(.shell[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .shell) {
     --sidebar-w: 76px;
   }
   .sidebar {
@@ -370,18 +370,18 @@
   }
 
   /* Collapsed: icons only, labels stay available to assistive tech */
-  .sidebar[data-collapsed="true"] {
+  :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar) {
     padding-inline: 0.75rem;
   }
-  .sidebar[data-collapsed="true"] .brand {
+  :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar) .brand {
     justify-content: center;
     padding-inline: 0;
   }
   /* only the shield mark of the logo stays */
-  .sidebar[data-collapsed="true"] .brand a > :not(svg) {
+  :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar) .brand a > :not(svg) {
     display: none;
   }
-  .sidebar[data-collapsed="true"] .label {
+  :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar) .label {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -392,19 +392,19 @@
     white-space: nowrap;
     border: 0;
   }
-  .sidebar[data-collapsed="true"] .groupTitle,
-  .sidebar[data-collapsed="true"] .sideFoot {
+  :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar) .groupTitle,
+  :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar) .sideFoot {
     display: none;
   }
-  .sidebar[data-collapsed="true"] .link,
-  .sidebar[data-collapsed="true"] .collapse {
+  :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar) .link,
+  :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar) .collapse {
     justify-content: center;
     padding: 0;
   }
-  .sidebar[data-collapsed="true"] .collapse svg {
+  :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar) .collapse svg {
     transform: scaleX(-1);
   }
-  .sidebar[data-collapsed="true"] .badge {
+  :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar) .badge {
     position: absolute;
     top: 0.25rem;
     right: 0.25rem;
@@ -413,13 +413,14 @@
     padding: 0 0.25rem;
     font-size: 0.625rem;
   }
-  .sidebar[data-collapsed="true"] .group + .group {
+  :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar) .group + .group {
     padding-top: 0.75rem;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  .sidebar[data-collapsed="true"] [data-tooltip]::after {
+  :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar) [data-tooltip]::after {
     content: attr(data-tooltip);
+    content: attr(data-tooltip) / "";
     position: fixed;
     /* fixed so the scrolling sidebar does not clip it; the spot is set on hover/focus by ShellSidebar */
     left: var(--tip-x, 84px);
@@ -438,13 +439,14 @@
       opacity var(--dur-fast) var(--ease),
       transform var(--dur-fast) var(--ease);
   }
-  .sidebar[data-collapsed="true"] [data-tooltip]:focus-visible::after {
+  :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar)
+    [data-tooltip]:focus-visible::after {
     opacity: 1;
     transform: translate(0, -50%);
   }
 }
 @media (min-width: 62.5rem) and (hover: hover) and (pointer: fine) {
-  .sidebar[data-collapsed="true"] [data-tooltip]:hover::after {
+  :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar) [data-tooltip]:hover::after {
     opacity: 1;
     transform: translate(0, -50%);
   }
