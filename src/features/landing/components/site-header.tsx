@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { Magnetic } from "@/components/motion";
+import { Magnetic, useSafeReducedMotion } from "@/components/motion";
 import { Logo } from "@/components/ui";
 import { NAV_LINKS } from "../content";
 import { headerMode, pickActiveSection, type HeaderMode } from "../lib/header-mode";
@@ -16,6 +16,7 @@ const ACTIVE_OFFSET = 200;
 const FOCUSABLE = "a[href], button:not([disabled])";
 
 export function SiteHeader() {
+  const reduce = useSafeReducedMotion();
   const [mode, setMode] = useState<HeaderMode>("top");
   const [activeId, setActiveId] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
@@ -43,7 +44,7 @@ export function SiteHeader() {
 
   // Only React state that changes rarely (mode, active section) is set from the scroll stream.
   useMotionValueEvent(scrollY, "change", (y) => {
-    const next = openRef.current ? "visible" : headerMode(mode, lastY.current, y);
+    const next = openRef.current ? "visible" : headerMode(mode, lastY.current, y, 80, reduce);
     lastY.current = y;
     setMode((prev) => (prev === next ? prev : next));
     setActiveId(pickActiveSection(sections.current, y, ACTIVE_OFFSET));
@@ -95,6 +96,7 @@ export function SiteHeader() {
       <header
         className={`${styles.header} ${compact ? styles.compact : ""} ${open ? styles.menuOpen : ""}`}
         data-mode={open ? "visible" : mode}
+        onFocus={() => setMode((m) => (m === "hidden" ? "visible" : m))}
       >
         <div className={styles.inner}>
           <Logo href="/" variant={compact ? "light" : "dark"} />
