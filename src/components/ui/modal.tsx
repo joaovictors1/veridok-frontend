@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { motion, useIsPresent } from "motion/react";
 import { createPortal } from "react-dom";
 import type { FormEvent, ReactNode } from "react";
+import { DUR, EASE } from "@/components/motion/tokens";
 import { Button } from "./button";
 import { Textarea, FormField } from "./form";
 import styles from "./modal.module.css";
@@ -25,6 +27,12 @@ export function Modal({ title, children, submitLabel = "Confirmar", danger, onCl
   const titleId = useId();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  // While the exit animation plays the dialog is inert: no keys, no submit, no pointer events.
+  const isPresent = useIsPresent();
+  const presentRef = useRef(true);
+  useEffect(() => {
+    presentRef.current = isPresent;
+  }, [isPresent]);
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
@@ -34,6 +42,8 @@ export function Modal({ title, children, submitLabel = "Confirmar", danger, onCl
     document.body.style.overflow = "hidden";
 
     function onKeyDown(e: KeyboardEvent) {
+      // A palette (or anything else) above the modal already handled this key.
+      if (e.defaultPrevented || !presentRef.current) return;
       if (e.key === "Escape") {
         e.preventDefault();
         onClose();
@@ -63,11 +73,13 @@ export function Modal({ title, children, submitLabel = "Confirmar", danger, onCl
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!presentRef.current) return;
     setError("");
     setBusy(true);
     try {
       await onSubmit(new FormData(e.currentTarget));
       onClose();
+      setBusy(false); // a dialog re-opened during its exit animation reuses this instance
     } catch (err) {
       setError(err instanceof Error ? err.message : "Não foi possível concluir a ação");
       setBusy(false);
@@ -77,15 +89,24 @@ export function Modal({ title, children, submitLabel = "Confirmar", danger, onCl
   // Portal to <body>: animated ancestors keep a transform, which would trap position: fixed inside them.
   if (typeof document === "undefined") return null;
   return createPortal(
-    <div
+    <motion.div
       className={styles.backdrop}
+      style={isPresent ? undefined : { pointerEvents: "none" }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, transition: { duration: DUR.fast, ease: EASE } }}
+      transition={{ duration: DUR.base, ease: EASE }}
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <form
+      <motion.form
         ref={formRef}
         className={styles.modal}
+        initial={{ opacity: 0, y: 10, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 10, scale: 0.97, transition: { duration: DUR.fast, ease: EASE } }}
+        transition={{ duration: DUR.base, ease: EASE }}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -109,8 +130,8 @@ export function Modal({ title, children, submitLabel = "Confirmar", danger, onCl
             {submitLabel}
           </Button>
         </footer>
-      </form>
-    </div>,
+      </motion.form>
+    </motion.div>,
     document.body,
   );
 }

@@ -4,6 +4,7 @@ import { animate } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatNumeric, splitNumeric } from "@/lib/numeric";
 import { useSafeReducedMotion } from "./use-safe-reduced-motion";
+import { EASE } from "./tokens";
 
 interface Props {
   value: string | number;
@@ -33,7 +34,7 @@ export function CountUp({ value, duration = 900 }: Props) {
     }
     const controls = animate(shown.current, parts.number, {
       duration: reduce ? 0 : duration / 1000,
-      ease: [0.16, 1, 0.3, 1],
+      ease: EASE,
       onUpdate: (n) => {
         shown.current = n;
         setText(formatNumeric(parts, n));

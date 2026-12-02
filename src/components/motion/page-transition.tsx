@@ -1,24 +1,18 @@
 "use client";
 
-import { motion } from "motion/react";
 import { usePathname } from "next/navigation";
+import { ViewTransition } from "react";
 import type { ReactNode } from "react";
-import { useSafeReducedMotion } from "./use-safe-reduced-motion";
 
-/** Short fade + rise when the route changes inside a panel shell. Same markup on server and client. */
+/** Links tagged with a direction slide; every other navigation gets a short fade. */
+const MAP = { "nav-forward": "nav-forward", "nav-back": "nav-back", default: "section-fade" } as const;
+
+/** Route change inside a panel shell, animated by the browser's View Transitions API (CSS in globals.css). */
 export function PageTransition({ children, className }: { children: ReactNode; className?: string }) {
   const pathname = usePathname();
-  const reduce = useSafeReducedMotion();
   return (
-    <motion.div
-      key={pathname}
-      className={className}
-      data-motion="enter"
-      initial={reduce ? false : { opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-    >
-      {children}
-    </motion.div>
+    <ViewTransition key={pathname} enter={MAP} exit={MAP} default="none">
+      <div className={className}>{children}</div>
+    </ViewTransition>
   );
 }

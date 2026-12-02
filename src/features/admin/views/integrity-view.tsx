@@ -1,7 +1,7 @@
 "use client";
 
 import { ShieldCheck } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CountUp, Stagger, StaggerItem, useSafeReducedMotion } from "@/components/motion";
 import { Button, DataTable, ExamSurface, Panel, StatusPill, useToast } from "@/components/ui";
 import { FILE_TYPE_LABELS } from "@/lib/constants";
@@ -18,7 +18,10 @@ export function IntegrityView() {
   const store = useDemoStore();
   const toast = useToast();
   const reduce = useSafeReducedMotion();
-  const files = store.db.files.slice().sort((a, b) => b.receivedAt.localeCompare(a.receivedAt));
+  const dbFiles = store.db.files;
+  const files = useMemo(() => dbFiles.slice().sort((a, b) => b.receivedAt.localeCompare(a.receivedAt)), [dbFiles]);
+  const indexById = useMemo(() => new Map(files.map((f, i) => [f.id, i])), [files]);
+  const toastTimer = useRef<number | null>(null);
   const running = Object.keys(store.verifying).length > 0;
 
   // Row-by-row reveal of the latest scan: `revealStart` is when results arrived.
@@ -38,6 +41,13 @@ export function IntegrityView() {
     return () => cancelAnimationFrame(frame);
   }, [revealStart, files.length, reduce]);
 
+  useEffect(
+    () => () => {
+      if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
+    },
+    [],
+  );
+
   const revealing = revealStart !== null;
   const shown = (index: number) => !revealing || index < revealed;
   const verified = files.filter((f, i) => store.checks[f.id] && shown(i)).length;
@@ -49,7 +59,9 @@ export function IntegrityView() {
     setRevealStart(performance.now());
     const bad = results.filter((r) => !r.ok).length;
     const wait = reduce ? 0 : files.length * STEP_MS;
-    window.setTimeout(() => {
+    if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => {
+      toastTimer.current = null;
       if (bad) toast(`${bad} arquivo(s) com divergência.`, "error");
       else toast("Todos os arquivos íntegros.");
     }, wait);
@@ -102,7 +114,7 @@ export function IntegrityView() {
               {
                 header: "SHA-256",
                 cell: (f) => {
-                  const index = files.indexOf(f);
+                  const index = indexById.get(f.id) ?? -1;
                   const fresh = revealing && index === revealed - 1;
                   return (
                     <span className={`${styles.hash} ${fresh ? styles.hashFresh : ""}`}>{shortHash(f.sha256)}</span>
@@ -112,7 +124,7 @@ export function IntegrityView() {
               {
                 header: "Última verificação",
                 cell: (f) => {
-                  const index = files.indexOf(f);
+                  const index = indexById.get(f.id) ?? -1;
                   const check = store.checks[f.id];
                   if (store.verifying[f.id] || (revealing && index >= revealed)) {
                     return (

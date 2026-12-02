@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NAV_FORWARD } from "@/lib/view-transitions";
 import type { DemoStore } from "@/store/demo-store";
 import styles from "./helpers.module.css";
 
@@ -20,7 +21,7 @@ export function UserLink({ store, userId }: { store: DemoStore; userId: string }
   const user = store.user(userId);
   if (!user) return <>—</>;
   return store.can("view.users") ? (
-    <Link className={styles.link} href={`/admin/users/${user.id}/data`}>
+    <Link className={styles.link} href={`/admin/users/${user.id}/data`} transitionTypes={[NAV_FORWARD]}>
       {user.name}
     </Link>
   ) : (
@@ -30,7 +31,7 @@ export function UserLink({ store, userId }: { store: DemoStore; userId: string }
 
 export function CaseLink({ store, caseId }: { store: DemoStore; caseId: string }) {
   return store.can("view.cases") && store.caseById(caseId) ? (
-    <Link className={`${styles.link} mono`} href={`/admin/cases/${caseId}`}>
+    <Link className={`${styles.link} mono`} href={`/admin/cases/${caseId}`} transitionTypes={[NAV_FORWARD]}>
       {caseId}
     </Link>
   ) : (

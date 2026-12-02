@@ -6,6 +6,7 @@ import { IMAGES, PROFILE_OPTIONS, SERVICE_OPTIONS } from "../content";
 import { LandingPhoto } from "./landing-photo";
 import type { RequestedService } from "../content";
 import { Reveal } from "./reveal";
+import { RevealLines } from "./reveal-lines";
 import shared from "./shared.module.css";
 import styles from "./request-section.module.css";
 
@@ -96,9 +97,9 @@ export function RequestSection({ service, onServiceChange, serviceFieldRef }: Re
               className={styles.sidePhoto}
             />
             <p className={`${shared.eyebrow} ${styles.sideEyebrow}`}>Comece pelo contexto</p>
-            <h2 className={`${shared.title} ${styles.sideTitle}`} id="request-title">
+            <RevealLines id="request-title" className={`${shared.title} ${styles.sideTitle}`}>
               O próximo passo começa com uma pergunta.
-            </h2>
+            </RevealLines>
             <p className={styles.sideText}>Conte o que precisa esclarecer e indique o serviço de interesse.</p>
           </div>
 

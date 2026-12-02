@@ -1,6 +1,7 @@
 "use client";
 
 import { useSafeReducedMotion } from "@/components/motion/use-safe-reduced-motion";
+import { SPRING } from "@/components/motion/tokens";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useId } from "react";
@@ -31,7 +32,7 @@ export function TabNav({ items, label }: { items: TabItem[]; label: string }) {
             <motion.span
               className={styles.indicator}
               layoutId={reduce ? undefined : `tab-indicator-${indicatorId}`}
-              transition={{ type: "spring", stiffness: 480, damping: 38 }}
+              transition={SPRING}
               aria-hidden="true"
             />
           )}

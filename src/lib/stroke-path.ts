@@ -8,6 +8,8 @@ export interface StrokePath {
   todo: string;
   point: { x: number; y: number } | null;
   xs: number[];
+  /** The y of each stage centre, same order as `xs`. */
+  ys: number[];
 }
 
 interface Options {
@@ -46,5 +48,5 @@ export function buildStrokePath({ steps, reached, width, height, seed = 1 }: Opt
   const todo = last === steps ? "" : `M${r1(xs[startTodo])} ${r1(ys[startTodo])}` + segment(startTodo, steps - 1);
   const point = last === 0 || last === steps ? null : { x: xs[last - 1], y: ys[last - 1] };
 
-  return { done, todo, point, xs };
+  return { done, todo, point, xs, ys };
 }

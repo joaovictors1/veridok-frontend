@@ -5,6 +5,17 @@
   padding: 3.5rem 1.5rem;
   text-align: center;
 }
-.empty h1 { font-family: var(--font-serif); font-weight: 400; font-size: 1.6rem; margin-bottom: 0.5rem; }
-.empty p { color: var(--graphite); max-width: 48ch; margin-inline: auto; }
-.action { margin-top: 1.25rem; }
+.empty h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+.empty p {
+  color: var(--graphite);
+  max-width: 48ch;
+  margin-inline: auto;
+}
+.action {
+  margin-top: 1.25rem;
+}

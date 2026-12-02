@@ -1,3 +1,10 @@
+"use client";
+
+import { motion, useMotionValue, useSpring } from "motion/react";
+import { useRef, type PointerEvent } from "react";
+import { useFinePointer, useSafeReducedMotion } from "@/components/motion";
+import { SPRING_SOFT } from "@/components/motion/tokens";
+import { tiltFromPointer } from "@/lib/pointer";
 import { IMAGES } from "../content";
 import { LandingPhoto } from "./landing-photo";
 import styles from "./hero-lamina.module.css";
@@ -9,8 +16,35 @@ const TICKS = Array.from({ length: 41 });
  * labelled marks, crop corners, a measuring rule and two glass chips from the client area.
  */
 export function HeroLamina() {
+  const fine = useFinePointer();
+  const reduce = useSafeReducedMotion();
+  const active = fine && !reduce;
+  const ref = useRef<HTMLDivElement | null>(null);
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const rotateX = useSpring(tiltX, SPRING_SOFT);
+  const rotateY = useSpring(tiltY, SPRING_SOFT);
+
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!active || !ref.current) return;
+    const t = tiltFromPointer(ref.current.getBoundingClientRect(), e.clientX, e.clientY, 6);
+    // tiltFromPointer's rotateX already leans the near edge toward the viewer; rotateY is mirrored to match.
+    tiltX.set(t.rotateX);
+    tiltY.set(-t.rotateY);
+  };
+  const onPointerLeave = () => {
+    tiltX.set(0);
+    tiltY.set(0);
+  };
+
   return (
-    <div className={styles.lamina}>
+    <motion.div
+      ref={ref}
+      className={styles.lamina}
+      style={active ? { rotateX, rotateY, transformPerspective: 1100 } : undefined}
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
+    >
       <LandingPhoto
         src={IMAGES.hero}
         alt="Assinatura em tinta azul ampliada por uma lupa de aro dourado sobre papel de algodão, com marcações de exame."
@@ -26,7 +60,11 @@ export function HeroLamina() {
         <path className={styles.draw} d="M318 262 L352 300 L400 300" style={{ animationDelay: "1600ms" }} />
       </svg>
 
-      <span className={styles.tag} style={{ right: "-1.75rem", top: "16%", animationDelay: "1700ms" }} aria-hidden="true">
+      <span
+        className={styles.tag}
+        style={{ right: "-1.75rem", top: "16%", animationDelay: "1700ms" }}
+        aria-hidden="true"
+      >
         <i />
         Traço
       </span>
@@ -34,7 +72,11 @@ export function HeroLamina() {
         <i />
         Pressão
       </span>
-      <span className={styles.tag} style={{ right: "-1.9rem", top: "56%", animationDelay: "2000ms" }} aria-hidden="true">
+      <span
+        className={styles.tag}
+        style={{ right: "-1.9rem", top: "56%", animationDelay: "2000ms" }}
+        aria-hidden="true"
+      >
         <i />
         Ritmo
       </span>
@@ -64,6 +106,6 @@ export function HeroLamina() {
           <span key={i} />
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 }

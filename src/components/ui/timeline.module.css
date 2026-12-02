@@ -1,4 +1,9 @@
-.list { list-style: none; margin: 0; padding: 0 0 0 1.25rem; position: relative; }
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  position: relative;
+}
 /* A thin vertical rule with a dot per event */
 .list::before {
   content: "";
@@ -28,7 +33,9 @@
   background: var(--paper);
   border: 1.5px solid var(--blue);
 }
-.list li:first-child::before { background: var(--blue); }
+.list li:first-child::before {
+  background: var(--blue);
+}
 .when {
   color: var(--graphite);
   width: 10.5rem;
@@ -37,4 +44,8 @@
   font-size: var(--text-xs);
   padding-top: 0.125rem;
 }
-.list li > span:last-child { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; }
+.list li > span:last-child {
+  flex: 1 1 14rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

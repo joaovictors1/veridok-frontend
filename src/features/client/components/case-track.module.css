@@ -3,8 +3,12 @@
   --track-h: 2.75rem;
   --done: var(--blue);
 }
-.lg { --track-h: 3.75rem; }
-.delivered { --done: var(--green); }
+.lg {
+  --track-h: 3.75rem;
+}
+.delivered {
+  --done: var(--green);
+}
 
 .canvas {
   position: relative;
@@ -69,8 +73,17 @@
 }
 
 @keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 1.5px var(--blue), 0 0 0 0 rgba(21, 83, 232, 0.35); }
-  50% { box-shadow: 0 0 0 1.5px var(--blue), 0 0 0 7px rgba(21, 83, 232, 0); }
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1.5px var(--blue),
+      0 0 0 0 rgba(21, 83, 232, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1.5px var(--blue),
+      0 0 0 7px rgba(21, 83, 232, 0);
+  }
 }
 
 .labels {
@@ -83,10 +96,20 @@
   color: var(--graphite);
   text-align: center;
 }
-.labels li > span[aria-hidden] { display: none; }
-.labels .current, .labels .halted { color: var(--ink); font-weight: 600; }
-.labels .current { color: var(--blue); }
-.labels .halted { color: var(--amber-ink); }
+.labels li > span[aria-hidden] {
+  display: none;
+}
+.labels .current,
+.labels .halted {
+  color: var(--ink);
+  font-weight: 600;
+}
+.labels .current {
+  color: var(--blue);
+}
+.labels .halted {
+  color: var(--amber-ink);
+}
 
 .summary {
   font-size: var(--text-sm);
@@ -95,5 +118,10 @@
 }
 
 @media (min-width: 40rem) {
-  .labels li > span[aria-hidden] { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .labels li > span[aria-hidden] {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }

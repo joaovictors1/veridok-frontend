@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CaseTrack } from "@/features/client/components/case-track";
 import type { CaseRecord } from "@/types/domain";
 import { Reveal } from "./reveal";
+import { RevealLines } from "./reveal-lines";
 import shared from "./shared.module.css";
 import styles from "./client-area-section.module.css";
 
@@ -22,9 +23,9 @@ export function ClientAreaSection() {
           <Reveal as="p" className={shared.eyebrow}>
             05 / Área do cliente
           </Reveal>
-          <Reveal as="h2" index={1} className={shared.title}>
-            <span id="client-title">Seu caso, com mais clareza em cada etapa.</span>
-          </Reveal>
+          <RevealLines id="client-title" className={shared.title}>
+            Seu caso, com mais clareza em cada etapa.
+          </RevealLines>
           <Reveal as="p" index={2} className={`${shared.lead} ${styles.lead}`}>
             Uma área dedicada para acompanhar o andamento, consultar documentos e organizar as informações relacionadas
             à sua solicitação.
@@ -86,7 +87,7 @@ export function ClientAreaSection() {
                 <span className={styles.status}>Em exame</span>
               </div>
               <div className={styles.realTrack}>
-                <CaseTrack record={PREVIEW_CASE} />
+                <CaseTrack record={PREVIEW_CASE} share={false} />
               </div>
               <ul className={styles.files}>
                 {FILES.map(([name, type]) => (

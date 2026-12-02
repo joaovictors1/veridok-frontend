@@ -6,6 +6,7 @@ import {
   Alert,
   Button,
   ConfirmDialog,
+  DialogPresence,
   EmptyState,
   PageHeader,
   Panel,
@@ -56,13 +57,22 @@ export function ChangeRequestsView() {
   const status = SEGMENT_STATUS[segment];
   if (!status) {
     return (
-      <EmptyState title="Não encontrado" action={<Button variant="outline" href="/admin/change-requests/pending">Voltar</Button>}>
+      <EmptyState
+        title="Não encontrado"
+        action={
+          <Button variant="outline" href="/admin/change-requests/pending">
+            Voltar
+          </Button>
+        }
+      >
         O registro solicitado não existe ou foi removido desta demonstração.
       </EmptyState>
     );
   }
 
-  const list = store.db.requests.filter((r) => r.status === status).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const list = store.db.requests
+    .filter((r) => r.status === status)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const dialogRequest = dialog ? store.requestById(dialog.id) : undefined;
 
   function approveToast(r: ChangeRequest) {
@@ -104,55 +114,59 @@ export function ChangeRequestsView() {
         ))}
       </Panel>
 
-      {dialog?.kind === "approve" && dialogRequest && (
-        <ConfirmDialog
-          title={`Aprovar ${REQUEST_TYPE_LABELS[dialogRequest.type].toLowerCase()}`}
-          confirmLabel="Aprovar"
-          onClose={() => setDialog(null)}
-          onConfirm={() => {
-            store.approveRequest(dialogRequest.id);
-            toast(approveToast(dialogRequest));
-          }}
-        >
-          <p>
-            <strong>{store.user(dialogRequest.userId)?.name}</strong>
-          </p>
-          {dialogRequest.type !== "password" && (
-            <div className={styles.change}>
-              <span className={styles.before}>{dialogRequest.before}</span>
-              <span aria-hidden="true">→</span>
-              <span className={styles.after}>{dialogRequest.after}</span>
-            </div>
-          )}
-          <p className={styles.hint}>
-            {dialogRequest.type === "email"
-              ? "Um link de confirmação será enviado ao novo e-mail. O login muda quando o cliente confirmar."
-              : dialogRequest.type === "password"
-                ? "Um link de redefinição será enviado ao e-mail cadastrado."
-                : "O cadastro será atualizado imediatamente."}{" "}
-            A decisão fica registrada em seu nome.
-          </p>
-        </ConfirmDialog>
-      )}
+      <DialogPresence>
+        {dialog?.kind === "approve" && dialogRequest && (
+          <ConfirmDialog
+            key={`approve-${dialogRequest.id}`}
+            title={`Aprovar ${REQUEST_TYPE_LABELS[dialogRequest.type].toLowerCase()}`}
+            confirmLabel="Aprovar"
+            onClose={() => setDialog(null)}
+            onConfirm={() => {
+              store.approveRequest(dialogRequest.id);
+              toast(approveToast(dialogRequest));
+            }}
+          >
+            <p>
+              <strong>{store.user(dialogRequest.userId)?.name}</strong>
+            </p>
+            {dialogRequest.type !== "password" && (
+              <div className={styles.change}>
+                <span className={styles.before}>{dialogRequest.before}</span>
+                <span aria-hidden="true">→</span>
+                <span className={styles.after}>{dialogRequest.after}</span>
+              </div>
+            )}
+            <p className={styles.hint}>
+              {dialogRequest.type === "email"
+                ? "Um link de confirmação será enviado ao novo e-mail. O login muda quando o cliente confirmar."
+                : dialogRequest.type === "password"
+                  ? "Um link de redefinição será enviado ao e-mail cadastrado."
+                  : "O cadastro será atualizado imediatamente."}{" "}
+              A decisão fica registrada em seu nome.
+            </p>
+          </ConfirmDialog>
+        )}
 
-      {dialog?.kind === "refuse" && dialogRequest && (
-        <ConfirmDialog
-          title="Recusar pedido"
-          confirmLabel="Recusar pedido"
-          danger
-          reasonLabel="Motivo da recusa"
-          onClose={() => setDialog(null)}
-          onConfirm={(reason) => {
-            store.refuseRequest(dialogRequest.id, reason);
-            toast("Pedido recusado. O cliente verá o motivo.", "warning");
-          }}
-        >
-          <p>
-            {REQUEST_TYPE_LABELS[dialogRequest.type]} · <strong>{store.user(dialogRequest.userId)?.name}</strong>
-          </p>
-          <p className={styles.hint}>O motivo aparece para o cliente na área dele.</p>
-        </ConfirmDialog>
-      )}
+        {dialog?.kind === "refuse" && dialogRequest && (
+          <ConfirmDialog
+            key={`refuse-${dialogRequest.id}`}
+            title="Recusar pedido"
+            confirmLabel="Recusar pedido"
+            danger
+            reasonLabel="Motivo da recusa"
+            onClose={() => setDialog(null)}
+            onConfirm={(reason) => {
+              store.refuseRequest(dialogRequest.id, reason);
+              toast("Pedido recusado. O cliente verá o motivo.", "warning");
+            }}
+          >
+            <p>
+              {REQUEST_TYPE_LABELS[dialogRequest.type]} · <strong>{store.user(dialogRequest.userId)?.name}</strong>
+            </p>
+            <p className={styles.hint}>O motivo aparece para o cliente na área dele.</p>
+          </ConfirmDialog>
+        )}
+      </DialogPresence>
     </>
   );
 }

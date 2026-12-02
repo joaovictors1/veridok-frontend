@@ -1,6 +1,7 @@
 import { IMAGES } from "../content";
 import { LandingPhoto } from "./landing-photo";
 import { Reveal } from "./reveal";
+import { RevealLines } from "./reveal-lines";
 import shared from "./shared.module.css";
 import styles from "./manifesto.module.css";
 
@@ -20,11 +21,9 @@ export function Manifesto() {
           <Reveal as="p" className={shared.eyebrow}>
             01 / O olhar técnico
           </Reveal>
-          <Reveal as="h2" index={1} className={`${shared.title} ${styles.title}`} >
-            <span id="manifesto-title">
-              Onde um olhar vê uma assinatura, a perícia investiga <em>cada traço.</em>
-            </span>
-          </Reveal>
+          <RevealLines id="manifesto-title" className={`${shared.title} ${styles.title}`} emphasis="cada traço.">
+            Onde um olhar vê uma assinatura, a perícia investiga
+          </RevealLines>
           <Reveal as="p" index={2} className={`${shared.lead} ${styles.lead}`}>
             Forma, pressão, ritmo e continuidade são comparados com padrões de confronto. O laudo apresenta os elementos
             técnicos observados, dentro do escopo examinado.

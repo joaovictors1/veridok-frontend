@@ -2,6 +2,7 @@
 
 import { FileCheck2, Download } from "lucide-react";
 import { useParams } from "next/navigation";
+import { ViewTransition } from "react";
 import { Stagger, StaggerItem } from "@/components/motion";
 import {
   Button,
@@ -20,6 +21,7 @@ import { DEMO_CLIENT_ID } from "@/data/seed";
 import { CLIENT_CASE_STATUS } from "@/lib/constants";
 import { caseDetail, caseTitle, clientTimeline } from "@/lib/client-case";
 import { formatCurrency, formatDate } from "@/lib/format";
+import { caseTitleName } from "@/lib/view-transitions";
 import { useDemoStore } from "@/store/use-demo-store";
 import { CaseCard } from "../components/case-card";
 import { useSupplementDialog } from "../components/supplement-dialog";
@@ -56,7 +58,11 @@ export function CaseDetailView() {
         <PageHeader
           breadcrumbs={[{ label: "Meus casos", href: "/client/cases" }, { label: record.id }]}
           eyebrow={`Caso ${record.id}`}
-          title={caseTitle(record)}
+          title={
+            <ViewTransition name={caseTitleName(record.id)} share="morph" default="none">
+              <span className={styles.title}>{caseTitle(record)}</span>
+            </ViewTransition>
+          }
           description={`${caseDetail(record)} · enviado em ${formatDate(record.sentAt, true)}`}
           actions={<StatusPill status={CLIENT_CASE_STATUS[record.status]} />}
         />
@@ -88,7 +94,13 @@ export function CaseDetailView() {
 
       <StaggerItem>
         <Panel padded={false}>
-          <CaseCard record={record} onSupplement={supplement.open} trackSize="lg" showReportAction={false} />
+          <CaseCard
+            record={record}
+            onSupplement={supplement.open}
+            trackSize="lg"
+            showReportAction={false}
+            shareTitle={false}
+          />
         </Panel>
       </StaggerItem>
 

@@ -1,0 +1,26 @@
+.word {
+  display: inline-block;
+  overflow: clip;
+  /* Room for descenders and italic overhang inside the mask without moving the layout */
+  padding: 0.08em 0.06em 0.16em;
+  margin: -0.08em -0.06em -0.16em;
+  vertical-align: top;
+}
+.inner {
+  display: inline-block;
+  transition: transform var(--dur-slow, 700ms) var(--ease);
+  transition-delay: calc(var(--i, 0) * 40ms);
+}
+.root[data-reveal-lines="armed"] .inner {
+  transform: translateY(100%);
+}
+.root[data-reveal-lines="armed"][data-inview="true"] .inner {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root[data-reveal-lines="armed"] .inner {
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { NAV_FORWARD } from "@/lib/view-transitions";
 import { useState } from "react";
 import {
   Avatar,
@@ -8,6 +9,7 @@ import {
   DataTable,
   FormField,
   Input,
+  DialogPresence,
   Modal,
   PageHeader,
   Panel,
@@ -72,7 +74,11 @@ export function TeamView() {
             {
               header: "",
               cell: (m) => (
-                <Link href={`/admin/team/${m.id}`} style={{ fontWeight: 500, textDecoration: "none" }}>
+                <Link
+                  href={`/admin/team/${m.id}`}
+                  transitionTypes={[NAV_FORWARD]}
+                  style={{ fontWeight: 500, textDecoration: "none" }}
+                >
                   Abrir
                 </Link>
               ),
@@ -87,7 +93,11 @@ export function TeamView() {
           rows={[
             { role: "Dono", sees: "Tudo", can: "Tudo, inclusive gerenciar a equipe" },
             { role: "Perito", sees: "Casos atribuídos a ele, laudos que emitiu", can: "Registrar exame, emitir laudo" },
-            { role: "Atendimento", sees: "Usuários, casos, pedidos de alteração", can: "Aprovar pedidos simples (telefone, e-mail, senha)" },
+            {
+              role: "Atendimento",
+              sees: "Usuários, casos, pedidos de alteração",
+              can: "Aprovar pedidos simples (telefone, e-mail, senha)",
+            },
             { role: "Financeiro", sees: "Financeiro e cobrança", can: "Confirmar pagamento, reemitir boleto" },
           ]}
           rowKey={(r) => r.role}
@@ -103,40 +113,45 @@ export function TeamView() {
         </p>
       </Panel>
 
-      {inviting && (
-        <Modal
-          title="Convidar pessoa para a equipe"
-          submitLabel="Enviar convite"
-          onClose={() => setInviting(false)}
-          onSubmit={(data) => {
-            const email = String(data.get("email") ?? "");
-            store.inviteMember({
-              name: String(data.get("name") ?? ""),
-              email,
-              role: String(data.get("role")) as Role,
-              license: String(data.get("license") ?? ""),
-            });
-            toast(`Convite enviado para ${email}.`);
-          }}
-        >
-          <FormField label="Nome completo">{(id) => <Input id={id} name="name" autoComplete="off" />}</FormField>
-          <FormField label="E-mail">{(id) => <Input id={id} name="email" type="email" autoComplete="off" />}</FormField>
-          <FormField label="Perfil base">
-            {(id) => (
-              <Select id={id} name="role" defaultValue="expert">
-                {selectOptions(INVITABLE_ROLES)}
-              </Select>
-            )}
-          </FormField>
-          <FormField label="Registro profissional (para peritos)">
-            {(id) => <Input id={id} name="license" placeholder="CONPEJ 00.000.0000" />}
-          </FormField>
-          <p style={{ fontSize: "0.875rem", color: "var(--graphite)" }}>
-            A pessoa recebe um link por e-mail e cria a própria senha. As permissões podem ser ajustadas depois, na
-            ficha.
-          </p>
-        </Modal>
-      )}
+      <DialogPresence>
+        {inviting && (
+          <Modal
+            key="invite"
+            title="Convidar pessoa para a equipe"
+            submitLabel="Enviar convite"
+            onClose={() => setInviting(false)}
+            onSubmit={(data) => {
+              const email = String(data.get("email") ?? "");
+              store.inviteMember({
+                name: String(data.get("name") ?? ""),
+                email,
+                role: String(data.get("role")) as Role,
+                license: String(data.get("license") ?? ""),
+              });
+              toast(`Convite enviado para ${email}.`);
+            }}
+          >
+            <FormField label="Nome completo">{(id) => <Input id={id} name="name" autoComplete="off" />}</FormField>
+            <FormField label="E-mail">
+              {(id) => <Input id={id} name="email" type="email" autoComplete="off" />}
+            </FormField>
+            <FormField label="Perfil base">
+              {(id) => (
+                <Select id={id} name="role" defaultValue="expert">
+                  {selectOptions(INVITABLE_ROLES)}
+                </Select>
+              )}
+            </FormField>
+            <FormField label="Registro profissional (para peritos)">
+              {(id) => <Input id={id} name="license" placeholder="CONPEJ 00.000.0000" />}
+            </FormField>
+            <p style={{ fontSize: "0.875rem", color: "var(--graphite)" }}>
+              A pessoa recebe um link por e-mail e cria a própria senha. As permissões podem ser ajustadas depois, na
+              ficha.
+            </p>
+          </Modal>
+        )}
+      </DialogPresence>
     </>
   );
 }

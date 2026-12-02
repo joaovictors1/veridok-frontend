@@ -14,10 +14,26 @@
     radial-gradient(50% 60% at 12% 0%, rgba(34, 55, 127, 0.6), transparent 70%),
     radial-gradient(40% 50% at 95% 100%, rgba(21, 83, 232, 0.18), transparent 70%);
 }
-.header { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; flex-wrap: wrap; }
-.eyebrow { color: #8fb0ff; }
-.title { color: #fff; max-width: 13ch; }
-.intro { color: #c3cbe6; max-width: 40ch; line-height: 1.65; font-size: 1.0625rem; }
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem 3rem;
+  flex-wrap: wrap;
+}
+.eyebrow {
+  color: #8fb0ff;
+}
+.title {
+  color: #fff;
+  max-width: 13ch;
+}
+.intro {
+  color: #c3cbe6;
+  max-width: 40ch;
+  line-height: 1.65;
+  font-size: 1.0625rem;
+}
 
 .cards {
   list-style: none;
@@ -27,7 +43,9 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 1.125rem;
 }
-.cards > li { display: flex; }
+.cards > li {
+  display: flex;
+}
 .card {
   position: relative;
   isolation: isolate;
@@ -42,10 +60,19 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: transform 500ms var(--ease), border-color 400ms var(--ease), box-shadow 500ms var(--ease);
+  transition:
+    transform 500ms var(--ease),
+    border-color 400ms var(--ease),
+    box-shadow 500ms var(--ease);
 }
-.photo { position: absolute !important; inset: 0; z-index: -2; }
-.photo :global(img) { transition: transform 1.2s var(--ease); }
+.photo {
+  position: absolute !important;
+  inset: 0;
+  z-index: -2;
+}
+.photo :global(img) {
+  transition: transform 1.2s var(--ease);
+}
 .card::before {
   content: "";
   position: absolute;
@@ -60,8 +87,13 @@
   box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.85);
 }
 .card:hover .photo :global(img),
-.card:focus-visible .photo :global(img) { transform: scale(1.06); }
-.card:focus-visible { outline: 2px solid #8fb0ff; outline-offset: 3px; }
+.card:focus-visible .photo :global(img) {
+  transform: scale(1.06);
+}
+.card:focus-visible {
+  outline: 2px solid #8fb0ff;
+  outline-offset: 3px;
+}
 
 .number {
   position: absolute;
@@ -77,8 +109,21 @@
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
-.body { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.25rem; display: flex; flex-direction: column; }
-.name { font-family: var(--font-serif); font-weight: 400; font-size: 1.6rem; line-height: 1.1; letter-spacing: -0.01em; }
+.body {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+.name {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
 .description {
   font-size: 0.875rem;
   line-height: 1.5;
@@ -86,18 +131,47 @@
   max-height: 0;
   opacity: 0;
   overflow: hidden;
-  transition: max-height 600ms var(--ease), opacity 500ms var(--ease), margin 600ms var(--ease);
+  transition:
+    max-height 600ms var(--ease),
+    opacity 500ms var(--ease),
+    margin 600ms var(--ease);
 }
 .card:hover .description,
-.card:focus-visible .description { max-height: 6rem; opacity: 1; margin-top: 0.6rem; }
-.go { margin-top: 0.9rem; font-size: 0.8125rem; color: #8fb0ff; display: inline-flex; gap: 0.5rem; }
-.go span { transition: transform 300ms var(--ease); }
-.card:hover .go span { transform: translateX(4px); }
+.card:focus-visible .description {
+  max-height: 6rem;
+  opacity: 1;
+  margin-top: 0.6rem;
+}
+.go {
+  margin-top: 0.9rem;
+  font-size: 0.8125rem;
+  color: #8fb0ff;
+  display: inline-flex;
+  gap: 0.5rem;
+}
+.go span {
+  transition: transform 300ms var(--ease);
+}
+.card:hover .go span {
+  transform: translateX(4px);
+}
 
 /* Touch screens have no hover: show the description */
 @media (hover: none) {
-  .description { max-height: none; opacity: 1; margin-top: 0.6rem; }
+  .description {
+    max-height: none;
+    opacity: 1;
+    margin-top: 0.6rem;
+  }
 }
 
-@media (min-width: 40rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 75rem) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 40rem) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 75rem) {
+  .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

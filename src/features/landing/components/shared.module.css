@@ -50,11 +50,33 @@
     color 200ms,
     transform 200ms var(--ease);
 }
-.btnPrimary { background: var(--blue); color: #fff; }
-.btnPrimary:hover { background: var(--blue-dark); }
-.btnGhostLight { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
-.btnGhostLight:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
-.btnOutline { color: var(--navy); border-color: var(--fiber-strong); background: #fff; }
-.btnOutline:hover { border-color: var(--navy); }
-.arrow { transition: transform 200ms var(--ease); display: inline-block; }
-.btn:hover .arrow { transform: translateX(4px); }
+.btnPrimary {
+  background: var(--blue);
+  color: #fff;
+}
+.btnPrimary:hover {
+  background: var(--blue-dark);
+}
+.btnGhostLight {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.btnGhostLight:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+}
+.btnOutline {
+  color: var(--navy);
+  border-color: var(--fiber-strong);
+  background: #fff;
+}
+.btnOutline:hover {
+  border-color: var(--navy);
+}
+.arrow {
+  transition: transform 200ms var(--ease);
+  display: inline-block;
+}
+.btn:hover .arrow {
+  transform: translateX(4px);
+}

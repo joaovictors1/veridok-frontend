@@ -3,10 +3,9 @@
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { useSafeReducedMotion } from "./use-safe-reduced-motion";
+import { EASE } from "./tokens";
 
 type Tag = "div" | "ul" | "ol" | "section" | "li" | "article" | "header";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 const container = {
   hidden: {},

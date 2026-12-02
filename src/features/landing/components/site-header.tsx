@@ -1,25 +1,60 @@
 "use client";
 
 import Link from "next/link";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { Magnetic, useSafeReducedMotion } from "@/components/motion";
 import { Logo } from "@/components/ui";
 import { NAV_LINKS } from "../content";
+import { headerMode, pickActiveSection, type HeaderMode } from "../lib/header-mode";
+import { setSmoothScrollPaused } from "../lib/smooth-scroll";
 import styles from "./site-header.module.css";
 
-const FOCUSABLE = 'a[href], button:not([disabled])';
+const SECTION_IDS = ["servicos", "exame", "como-funciona", "area-do-cliente", "duvidas", "solicitar"];
+// Anchors land 152px below the section top (scroll-margin + scroll-padding); the active line sits just past that.
+const ACTIVE_OFFSET = 200;
+const FOCUSABLE = "a[href], button:not([disabled])";
 
 export function SiteHeader() {
-  const [scrolled, setScrolled] = useState(false);
+  const reduce = useSafeReducedMotion();
+  const [mode, setMode] = useState<HeaderMode>("top");
+  const [activeId, setActiveId] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  const openRef = useRef(false);
+  const lastY = useRef(0);
+  const sections = useRef<{ id: string; top: number }[]>([]);
+  const { scrollY, scrollYProgress } = useScroll();
+  const activeRef = useRef<string | null>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const updateActive = (next: string | null) => {
+    if (activeRef.current === next) return;
+    activeRef.current = next;
+    setActiveId(next);
+  };
   const overlayRef = useRef<HTMLDivElement>(null);
 
+  // Section tops are measured once per layout change, not per scroll frame.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 48);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const measure = () => {
+      sections.current = SECTION_IDS.flatMap((id) => {
+        const el = document.getElementById(id);
+        return el ? [{ id, top: el.getBoundingClientRect().top + window.scrollY }] : [];
+      });
+      updateActive(pickActiveSection(sections.current, window.scrollY, ACTIVE_OFFSET));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.body);
+    return () => observer.disconnect();
   }, []);
+
+  // Only React state that changes rarely (mode, active section) is set from the scroll stream.
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const next = openRef.current ? "visible" : headerMode(mode, lastY.current, y, 80, reduce);
+    lastY.current = y;
+    setMode((prev) => (prev === next ? prev : next));
+    updateActive(pickActiveSection(sections.current, y, ACTIVE_OFFSET));
+  });
 
   // Menu: Escape closes, focus stays inside the overlay and returns to the button.
   useEffect(() => {
@@ -27,6 +62,7 @@ export function SiteHeader() {
     const button = buttonRef.current;
     const overlay = overlayRef.current;
     document.body.style.overflow = "hidden";
+    setSmoothScrollPaused(true);
     overlay?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -50,21 +86,30 @@ export function SiteHeader() {
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
+      setSmoothScrollPaused(false);
       button?.focus();
     };
   }, [open]);
 
-  const compact = scrolled && !open;
+  useEffect(() => {
+    openRef.current = open;
+  }, [open]);
+
+  const compact = mode !== "top" && !open;
 
   return (
     <>
-      <header className={`${styles.header} ${compact ? styles.compact : ""} ${open ? styles.menuOpen : ""}`}>
+      <header
+        className={`${styles.header} ${compact ? styles.compact : ""} ${open ? styles.menuOpen : ""}`}
+        data-mode={open ? "visible" : mode}
+        onFocus={() => setMode((m) => (m === "hidden" ? "visible" : m))}
+      >
         <div className={styles.inner}>
           <Logo href="/" variant={compact ? "light" : "dark"} />
 
           <nav className={styles.nav} aria-label="Principal">
             {NAV_LINKS.map((l) => (
-              <a key={l.href} href={l.href}>
+              <a key={l.href} href={l.href} aria-current={activeId === l.href.slice(1) ? "true" : undefined}>
                 {l.label}
               </a>
             ))}
@@ -74,9 +119,11 @@ export function SiteHeader() {
             <Link href="/client/login" className={styles.clientLink}>
               Área do cliente
             </Link>
-            <a href="#solicitar" className={styles.cta}>
-              Solicitar análise
-            </a>
+            <Magnetic>
+              <a href="#solicitar" className={styles.cta}>
+                Solicitar análise
+              </a>
+            </Magnetic>
           </div>
 
           <button
@@ -94,6 +141,7 @@ export function SiteHeader() {
             </span>
           </button>
         </div>
+        <motion.span className={styles.progress} style={{ scaleX: scrollYProgress }} aria-hidden="true" />
       </header>
 
       <div

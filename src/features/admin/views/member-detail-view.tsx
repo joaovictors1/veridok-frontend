@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { NAV_FORWARD } from "@/lib/view-transitions";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import {
   Alert,
   Button,
   ConfirmDialog,
+  DialogPresence,
   DataTable,
   EmptyState,
   PageHeader,
@@ -20,12 +22,7 @@ import {
 } from "@/components/ui";
 import { CASE_STATUS, MEMBER_STATUS, ROLE_LABELS, SERVICE_LABELS } from "@/lib/constants";
 import { formatDate } from "@/lib/format";
-import {
-  OWNER_ONLY_PERMISSIONS,
-  PERMISSION_GROUPS,
-  PERMISSION_LABELS,
-  permissionsOf,
-} from "@/lib/permissions";
+import { OWNER_ONLY_PERMISSIONS, PERMISSION_GROUPS, PERMISSION_LABELS, permissionsOf } from "@/lib/permissions";
 import { useDemoStore } from "@/store/use-demo-store";
 import type { Permission, Role } from "@/types/domain";
 import styles from "./member-detail-view.module.css";
@@ -44,7 +41,14 @@ export function MemberDetailView() {
   const member = store.memberById(id);
   if (!member) {
     return (
-      <EmptyState title="Não encontrado" action={<Button variant="outline" href="/admin/team">Voltar</Button>}>
+      <EmptyState
+        title="Não encontrado"
+        action={
+          <Button variant="outline" href="/admin/team">
+            Voltar
+          </Button>
+        }
+      >
         O registro solicitado não existe ou foi removido desta demonstração.
       </EmptyState>
     );
@@ -54,7 +58,10 @@ export function MemberDetailView() {
   const isOwner = member.role === "owner";
   const canManage = store.can("team.manage");
   const cases = store.db.cases.filter((c) => c.expert === member.name);
-  const activity = store.db.accessLog.filter((a) => a.actor === member.name).slice(-8).reverse();
+  const activity = store.db.accessLog
+    .filter((a) => a.actor === member.name)
+    .slice(-8)
+    .reverse();
 
   return (
     <>
@@ -76,8 +83,8 @@ export function MemberDetailView() {
 
       {member.status === "invited" && (
         <Alert tone="blue">
-          Convite enviado para {member.email}. A pessoa cria a própria senha ao aceitar — ninguém da equipe a define
-          ou vê.
+          Convite enviado para {member.email}. A pessoa cria a própria senha ao aceitar — ninguém da equipe a define ou
+          vê.
         </Alert>
       )}
 
@@ -136,7 +143,12 @@ export function MemberDetailView() {
                 {
                   header: "Caso",
                   cell: (c) => (
-                    <Link className="mono" href={`/admin/cases/${c.id}`} style={{ color: "var(--blue)", textDecoration: "none" }}>
+                    <Link
+                      className="mono"
+                      href={`/admin/cases/${c.id}`}
+                      transitionTypes={[NAV_FORWARD]}
+                      style={{ color: "var(--blue)", textDecoration: "none" }}
+                    >
                       #{c.id}
                     </Link>
                   ),
@@ -158,23 +170,26 @@ export function MemberDetailView() {
         </div>
       </div>
 
-      {deactivating && (
-        <ConfirmDialog
-          title="Desativar acesso"
-          confirmLabel="Desativar"
-          danger
-          reasonLabel="Motivo (fica registrado no histórico)"
-          onClose={() => setDeactivating(false)}
-          onConfirm={(reason) => {
-            store.deactivateMember(member.id, reason);
-            toast("Acesso desativado.", "warning");
-          }}
-        >
-          <p>
-            <strong>{member.name}</strong> perde o acesso ao painel. O histórico de ações dessa pessoa é preservado.
-          </p>
-        </ConfirmDialog>
-      )}
+      <DialogPresence>
+        {deactivating && (
+          <ConfirmDialog
+            key="deactivate"
+            title="Desativar acesso"
+            confirmLabel="Desativar"
+            danger
+            reasonLabel="Motivo (fica registrado no histórico)"
+            onClose={() => setDeactivating(false)}
+            onConfirm={(reason) => {
+              store.deactivateMember(member.id, reason);
+              toast("Acesso desativado.", "warning");
+            }}
+          >
+            <p>
+              <strong>{member.name}</strong> perde o acesso ao painel. O histórico de ações dessa pessoa é preservado.
+            </p>
+          </ConfirmDialog>
+        )}
+      </DialogPresence>
     </>
   );
 }

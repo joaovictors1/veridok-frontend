@@ -10,12 +10,7 @@ import {
 } from "@/lib/constants";
 import { formatCurrency, nowIso } from "@/lib/format";
 import { fakeHash } from "@/lib/hash";
-import {
-  OWNER_ONLY_PERMISSIONS,
-  PERMISSION_LABELS,
-  ROLE_PERMISSIONS,
-  permissionsOf,
-} from "@/lib/permissions";
+import { OWNER_ONLY_PERMISSIONS, PERMISSION_LABELS, ROLE_PERMISSIONS, permissionsOf } from "@/lib/permissions";
 import type {
   AdminSession,
   CaseFile,
@@ -86,8 +81,7 @@ export class DemoStore {
   caseById = (id: string): CaseRecord | undefined => this.db.cases.find((c) => c.id === id);
   fileById = (id: string): CaseFile | undefined => this.db.files.find((f) => f.id === id);
   reportById = (id: string): ExpertReport | undefined => this.db.reports.find((r) => r.id === id);
-  reportOfCase = (caseId: string): ExpertReport | undefined =>
-    this.db.reports.find((r) => r.caseId === caseId);
+  reportOfCase = (caseId: string): ExpertReport | undefined => this.db.reports.find((r) => r.caseId === caseId);
   requestById = (id: string): ChangeRequest | undefined => this.db.requests.find((r) => r.id === id);
   paymentById = (id: string): Payment | undefined => this.db.payments.find((p) => p.id === id);
   memberById = (id: string): TeamMember | undefined => this.db.team.find((m) => m.id === id);
@@ -102,9 +96,7 @@ export class DemoStore {
   can = (permission: Permission): boolean => {
     const member = this.currentMember();
     const list =
-      member && member.role === this.session.role
-        ? permissionsOf(member)
-        : ROLE_PERMISSIONS[this.session.role];
+      member && member.role === this.session.role ? permissionsOf(member) : ROLE_PERMISSIONS[this.session.role];
     return list.includes(permission);
   };
 
@@ -267,8 +259,14 @@ export class DemoStore {
     const user = this.user(userId)!;
     user.status = "suspended";
     user.history.push({
-      at: nowIso(), field: "Situação da conta", before: "Ativo", after: "Suspenso",
-      requestId: "—", decidedBy: this.session.actor, result: "Aplicado", reason: why,
+      at: nowIso(),
+      field: "Situação da conta",
+      before: "Ativo",
+      after: "Suspenso",
+      requestId: "—",
+      decidedBy: this.session.actor,
+      result: "Aplicado",
+      reason: why,
     });
     this.log("Conta suspensa", `${user.name} · ${why}`);
     this.emit();
@@ -280,8 +278,14 @@ export class DemoStore {
     const user = this.user(userId)!;
     user.status = "active";
     user.history.push({
-      at: nowIso(), field: "Situação da conta", before: "Suspenso", after: "Ativo",
-      requestId: "—", decidedBy: this.session.actor, result: "Aplicado", reason: why,
+      at: nowIso(),
+      field: "Situação da conta",
+      before: "Suspenso",
+      after: "Ativo",
+      requestId: "—",
+      decidedBy: this.session.actor,
+      result: "Aplicado",
+      reason: why,
     });
     this.log("Conta reativada", `${user.name} · ${why}`);
     this.emit();
@@ -289,9 +293,7 @@ export class DemoStore {
 
   // ---------------------------------------------------- admin: change requests
   permissionForRequest(request: ChangeRequest): Permission {
-    return request.type === "name" || request.type === "document"
-      ? "request.approveIdentity"
-      : "request.approveSimple";
+    return request.type === "name" || request.type === "document" ? "request.approveIdentity" : "request.approveSimple";
   }
 
   approveRequest(requestId: string): ChangeRequest {
@@ -319,10 +321,14 @@ export class DemoStore {
       result = "Aprovado";
     }
     user.history.push({
-      at: request.decidedAt, field: label,
+      at: request.decidedAt,
+      field: label,
       before: request.type === "password" ? "—" : request.before,
       after: request.type === "password" ? "—" : request.after,
-      requestId: request.id, decidedBy: this.session.actor, result, reason: request.reason,
+      requestId: request.id,
+      decidedBy: this.session.actor,
+      result,
+      reason: request.reason,
     });
     this.log("Pedido aprovado", `${request.id} · ${label} · ${user.name}`);
     this.emit();
@@ -331,12 +337,23 @@ export class DemoStore {
 
   private applyUserField(user: ClientUser, type: ChangeRequest["type"], value: string): void {
     switch (type) {
-      case "phone": user.phone = value; break;
-      case "name": user.name = value; break;
-      case "document": user.document = value; break;
-      case "qualification": user.qualification = value; break;
-      case "barId": user.barId = value; break;
-      default: break;
+      case "phone":
+        user.phone = value;
+        break;
+      case "name":
+        user.name = value;
+        break;
+      case "document":
+        user.document = value;
+        break;
+      case "qualification":
+        user.qualification = value;
+        break;
+      case "barId":
+        user.barId = value;
+        break;
+      default:
+        break;
     }
   }
 
@@ -351,10 +368,14 @@ export class DemoStore {
     request.decidedBy = this.session.actor;
     request.decidedAt = nowIso();
     user.history.push({
-      at: request.decidedAt, field: REQUEST_TYPE_LABELS[request.type],
+      at: request.decidedAt,
+      field: REQUEST_TYPE_LABELS[request.type],
       before: request.type === "password" ? "—" : request.before,
       after: request.type === "password" ? "—" : request.after,
-      requestId: request.id, decidedBy: this.session.actor, result: "Recusado", reason: why,
+      requestId: request.id,
+      decidedBy: this.session.actor,
+      result: "Recusado",
+      reason: why,
     });
     this.log("Pedido recusado", `${request.id} · ${REQUEST_TYPE_LABELS[request.type]} · ${user.name}`);
     this.emit();
@@ -441,13 +462,24 @@ export class DemoStore {
       {
         aviso: "Manifesto de exemplo gerado por protótipo — dados fictícios",
         laudo: {
-          id: report.id, caso: record.id, solicitante: report.requester, solicitanteAtual: owner.name,
-          perito: report.expert, emitidoEm: report.issuedAt, conclusao: report.conclusion,
+          id: report.id,
+          caso: record.id,
+          solicitante: report.requester,
+          solicitanteAtual: owner.name,
+          perito: report.expert,
+          emitidoEm: report.issuedAt,
+          conclusao: report.conclusion,
           pdf: { nome: pdf.name, sha256: pdf.sha256 },
         },
         arquivos: report.examinedFileIds.map((id) => {
           const f = this.fileById(id)!;
-          return { nome: f.name, tipo: FILE_TYPE_LABELS[f.type], tamanho: f.size, recebidoEm: f.receivedAt, sha256: f.sha256 };
+          return {
+            nome: f.name,
+            tipo: FILE_TYPE_LABELS[f.type],
+            tamanho: f.size,
+            recebidoEm: f.receivedAt,
+            sha256: f.sha256,
+          };
         }),
         custodia: record.custody,
         geradoEm: nowIso(),
@@ -490,8 +522,13 @@ export class DemoStore {
     const rows = [
       ["data", "caso", "cliente", "servico", "valor", "forma", "status"],
       ...this.db.payments.map((p) => [
-        p.date, p.caseId, this.user(p.userId)?.name ?? "", SERVICE_LABELS[p.service],
-        p.amount.toFixed(2).replace(".", ","), PAYMENT_METHOD_LABELS[p.method], p.status,
+        p.date,
+        p.caseId,
+        this.user(p.userId)?.name ?? "",
+        SERVICE_LABELS[p.service],
+        p.amount.toFixed(2).replace(".", ","),
+        PAYMENT_METHOD_LABELS[p.method],
+        p.status,
       ]),
     ];
     this.log("Exportação de lançamentos (CSV)", `${this.db.payments.length} lançamentos`);

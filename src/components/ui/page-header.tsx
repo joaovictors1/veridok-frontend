@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NAV_BACK } from "@/lib/view-transitions";
 import type { ReactNode } from "react";
 import styles from "./page-header.module.css";
 
@@ -24,7 +25,13 @@ export function PageHeader({ title, eyebrow, description, actions, breadcrumbs }
             {breadcrumbs.map((c, i) => (
               <span key={c.label}>
                 {i > 0 && <span aria-hidden="true"> / </span>}
-                {c.href ? <Link href={c.href}>{c.label}</Link> : <span aria-current="page">{c.label}</span>}
+                {c.href ? (
+                  <Link href={c.href} transitionTypes={[NAV_BACK]}>
+                    {c.label}
+                  </Link>
+                ) : (
+                  <span aria-current="page">{c.label}</span>
+                )}
               </span>
             ))}
           </nav>

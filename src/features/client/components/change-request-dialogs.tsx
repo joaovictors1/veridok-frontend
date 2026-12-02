@@ -2,16 +2,14 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { FormField, Input, Modal, Select, Textarea, selectOptions, useToast } from "@/components/ui";
+import { DialogPresence, FormField, Input, Modal, Select, Textarea, selectOptions, useToast } from "@/components/ui";
 import { CLIENT_FIELD_LABELS, FIELDS_REQUIRING_ATTACHMENT } from "@/lib/constants";
 import { maskEmail } from "@/lib/format";
 import { DEMO_CLIENT_ID } from "@/data/seed";
 import { useDemoStore } from "@/store/use-demo-store";
 import type { ChangeRequestType, ClientUser } from "@/types/domain";
 
-const EDITABLE_FIELDS = (Object.keys(CLIENT_FIELD_LABELS) as ChangeRequestType[]).filter(
-  (k) => k !== "password",
-);
+const EDITABLE_FIELDS = (Object.keys(CLIENT_FIELD_LABELS) as ChangeRequestType[]).filter((k) => k !== "password");
 
 function currentValue(user: ClientUser, field: string): string {
   const map: Record<string, string> = {
@@ -61,9 +59,7 @@ function RequestChangeDialog({ onClose }: { onClose: () => void }) {
           </Select>
         )}
       </FormField>
-      <FormField label="Novo valor">
-        {(id) => <Input id={id} name="after" autoComplete="off" />}
-      </FormField>
+      <FormField label="Novo valor">{(id) => <Input id={id} name="after" autoComplete="off" />}</FormField>
       <FormField label="Motivo">{(id) => <Textarea id={id} name="reason" />}</FormField>
       <FormField
         label="Documento comprobatório"
@@ -99,12 +95,10 @@ function PasswordDialog({ onClose }: { onClose: () => void }) {
       }}
     >
       <p>
-        Após a conferência, enviaremos um link para <strong>{user.email}</strong>. Pelo link, você mesmo cria a
-        nova senha.
+        Após a conferência, enviaremos um link para <strong>{user.email}</strong>. Pelo link, você mesmo cria a nova
+        senha.
       </p>
-      <p style={{ fontSize: "0.875rem", color: "var(--graphite)" }}>
-        Ninguém da Veridok vê ou define a sua senha.
-      </p>
+      <p style={{ fontSize: "0.875rem", color: "var(--graphite)" }}>Ninguém da Veridok vê ou define a sua senha.</p>
     </Modal>
   );
 }
@@ -115,8 +109,12 @@ type Kind = "change" | "password" | null;
 export function useChangeRequestDialogs() {
   const [kind, setKind] = useState<Kind>(null);
   const close = () => setKind(null);
-  const dialog =
-    kind === "change" ? <RequestChangeDialog onClose={close} /> : kind === "password" ? <PasswordDialog onClose={close} /> : null;
+  const dialog = (
+    <DialogPresence>
+      {kind === "change" && <RequestChangeDialog key="change" onClose={close} />}
+      {kind === "password" && <PasswordDialog key="password" onClose={close} />}
+    </DialogPresence>
+  );
   return {
     openChange: () => setKind("change"),
     openPassword: () => setKind("password"),

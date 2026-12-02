@@ -8,6 +8,7 @@ import {
   EmptyState,
   Field,
   FieldGrid,
+  DialogPresence,
   Modal,
   PageHeader,
   Panel,
@@ -30,7 +31,14 @@ export function ReportDetailView() {
   const report = visibleReports(store).find((r) => r.id === id);
   if (!report) {
     return (
-      <EmptyState title="Não encontrado" action={<Button variant="outline" href="/admin/reports">Voltar</Button>}>
+      <EmptyState
+        title="Não encontrado"
+        action={
+          <Button variant="outline" href="/admin/reports">
+            Voltar
+          </Button>
+        }
+      >
         O registro solicitado não existe ou foi removido desta demonstração.
       </EmptyState>
     );
@@ -80,7 +88,8 @@ export function ReportDetailView() {
         }
       />
 
-      {!verifying && checks.every(Boolean) &&
+      {!verifying &&
+        checks.every(Boolean) &&
         (checks.every((c) => c.ok) ? (
           <Alert tone="green">
             <span>
@@ -122,7 +131,10 @@ export function ReportDetailView() {
         </FieldGrid>
       </Panel>
 
-      <Panel title="Arquivos originais examinados" subtitle="Armazenamento imutável · sem opção de substituir ou apagar">
+      <Panel
+        title="Arquivos originais examinados"
+        subtitle="Armazenamento imutável · sem opção de substituir ou apagar"
+      >
         <FileList
           files={report.examinedFileIds.map((fid) => store.fileById(fid)!)}
           mode="admin-detailed"
@@ -135,8 +147,8 @@ export function ReportDetailView() {
           onCopyHash={copyHash}
         />
         <p style={{ margin: "0.75rem 0 0", fontSize: "0.875rem", color: "var(--graphite)" }}>
-          Complementos enviados depois do recebimento entram como arquivos novos, com data e hash próprios — o
-          original nunca é sobrescrito.
+          Complementos enviados depois do recebimento entram como arquivos novos, com data e hash próprios — o original
+          nunca é sobrescrito.
         </p>
       </Panel>
 
@@ -154,32 +166,35 @@ export function ReportDetailView() {
         <Timeline items={record.custody.map((e) => ({ when: formatDate(e.at, true), content: e.text }))} />
       </Panel>
 
-      {packageOpen && (
-        <Modal
-          title="Gerar pacote de auditoria"
-          submitLabel="Gerar e baixar"
-          onClose={() => setPackageOpen(false)}
-          onSubmit={() => {
-            downloadText(`pacote-auditoria-${report.id}.json`, store.buildManifest(report.id));
-            store.registerAuditPackage(report.id);
-            toast("Manifesto gerado e download registrado.");
-          }}
-        >
-          <p>
-            O pacote do laudo <strong>{report.id}</strong> serve para responder a uma reclamação ou contestação,
-            provando que o material examinado é exatamente o que o cliente enviou.
-          </p>
-          <ul style={{ paddingLeft: "1.25rem", margin: "0 0 0.75rem" }}>
-            <li>{report.examinedFileIds.length} arquivo(s) original(is), como recebidos</li>
-            <li>Manifesto com o SHA-256 de cada arquivo e do PDF do laudo</li>
-            <li>Registro completo de custódia do caso</li>
-            <li>PDF do laudo assinado</li>
-          </ul>
-          <p style={{ fontSize: "0.875rem", color: "var(--graphite)" }}>
-            No protótipo, baixa só o manifesto JSON de exemplo.
-          </p>
-        </Modal>
-      )}
+      <DialogPresence>
+        {packageOpen && (
+          <Modal
+            key="package"
+            title="Gerar pacote de auditoria"
+            submitLabel="Gerar e baixar"
+            onClose={() => setPackageOpen(false)}
+            onSubmit={() => {
+              downloadText(`pacote-auditoria-${report.id}.json`, store.buildManifest(report.id));
+              store.registerAuditPackage(report.id);
+              toast("Manifesto gerado e download registrado.");
+            }}
+          >
+            <p>
+              O pacote do laudo <strong>{report.id}</strong> serve para responder a uma reclamação ou contestação,
+              provando que o material examinado é exatamente o que o cliente enviou.
+            </p>
+            <ul style={{ paddingLeft: "1.25rem", margin: "0 0 0.75rem" }}>
+              <li>{report.examinedFileIds.length} arquivo(s) original(is), como recebidos</li>
+              <li>Manifesto com o SHA-256 de cada arquivo e do PDF do laudo</li>
+              <li>Registro completo de custódia do caso</li>
+              <li>PDF do laudo assinado</li>
+            </ul>
+            <p style={{ fontSize: "0.875rem", color: "var(--graphite)" }}>
+              No protótipo, baixa só o manifesto JSON de exemplo.
+            </p>
+          </Modal>
+        )}
+      </DialogPresence>
     </>
   );
 }

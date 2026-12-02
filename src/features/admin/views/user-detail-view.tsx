@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { NAV_FORWARD } from "@/lib/view-transitions";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import {
   Alert,
   Button,
   ConfirmDialog,
+  DialogPresence,
   DataTable,
   EmptyState,
   Field,
@@ -127,7 +129,13 @@ export function UserDetailView() {
               {user.validationDocuments.map((d) => (
                 <span
                   key={d}
-                  style={{ border: "1px solid var(--fiber)", background: "var(--surface)", borderRadius: 4, padding: "0.25rem 0.625rem", fontSize: "0.875rem" }}
+                  style={{
+                    border: "1px solid var(--fiber)",
+                    background: "var(--surface)",
+                    borderRadius: 4,
+                    padding: "0.25rem 0.625rem",
+                    fontSize: "0.875rem",
+                  }}
                 >
                   📎 {d}
                 </span>
@@ -154,7 +162,11 @@ export function UserDetailView() {
                 header: "",
                 cell: (c) =>
                   store.can("view.cases") ? (
-                    <Link href={`/admin/cases/${c.id}`} style={{ fontWeight: 500, textDecoration: "none" }}>
+                    <Link
+                      href={`/admin/cases/${c.id}`}
+                      transitionTypes={[NAV_FORWARD]}
+                      style={{ fontWeight: 500, textDecoration: "none" }}
+                    >
                       Abrir
                     </Link>
                   ) : null,
@@ -200,40 +212,44 @@ export function UserDetailView() {
         </Panel>
       )}
 
-      {dialog === "suspend" && (
-        <ConfirmDialog
-          title="Suspender conta"
-          confirmLabel="Suspender"
-          danger
-          reasonLabel="Motivo (fica registrado no histórico)"
-          onClose={() => setDialog(null)}
-          onConfirm={(reason) => {
-            store.suspendUser(user.id, reason);
-            toast("Conta suspensa e registrada no histórico.");
-          }}
-        >
-          <p>
-            A conta de <strong>{user.name}</strong> ficará sem acesso à área do cliente. Casos e laudos continuam
-            preservados.
-          </p>
-        </ConfirmDialog>
-      )}
-      {dialog === "reactivate" && (
-        <ConfirmDialog
-          title="Reativar conta"
-          confirmLabel="Reativar"
-          reasonLabel="Motivo (fica registrado no histórico)"
-          onClose={() => setDialog(null)}
-          onConfirm={(reason) => {
-            store.reactivateUser(user.id, reason);
-            toast("Conta reativada.");
-          }}
-        >
-          <p>
-            A conta de <strong>{user.name}</strong> volta a ter acesso.
-          </p>
-        </ConfirmDialog>
-      )}
+      <DialogPresence>
+        {dialog === "suspend" && (
+          <ConfirmDialog
+            key="suspend"
+            title="Suspender conta"
+            confirmLabel="Suspender"
+            danger
+            reasonLabel="Motivo (fica registrado no histórico)"
+            onClose={() => setDialog(null)}
+            onConfirm={(reason) => {
+              store.suspendUser(user.id, reason);
+              toast("Conta suspensa e registrada no histórico.");
+            }}
+          >
+            <p>
+              A conta de <strong>{user.name}</strong> ficará sem acesso à área do cliente. Casos e laudos continuam
+              preservados.
+            </p>
+          </ConfirmDialog>
+        )}
+        {dialog === "reactivate" && (
+          <ConfirmDialog
+            key="reactivate"
+            title="Reativar conta"
+            confirmLabel="Reativar"
+            reasonLabel="Motivo (fica registrado no histórico)"
+            onClose={() => setDialog(null)}
+            onConfirm={(reason) => {
+              store.reactivateUser(user.id, reason);
+              toast("Conta reativada.");
+            }}
+          >
+            <p>
+              A conta de <strong>{user.name}</strong> volta a ter acesso.
+            </p>
+          </ConfirmDialog>
+        )}
+      </DialogPresence>
     </>
   );
 }

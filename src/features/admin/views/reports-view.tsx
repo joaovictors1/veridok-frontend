@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { NAV_FORWARD } from "@/lib/view-transitions";
 import { DataTable, PageHeader, Panel, StatusPill } from "@/components/ui";
 import { CONCLUSION_LABELS, CONCLUSION_TONE } from "@/lib/constants";
 import { formatDate, shortHash } from "@/lib/format";
@@ -10,7 +11,9 @@ import { visibleReports } from "../helpers";
 
 export function ReportsView() {
   const store = useDemoStore();
-  const rows = visibleReports(store).slice().sort((a, b) => b.issuedAt.localeCompare(a.issuedAt));
+  const rows = visibleReports(store)
+    .slice()
+    .sort((a, b) => b.issuedAt.localeCompare(a.issuedAt));
 
   function integrity(report: ExpertReport) {
     const checks = [...report.examinedFileIds, report.reportFileId].map((id) => store.checks[id]);
@@ -44,13 +47,21 @@ export function ReportsView() {
             },
             {
               header: "Hash do PDF",
-              cell: (r) => <span className="mono" style={{ fontSize: "0.8125rem", color: "var(--graphite)" }}>{shortHash(store.fileById(r.reportFileId)!.sha256)}</span>,
+              cell: (r) => (
+                <span className="mono" style={{ fontSize: "0.8125rem", color: "var(--graphite)" }}>
+                  {shortHash(store.fileById(r.reportFileId)!.sha256)}
+                </span>
+              ),
             },
             { header: "Integridade", cell: integrity },
             {
               header: "",
               cell: (r) => (
-                <Link href={`/admin/reports/${r.id}`} style={{ fontWeight: 500, textDecoration: "none" }}>
+                <Link
+                  href={`/admin/reports/${r.id}`}
+                  transitionTypes={[NAV_FORWARD]}
+                  style={{ fontWeight: 500, textDecoration: "none" }}
+                >
                   Abrir
                 </Link>
               ),

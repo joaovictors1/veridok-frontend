@@ -24,11 +24,7 @@ export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
   finance: ["view.finance", "finance.operate"],
 };
 
-export const OWNER_ONLY_PERMISSIONS: Permission[] = [
-  "team.manage",
-  "request.approveIdentity",
-  "audit.export",
-];
+export const OWNER_ONLY_PERMISSIONS: Permission[] = ["team.manage", "request.approveIdentity", "audit.export"];
 
 export const PERMISSION_LABELS: Record<Permission, string> = {
   "view.cases": "Ver casos",
@@ -38,8 +34,7 @@ export const PERMISSION_LABELS: Record<Permission, string> = {
   "view.reports": "Ver laudos emitidos",
   "view.custody": "Ver registro de acessos e integridade",
   "view.team": "Ver equipe e configurações",
-  "request.approveSimple":
-    "Aprovar pedidos simples (telefone, e-mail, senha, qualificação, OAB)",
+  "request.approveSimple": "Aprovar pedidos simples (telefone, e-mail, senha, qualificação, OAB)",
   "request.approveIdentity": "Aprovar troca de nome ou CPF/CNPJ",
   "finance.operate": "Confirmar pagamento e reemitir boleto",
   "report.issue": "Registrar exame e emitir laudo",
@@ -51,15 +46,7 @@ export const PERMISSION_LABELS: Record<Permission, string> = {
 export const PERMISSION_GROUPS: ReadonlyArray<readonly [string, Permission[]]> = [
   [
     "Visualização",
-    [
-      "view.cases",
-      "view.users",
-      "view.requests",
-      "view.finance",
-      "view.reports",
-      "view.custody",
-      "view.team",
-    ],
+    ["view.cases", "view.users", "view.requests", "view.finance", "view.reports", "view.custody", "view.team"],
   ],
   ["Ações", ["request.approveSimple", "finance.operate", "report.issue", "user.suspend"]],
   ["Exclusivas do Dono", OWNER_ONLY_PERMISSIONS],

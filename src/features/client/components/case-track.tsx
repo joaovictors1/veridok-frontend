@@ -1,11 +1,13 @@
 "use client";
 
 import { useSafeReducedMotion } from "@/components/motion/use-safe-reduced-motion";
+import { EASE } from "@/components/motion/tokens";
 import { motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, ViewTransition } from "react";
 import type { RefObject } from "react";
 import { CASE_STAGES, stageOf } from "@/lib/client-case";
 import { buildStrokePath } from "@/lib/stroke-path";
+import { caseTrackName } from "@/lib/view-transitions";
 import type { CaseRecord } from "@/types/domain";
 import styles from "./case-track.module.css";
 
@@ -15,10 +17,12 @@ interface CaseTrackProps {
   record: CaseRecord;
   /** "lg" for the case detail page. */
   size?: "md" | "lg";
+  /** Let the track travel between the list and the detail page (off for previews that never navigate). */
+  share?: boolean;
 }
 
 /** The case's stages drawn as a pen stroke that writes itself up to the current stage. */
-export function CaseTrack({ record, size = "md" }: CaseTrackProps) {
+export function CaseTrack({ record, size = "md", share = true }: CaseTrackProps) {
   const reduce = useSafeReducedMotion();
   const canvas = useRef<HTMLDivElement>(null);
   const W = useWidth(canvas, 700);
@@ -28,11 +32,10 @@ export function CaseTrack({ record, size = "md" }: CaseTrackProps) {
   const steps = CASE_STAGES.length;
   const reached = delivered ? steps : Math.min(stage, steps);
   const seed = Number(record.id.replace(/\D/g, "")) % 7;
-  const { done, todo, xs } = buildStrokePath({ steps, reached, width: W, height: H, seed });
-  const ys = nodeYs(xs.length, seed, W);
+  const { done, todo, xs, ys } = buildStrokePath({ steps, reached, width: W, height: H, seed });
   const currentLabel = delivered ? "Concluído" : CASE_STAGES[stage - 1];
 
-  return (
+  const track = (
     <div className={`${styles.track} ${size === "lg" ? styles.lg : ""} ${delivered ? styles.delivered : ""}`}>
       <div ref={canvas} className={styles.canvas} aria-hidden="true">
         <svg viewBox={`0 0 ${W} ${H}`} className={styles.svg}>
@@ -43,7 +46,7 @@ export function CaseTrack({ record, size = "md" }: CaseTrackProps) {
               className={styles.donePath}
               initial={reduce ? false : { pathLength: 0 }}
               animate={{ pathLength: 1 }}
-              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+              transition={{ duration: 1.4, ease: EASE, delay: 0.15 }}
             />
           )}
         </svg>
@@ -86,6 +89,13 @@ export function CaseTrack({ record, size = "md" }: CaseTrackProps) {
       </p>
     </div>
   );
+
+  if (!share) return track;
+  return (
+    <ViewTransition name={caseTrackName(record.id)} share="morph" default="none">
+      {track}
+    </ViewTransition>
+  );
 }
 
 type NodeState = "done" | "current" | "halted" | "todo";
@@ -94,19 +104,6 @@ function nodeState(n: number, stage: number, delivered: boolean, stopped: boolea
   if (delivered || n < stage) return "done";
   if (n === stage) return stopped ? "halted" : "current";
   return "todo";
-}
-
-/** The y of each stage centre, read from the same geometry the stroke uses. */
-function nodeYs(steps: number, seed: number, width: number): number[] {
-  return Array.from({ length: steps }, (_, i) => {
-    const p = buildStrokePath({ steps, reached: i + 1, width, height: H, seed });
-    return p.point?.y ?? lastY(p.done);
-  });
-}
-
-function lastY(d: string): number {
-  const nums = d.match(/-?\d+(?:\.\d+)?/g) ?? ["0", String(H / 2)];
-  return Number(nums[nums.length - 1]);
 }
 
 /** Tracks an element's rendered width so the stroke is drawn at true size (no distortion). */

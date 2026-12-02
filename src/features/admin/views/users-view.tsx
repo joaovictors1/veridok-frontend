@@ -2,7 +2,18 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Button, DataTable, FilterBar, Input, PageHeader, Panel, Select, StatusPill, TableFooter, selectOptions } from "@/components/ui";
+import {
+  Button,
+  DataTable,
+  FilterBar,
+  Input,
+  PageHeader,
+  Panel,
+  Select,
+  StatusPill,
+  TableFooter,
+  selectOptions,
+} from "@/components/ui";
 import { USER_STATUS } from "@/lib/constants";
 import { formatDate, maskDocument, normalizeText } from "@/lib/format";
 import { useDemoStore } from "@/store/use-demo-store";
@@ -16,11 +27,9 @@ export function UsersView() {
   const term = normalizeText(search);
   const rows = store.db.users.filter(
     (u) =>
-      (!term || normalizeText(`${u.name} ${u.document} ${u.email}`).includes(term)) &&
-      (!status || u.status === status),
+      (!term || normalizeText(`${u.name} ${u.document} ${u.email}`).includes(term)) && (!status || u.status === status),
   );
-  const hasPending = (u: ClientUser) =>
-    store.db.requests.some((r) => r.userId === u.id && r.status === "pending");
+  const hasPending = (u: ClientUser) => store.db.requests.some((r) => r.userId === u.id && r.status === "pending");
 
   return (
     <>
@@ -46,7 +55,10 @@ export function UsersView() {
             onChange={(e) => setSearch(e.target.value)}
           />
           <Select aria-label="Filtrar por situação" value={status} onChange={(e) => setStatus(e.target.value)}>
-            {selectOptions([["", "Todas as situações"], ...Object.entries(USER_STATUS).map(([k, v]) => [k, v[0]] as const)])}
+            {selectOptions([
+              ["", "Todas as situações"],
+              ...Object.entries(USER_STATUS).map(([k, v]) => [k, v[0]] as const),
+            ])}
           </Select>
         </FilterBar>
         <DataTable<ClientUser>
@@ -63,7 +75,14 @@ export function UsersView() {
                     <span
                       title="Pedido de alteração pendente"
                       aria-label="Pedido de alteração pendente"
-                      style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: "#e5484d", marginLeft: 6 }}
+                      style={{
+                        display: "inline-block",
+                        width: 8,
+                        height: 8,
+                        borderRadius: "50%",
+                        background: "#e5484d",
+                        marginLeft: 6,
+                      }}
                     />
                   )}
                 </>

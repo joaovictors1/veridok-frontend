@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { Alert, Button, StatusPill, useToast } from "@/components/ui";
 import { CLIENT_CASE_STATUS } from "@/lib/constants";
 import { caseDetail, caseTitle } from "@/lib/client-case";
 import { formatDate } from "@/lib/format";
+import { NAV_FORWARD, caseTitleName } from "@/lib/view-transitions";
 import type { CaseRecord } from "@/types/domain";
 import { useDemoStore } from "@/store/use-demo-store";
 import { CaseTrack } from "./case-track";
@@ -19,6 +21,8 @@ interface CaseCardProps {
   trackSize?: "md" | "lg";
   /** Hide the inline "Baixar laudo" button when the page already shows one. */
   showReportAction?: boolean;
+  /** Let the title travel to the detail page header (set false where the page header already owns the name). */
+  shareTitle?: boolean;
 }
 
 export function CaseCard({
@@ -27,6 +31,7 @@ export function CaseCard({
   onSupplement,
   trackSize = "md",
   showReportAction = true,
+  shareTitle = true,
 }: CaseCardProps) {
   const store = useDemoStore();
   const toast = useToast();
@@ -36,20 +41,28 @@ export function CaseCard({
       ? `entregue em ${formatDate(record.deliveredAt)}`
       : `enviado em ${formatDate(record.sentAt)}`;
 
+  const title = shareTitle ? (
+    <ViewTransition name={caseTitleName(record.id)} share="morph" default="none">
+      <span className={styles.title}>{caseTitle(record)}</span>
+    </ViewTransition>
+  ) : (
+    caseTitle(record)
+  );
+
   return (
     <article className={styles.card}>
       <div className={styles.head}>
         <div>
           <h3>
             {inList ? (
-              <Link href={`/client/cases/${record.id}`}>
+              <Link href={`/client/cases/${record.id}`} transitionTypes={[NAV_FORWARD]}>
                 <span className={styles.id}>{record.id}</span>
-                {caseTitle(record)}
+                {title}
               </Link>
             ) : (
               <>
                 <span className={styles.id}>{record.id}</span>
-                {caseTitle(record)}
+                {title}
               </>
             )}
           </h3>
@@ -76,7 +89,7 @@ export function CaseCard({
           </Button>
         )}
         {inList && (
-          <Button size="sm" variant="outline" href={`/client/cases/${record.id}`}>
+          <Button size="sm" variant="outline" href={`/client/cases/${record.id}`} transitionTypes={[NAV_FORWARD]}>
             Ver detalhes
           </Button>
         )}

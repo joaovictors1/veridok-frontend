@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { barRects, dailyCounts, linePath, monthKeys, ringDash, sumByMonth, weeklyCounts } from "@/lib/charts";
 
-const pts = (d: string) => [...d.matchAll(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+const pts = (d: string) =>
+  [...d.matchAll(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g)].map((m) => [Number(m[1]), Number(m[2])]);
 
 describe("linePath", () => {
   it("spans the full width, the maximum on top and the minimum at the bottom", () => {

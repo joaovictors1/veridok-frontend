@@ -66,10 +66,12 @@ export function ClientRegisterView() {
           else if (!isEmail(get("email"))) found.email = "Informe um e-mail válido, como nome@exemplo.com.";
           break;
         case "password":
-          if (String(data.get("password") ?? "").length < MIN_PASSWORD) found.password = `Use ao menos ${MIN_PASSWORD} caracteres.`;
+          if (String(data.get("password") ?? "").length < MIN_PASSWORD)
+            found.password = `Use ao menos ${MIN_PASSWORD} caracteres.`;
           break;
         case "confirm":
-          if (String(data.get("confirm") ?? "") !== String(data.get("password") ?? "")) found.confirm = "As senhas não coincidem.";
+          if (String(data.get("confirm") ?? "") !== String(data.get("password") ?? ""))
+            found.confirm = "As senhas não coincidem.";
           break;
       }
     }
@@ -91,7 +93,9 @@ export function ClientRegisterView() {
       setStep(step + 1);
       // Move focus into the next step once it is visible
       requestAnimationFrame(() => {
-        formRef.current?.querySelector<HTMLElement>(`[data-step="${step + 1}"] input, [data-step="${step + 1}"] select`)?.focus();
+        formRef.current
+          ?.querySelector<HTMLElement>(`[data-step="${step + 1}"] input, [data-step="${step + 1}"] select`)
+          ?.focus();
       });
       return;
     }
@@ -101,13 +105,21 @@ export function ClientRegisterView() {
 
   if (phase === "done") {
     return (
-      <AuthShell variant="client" title="Cadastro demonstrativo concluído" description="Nenhum dado foi enviado ou armazenado.">
+      <AuthShell
+        variant="client"
+        title="Cadastro demonstrativo concluído"
+        description="Nenhum dado foi enviado ou armazenado."
+      >
         <div className={styles.success} role="status">
           <p>
             {name.split(" ")[0]}, em produção o seu cadastro ficaria aguardando a validação dos documentos pela equipe
             antes de liberar o acesso. Nesta demonstração, você pode seguir para a área do cliente de exemplo.
           </p>
-          <Link href="/client/dashboard" className={styles.submit} style={{ display: "grid", placeItems: "center", textDecoration: "none" }}>
+          <Link
+            href="/client/dashboard"
+            className={styles.submit}
+            style={{ display: "grid", placeItems: "center", textDecoration: "none" }}
+          >
             Ir para a área do cliente
           </Link>
         </div>
@@ -142,7 +154,13 @@ export function ClientRegisterView() {
         <fieldset className={styles.stepPanel} data-step="0" hidden={step !== 0}>
           <legend className={styles.stepTitle}>{STEPS[0].title}</legend>
           <AuthField label="Nome completo / razão social" name="name" autoComplete="name" error={errors.name} />
-          <AuthField label="CPF ou CNPJ" name="document" inputMode="numeric" autoComplete="off" error={errors.document} />
+          <AuthField
+            label="CPF ou CNPJ"
+            name="document"
+            inputMode="numeric"
+            autoComplete="off"
+            error={errors.document}
+          />
           <AuthField label="Telefone com WhatsApp" name="phone" type="tel" autoComplete="tel" error={errors.phone} />
         </fieldset>
 
@@ -157,20 +175,45 @@ export function ClientRegisterView() {
             error={errors.qualification}
           />
           {needsBarId && (
-            <AuthField label="Inscrição na OAB" name="barId" placeholder="OAB/UF 0.000" autoComplete="off" error={errors.barId} />
+            <AuthField
+              label="Inscrição na OAB"
+              name="barId"
+              placeholder="OAB/UF 0.000"
+              autoComplete="off"
+              error={errors.barId}
+            />
           )}
-          <AuthField label="E-mail (será o seu login)" name="email" type="email" autoComplete="email" error={errors.email} />
+          <AuthField
+            label="E-mail (será o seu login)"
+            name="email"
+            type="email"
+            autoComplete="email"
+            error={errors.email}
+          />
         </fieldset>
 
         <fieldset className={styles.stepPanel} data-step="2" hidden={step !== 2}>
           <legend className={styles.stepTitle}>{STEPS[2].title}</legend>
-          <PasswordField label="Senha" name="password" autoComplete="new-password" hint={`Mínimo de ${MIN_PASSWORD} caracteres.`} error={errors.password} />
+          <PasswordField
+            label="Senha"
+            name="password"
+            autoComplete="new-password"
+            hint={`Mínimo de ${MIN_PASSWORD} caracteres.`}
+            error={errors.password}
+          />
           <PasswordField label="Confirmar senha" name="confirm" autoComplete="new-password" error={errors.confirm} />
         </fieldset>
 
         <div className={styles.actions}>
           {step > 0 && (
-            <button type="button" className={styles.secondary} onClick={() => { setErrors({}); setStep(step - 1); }}>
+            <button
+              type="button"
+              className={styles.secondary}
+              onClick={() => {
+                setErrors({});
+                setStep(step - 1);
+              }}
+            >
               Voltar
             </button>
           )}

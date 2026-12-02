@@ -1,7 +1,9 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
-import type { ReactNode } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import type { CSSProperties, ReactNode } from "react";
+import { DUR, EASE } from "@/components/motion/tokens";
 import styles from "./toast.module.css";
 
 export type ToastTone = "ok" | "warning" | "error";
@@ -12,6 +14,13 @@ interface ToastItem {
   tone: ToastTone;
 }
 
+const TOAST_MS = 4500;
+
+/** The most recent `max` items, oldest first. */
+export function visibleToasts<T>(items: T[], max = 3): T[] {
+  return items.slice(-max);
+}
+
 type ToastFn = (message: string, tone?: ToastTone) => void;
 
 const ToastContext = createContext<ToastFn>(() => undefined);
@@ -19,11 +28,16 @@ const ToastContext = createContext<ToastFn>(() => undefined);
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<ToastItem[]>([]);
 
-  const toast = useCallback<ToastFn>((message, tone = "ok") => {
-    const id = Date.now() + Math.random();
-    setItems((prev) => [...prev, { id, message, tone }]);
-    setTimeout(() => setItems((prev) => prev.filter((t) => t.id !== id)), 4500);
-  }, []);
+  const dismiss = useCallback((id: number) => setItems((prev) => prev.filter((t) => t.id !== id)), []);
+
+  const toast = useCallback<ToastFn>(
+    (message, tone = "ok") => {
+      const id = Date.now() + Math.random();
+      setItems((prev) => visibleToasts([...prev, { id, message, tone }]));
+      setTimeout(() => dismiss(id), TOAST_MS);
+    },
+    [dismiss],
+  );
 
   const value = useMemo(() => toast, [toast]);
 
@@ -31,11 +45,26 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastContext.Provider value={value}>
       {children}
       <div className={styles.region} aria-live="polite">
-        {items.map((t) => (
-          <div key={t.id} className={`${styles.toast} ${styles[t.tone]}`}>
-            {t.message}
-          </div>
-        ))}
+        <AnimatePresence mode="popLayout">
+          {items.map((t) => (
+            <motion.div
+              key={t.id}
+              layout
+              className={`${styles.toast} ${styles[t.tone]}`}
+              style={{ "--toast-ms": `${TOAST_MS}ms` } as CSSProperties}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, x: 24, transition: { duration: DUR.fast, ease: EASE } }}
+              transition={{ duration: DUR.base, ease: EASE }}
+            >
+              <span className={styles.message}>{t.message}</span>
+              <button type="button" className={styles.close} aria-label="Fechar aviso" onClick={() => dismiss(t.id)}>
+                ×
+              </button>
+              <span className={styles.timer} aria-hidden="true" />
+            </motion.div>
+          ))}
+        </AnimatePresence>
       </div>
     </ToastContext.Provider>
   );

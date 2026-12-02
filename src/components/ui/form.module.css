@@ -4,8 +4,15 @@
   gap: 0.4rem;
   margin-bottom: 1.125rem;
 }
-.field label { font-size: var(--text-sm); color: var(--ink); font-weight: 500; }
-.hint { font-size: var(--text-xs); color: var(--graphite); }
+.field label {
+  font-size: var(--text-sm);
+  color: var(--ink);
+  font-weight: 500;
+}
+.hint {
+  font-size: var(--text-xs);
+  color: var(--graphite);
+}
 
 .control {
   width: 100%;
@@ -18,15 +25,22 @@
   background: var(--paper);
   color: var(--ink);
   box-shadow: 0 1px 2px rgba(11, 17, 48, 0.04) inset;
-  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur) var(--ease);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur) var(--ease);
 }
-.control:hover { border-color: #aebad3; }
+.control:hover {
+  border-color: #aebad3;
+}
 .control:focus-visible {
   outline: none;
   border-color: var(--blue);
   box-shadow: 0 0 0 4px rgba(21, 83, 232, 0.14);
 }
-.textarea { min-height: 6rem; resize: vertical; }
+.textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
 
 .filters {
   display: flex;
@@ -36,5 +50,11 @@
   background: var(--paper-2);
   flex-wrap: wrap;
 }
-.filters .control { width: auto; flex: 0 1 15rem; min-width: 10rem; }
-.filters input.control { flex: 1 1 16rem; }
+.filters .control {
+  width: auto;
+  flex: 0 1 15rem;
+  min-width: 10rem;
+}
+.filters input.control {
+  flex: 1 1 16rem;
+}
