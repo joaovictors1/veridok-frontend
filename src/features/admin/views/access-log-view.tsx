@@ -22,6 +22,7 @@ export function AccessLogView() {
   return (
     <>
       <PageHeader
+        eyebrow="Cadeia de custódia"
         title="Registro de acessos"
         description="Linha do tempo de todas as ações feitas no painel — quem fez, o quê e quando. Cada ação feita nesta demonstração aparece aqui."
       />

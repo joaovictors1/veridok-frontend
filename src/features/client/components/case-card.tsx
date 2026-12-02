@@ -15,9 +15,19 @@ interface CaseCardProps {
   /** In lists, shows a "Ver detalhes" action and links the title. */
   inList?: boolean;
   onSupplement: (caseId: string) => void;
+  /** "lg" draws a taller pen-stroke track (case detail page). */
+  trackSize?: "md" | "lg";
+  /** Hide the inline "Baixar laudo" button when the page already shows one. */
+  showReportAction?: boolean;
 }
 
-export function CaseCard({ record, inList = false, onSupplement }: CaseCardProps) {
+export function CaseCard({
+  record,
+  inList = false,
+  onSupplement,
+  trackSize = "md",
+  showReportAction = true,
+}: CaseCardProps) {
   const store = useDemoStore();
   const toast = useToast();
   const report = store.reportOfCase(record.id);
@@ -33,11 +43,13 @@ export function CaseCard({ record, inList = false, onSupplement }: CaseCardProps
           <h3>
             {inList ? (
               <Link href={`/client/cases/${record.id}`}>
-                #{record.id} — {caseTitle(record)}
+                <span className={styles.id}>{record.id}</span>
+                {caseTitle(record)}
               </Link>
             ) : (
               <>
-                #{record.id} — {caseTitle(record)}
+                <span className={styles.id}>{record.id}</span>
+                {caseTitle(record)}
               </>
             )}
           </h3>
@@ -48,7 +60,7 @@ export function CaseCard({ record, inList = false, onSupplement }: CaseCardProps
         <StatusPill status={CLIENT_CASE_STATUS[record.status]} />
       </div>
 
-      <CaseTrack record={record} />
+      <CaseTrack record={record} size={trackSize} />
 
       {record.clientNote && <Alert tone="red">{record.clientNote}</Alert>}
 
@@ -58,11 +70,8 @@ export function CaseCard({ record, inList = false, onSupplement }: CaseCardProps
             Enviar documento complementar
           </Button>
         )}
-        {report && (
-          <Button
-            size="sm"
-            onClick={() => toast("Arquivo de exemplo — o protótipo não inclui o PDF.", "warning")}
-          >
+        {report && showReportAction && (
+          <Button size="sm" onClick={() => toast("Arquivo de exemplo — o protótipo não inclui o PDF.", "warning")}>
             Baixar laudo (PDF)
           </Button>
         )}

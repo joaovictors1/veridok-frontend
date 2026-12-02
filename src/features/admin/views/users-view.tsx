@@ -25,6 +25,7 @@ export function UsersView() {
   return (
     <>
       <PageHeader
+        eyebrow="Operação"
         title="Usuários"
         description="Clientes cadastrados na plataforma. Os dados cadastrais só mudam a partir de um pedido do próprio cliente, aprovado aqui no painel."
         actions={

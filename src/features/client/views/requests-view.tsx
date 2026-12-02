@@ -24,6 +24,7 @@ export function RequestsView() {
   return (
     <>
       <PageHeader
+        eyebrow="Área do cliente"
         title="Meus pedidos"
         description="Pedidos de alteração de cadastro e de troca de senha, com a situação de cada um."
         actions={<Button onClick={dialogs.openChange}>Novo pedido</Button>}

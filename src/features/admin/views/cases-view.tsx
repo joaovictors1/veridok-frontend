@@ -31,6 +31,7 @@ export function CasesView() {
   return (
     <>
       <PageHeader
+        eyebrow="Operação"
         title="Casos"
         description="Visão geral dos casos recebidos, com os registros que sustentam a cadeia de custódia de cada arquivo."
       />

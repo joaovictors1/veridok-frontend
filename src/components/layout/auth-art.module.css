@@ -1,5 +1,5 @@
 .art { position: relative; margin: auto 0; padding: 1rem 0; width: min(100%, 28rem); min-height: 0; }
-.eyebrow, .caption { text-align: center; }
+.eyebrow { text-align: center; }
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
@@ -48,8 +48,7 @@
   font-weight: 600;
 }
 .stages .done { color: #c6cfe6; }
-.stages .done span { background: rgba(30, 142, 90, 0.9); border-color: transparent; color: #fff; }
+.stages .done span { background: rgba(111, 151, 255, 0.16); border-color: rgba(143, 176, 255, 0.45); color: var(--exam-accent); }
 .stages .current { color: #fff; }
 .stages .current span { background: var(--blue); border-color: transparent; color: #fff; box-shadow: 0 0 0 5px rgba(21, 83, 232, 0.28); }
 
-.caption { margin-top: 1.25rem; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6f7da8; }

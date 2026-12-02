@@ -1,0 +1,19 @@
+.art { display: block; margin: 0 auto; overflow: visible; }
+.md { width: 9.5rem; margin-bottom: 1.25rem; }
+.sm { width: 5.5rem; margin-bottom: 0.5rem; }
+.sheet { fill: var(--paper); stroke: var(--fiber-strong); stroke-width: 1.5; }
+.lines { fill: none; stroke: var(--chart-muted); stroke-width: 3; stroke-linecap: round; }
+.sig, .lens, .handle, .halo {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: draw 1.6s var(--ease) forwards;
+}
+.sig { stroke: var(--blue); stroke-width: 2.2; animation-delay: 0.2s; }
+.lens { stroke: var(--ink); stroke-width: 3; fill: color-mix(in srgb, var(--blue) 6%, transparent); animation-delay: 0.5s; }
+.handle { stroke: var(--ink); stroke-width: 5; animation-delay: 0.9s; }
+.halo { stroke: var(--blue); stroke-width: 1.2; stroke-dasharray: 3 5; stroke-dashoffset: 0; opacity: 0; animation: halo 1s var(--ease) 1.2s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes halo { to { opacity: 0.6; } }

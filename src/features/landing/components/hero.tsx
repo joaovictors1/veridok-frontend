@@ -1,7 +1,7 @@
 "use client";
 
 import { useParallax } from "../lib/use-parallax";
-import { HeroPlate } from "./hero-plate";
+import { HeroLamina } from "./hero-lamina";
 import shared from "./shared.module.css";
 import styles from "./hero.module.css";
 
@@ -17,6 +17,7 @@ export function Hero() {
         className={styles.panel}
         aria-labelledby="hero-title"
       >
+        <span className={styles.grain} aria-hidden="true" />
         <div className={`${shared.container} ${styles.grid}`}>
           <div className={styles.text}>
             <p className={`${styles.eyebrow} ${styles.fade}`} style={{ animationDelay: "0ms" }}>
@@ -33,7 +34,7 @@ export function Hero() {
               </span>
             </h1>
             <p className={`${styles.lead} ${styles.fade}`} style={{ animationDelay: "450ms" }}>
-              Análise técnica de assinaturas e documentos para dar clareza às questões que importam no seu caso.
+              Análise técnica de assinaturas e documentos para advogados, escritórios e empresas: do exame comparativo à revisão de um laudo no processo.
             </p>
             <div className={`${styles.ctas} ${styles.fade}`} style={{ animationDelay: "600ms" }}>
               <a href="#solicitar" className={`${shared.btn} ${shared.btnPrimary}`}>
@@ -43,23 +44,27 @@ export function Hero() {
                 Conhecer os serviços
               </a>
             </div>
-            <p className={`${styles.support} ${styles.fade}`} style={{ animationDelay: "750ms" }}>
-              Apoio técnico para advogados e escritórios.
-            </p>
+            <dl className={`${styles.facts} ${styles.fade}`} style={{ animationDelay: "750ms" }}>
+              <div>
+                <dt>4</dt>
+                <dd>serviços periciais</dd>
+              </div>
+              <div>
+                <dt>SHA‑256</dt>
+                <dd>registro de cada arquivo recebido</dd>
+              </div>
+              <div>
+                <dt>7</dt>
+                <dd>etapas acompanhadas na área do cliente</dd>
+              </div>
+            </dl>
           </div>
 
-          <figure className={styles.figure}>
-            <div
-              ref={targetRef}
-              className={`${styles.plate} ${styles.fade}`}
-              style={{ animationDelay: "300ms" }}
-              role="img"
-              aria-label="Ilustração de exame documental: folha com assinatura manuscrita fictícia, uma camada de comparação sobreposta e um círculo de ampliação sobre um traço, com três marcações: traço, ritmo e continuidade."
-            >
-              <HeroPlate />
+          <div className={styles.figure}>
+            <div ref={targetRef} className={`${styles.plate} ${styles.fade}`} style={{ animationDelay: "300ms" }}>
+              <HeroLamina />
             </div>
-            <figcaption className={styles.caption}>Ilustração de exame documental</figcaption>
-          </figure>
+          </div>
         </div>
 
         <div className={`${shared.container} ${styles.footer}`}>

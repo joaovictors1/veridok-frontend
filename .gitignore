@@ -42,3 +42,9 @@ next-env.d.ts
 
 # local tooling
 /.claude/
+
+# brainstorming mockups
+/.superpowers/
+
+# taste-skill gate state
+/.taste-skill/

@@ -3,7 +3,7 @@ import styles from "./auth-art.module.css";
 
 const STAGES = ["Cadastro", "Envio", "Triagem", "Exame", "Entrega"] as const;
 
-/** Decorative editorial composition for the auth side panel (illustrative, fictional data). */
+/** Decorative composition for the auth side panel (fictional handwriting; the demo notice lives in the form card). */
 export function AuthArt({ variant }: { variant: "client" | "admin" }) {
   return (
     <div className={styles.art} aria-hidden="true">
@@ -30,7 +30,6 @@ export function AuthArt({ variant }: { variant: "client" | "admin" }) {
         ))}
       </ol>
 
-      <p className={styles.caption}>Ilustração com dados fictícios</p>
     </div>
   );
 }

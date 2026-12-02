@@ -1,9 +1,10 @@
 .empty {
-  background: #fff;
-  border: 1px solid var(--fiber);
-  padding: 3rem 1.5rem;
+  background: var(--paper);
+  border: 1px dashed var(--fiber-strong);
+  border-radius: var(--radius-panel);
+  padding: 3.5rem 1.5rem;
   text-align: center;
 }
 .empty h1 { font-family: var(--font-serif); font-weight: 400; font-size: 1.6rem; margin-bottom: 0.5rem; }
-.empty p { color: var(--graphite); }
+.empty p { color: var(--graphite); max-width: 48ch; margin-inline: auto; }
 .action { margin-top: 1.25rem; }

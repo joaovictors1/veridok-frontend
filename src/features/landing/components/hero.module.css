@@ -17,9 +17,38 @@
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(60% 60% at 80% 40%, rgba(21, 83, 232, 0.28), transparent 70%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 48px);
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 44px 44px,
+    radial-gradient(70% 70% at 78% 32%, #22377f 0%, #101a45 42%, #070b1f 82%);
+  -webkit-mask-image: none;
 }
+/* Fine film grain over the night surface */
+.grain {
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  opacity: 0.07;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(4) infinite;
+}
+@keyframes grain {
+  25% { transform: translate(-2%, 1%); }
+  50% { transform: translate(1%, -2%); }
+  75% { transform: translate(2%, 2%); }
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.25rem;
+  margin: 3rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  max-width: 36rem;
+}
+.facts div { display: flex; flex-direction: column; gap: 0.4rem; }
+.facts dt { font-family: var(--font-serif); font-weight: 300; font-size: 2.1rem; line-height: 1; white-space: nowrap; }
+.facts dd { margin: 0; font-size: 0.8125rem; color: #8a95b8; line-height: 1.4; max-width: 14ch; }
 .grid {
   flex: 1;
   display: grid;
@@ -70,7 +99,8 @@
 
 .figure { margin: 0; display: flex; flex-direction: column; align-items: center; min-width: 0; }
 .plate {
-  width: min(100%, 26rem);
+  width: min(100%, 30rem);
+  padding: 0 2rem 2.5rem;
   transform: translateY(var(--parallax, 0px));
   will-change: transform;
 }

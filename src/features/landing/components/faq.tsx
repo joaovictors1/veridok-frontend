@@ -9,7 +9,7 @@ export function Faq() {
       <div className={`${shared.container} ${styles.grid}`}>
         <header>
           <Reveal as="p" className={shared.eyebrow}>
-            05 / Dúvidas
+            06 / Dúvidas
           </Reveal>
           <Reveal as="h2" index={1} className={shared.title}>
             <span id="faq-title">Antes de começar.</span>

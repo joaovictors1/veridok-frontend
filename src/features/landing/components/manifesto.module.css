@@ -40,3 +40,58 @@
   .grid { grid-template-columns: 1.3fr 1fr; gap: 5rem; }
   .cutout { justify-self: end; }
 }
+
+.title em { font-style: italic; color: var(--blue); }
+.bigNumber {
+  position: absolute;
+  right: -1rem;
+  top: 2rem;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(12rem, 8rem + 14vw, 22rem);
+  line-height: 1;
+  color: rgba(21, 83, 232, 0.05);
+  pointer-events: none;
+}
+.macro { position: relative; width: 100%; max-width: 30rem; justify-self: center; aspect-ratio: 4 / 5; container-type: size; }
+.macroPhoto {
+  position: absolute !important;
+  inset: 0;
+  border-radius: 22px;
+  box-shadow: 0 50px 90px -50px rgba(11, 17, 48, 0.6);
+}
+.lens {
+  position: absolute;
+  left: 44%;
+  top: 58%;
+  width: 11rem;
+  height: 11rem;
+  margin: -5.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(11, 17, 48, 0.2), 0 24px 50px -10px rgba(7, 11, 31, 0.6);
+  animation: lens-in 1s var(--ease) both 0.3s;
+}
+/* The enlarged copy: the whole photograph, placed so the lens centre sits on the same point, then scaled 3x */
+.lensPhoto {
+  position: absolute !important;
+  width: 100cqw;
+  height: 100cqh;
+  left: calc(5.5rem - 44cqw);
+  top: calc(5.5rem - 58cqh);
+  transform: scale(3);
+  transform-origin: 44cqw 58cqh;
+}
+.lensTag {
+  position: absolute;
+  right: 0.6rem;
+  top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  background: #fff;
+  color: var(--ink);
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+}
+@keyframes lens-in { from { opacity: 0; transform: scale(0.8); } }

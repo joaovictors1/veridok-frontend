@@ -1,11 +1,14 @@
 .panel {
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--fiber);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-raised);
   margin-bottom: 1.5rem;
   min-width: 0;
+  overflow: hidden;
 }
 .header {
-  padding: 1rem 1.25rem;
+  padding: 1.125rem 1.375rem;
   border-bottom: 1px solid var(--fiber);
   display: flex;
   justify-content: space-between;
@@ -14,7 +17,13 @@
   flex-wrap: wrap;
 }
 .heading { display: flex; flex-direction: column; gap: 0.125rem; }
-.heading h2 { font-family: var(--font-serif); font-weight: 400; font-size: var(--title-panel); line-height: 1.3; }
+.heading h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--title-panel);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
 .subtitle { font-size: var(--text-sm); color: var(--graphite); }
 .actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
-.body { padding: 1.25rem; }
+.body { padding: 1.375rem; }

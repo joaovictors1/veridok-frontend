@@ -1,0 +1,19 @@
+.frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+  isolation: isolate;
+}
+.img {
+  object-fit: cover;
+  transition: transform 700ms var(--ease);
+}
+.zoom:hover .img,
+:global(a):hover > .zoom .img { transform: scale(1.025); }
+.fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 80% 10%, rgba(47, 107, 255, 0.25), transparent 60%),
+    linear-gradient(160deg, var(--navy), var(--ink));
+}

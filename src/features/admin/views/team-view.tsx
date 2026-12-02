@@ -33,6 +33,7 @@ export function TeamView() {
   return (
     <>
       <PageHeader
+        eyebrow="Sistema"
         title="Peritos e equipe"
         description="Pessoas com acesso ao painel. Cada uma recebe um perfil base, que pode ser ajustado permissão por permissão."
         actions={store.can("team.manage") && <Button onClick={() => setInviting(true)}>+ Convidar pessoa</Button>}

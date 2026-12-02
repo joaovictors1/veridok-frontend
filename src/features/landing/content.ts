@@ -2,10 +2,22 @@ import type { ServiceKey } from "@/types/domain";
 
 export type RequestedService = ServiceKey | "guidance";
 
+/** Every landing photograph lives here; replacing an image = saving a new file at the same path. */
+export const IMAGES = {
+  hero: "/images/landing/hero.webp",
+  stroke: "/images/landing/stroke-macro.webp",
+  examA: "/images/landing/exam-a.webp",
+  examB: "/images/landing/exam-b.webp",
+  method: "/images/landing/method-bench.webp",
+  close: "/images/landing/close.webp",
+} as const;
+
 export interface LandingService {
   key: ServiceKey;
   title: string;
   description: string;
+  image: string;
+  alt: string;
 }
 
 export const LANDING_SERVICES: LandingService[] = [
@@ -13,21 +25,29 @@ export const LANDING_SERVICES: LandingService[] = [
     key: "report",
     title: "Laudo pericial grafotécnico",
     description: "Exame comparativo de escritas e assinaturas, com apresentação dos elementos técnicos observados.",
+    image: "/images/landing/service-laudo.webp",
+    alt: "Mãos com luvas posicionam um documento sob um microscópio estereoscópico ao lado de uma peça de comparação.",
   },
   {
     key: "questions",
     title: "Elaboração de quesitos",
     description: "Formulação de perguntas técnicas para orientar o esclarecimento dos pontos relevantes da perícia.",
+    image: "/images/landing/service-quesitos.webp",
+    alt: "Mesa com pasta de processo, lista numerada escrita à mão, caneta-tinteiro e óculos de leitura.",
   },
   {
     key: "challenge",
     title: "Impugnação técnica de laudo",
     description: "Análise crítica da metodologia, da fundamentação e das conclusões apresentadas em um laudo.",
+    image: "/images/landing/service-impugnacao.webp",
+    alt: "Páginas de um laudo com anotações em azul, marcadores e uma régua sobre o detalhe de uma assinatura.",
   },
   {
     key: "counterExam",
     title: "Impugnação com contraexame",
     description: "Avaliação técnica acompanhada de novo exame do material disponibilizado, conforme sua adequação.",
+    image: "/images/landing/service-contraexame.webp",
+    alt: "Documento examinado sob luz rasante em laboratório escuro, com lupa e régua de escala ao lado.",
   },
 ];
 

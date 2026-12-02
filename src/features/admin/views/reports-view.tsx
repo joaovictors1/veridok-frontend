@@ -22,6 +22,7 @@ export function ReportsView() {
   return (
     <>
       <PageHeader
+        eyebrow="Operação"
         title="Laudos emitidos"
         description="Cada laudo fica vinculado aos arquivos originais que examinou. Os originais não podem ser substituídos nem apagados."
       />

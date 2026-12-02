@@ -1,25 +1,28 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
-  font-family: var(--font-serif);
-  color: var(--navy);
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  color: var(--ink);
   text-decoration: none;
   min-height: 2.75rem;
 }
-.md { font-size: 1.5rem; }
-.sm { font-size: 1.3rem; }
-.word b { font-weight: 600; color: var(--blue); }
-.word span { font-weight: 600; }
+.md { font-size: 1.4rem; }
+.sm { font-size: 1.2rem; }
+.word { font-weight: 700; letter-spacing: -0.025em; line-height: 1; }
+.word b { font-weight: 700; color: var(--blue); }
 .suffix {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
   font-weight: 500;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--graphite);
-  margin-left: 0.25rem;
+  margin-left: 0.375rem;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--fiber);
+  border-radius: 4px;
 }
 .dark { color: #fff; }
-.dark .word b { color: #8fa1d6; }
-.dark .suffix { color: #8fa1d6; }
+.dark .word b { color: #6f97ff; }
+.dark .suffix { color: var(--sidebar-ink); border-color: rgba(255, 255, 255, 0.14); }

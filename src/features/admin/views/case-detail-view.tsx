@@ -2,10 +2,12 @@
 
 import { useParams } from "next/navigation";
 import { Button, EmptyState, Field, FieldGrid, PageHeader, Panel, StatusPill, Timeline } from "@/components/ui";
+import { DocumentViewer } from "@/components/shared/document-viewer";
 import { FileList } from "@/components/shared/file-list";
 import { CASE_STATUS, PAYMENT_METHOD_LABELS, SERVICE_LABELS } from "@/lib/constants";
 import { formatCurrency, formatDate, maskIp } from "@/lib/format";
 import { useDemoStore } from "@/store/use-demo-store";
+import { CaseTrack } from "@/features/client/components/case-track";
 import { UserLink, visibleCases } from "../helpers";
 
 export function CaseDetailView() {
@@ -38,9 +40,10 @@ export function CaseDetailView() {
   return (
     <>
       <PageHeader
-        breadcrumbs={[{ label: "Casos", href: "/admin/cases" }, { label: `#${record.id}` }]}
-        title={`Caso #${record.id}`}
-        description={SERVICE_LABELS[record.service] + signaturesText}
+        breadcrumbs={[{ label: "Casos", href: "/admin/cases" }, { label: record.id }]}
+        eyebrow={`Caso ${record.id}`}
+        title={SERVICE_LABELS[record.service]}
+        description={signaturesText.replace(/^ — /, "") || undefined}
         actions={
           <>
             <StatusPill status={CASE_STATUS[record.status]} />
@@ -52,6 +55,10 @@ export function CaseDetailView() {
           </>
         }
       />
+
+      <Panel title="Andamento">
+        <CaseTrack record={record} size="lg" />
+      </Panel>
 
       <Panel title="Dados do caso">
         <FieldGrid>
@@ -80,6 +87,10 @@ export function CaseDetailView() {
             {formatDate(record.sentAt, true)} · IP {maskIp(record.ip, 1)}
           </Field>
         </FieldGrid>
+      </Panel>
+
+      <Panel title="Bancada de exame" subtitle="Pré-visualização, zoom e selo de integridade de cada arquivo">
+        <DocumentViewer files={record.fileIds.map((f) => store.fileById(f)!)} />
       </Panel>
 
       <Panel title="Arquivos recebidos e hash SHA-256" subtitle="Originais armazenados sem alteração">

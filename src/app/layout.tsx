@@ -33,12 +33,19 @@ export const metadata: Metadata = {
     "Veridok — perícia grafotécnica e documentoscopia. Apoio técnico para advogados, escritórios e pessoas que precisam esclarecer questões sobre assinaturas e documentos.",
 };
 
+const THEME_SCRIPT = `try{var p=location.pathname;if((p.indexOf('/client')===0||p.indexOf('/admin')===0)&&!/\/login$|\/register$/.test(p)&&localStorage.getItem('veridok-theme')==='dark'){document.documentElement.dataset.theme='dark'}}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="pt-BR"
       className={`${spectral.variable} ${plexSans.variable} ${plexMono.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Applies the panels' saved dark theme before the first paint (no light flash on reload). */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <a className="skip-link" href="#main-content">
           Pular para o conteúdo
