@@ -78,6 +78,78 @@ export const ADMIN_NAV: NavGroup[] = [
 
 export const ADMIN_NAV_ITEMS = ADMIN_NAV.flatMap((g) => g.items);
 
+/**
+ * The sidebar: six sections, one per job. A section with several pages shows them as tabs above the page;
+ * every page keeps its own address, so old links still open the same screen.
+ */
+export interface NavSection {
+  key: string;
+  label: string;
+  icon: LucideIcon;
+  pages: { key: NavKey; tab: string }[];
+}
+
+export const ADMIN_SECTIONS: NavSection[] = [
+  { key: "home", label: "Início", icon: LayoutDashboard, pages: [{ key: "overview", tab: "Visão geral" }] },
+  {
+    key: "cases",
+    label: "Casos",
+    icon: FolderOpen,
+    pages: [
+      { key: "cases", tab: "Casos" },
+      { key: "reports", tab: "Laudos emitidos" },
+    ],
+  },
+  {
+    key: "clients",
+    label: "Clientes",
+    icon: UserRound,
+    pages: [
+      { key: "users", tab: "Cadastros" },
+      { key: "change-requests", tab: "Pedidos de alteração" },
+    ],
+  },
+  { key: "finance", label: "Financeiro", icon: Banknote, pages: [{ key: "finance", tab: "Financeiro" }] },
+  {
+    key: "custody",
+    label: "Custódia",
+    icon: ShieldCheck,
+    pages: [
+      { key: "integrity", tab: "Integridade" },
+      { key: "access-log", tab: "Registro de acessos" },
+      { key: "audit-export", tab: "Exportar auditoria" },
+    ],
+  },
+  {
+    key: "team",
+    label: "Equipe",
+    icon: UsersRound,
+    pages: [
+      { key: "team", tab: "Peritos e equipe" },
+      { key: "settings", tab: "Configurações" },
+    ],
+  },
+];
+
+export function pageItem(key: NavKey): NavItem {
+  return ADMIN_NAV_ITEMS.find((i) => i.key === key)!;
+}
+
+export function pageHref(key: NavKey): string {
+  const item = pageItem(key);
+  return item.href ?? `/admin/${item.key}`;
+}
+
+export function sectionOf(key: NavKey | null): NavSection | undefined {
+  return key ? ADMIN_SECTIONS.find((s) => s.pages.some((p) => p.key === key)) : undefined;
+}
+
+/** Whether the path is a section's own page (tabs show) rather than a record's detail page. */
+export function isSectionPage(pathname: string): boolean {
+  const parts = pathname.split("/").filter(Boolean);
+  return parts.length <= 2 || (parts[1] === "change-requests" && parts.length === 3);
+}
+
 export function navKeyFromPath(pathname: string): NavKey | null {
   const segment = pathname.split("/")[2];
   return ADMIN_NAV_ITEMS.find((i) => i.key === segment)?.key ?? null;

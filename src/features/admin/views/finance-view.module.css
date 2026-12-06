@@ -65,3 +65,32 @@
   color: var(--graphite);
   margin-left: 0.25rem;
 }
+
+/* Payment confirmation: the facts being committed, then what happens */
+.confirmFacts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem 1.25rem;
+  margin: 0 0 1rem;
+  align-items: baseline;
+}
+.confirmFacts dt {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.confirmFacts dd {
+  margin: 0;
+}
+.confirmAmount {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.confirmHint {
+  font-size: var(--text-sm);
+  color: var(--graphite);
+}

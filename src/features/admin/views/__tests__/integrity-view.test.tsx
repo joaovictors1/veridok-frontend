@@ -21,7 +21,7 @@ describe("IntegrityView", () => {
       </ToastProvider>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /verificar todos/i }));
+    fireEvent.click(screen.getByRole("button", { name: /verificar agora/i }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1000);
     });

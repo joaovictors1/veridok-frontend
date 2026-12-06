@@ -96,7 +96,7 @@ export const CONCLUSION_TONE: Record<ReportConclusion, Tone> = {
 };
 
 export const ROLE_LABELS: Record<Role, string> = {
-  owner: "Dono",
+  owner: "Admin",
   expert: "Perito",
   support: "Atendimento",
   finance: "Financeiro",

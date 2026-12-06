@@ -15,12 +15,13 @@ export const ALL_PERMISSIONS: Permission[] = [
   "team.manage",
   "audit.export",
   "user.suspend",
+  "case.operate",
 ];
 
 export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
   owner: ALL_PERMISSIONS,
   expert: ["view.cases", "view.reports", "report.issue"],
-  support: ["view.cases", "view.users", "view.requests", "request.approveSimple"],
+  support: ["view.cases", "view.users", "view.requests", "request.approveSimple", "case.operate"],
   finance: ["view.finance", "finance.operate"],
 };
 
@@ -41,6 +42,7 @@ export const PERMISSION_LABELS: Record<Permission, string> = {
   "team.manage": "Convidar, ajustar e desativar membros da equipe",
   "audit.export": "Exportar auditoria completa",
   "user.suspend": "Suspender e reativar contas de clientes",
+  "case.operate": "Triar casos, emitir cobrança e designar perito",
 };
 
 export const PERMISSION_GROUPS: ReadonlyArray<readonly [string, Permission[]]> = [
@@ -48,8 +50,8 @@ export const PERMISSION_GROUPS: ReadonlyArray<readonly [string, Permission[]]> =
     "Visualização",
     ["view.cases", "view.users", "view.requests", "view.finance", "view.reports", "view.custody", "view.team"],
   ],
-  ["Ações", ["request.approveSimple", "finance.operate", "report.issue", "user.suspend"]],
-  ["Exclusivas do Dono", OWNER_ONLY_PERMISSIONS],
+  ["Ações", ["case.operate", "request.approveSimple", "finance.operate", "report.issue", "user.suspend"]],
+  ["Exclusivas do Admin", OWNER_ONLY_PERMISSIONS],
 ];
 
 export function permissionsOf(member: TeamMember): Permission[] {

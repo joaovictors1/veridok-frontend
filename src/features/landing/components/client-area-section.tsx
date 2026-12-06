@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import Link from "next/link";
 import { CaseTrack } from "@/features/client/components/case-track";
 import type { CaseRecord } from "@/types/domain";
@@ -94,7 +95,9 @@ export function ClientAreaSection() {
                   <li key={name}>
                     <span>{name}</span>
                     <em>{type}</em>
-                    <span className={styles.ok}>✓ Registrado</span>
+                    <span className={styles.ok}>
+                      <Check size={12} className="inline-icon" aria-hidden="true" /> Registrado
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -104,7 +107,10 @@ export function ClientAreaSection() {
           <div className={`${styles.chip} ${styles.chipA}`} aria-hidden="true">
             <small>documento_questionado.pdf</small>
             <span>
-              <b className={styles.hash}>806e…c358</b> <b className={styles.chipOk}>✓ íntegro</b>
+              <b className={styles.hash}>806e…c358</b>{" "}
+              <b className={styles.chipOk}>
+                <Check size={12} className="inline-icon" aria-hidden="true" /> íntegro
+              </b>
             </span>
           </div>
           <div className={`${styles.chip} ${styles.chipB}`} aria-hidden="true">

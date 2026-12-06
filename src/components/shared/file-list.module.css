@@ -45,7 +45,7 @@
   display: grid;
   place-items: center;
   background: var(--blue-light);
-  color: var(--blue);
+  color: var(--blue-ink);
   margin-top: -0.2rem;
 }
 .table td strong {

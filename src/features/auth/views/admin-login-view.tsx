@@ -45,7 +45,7 @@ export function AdminLoginView() {
       variant="admin"
       title="Entrar no painel"
       description="Área restrita à equipe da Veridok."
-      footer="Não há cadastro público. Novos membros entram por convite enviado pelo Dono, que define o perfil de acesso."
+      footer="Não há cadastro público. Novos membros entram por convite enviado pelo Admin, que define o perfil de acesso."
     >
       <form onSubmit={handleSubmit} noValidate>
         <AuthField label="E-mail corporativo" name="email" type="email" autoComplete="username" error={errors.email} />

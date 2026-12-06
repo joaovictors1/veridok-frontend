@@ -153,7 +153,7 @@ export function UserDetailView() {
             rowKey={(c) => c.id}
             empty="Nenhum caso enviado."
             columns={[
-              { header: "Caso", cell: (c) => <span className="mono">#{c.id}</span> },
+              { header: "Caso", cell: (c) => <span className="mono">{c.id}</span> },
               { header: "Serviço", cell: (c) => SERVICE_LABELS[c.service] },
               { header: "Envio", cell: (c) => formatDate(c.sentAt) },
               { header: "Valor", cell: (c) => formatCurrency(c.amount) },

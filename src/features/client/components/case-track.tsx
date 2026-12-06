@@ -11,8 +11,6 @@ import { caseTrackName } from "@/lib/view-transitions";
 import type { CaseRecord } from "@/types/domain";
 import styles from "./case-track.module.css";
 
-const H = 44;
-
 interface CaseTrackProps {
   record: CaseRecord;
   /** "lg" for the case detail page. */
@@ -25,7 +23,8 @@ interface CaseTrackProps {
 export function CaseTrack({ record, size = "md", share = true }: CaseTrackProps) {
   const reduce = useSafeReducedMotion();
   const canvas = useRef<HTMLDivElement>(null);
-  const W = useWidth(canvas, 700);
+  // Drawn at the canvas's true size, so the dots (placed in %) sit exactly on the stroke.
+  const { width: W, height: H } = useSize(canvas, size === "lg" ? 60 : 44);
   const stage = stageOf(record);
   const delivered = record.status === "delivered";
   const stopped = record.status === "insufficient";
@@ -36,9 +35,12 @@ export function CaseTrack({ record, size = "md", share = true }: CaseTrackProps)
   const currentLabel = delivered ? "Concluído" : CASE_STAGES[stage - 1];
 
   const track = (
-    <div className={`${styles.track} ${size === "lg" ? styles.lg : ""} ${delivered ? styles.delivered : ""}`}>
+    <div
+      className={`${styles.track} ${size === "lg" ? styles.lg : ""} ${delivered ? styles.delivered : ""}`}
+      style={{ ["--steps" as string]: steps }}
+    >
       <div ref={canvas} className={styles.canvas} aria-hidden="true">
-        <svg viewBox={`0 0 ${W} ${H}`} className={styles.svg}>
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className={styles.svg}>
           {todo && <path d={todo} className={styles.todoPath} />}
           {done && (
             <motion.path
@@ -106,18 +108,19 @@ function nodeState(n: number, stage: number, delivered: boolean, stopped: boolea
   return "todo";
 }
 
-/** Tracks an element's rendered width so the stroke is drawn at true size (no distortion). */
-function useWidth(ref: RefObject<HTMLElement | null>, fallback: number): number {
-  const [width, setWidth] = useState(fallback);
+/** Tracks an element's rendered size so the stroke is drawn at true size (no distortion, no letterboxing). */
+function useSize(ref: RefObject<HTMLElement | null>, fallbackHeight: number) {
+  const [size, setSize] = useState({ width: 700, height: fallbackHeight });
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const observer = new ResizeObserver(([entry]) => {
-      const w = Math.round(entry.contentRect.width);
-      if (w > 0) setWidth(w);
+      const width = Math.round(entry.contentRect.width);
+      const height = Math.round(entry.contentRect.height);
+      if (width > 0 && height > 0) setSize((s) => (s.width === width && s.height === height ? s : { width, height }));
     });
     observer.observe(el);
     return () => observer.disconnect();
   }, [ref]);
-  return width;
+  return size;
 }

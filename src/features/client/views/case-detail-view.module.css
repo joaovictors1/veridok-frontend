@@ -1,45 +1,21 @@
-.delivered {
-  border-radius: var(--radius-panel);
-  padding: 1.75rem 2rem;
-  margin-bottom: 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 1.25rem 1.5rem;
-  flex-wrap: wrap;
-  box-shadow: 0 28px 56px -30px rgba(8, 13, 36, 0.8);
-}
-.deliveredIcon {
-  width: 3.5rem;
-  height: 3.5rem;
-  display: grid;
-  place-items: center;
-  color: var(--exam-accent);
-  flex: none;
-}
-.deliveredText {
-  flex: 1 1 18rem;
-  min-width: 0;
-}
-.deliveredText h2 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 1.6rem;
-  letter-spacing: -0.01em;
-  margin: 0.25rem 0;
-}
-.deliveredEyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #6fd3a0;
-}
 .hashNote {
   margin: 0.875rem 0 0;
   font-size: 0.875rem;
   color: var(--graphite);
   max-width: 70ch;
 }
-.title {
-  display: inline-block;
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: var(--text-sm);
+  color: var(--graphite);
+}
+.crumbs a {
+  text-decoration: none;
+}
+.crumbs a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }

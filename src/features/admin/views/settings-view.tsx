@@ -27,7 +27,7 @@ export function SettingsView() {
   return (
     <>
       <PageHeader
-        eyebrow="Sistema"
+        eyebrow="Equipe"
         title="Configurações"
         description="Dados da empresa e parâmetros usados pelo painel. Somente leitura nesta demonstração."
       />

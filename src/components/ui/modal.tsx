@@ -143,6 +143,8 @@ interface ConfirmDialogProps {
   danger?: boolean;
   /** When set, a required reason textarea is shown with this label. */
   reasonLabel?: string;
+  /** When set, the action stays blocked until this statement is ticked (e.g. "Conferi o documento"). */
+  acknowledge?: string;
   onClose: () => void;
   onConfirm: (reason: string) => void | Promise<void>;
 }
@@ -153,6 +155,7 @@ export function ConfirmDialog({
   confirmLabel,
   danger,
   reasonLabel,
+  acknowledge,
   onClose,
   onConfirm,
 }: ConfirmDialogProps) {
@@ -165,10 +168,17 @@ export function ConfirmDialog({
       onSubmit={(data) => {
         const reason = String(data.get("reason") ?? "").trim();
         if (reasonLabel && !reason) throw new Error("Informe o motivo");
+        if (acknowledge && data.get("acknowledge") !== "on") throw new Error("Marque a confirmação para continuar");
         return onConfirm(reason);
       }}
     >
       {children}
+      {acknowledge && (
+        <label className={styles.acknowledge}>
+          <input type="checkbox" name="acknowledge" />
+          <span>{acknowledge}</span>
+        </label>
+      )}
       {reasonLabel && <FormField label={reasonLabel}>{(id) => <Textarea id={id} name="reason" />}</FormField>}
     </Modal>
   );

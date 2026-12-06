@@ -75,6 +75,6 @@
 }
 .passwordWrap button:hover,
 .passwordWrap button[aria-pressed="true"] {
-  color: var(--blue);
+  color: var(--blue-ink);
   background: var(--blue-light);
 }

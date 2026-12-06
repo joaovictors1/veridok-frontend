@@ -20,7 +20,7 @@
 }
 .word b {
   font-weight: 700;
-  color: var(--blue);
+  color: var(--blue-ink);
 }
 .suffix {
   font-family: var(--font-mono);
@@ -37,8 +37,37 @@
 .dark {
   color: #fff;
 }
+.mark {
+  flex: none;
+  overflow: visible;
+  transition: transform var(--dur) var(--ease);
+}
+/* The check signs itself again when the logo is pointed at */
+.check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+@keyframes sign {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.logo:hover .mark {
+  transform: translateY(-1px);
+}
+.logo:hover .check {
+  animation: sign 0.55s var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo:hover .mark {
+    transform: none;
+  }
+  .logo:hover .check {
+    animation: none;
+  }
+}
 .dark .word b {
-  color: #6f97ff;
+  color: #7fa3ff;
 }
 .dark .suffix {
   color: var(--sidebar-ink);

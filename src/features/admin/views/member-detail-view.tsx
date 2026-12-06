@@ -1,5 +1,6 @@
 "use client";
 
+import { Lock } from "lucide-react";
 import Link from "next/link";
 import { NAV_FORWARD } from "@/lib/view-transitions";
 import { useParams } from "next/navigation";
@@ -103,7 +104,15 @@ export function MemberDetailView() {
             ) : undefined
           }
         >
-          {isOwner && <p className={styles.note}>O Dono tem todas as permissões.</p>}
+          {isOwner ? (
+            <p className={styles.note}>O Admin tem todas as permissões.</p>
+          ) : !canManage ? (
+            <p className={styles.note}>Só quem gerencia a equipe muda permissões. Aqui você só consulta.</p>
+          ) : (
+            member.status === "deactivated" && (
+              <p className={styles.note}>Membro desativado: reative para mudar as permissões.</p>
+            )
+          )}
           {PERMISSION_GROUPS.map(([group, list]) => (
             <fieldset key={group} className={styles.group}>
               <legend>{group}</legend>
@@ -124,7 +133,12 @@ export function MemberDetailView() {
                       }
                     />
                     <span>{PERMISSION_LABELS[permission]}</span>
-                    {ownerOnly && <span className={styles.lock}>🔒 exclusiva do Dono</span>}
+                    {ownerOnly && (
+                      <span className={styles.lock}>
+                        <Lock size={12} aria-hidden="true" />
+                        exclusiva do Admin
+                      </span>
+                    )}
                   </label>
                 );
               })}

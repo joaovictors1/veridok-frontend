@@ -109,7 +109,7 @@
 @keyframes flash {
   0% {
     background: rgba(21, 83, 232, 0.18);
-    color: var(--blue);
+    color: var(--blue-ink);
   }
   100% {
     background: transparent;
@@ -153,7 +153,7 @@
 }
 .result {
   display: inline-flex;
-  animation: settle 420ms cubic-bezier(0.34, 1.36, 0.64, 1);
+  animation: settle 420ms var(--ease);
 }
 @keyframes settle {
   from {
@@ -165,5 +165,113 @@
 @media (max-width: 40rem) {
   .metrics {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Divergences to resolve: named, with their next step ---------- */
+.divergentPanel {
+  border-color: var(--red-line);
+}
+.divergentList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.divergent {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.875rem 1rem;
+  align-items: start;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--red-line);
+  border-radius: var(--radius-card);
+  background: var(--red-bg);
+}
+.divergentIcon {
+  color: var(--red);
+  margin-top: 0.125rem;
+}
+.divergentText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.divergentName {
+  color: var(--ink);
+  text-decoration-color: var(--red-line);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+.divergentName:hover {
+  text-decoration-color: currentColor;
+}
+.divergentMeta {
+  font-size: var(--text-sm);
+  color: var(--graphite);
+}
+.divergentMeta a {
+  font-family: var(--font-mono);
+}
+.hashes {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.125rem 0.75rem;
+  margin: 0.375rem 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+.hashes dt {
+  color: var(--graphite);
+}
+.hashes dd {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.hashes .hashBad {
+  color: var(--red-ink);
+  font-weight: 500;
+}
+.divergentActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* Divergent rows stay tinted; a deep-linked row gets a full outline until another is picked. */
+.rowBad td {
+  background: var(--red-bg);
+}
+.rowFocused td {
+  box-shadow:
+    inset 0 1px 0 var(--red),
+    inset 0 -1px 0 var(--red);
+}
+.rowFocused td:first-child {
+  box-shadow:
+    inset 1px 1px 0 var(--red),
+    inset 0 -1px 0 var(--red);
+}
+.rowFocused td:last-child {
+  box-shadow:
+    inset -1px 1px 0 var(--red),
+    inset 0 -1px 0 var(--red);
+}
+.row {
+  scroll-margin-top: 6rem;
+}
+
+@media (max-width: 40rem) {
+  .divergent {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .divergentActions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
   }
 }

@@ -1,0 +1,431 @@
+/* Quick triage: one request in focus, the queue beside it, progress above */
+.triage {
+  margin-top: 1.25rem;
+}
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.bars {
+  display: flex;
+  gap: 0.375rem;
+}
+.bars i {
+  width: 1.75rem;
+  height: 0.25rem;
+  border-radius: 4px;
+  background: var(--fiber-strong);
+  transition: background-color var(--dur) var(--ease);
+}
+.bars i[data-state="approved"] {
+  background: var(--green);
+}
+.bars i[data-state="refused"] {
+  background: var(--red);
+}
+.bars i[data-state="current"] {
+  background: var(--blue);
+}
+.progressText {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--graphite);
+  font-variant-numeric: tabular-nums;
+}
+
+.layout {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (min-width: 62.5rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+  }
+}
+
+/* The deck: the focused card, with the next ones peeking out behind it */
+.deck {
+  position: relative;
+  padding-top: 1.25rem;
+  min-width: 0;
+}
+.ghost {
+  position: absolute;
+  top: 0.625rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  height: 4rem;
+  border-radius: var(--radius-panel);
+  background: var(--paper);
+  border: 1px solid var(--fiber);
+  opacity: 0.85;
+}
+.ghostFar {
+  top: 0;
+  left: 1.75rem;
+  right: 1.75rem;
+  opacity: 0.5;
+}
+.card {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--fiber);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 30px 60px -36px rgba(11, 17, 48, 0.55);
+  /* clip, not hidden: the decision bar can still stick to the bottom of the screen on phones */
+  overflow: clip;
+}
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.375rem 1.5rem 0;
+}
+.cardTitle {
+  min-width: 0;
+}
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.cardHead h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+  line-height: 1.15;
+  margin: 0.25rem 0 0.125rem;
+  overflow-wrap: anywhere;
+}
+.cardHead h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.cardHead h2 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.meta {
+  font-size: var(--text-xs);
+  color: var(--graphite);
+}
+
+/* Before → after, with only the changed characters marked */
+.compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  margin: 1.125rem 1.5rem 0;
+  border: 1px solid var(--fiber);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.before,
+.after {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.875rem 1rem;
+  min-width: 0;
+}
+.before {
+  background: var(--surface);
+  color: var(--graphite);
+}
+.before .value {
+  text-decoration: line-through;
+  text-decoration-color: var(--red-line);
+  text-decoration-thickness: 2px;
+}
+.after {
+  border-left: 1px solid var(--fiber);
+}
+.label,
+.labelAfter {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.labelAfter {
+  color: var(--blue-ink);
+}
+.value {
+  font-family: var(--font-mono);
+  font-size: 1.0625rem;
+  overflow-wrap: anywhere;
+}
+.changed {
+  background: var(--blue-light);
+  color: var(--blue-ink);
+  border-radius: 3px;
+  padding: 0 0.125rem;
+  font-weight: 500;
+}
+.passwordNote {
+  margin: 1.125rem 1.5rem 0;
+  font-size: var(--text-sm);
+}
+
+.evidence {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem 1.25rem;
+  padding: 1rem 1.5rem 1.25rem;
+}
+.evidenceText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.reason {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* Decision bar */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+  padding: 0.875rem 1.5rem;
+  border-top: 1px solid var(--fiber);
+  background: var(--surface);
+}
+.keys {
+  display: flex;
+  gap: 0.875rem;
+  margin-right: auto;
+  font-size: var(--text-xs);
+  color: var(--graphite);
+}
+.keys kbd {
+  display: inline-block;
+  min-width: 1.25rem;
+  margin-right: 0.1875rem;
+  padding: 0 0.3125rem;
+  border: 1px solid var(--fiber-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-align: center;
+}
+.blocked {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--graphite);
+  flex: 1 1 16rem;
+}
+.blocked svg {
+  flex: none;
+  margin-top: 0.125rem;
+}
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+/* The queue beside the card */
+.next {
+  background: var(--paper);
+  border: 1px solid var(--fiber);
+  border-radius: var(--radius-panel);
+  padding: 1rem 0.5rem 0.5rem;
+}
+.next h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--title-panel);
+  margin: 0 0.75rem 0.5rem;
+}
+.next ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nextItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.nextItem:hover {
+  background: var(--hover);
+}
+.nextItem[aria-current="true"] {
+  background: var(--blue-light);
+}
+.nextItem:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.nextName {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.nextName small {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.nextAge {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--graphite);
+  white-space: nowrap;
+}
+
+/* The document in the exam frame, with the magnifier */
+.lensFigure {
+  margin: 0;
+  min-width: 0;
+}
+.frame {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 1.25rem 1.25rem;
+  border-radius: var(--radius-card);
+  background: var(--exam-bg);
+  cursor: zoom-in;
+}
+.frameName {
+  position: absolute;
+  top: 0.625rem;
+  left: 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--exam-muted);
+}
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+  padding: 1rem 1.125rem 1.125rem;
+  background: #fbfaf6;
+  border-radius: 3px;
+  box-shadow: 0 18px 30px -18px rgba(0, 0, 0, 0.7);
+}
+.sheetIcon {
+  color: #8a91a3;
+}
+.sheetTitle {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  color: #1d2340;
+}
+.sheetLine {
+  display: block;
+  height: 0.3125rem;
+  border-radius: 3px;
+  background: #dcdfe7;
+}
+.sheetSignature {
+  align-self: flex-end;
+  width: 5.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: #2a3f8f;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.lens {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--exam-accent);
+  background: #0d1638;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+.lensInner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2rem 1.25rem 1.25rem;
+  transform-origin: 0 0;
+}
+.caption {
+  margin-top: 0.5rem;
+  font-size: var(--text-xs);
+  color: var(--graphite);
+}
+
+.done {
+  margin-top: 1.25rem;
+}
+
+@media (hover: none) {
+  .keys {
+    display: none;
+  }
+}
+@media (max-width: 40rem) {
+  .cardHead,
+  .bar {
+    padding-inline: 1.125rem;
+  }
+  .compare {
+    margin-inline: 1.125rem;
+  }
+  .evidence {
+    padding-inline: 1.125rem;
+  }
+  .bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+  }
+  .buttons {
+    width: 100%;
+  }
+  .buttons > * {
+    flex: 1;
+    min-height: var(--control-height);
+  }
+  .after {
+    border-left: 0;
+    border-top: 1px solid var(--fiber);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bars i {
+    transition: none;
+  }
+}

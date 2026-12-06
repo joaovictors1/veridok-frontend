@@ -109,3 +109,28 @@ describe("Dialog exit", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 });
+
+describe("ConfirmDialog acknowledge", () => {
+  it("blocks the action until the statement is ticked", async () => {
+    const user = userEvent.setup();
+    const onConfirm = vi.fn();
+    render(
+      <ConfirmDialog
+        title="Aprovar"
+        confirmLabel="Aprovar"
+        acknowledge="Conferi o documento."
+        onClose={() => {}}
+        onConfirm={onConfirm}
+      >
+        <p>Corpo</p>
+      </ConfirmDialog>,
+    );
+    await user.click(screen.getByRole("button", { name: "Aprovar" }));
+    expect(onConfirm).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert")).toHaveTextContent("Marque a confirmação");
+
+    await user.click(screen.getByRole("checkbox", { name: "Conferi o documento." }));
+    await user.click(screen.getByRole("button", { name: "Aprovar" }));
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+  });
+});

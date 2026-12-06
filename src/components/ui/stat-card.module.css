@@ -27,15 +27,8 @@
   border-color: #c3d0ec;
   box-shadow: var(--shadow-raised);
 }
-.highlight::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.875rem;
-  bottom: 0.875rem;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background: var(--amber-line);
+.highlight {
+  border-color: var(--amber-line);
 }
 .icon {
   width: 1.875rem;
@@ -51,7 +44,7 @@
 }
 .blue {
   background: var(--blue-light);
-  color: var(--blue);
+  color: var(--blue-ink);
 }
 .amber {
   background: var(--amber-bg);

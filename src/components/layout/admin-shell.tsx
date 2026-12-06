@@ -7,11 +7,22 @@ import type { ReactNode } from "react";
 import { Avatar, Select, selectOptions, useToast } from "@/components/ui";
 import { ROLE_LABELS } from "@/lib/constants";
 import { buildAdminCommands } from "@/features/admin/commands";
-import { ADMIN_NAV, ADMIN_NAV_ITEMS, navKeyFromPath } from "@/features/admin/nav";
+import {
+  ADMIN_NAV_ITEMS,
+  ADMIN_SECTIONS,
+  isSectionPage,
+  navKeyFromPath,
+  pageHref,
+  pageItem,
+  sectionOf,
+} from "@/features/admin/nav";
 import { useDemoStore } from "@/store/use-demo-store";
 import type { Role } from "@/types/domain";
 import admin from "./admin-shell.module.css";
+import { buildNotices } from "@/features/admin/notifications";
+import { NotificationBell } from "./notification-bell";
 import { PanelShell } from "./panel-shell";
+import { SectionTabs } from "./section-tabs";
 import type { ShellNavGroup } from "./panel-shell";
 import styles from "./shell.module.css";
 
@@ -38,22 +49,49 @@ export function AdminShell({ children }: { children: ReactNode }) {
   // The login screen renders full-bleed, without the admin chrome
   if (pathname === "/admin/login") return <>{children}</>;
 
-  const groups: ShellNavGroup[] = ADMIN_NAV.map((group) => ({
-    title: group.title,
-    items: group.items
-      .filter((i) => !i.permission || store.can(i.permission))
-      .map((item) => ({
-        key: item.key,
-        href: item.href ?? `/admin/${item.key}`,
-        label: item.label,
-        icon: item.icon,
-        active: item.key === activeKey,
-        badge:
-          item.key === "change-requests"
-            ? { count: pendingRequests, label: "pendentes", tone: "alert" as const }
-            : undefined,
-      })),
-  })).filter((group) => group.items.length > 0);
+  const allowed = (key: (typeof ADMIN_NAV_ITEMS)[number]["key"]) => {
+    const permission = pageItem(key).permission;
+    return !permission || store.can(permission);
+  };
+  const activeSection = sectionOf(activeKey);
+
+  // One list of sections; each opens its first page this profile may see.
+  const groups: ShellNavGroup[] = [
+    {
+      title: null,
+      items: ADMIN_SECTIONS.flatMap((section) => {
+        const pages = section.pages.filter((p) => allowed(p.key));
+        if (!pages.length) return [];
+        const hasRequests = pages.some((p) => p.key === "change-requests");
+        return [
+          {
+            key: section.key,
+            href: pageHref(pages[0].key),
+            label: section.label,
+            icon: section.icon,
+            active: section === activeSection,
+            badge: hasRequests
+              ? { count: pendingRequests, label: "pedidos pendentes", tone: "alert" as const }
+              : undefined,
+          },
+        ];
+      }),
+    },
+  ];
+
+  const tabs = activeSection?.pages.filter((p) => allowed(p.key)) ?? [];
+  const subnav =
+    activeSection && tabs.length > 1 && isSectionPage(pathname) && !forbidden ? (
+      <SectionTabs
+        label={`Páginas de ${activeSection.label}`}
+        tabs={tabs.map((p) => ({
+          href: pageHref(p.key),
+          label: p.tab,
+          active: p.key === activeKey,
+          count: p.key === "change-requests" ? pendingRequests : undefined,
+        }))}
+      />
+    ) : null;
 
   return (
     <PanelShell
@@ -64,6 +102,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
       groups={groups}
       commands={buildAdminCommands(store)}
       wrapClassName={admin.wide}
+      subnav={subnav}
       sideFooter={
         <>
           <span>Mockup visual · dados fictícios</span>
@@ -72,6 +111,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
       }
       topbar={
         <>
+          <NotificationBell items={buildNotices(store)} />
           <label className={admin.viewAs} title="Simula o painel como cada perfil o veria — apenas para demonstração">
             <span>Ver como</span>
             <Select

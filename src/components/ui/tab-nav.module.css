@@ -28,7 +28,7 @@
   background: rgba(21, 83, 232, 0.04);
 }
 .tabs a.active {
-  color: var(--blue);
+  color: var(--blue-ink);
   font-weight: 500;
 }
 .indicator {

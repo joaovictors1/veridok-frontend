@@ -3,7 +3,9 @@
 import { useState } from "react";
 import {
   Button,
+  ConfirmDialog,
   DataTable,
+  DialogPresence,
   FilterBar,
   PageHeader,
   Panel,
@@ -20,8 +22,12 @@ import {
 import { BarChart } from "@/components/charts";
 import { MONTHS, PAYMENT_METHOD_LABELS, PAYMENT_STATUS, SERVICE_LABELS } from "@/lib/constants";
 import { downloadText } from "@/lib/download";
-import { formatCurrency, formatDate, TODAY } from "@/lib/format";
+import { formatCurrency, formatCurrencyCompact, formatDate, TODAY } from "@/lib/format";
 import { useDemoStore } from "@/store/use-demo-store";
+
+/** Bar labels stay one short line: 2.300 reads as "2,3" under a "R$ mil" subtitle. */
+const inThousands = (value: number) =>
+  (value / 1000).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 import type { Payment } from "@/types/domain";
 import { CaseLink } from "../helpers";
 import styles from "./finance-view.module.css";
@@ -33,6 +39,7 @@ export function FinanceView() {
   const [period, setPeriod] = useState("");
   const [status, setStatus] = useState("");
   const [method, setMethod] = useState("");
+  const [confirming, setConfirming] = useState<Payment | null>(null);
 
   const summary = store.financeSummary(TODAY.slice(0, 7));
   const rows = store.db.payments
@@ -60,7 +67,7 @@ export function FinanceView() {
       </StatGrid>
 
       <div className={styles.columns}>
-        <Panel title="Faturamento — últimos 6 meses" subtitle="Somente lançamentos pagos">
+        <Panel title="Faturamento — últimos 6 meses" subtitle={"Somente lançamentos pagos · barras em R$ mil"}>
           <RevenueChart payments={store.db.payments} />
         </Panel>
         <Panel title="Composição do faturamento" subtitle="Junho a novembro">
@@ -106,6 +113,15 @@ export function FinanceView() {
           </Select>
         </FilterBar>
         <DataTable<Payment>
+          onClearFilters={
+            period || status || method
+              ? () => {
+                  setPeriod("");
+                  setStatus("");
+                  setMethod("");
+                }
+              : undefined
+          }
           caption="Lançamentos financeiros"
           rows={rows}
           rowKey={(p) => p.id}
@@ -125,15 +141,7 @@ export function FinanceView() {
                 canOperate && (p.status === "pending" || p.status === "overdue") ? (
                   <>
                     <div className={styles.rowActions}>
-                      <Button
-                        size="sm"
-                        onClick={() =>
-                          safely(() => {
-                            store.confirmPayment(p.id);
-                            toast("Pagamento confirmado e registrado.");
-                          })
-                        }
-                      >
+                      <Button size="sm" variant="outline" onClick={() => setConfirming(p)}>
                         Confirmar pagamento
                       </Button>
                       {p.method === "bankSlip" && (
@@ -168,6 +176,42 @@ export function FinanceView() {
           </span>
         </TableFooter>
       </Panel>
+
+      <DialogPresence>
+        {confirming && (
+          <ConfirmDialog
+            key={`confirm-${confirming.id}`}
+            title="Confirmar pagamento"
+            confirmLabel={`Confirmar ${formatCurrency(confirming.amount)}`}
+            onClose={() => setConfirming(null)}
+            onConfirm={() =>
+              safely(() => {
+                store.confirmPayment(confirming.id);
+                toast(`Pagamento de ${formatCurrency(confirming.amount)} do caso ${confirming.caseId} confirmado.`);
+              })
+            }
+          >
+            <dl className={styles.confirmFacts}>
+              <dt>Valor</dt>
+              <dd className={styles.confirmAmount}>{formatCurrency(confirming.amount)}</dd>
+              <dt>Caso</dt>
+              <dd className="mono">{confirming.caseId}</dd>
+              <dt>Cliente</dt>
+              <dd>{store.user(confirming.userId)?.name}</dd>
+              <dt>Forma</dt>
+              <dd>{PAYMENT_METHOD_LABELS[confirming.method]}</dd>
+              <dt>Situação</dt>
+              <dd>
+                <StatusPill status={PAYMENT_STATUS[confirming.status]} />
+              </dd>
+            </dl>
+            <p className={styles.confirmHint}>
+              Confirme só depois de ver o valor creditado. O lançamento passa a “pago” e a confirmação fica registrada
+              em seu nome no registro de acessos.
+            </p>
+          </ConfirmDialog>
+        )}
+      </DialogPresence>
     </>
   );
 }
@@ -184,7 +228,12 @@ function RevenueChart({ payments }: { payments: Payment[] }) {
       <p className={styles.chartTotal}>
         {formatCurrency(total)} <span>no período</span>
       </p>
-      <BarChart values={values} labels={labels} label="Faturamento por mês em barras" />
+      <BarChart
+        values={values}
+        labels={labels}
+        format={inThousands}
+        label={`Faturamento por mês: ${labels.map((l, i) => `${l} ${formatCurrencyCompact(values[i])}`).join(", ")}`}
+      />
     </div>
   );
 }

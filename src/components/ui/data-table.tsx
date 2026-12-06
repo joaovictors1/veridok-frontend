@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import type { ReactNode } from "react";
 import { DUR } from "@/components/motion/tokens";
+import { Button } from "./button";
 import { EmptyIllustration } from "./empty-illustration";
 import styles from "./data-table.module.css";
 
@@ -20,6 +21,8 @@ interface DataTableProps<T> {
   empty?: string;
   caption?: string;
   rowAttributes?: (row: T) => Record<string, string>;
+  /** When filters hide every row: the empty state offers to clear them. */
+  onClearFilters?: () => void;
 }
 
 export function DataTable<T>({
@@ -29,6 +32,7 @@ export function DataTable<T>({
   empty = "Nenhum resultado para os filtros atuais.",
   caption,
   rowAttributes,
+  onClearFilters,
 }: DataTableProps<T>) {
   return (
     <div className={styles.scroll} tabIndex={0} role="region" aria-label={caption ?? "Tabela"}>
@@ -56,6 +60,13 @@ export function DataTable<T>({
                 <td className={styles.empty} colSpan={columns.length}>
                   <EmptyIllustration size="sm" />
                   {empty}
+                  {onClearFilters && (
+                    <span className={styles.emptyAction}>
+                      <Button size="sm" variant="outline" onClick={onClearFilters}>
+                        Limpar filtros
+                      </Button>
+                    </span>
+                  )}
                 </td>
               </motion.tr>
             ) : (

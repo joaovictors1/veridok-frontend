@@ -107,7 +107,6 @@
   margin: 0.875rem 0 1rem;
   background: var(--amber-bg);
   border: 1px solid #f1dfb2;
-  border-left: 3px solid var(--amber-line);
   border-radius: 8px;
   color: var(--amber-ink);
   padding: 0.5rem 0.75rem;
@@ -123,7 +122,7 @@
   line-height: 1.5;
 }
 .footer a {
-  color: var(--blue);
+  color: var(--blue-ink);
   font-weight: 500;
 }
 .back {
@@ -138,7 +137,7 @@
   align-items: center;
 }
 .back:hover {
-  color: var(--blue);
+  color: var(--blue-ink);
   text-decoration: underline;
 }
 

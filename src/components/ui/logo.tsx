@@ -14,16 +14,22 @@ export function Logo({ href = "/", variant = "light", suffix, size = "md" }: Log
   const height = size === "sm" ? 26 : 30;
   return (
     <Link href={href} className={`${styles.logo} ${dark ? styles.dark : ""} ${styles[size]}`}>
-      <svg width={(height * 26) / 30} height={height} viewBox="0 0 26 30" aria-hidden="true">
-        <path d="M13 1 25 5v11c0 7-5 11.5-12 13C6 27.5 1 23 1 16V5z" fill={dark ? "#2F6BFF" : "#1553E8"} />
-        <path d="M13 1 25 5v11c0 7-5 11.5-12 13z" fill={dark ? "#1B3A9E" : "#16224F"} />
+      {/* The brand shield: bright left half, deep right half, the check cut out and running past the edge. */}
+      <svg className={styles.mark} width={(height * 26) / 30} height={height} viewBox="0 0 26 30" aria-hidden="true">
         <path
-          d="M7 15.5l4.5 4.5L22 6.5"
+          d="M13 1.2 24.6 4.6v10.6c0 6.9-4.9 11.5-11.6 13.9C6.3 26.7 1.4 22.1 1.4 15.2V4.6z"
+          fill={dark ? "#3d7bff" : "#1553E8"}
+        />
+        <path d="M13 1.2 24.6 4.6v10.6c0 6.9-4.9 11.5-11.6 13.9z" fill={dark ? "#1d3fae" : "#0e2a8a"} />
+        <path
+          className={styles.check}
+          d="M7.2 14.6 12 19.2 25.4 5"
           stroke="#fff"
-          strokeWidth="3"
+          strokeWidth="3.2"
           fill="none"
           strokeLinecap="round"
           strokeLinejoin="round"
+          pathLength={1}
         />
       </svg>
       <span className={styles.word}>

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
-  Button,
   DataTable,
   FilterBar,
   Input,
@@ -34,16 +33,9 @@ export function UsersView() {
   return (
     <>
       <PageHeader
-        eyebrow="Operação"
-        title="Usuários"
+        eyebrow="Clientes"
+        title="Cadastros"
         description="Clientes cadastrados na plataforma. Os dados cadastrais só mudam a partir de um pedido do próprio cliente, aprovado aqui no painel."
-        actions={
-          store.can("view.requests") && (
-            <Button variant="outline" href="/admin/change-requests/pending">
-              Pedidos de alteração
-            </Button>
-          )
-        }
       />
       <Panel padded={false}>
         <FilterBar>
@@ -62,6 +54,14 @@ export function UsersView() {
           </Select>
         </FilterBar>
         <DataTable<ClientUser>
+          onClearFilters={
+            search || status
+              ? () => {
+                  setSearch("");
+                  setStatus("");
+                }
+              : undefined
+          }
           caption="Usuários"
           rows={rows}
           rowKey={(u) => u.id}

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import {
@@ -18,7 +19,7 @@ import {
 import { FileList } from "@/components/shared/file-list";
 import { CONCLUSION_LABELS, SERVICE_LABELS } from "@/lib/constants";
 import { downloadText } from "@/lib/download";
-import { formatDate } from "@/lib/format";
+import { formatDate, pluralize } from "@/lib/format";
 import { useDemoStore } from "@/store/use-demo-store";
 import { CaseLink, UserLink, visibleReports } from "../helpers";
 
@@ -49,12 +50,25 @@ export function ReportDetailView() {
   const ids = [...report.examinedFileIds, report.reportFileId];
   const checks = ids.map((fid) => store.checks[fid]);
   const verifying = ids.some((fid) => store.verifying[fid]);
+  const badFiles = ids.filter((fid) => store.checks[fid] && !store.checks[fid].ok).map((fid) => store.fileById(fid)!);
+  const lastChecked = checks.every(Boolean)
+    ? formatDate(
+        checks
+          .map((c) => c.checkedAt)
+          .sort()
+          .at(-1)!,
+        true,
+      )
+    : "";
   const expertLicense = store.db.team.find((m) => m.name === report.expert)?.license;
 
   async function verify() {
     const results = await store.verifyFiles(ids);
     if (results.every((r) => r.ok)) toast("Integridade confirmada: todos os arquivos idênticos aos recebidos.");
-    else toast("Divergência de hash encontrada — veja o arquivo marcado.", "error");
+    else {
+      const bad = ids.filter((_, i) => !results[i].ok).map((fid) => store.fileById(fid)!.name);
+      toast(`Divergência em ${bad.join(", ")}.`, "error");
+    }
   }
 
   function copyHash(hash: string) {
@@ -90,19 +104,22 @@ export function ReportDetailView() {
 
       {!verifying &&
         checks.every(Boolean) &&
-        (checks.every((c) => c.ok) ? (
+        (badFiles.length === 0 ? (
           <Alert tone="green">
             <span>
-              <strong>Todos os {ids.length} arquivos estão íntegros.</strong> O hash recalculado agora é idêntico ao
-              registrado no recebimento de cada arquivo.
+              <strong>Todos os {ids.length} arquivos estão íntegros.</strong> Na última verificação ({lastChecked}), o
+              hash de cada arquivo era idêntico ao registrado no recebimento.
             </span>
           </Alert>
         ) : (
           <Alert tone="red">
             <span>
-              <strong>Divergência encontrada.</strong> Ao menos um arquivo não corresponde ao hash registrado no
-              recebimento. Em produção, isso bloqueia o arquivo, notifica o Dono e abre um incidente no registro de
-              custódia.
+              <strong>Divergência em {badFiles.map((f) => f.name).join(", ")}.</strong> O hash atual não corresponde ao
+              registrado no recebimento, e este laudo examinou{" "}
+              {pluralize(badFiles.length, "esse arquivo", "esses arquivos")}. O original continua preservado.{" "}
+              <Link href={`/admin/integrity#arquivo-${badFiles[0].id}`}>
+                {badFiles.some((f) => !store.incidents[f.id]) ? "Registrar o incidente" : "Ver na integridade"}
+              </Link>
             </span>
           </Alert>
         ))}

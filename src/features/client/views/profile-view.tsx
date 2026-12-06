@@ -35,7 +35,7 @@ export function ProfileView() {
         <Alert tone="blue">
           <span>
             Você tem {open.length} {open.length === 1 ? "pedido" : "pedidos"} em aberto.{" "}
-            <Link href="/client/requests">Acompanhar em Meus pedidos</Link>
+            <Link href="/client/requests">Acompanhar em Pedidos de alteração</Link>
           </span>
         </Alert>
       )}

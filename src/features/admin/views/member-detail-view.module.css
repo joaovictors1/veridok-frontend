@@ -46,6 +46,9 @@
   color: var(--graphite);
 }
 .lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
   font-size: var(--text-xs);
   color: var(--amber);
   background: var(--amber-bg);

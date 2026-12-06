@@ -44,7 +44,7 @@ p {
 }
 
 a {
-  color: var(--blue);
+  color: var(--blue-ink);
 }
 
 button,
@@ -226,6 +226,21 @@ textarea {
     transition-duration: 0.01ms !important;
   }
   /* Entrance items render at opacity 0 on the server; show them before hydration */
+  [data-motion="enter"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Lucide icons set inside a line of text */
+.inline-icon {
+  display: inline-block;
+  vertical-align: -0.125em;
+  flex: none;
+}
+
+/* Without scripts the entrance never runs: show the content as it is */
+@media (scripting: none) {
   [data-motion="enter"] {
     opacity: 1 !important;
     transform: none !important;

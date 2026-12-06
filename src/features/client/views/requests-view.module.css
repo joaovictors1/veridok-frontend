@@ -35,7 +35,7 @@
   overflow-wrap: anywhere;
 }
 .after {
-  color: var(--blue);
+  color: var(--blue-ink);
   font-weight: 600;
   overflow-wrap: anywhere;
 }

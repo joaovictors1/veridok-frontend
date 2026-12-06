@@ -71,3 +71,15 @@ describe("searchCommands", () => {
     expect(searchCommands("zzz", items)).toEqual([]);
   });
 });
+
+describe("several words", () => {
+  it("needs every word to match, in any order", () => {
+    const items = [
+      { id: "a", label: "Designar Ana · VD-1041", group: "Ações" as const, href: "/a", keywords: ["VD-1041"] },
+      { id: "b", label: "Designar Ana · VD-1048", group: "Ações" as const, href: "/b", keywords: ["VD-1048"] },
+    ];
+    expect(searchCommands("designar 1041", items).map((i) => i.id)).toEqual(["a"]);
+    expect(searchCommands("1048 designar", items).map((i) => i.id)).toEqual(["b"]);
+    expect(searchCommands("designar 9999", items)).toEqual([]);
+  });
+});

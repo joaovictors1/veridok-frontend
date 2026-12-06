@@ -1,5 +1,6 @@
 "use client";
 
+import { Lock } from "lucide-react";
 import Link from "next/link";
 import { NAV_FORWARD } from "@/lib/view-transitions";
 import { useState } from "react";
@@ -35,7 +36,7 @@ export function TeamView() {
   return (
     <>
       <PageHeader
-        eyebrow="Sistema"
+        eyebrow="Equipe"
         title="Peritos e equipe"
         description="Pessoas com acesso ao painel. Cada uma recebe um perfil base, que pode ser ajustado permissão por permissão."
         actions={store.can("team.manage") && <Button onClick={() => setInviting(true)}>+ Convidar pessoa</Button>}
@@ -91,7 +92,7 @@ export function TeamView() {
         <DataTable
           caption="Perfis base"
           rows={[
-            { role: "Dono", sees: "Tudo", can: "Tudo, inclusive gerenciar a equipe" },
+            { role: "Admin", sees: "Tudo", can: "Tudo, inclusive gerenciar a equipe" },
             { role: "Perito", sees: "Casos atribuídos a ele, laudos que emitiu", can: "Registrar exame, emitir laudo" },
             {
               role: "Atendimento",
@@ -108,8 +109,8 @@ export function TeamView() {
           ]}
         />
         <p style={{ padding: "1rem 1.25rem", fontSize: "0.9375rem", color: "var(--graphite)" }}>
-          🔒 Sempre exclusivas do Dono: gerenciar a equipe, aprovar troca de nome/CPF/CNPJ e exportar a auditoria
-          completa.
+          <Lock size={14} className="inline-icon" aria-hidden="true" /> Sempre exclusivas do Admin: gerenciar a equipe,
+          aprovar troca de nome/CPF/CNPJ e exportar a auditoria completa.
         </p>
       </Panel>
 

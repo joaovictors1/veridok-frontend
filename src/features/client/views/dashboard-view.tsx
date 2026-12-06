@@ -1,13 +1,16 @@
 "use client";
 
-import { AlertCircle, ArrowRight, FileCheck2, Search } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { Stagger, StaggerItem } from "@/components/motion";
-import { CustodySummary } from "@/components/shared/custody-summary";
-import { Alert, Button, Panel, PageHeader, StatCard, StatGrid, useToast } from "@/components/ui";
+import { Alert, Button, Panel, useToast } from "@/components/ui";
+import { stageOfCase } from "@/lib/case-flow";
+import { SERVICE_LABELS } from "@/lib/constants";
 import { DEMO_CLIENT_ID } from "@/data/seed";
 import { pluralize } from "@/lib/format";
 import { useDemoStore } from "@/store/use-demo-store";
 import { CaseCard } from "../components/case-card";
+import { CaseLetter, pickLetterCase } from "../components/case-letter";
 import { useSupplementDialog } from "../components/supplement-dialog";
 import styles from "./dashboard-view.module.css";
 
@@ -20,42 +23,33 @@ export function DashboardView() {
   const cases = store.db.cases.filter((c) => c.userId === user.id).sort((a, b) => b.sentAt.localeCompare(a.sentAt));
   const requests = store.db.requests.filter((r) => r.userId === user.id);
   const awaiting = requests.filter((r) => r.status === "awaitingConfirmation");
-  const insufficient = cases.find((c) => c.status === "insufficient");
+  const letterCase = pickLetterCase(cases, (c) => stageOfCase(c, store.db.payments));
+  const files = cases.flatMap((c) => c.fileIds.map((id) => store.fileById(id)!));
 
   const inProgress = cases.filter((c) => c.status !== "delivered").length;
-  const pendingCount = cases.filter((c) => c.status === "insufficient").length + awaiting.length;
   const reports = cases.filter((c) => store.reportOfCase(c.id)).length;
-  const pendingHref = insufficient ? `/client/cases/${insufficient.id}` : "/client/requests";
 
   return (
     <Stagger>
       <StaggerItem>
-        <PageHeader
-          eyebrow="Painel do cliente"
-          title={`Olá, ${user.name.split(" ")[0]}.`}
-          description="Acompanhe suas perícias, envie novos casos sem preencher o cadastro outra vez e gerencie seus dados."
-        />
-      </StaggerItem>
-
-      <StaggerItem>
-        <StatGrid>
-          <StatCard value={inProgress} label="casos em andamento" href="/client/cases" icon={<Search />} />
-          <StatCard
-            value={pendingCount}
-            label={pendingCount === 1 ? "pendência sua" : "pendências suas"}
-            href={pendingCount ? pendingHref : "/client/cases"}
-            highlight={pendingCount > 0}
-            icon={<AlertCircle />}
-            tone="amber"
+        {letterCase ? (
+          <CaseLetter
+            record={letterCase}
+            greeting={
+              <>
+                Olá, {user.name.split(" ")[0]} · caso <span className="mono">{letterCase.id}</span> ·{" "}
+                {SERVICE_LABELS[letterCase.service]}
+              </>
+            }
+            files={files}
+            onSupplement={supplement.open}
           />
-          <StatCard
-            value={reports}
-            label={pluralize(reports, "laudo disponível", "laudos disponíveis")}
-            href="/client/cases"
-            icon={<FileCheck2 />}
-            tone="green"
-          />
-        </StatGrid>
+        ) : (
+          <section className={styles.welcome}>
+            <h1>Olá, {user.name.split(" ")[0]}.</h1>
+            <p>Você ainda não enviou nenhum caso. Quando enviar, ele aparece aqui com a etapa e o que fazer.</p>
+          </section>
+        )}
       </StaggerItem>
 
       {awaiting.map((r) => (
@@ -78,28 +72,25 @@ export function DashboardView() {
       ))}
 
       <StaggerItem>
-        <div className={styles.split}>
-          <Panel
-            title="Seus arquivos"
-            subtitle="Cada envio recebe data, hora e código de integridade"
-            actions={
-              <Button size="sm" variant="outline" href="/client/cases">
-                Ver casos
-              </Button>
-            }
-          >
-            <CustodySummary
-              files={cases.flatMap((c) => c.fileIds.map((id) => store.fileById(id)!))}
-              caption="arquivos idênticos ao que você enviou"
-            />
-          </Panel>
+        <div className={styles.strip}>
+          <Link href="/client/cases" className={styles.count}>
+            <b>
+              {inProgress} {pluralize(inProgress, "caso", "casos")}
+            </b>
+            <span>em andamento</span>
+          </Link>
+          <Link href="/client/cases" className={styles.count}>
+            <b>
+              {reports} {pluralize(reports, "laudo", "laudos")}
+            </b>
+            <span>{pluralize(reports, "disponível para baixar", "disponíveis para baixar")}</span>
+          </Link>
           <section className={styles.cta}>
             <div>
-              <p className={styles.ctaEyebrow}>Nova solicitação</p>
               <h2>Enviar um novo caso</h2>
-              <p>Seus dados de cadastro já estarão preenchidos. Basta descrever o novo caso e enviar os documentos.</p>
+              <p>Seus dados de cadastro já vêm preenchidos.</p>
             </div>
-            <Button variant="light" href="/#solicitar">
+            <Button variant="light" size="sm" href="/#solicitar">
               Enviar novo caso
               <ArrowRight size={16} aria-hidden="true" />
             </Button>

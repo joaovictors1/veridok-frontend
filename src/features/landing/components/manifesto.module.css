@@ -71,7 +71,7 @@
 
 .title em {
   font-style: italic;
-  color: var(--blue);
+  color: var(--blue-ink);
 }
 .bigNumber {
   position: absolute;

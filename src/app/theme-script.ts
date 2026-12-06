@@ -1,2 +1,2 @@
-/** Runs in <head> before the first paint: the panels' saved dark theme and collapsed sidebar. No regex escapes here: this string is a template literal. */
+/** Runs in <head> before the first paint: the panels' saved dark theme and the sidebar (open unless the visitor chose the icon rail). No regex escapes here: this string is a template literal. */
 export const THEME_SCRIPT = `try{var p=location.pathname,s=localStorage,d=document.documentElement;if((p.indexOf('/client')===0||p.indexOf('/admin')===0)&&!/[/](login|register)$/.test(p)){if(s.getItem('veridok-theme')==='dark')d.dataset.theme='dark';if(s.getItem('veridok-sidebar')==='collapsed')d.dataset.sidebar='collapsed'}}catch(e){}`;

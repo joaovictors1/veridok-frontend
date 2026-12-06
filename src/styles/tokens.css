@@ -5,6 +5,8 @@
   --blue: #1553e8;
   --blue-dark: #0e42be;
   --blue-light: #e8effd;
+  /* Blue used as text (links, emphasis, labels): the brand blue on light, a lighter blue on dark */
+  --blue-ink: #1553e8;
   --paper: #ffffff;
   --surface: #f4f6fb;
   --fiber: #e1e6f0;
@@ -95,6 +97,7 @@
   --fiber-strong: rgba(255, 255, 255, 0.18);
   --blue-light: rgba(111, 151, 255, 0.16);
   --blue-dark: #b9cbff;
+  --blue-ink: #8fb0ff;
   --gray-bg: rgba(255, 255, 255, 0.07);
   --green: #4cc38a;
   --green-bg: rgba(76, 195, 138, 0.14);
