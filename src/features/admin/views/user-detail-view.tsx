@@ -9,6 +9,7 @@ import {
   Button,
   ConfirmDialog,
   DialogPresence,
+  CellStack,
   DataTable,
   EmptyState,
   Field,
@@ -153,24 +154,30 @@ export function UserDetailView() {
             rowKey={(c) => c.id}
             empty="Nenhum caso enviado."
             columns={[
-              { header: "Caso", cell: (c) => <span className="mono">{c.id}</span> },
-              { header: "Serviço", cell: (c) => SERVICE_LABELS[c.service] },
-              { header: "Envio", cell: (c) => formatDate(c.sentAt) },
+              {
+                header: "Caso",
+                wrap: true,
+                minWidth: "12rem",
+                cell: (c) => (
+                  <CellStack sub={SERVICE_LABELS[c.service]}>
+                    {store.can("view.cases") ? (
+                      <Link
+                        href={`/admin/cases/${c.id}`}
+                        transitionTypes={[NAV_FORWARD]}
+                        className="mono"
+                        aria-label={`Abrir o caso ${c.id}`}
+                      >
+                        {c.id}
+                      </Link>
+                    ) : (
+                      <span className="mono">{c.id}</span>
+                    )}
+                  </CellStack>
+                ),
+              },
+              { header: "Envio", cell: (c) => <span className="mono">{formatDate(c.sentAt)}</span> },
               { header: "Valor", cell: (c) => formatCurrency(c.amount) },
               { header: "Status", cell: (c) => <StatusPill status={CASE_STATUS[c.status]} /> },
-              {
-                header: "",
-                cell: (c) =>
-                  store.can("view.cases") ? (
-                    <Link
-                      href={`/admin/cases/${c.id}`}
-                      transitionTypes={[NAV_FORWARD]}
-                      style={{ fontWeight: 500, textDecoration: "none" }}
-                    >
-                      Abrir
-                    </Link>
-                  ) : null,
-              },
             ]}
           />
         </Panel>
@@ -185,13 +192,28 @@ export function UserDetailView() {
             empty="Nenhuma alteração registrada desde o cadastro."
             columns={[
               { header: "Data", cell: (h) => <span className="mono">{formatDate(h.at, true)}</span> },
-              { header: "Campo", cell: (h) => h.field },
-              { header: "Antes", cell: (h) => h.before },
-              { header: "Depois", cell: (h) => h.after },
-              { header: "Pedido", cell: (h) => h.requestId },
-              { header: "Decidido por", cell: (h) => h.decidedBy },
-              { header: "Resultado", cell: (h) => h.result },
-              { header: "Motivo", wrap: true, cell: (h) => h.reason },
+              {
+                header: "Alteração",
+                wrap: true,
+                minWidth: "12rem",
+                cell: (h) => (
+                  <CellStack sub={`antes: ${h.before}`}>
+                    {h.field}: {h.after}
+                  </CellStack>
+                ),
+              },
+              {
+                header: "Decisão",
+                cell: (h) => <CellStack sub={<span className="mono">{h.requestId}</span>}>{h.decidedBy}</CellStack>,
+              },
+              {
+                header: "Resultado",
+                wrap: true,
+                minWidth: "12rem",
+                cell: (h) => (
+                  <CellStack sub={h.reason && h.reason !== "—" ? `motivo: ${h.reason}` : null}>{h.result}</CellStack>
+                ),
+              },
             ]}
           />
         </Panel>

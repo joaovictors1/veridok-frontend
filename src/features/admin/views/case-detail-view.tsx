@@ -48,7 +48,6 @@ export function CaseDetailView() {
     <>
       <PageHeader
         breadcrumbs={[{ label: "Casos", href: "/admin/cases" }, { label: record.id }]}
-        eyebrow={`Caso ${record.id}`}
         title={SERVICE_LABELS[record.service]}
         description={signaturesText.replace(/^ — /, "") || undefined}
         actions={<StatusPill label={STAGE_LABELS[stage].team} tone={STAGE_TONE[stage]} />}

@@ -8,25 +8,18 @@
   border-radius: var(--radius-panel);
   padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
   margin-bottom: 1.75rem;
-  box-shadow: 0 30px 60px -36px rgba(8, 13, 36, 0.85);
+  box-shadow: var(--shadow-hero);
 }
 .heroText {
   min-width: 0;
   max-width: 42rem;
 }
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--exam-muted);
-}
 .headline {
   font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-weight: 300;
+  font-size: var(--title-display);
+  line-height: 1.04;
+  letter-spacing: -0.024em;
   margin: 0.5rem 0 0.5rem;
   text-wrap: balance;
 }
@@ -168,7 +161,7 @@
 .clearText .clearTitle {
   margin-bottom: 0.25rem;
   font-family: var(--font-serif);
-  font-size: 1.375rem;
+  font-size: var(--title-section);
   color: var(--ink);
 }
 .clearFacts {

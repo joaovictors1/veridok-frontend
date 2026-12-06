@@ -16,7 +16,7 @@
 .bars i {
   width: 1.75rem;
   height: 0.25rem;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: var(--fiber-strong);
   transition: background-color var(--dur) var(--ease);
 }
@@ -99,7 +99,7 @@
 .cardHead h2 {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+  font-size: var(--title-section);
   line-height: 1.15;
   margin: 0.25rem 0 0.125rem;
   overflow-wrap: anywhere;
@@ -165,7 +165,7 @@
 .changed {
   background: var(--blue-light);
   color: var(--blue-ink);
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   padding: 0 0.125rem;
   font-weight: 500;
 }
@@ -190,7 +190,7 @@
   margin: 0;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.1875rem;
+  font-size: var(--title-panel);
   line-height: 1.4;
   text-wrap: pretty;
 }
@@ -219,7 +219,7 @@
   padding: 0 0.3125rem;
   border: 1px solid var(--fiber-strong);
   border-bottom-width: 2px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-mono);
@@ -271,7 +271,7 @@
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: none;
   color: var(--ink);
   font: inherit;
@@ -336,7 +336,7 @@
   gap: 0.4375rem;
   padding: 1rem 1.125rem 1.125rem;
   background: #fbfaf6;
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   box-shadow: 0 18px 30px -18px rgba(0, 0, 0, 0.7);
 }
 .sheetIcon {
@@ -351,7 +351,7 @@
 .sheetLine {
   display: block;
   height: 0.3125rem;
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   background: #dcdfe7;
 }
 .sheetSignature {

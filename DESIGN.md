@@ -153,19 +153,21 @@ Name: Veridok
 Colors: primary: investigation-blue #1553e8; secondary: deep-navy #16224f; tertiary: exam-ink #e8ecf8; neutral: ink #0b1130; semantic: verified-green #1e8e5a; primary: investigation-blue-deep #0e42be (+20 more in the sidecar)
 Fonts: Spectral (display, headline, title, stat); IBM Plex Sans (body, body-small); IBM Plex Mono (label, label-small)
 Spacing: gutter clamp(1.25rem, 0.5rem + 3vw, 2rem), container 90rem, control 2.75rem, control-sm 2.375rem, sidebar 248px
-Radius: button 8px, field 8px, card 14px, panel 18px, pill 999px
+Radius: xs 4px, sm 6px, button/field 8px, md 10px, card 14px, panel 18px, pill 999px (tokens only, no raw px)
+Titles: display > page > metric > section 1.5rem > panel (tokens --title-*, no loose serif sizes)
 North Star: "A Bancada de Exame"
 Rules:
 - The One Signal Rule. O azul de investigação é o único acento de ação.
 - The Earned Dark Rule. A Sala de exame aparece só em momentos que a merecem: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue.
 - The No-Gold Rule. Nada de dourado, roxo ou lavanda.
 - The Three Voices Rule. Serifada para o que se lê como título ou número, sans para o que se usa, mono para o que se registra.
-- The Regular Serif Rule. A Spectral aparece em peso regular (400).
+- The Regular Serif Rule. Spectral 300 nos títulos de display, 400 no resto; ênfase por tamanho e itálico, nunca negrito.
 - The Lift On Response Rule. A elevação responde à interação.
 Elevation:
 - Apoio: 0 1px 2px rgba(11, 17, 48, 0.04)
-- Elevado: 0 1px 2px rgba(11,17,48,.04), 0 12px 30px -20px rgba(11,17,48,.35)
-- Pop: 0 20px 50px rgba(11, 17, 48, 0.3)
+- Elevado (--shadow-raised): contato + queda curta + queda longa, em camadas
+- Sobreposto (--shadow-overlay): modal, paleta de comandos, notificações
+- Hero (--shadow-hero): os blocos da Sala de exame
 - Brilho de ação: 0 8px 18px -8px rgba(21, 83, 232, 0.6)
 Don't:
 - Don't usar martelos, balanças, colunas gregas, apertos de mão, dourado ou bibliotecas de livros.

@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 import { CaseTrack } from "@/features/client/components/case-track";
 import type { CaseRecord } from "@/types/domain";
@@ -21,9 +21,6 @@ export function ClientAreaSection() {
     <section id="area-do-cliente" className={`${styles.section} ${shared.section}`} aria-labelledby="client-title">
       <div className={`${shared.container} ${styles.grid}`}>
         <div className={styles.text}>
-          <Reveal as="p" className={shared.eyebrow}>
-            05 / Área do cliente
-          </Reveal>
           <RevealLines id="client-title" className={shared.title}>
             Seu caso, com mais clareza em cada etapa.
           </RevealLines>
@@ -56,7 +53,7 @@ export function ClientAreaSection() {
             <Link href="/client/login" className={`${shared.btn} ${shared.btnPrimary}`}>
               Acessar área do cliente{" "}
               <span className={shared.arrow} aria-hidden="true">
-                →
+                <ArrowRight size={16} />
               </span>
             </Link>
           </Reveal>

@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import { useSpotlight } from "@/components/motion";
 import type { ServiceKey } from "@/types/domain";
 import type { LandingService } from "../content";
@@ -21,9 +22,6 @@ export function Services({ onSelect }: ServicesProps) {
       <div className={shared.container}>
         <header className={styles.header}>
           <div>
-            <Reveal as="p" className={`${shared.eyebrow} ${styles.eyebrow}`}>
-              02 / Serviços
-            </Reveal>
             <RevealLines id="services-title" className={`${shared.title} ${styles.title}`}>
               Apoio técnico à atuação jurídica
             </RevealLines>
@@ -36,7 +34,7 @@ export function Services({ onSelect }: ServicesProps) {
         <ul className={styles.cards}>
           {LANDING_SERVICES.map((service, i) => (
             <Reveal as="li" key={service.key} index={i}>
-              <ServiceCard service={service} number={i + 1} onSelect={onSelect} />
+              <ServiceCard service={service} onSelect={onSelect} />
             </Reveal>
           ))}
         </ul>
@@ -45,15 +43,7 @@ export function Services({ onSelect }: ServicesProps) {
   );
 }
 
-function ServiceCard({
-  service,
-  number,
-  onSelect,
-}: {
-  service: LandingService;
-  number: number;
-  onSelect: (service: ServiceKey) => void;
-}) {
+function ServiceCard({ service, onSelect }: { service: LandingService; onSelect: (service: ServiceKey) => void }) {
   const { ref: spotRef, onPointerMove } = useSpotlight<HTMLButtonElement>();
   return (
     <button
@@ -70,12 +60,11 @@ function ServiceCard({
         sizes="(min-width: 62rem) 25vw, (min-width: 40rem) 50vw, 100vw"
         className={styles.photo}
       />
-      <span className={styles.number}>{String(number).padStart(2, "0")}</span>
       <span className={styles.body}>
         <span className={styles.name}>{service.title}</span>
         <span className={styles.description}>{service.description}</span>
         <span className={styles.go}>
-          Solicitar este serviço <span aria-hidden="true">→</span>
+          Solicitar este serviço <ArrowRight size={14} aria-hidden="true" />
         </span>
       </span>
     </button>

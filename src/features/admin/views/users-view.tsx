@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
+  CellStack,
   DataTable,
   FilterBar,
   Input,
@@ -34,7 +35,6 @@ export function UsersView() {
   return (
     <>
       <PageHeader
-        eyebrow="Clientes"
         title="Cadastros"
         description="Clientes cadastrados na plataforma. Os dados cadastrais só mudam a partir de um pedido do próprio cliente, aprovado aqui no painel."
       />
@@ -72,7 +72,7 @@ export function UsersView() {
               wrap: true,
               minWidth: "10rem",
               cell: (u) => (
-                <span className={styles.stack}>
+                <CellStack sub={u.email}>
                   <span className={styles.name}>
                     <Link href={`/admin/users/${u.id}/data`} className={styles.open}>
                       {u.name}
@@ -83,8 +83,7 @@ export function UsersView() {
                       </span>
                     )}
                   </span>
-                  <span className={styles.sub}>{u.email}</span>
-                </span>
+                </CellStack>
               ),
             },
             {
@@ -92,22 +91,24 @@ export function UsersView() {
               wrap: true,
               minWidth: "10rem",
               cell: (u) => (
-                <span className={styles.stack}>
+                <CellStack sub={u.qualification.split(" — ")[0]}>
                   <span className="mono">{maskDocument(u.document)}</span>
-                  <span className={styles.sub}>{u.qualification.split(" — ")[0]}</span>
-                </span>
+                </CellStack>
               ),
             },
             { header: "Casos", cell: (u) => store.db.cases.filter((c) => c.userId === u.id).length },
             {
               header: "Situação",
               cell: (u) => (
-                <span className={styles.stack}>
+                <CellStack
+                  sub={
+                    <>
+                      cadastro em <span className="mono">{formatDate(u.registeredAt)}</span>
+                    </>
+                  }
+                >
                   <StatusPill status={USER_STATUS[u.status]} />
-                  <span className={styles.sub}>
-                    cadastro em <span className="mono">{formatDate(u.registeredAt)}</span>
-                  </span>
-                </span>
+                </CellStack>
               ),
             },
           ]}

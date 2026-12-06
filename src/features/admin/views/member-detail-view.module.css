@@ -53,5 +53,5 @@
   color: var(--amber);
   background: var(--amber-bg);
   padding: 0.0625rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }

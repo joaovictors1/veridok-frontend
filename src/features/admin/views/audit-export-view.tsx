@@ -25,7 +25,6 @@ export function AuditExportView() {
   return (
     <>
       <PageHeader
-        eyebrow="Custódia"
         title="Exportar auditoria"
         description="Gera um arquivo com o registro de acessos, os hashes de todos os arquivos e os registros de custódia do período. Exclusivo do Admin."
       />

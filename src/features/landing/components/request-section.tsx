@@ -96,7 +96,6 @@ export function RequestSection({ service, onServiceChange, serviceFieldRef }: Re
               sizes="(min-width: 62.5rem) 36vw, 100vw"
               className={styles.sidePhoto}
             />
-            <p className={`${shared.eyebrow} ${styles.sideEyebrow}`}>Comece pelo contexto</p>
             <RevealLines id="request-title" className={`${shared.title} ${styles.sideTitle}`}>
               O próximo passo começa com uma pergunta.
             </RevealLines>

@@ -7,6 +7,7 @@ import { Funnel } from "@/components/charts";
 import { StageAge } from "@/components/shared/stage-age";
 import {
   Button,
+  CellStack,
   DataTable,
   DialogPresence,
   FilterBar,
@@ -101,7 +102,6 @@ export function CasesView() {
   return (
     <>
       <PageHeader
-        eyebrow="Casos"
         title="Casos"
         description="Cada caso com a etapa em que está, de quem é a vez e há quanto tempo espera."
       />
@@ -161,26 +161,42 @@ export function CasesView() {
                 rows={rows.map((r) => r.record)}
                 rowKey={(c) => c.id}
                 columns={[
-                  { header: "Caso", cell: (c) => <span className="mono">{c.id}</span> },
                   {
-                    header: "Solicitante",
+                    header: "Caso",
                     wrap: true,
+                    minWidth: "12rem",
                     cell: (c) => (
-                      <span className={styles.client}>
-                        {store.user(c.userId)?.name}
-                        <small>{SERVICE_LABELS[c.service]}</small>
-                      </span>
+                      <CellStack
+                        sub={
+                          <>
+                            <Link
+                              href={`/admin/cases/${c.id}`}
+                              transitionTypes={[NAV_FORWARD]}
+                              className="mono"
+                              aria-label={`Abrir o caso ${c.id}`}
+                            >
+                              {c.id}
+                            </Link>{" "}
+                            · {SERVICE_LABELS[c.service]}
+                          </>
+                        }
+                      >
+                        <span className={styles.clientName}>{store.user(c.userId)?.name}</span>
+                      </CellStack>
                     ),
                   },
                   {
                     header: "Etapa",
                     cell: (c) => {
                       const stage = byRecord.get(c.id)!.stage;
-                      return <StatusPill label={STAGE_LABELS[stage].team} tone={STAGE_TONE[stage]} />;
+                      return (
+                        <CellStack sub={<StageAge record={c} compact />}>
+                          <StatusPill label={STAGE_LABELS[stage].team} tone={STAGE_TONE[stage]} />
+                        </CellStack>
+                      );
                     },
                   },
                   { header: "Vez de", cell: (c) => turnLabel(store, c, byRecord.get(c.id)!.turn) },
-                  { header: "Na etapa há", cell: (c) => <StageAge record={c} compact /> },
                   {
                     header: "",
                     cell: (c) => (
@@ -195,14 +211,6 @@ export function CasesView() {
                           <Eye size={15} aria-hidden="true" />
                           Prévia
                         </button>
-                        <Link
-                          href={`/admin/cases/${c.id}`}
-                          transitionTypes={[NAV_FORWARD]}
-                          className={styles.open}
-                          aria-label={`Abrir o caso ${c.id}`}
-                        >
-                          Abrir
-                        </Link>
                       </span>
                     ),
                   },

@@ -27,7 +27,7 @@
   margin: 0.75rem 0 0;
   font-family: var(--font-serif);
   font-weight: 300;
-  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);
+  font-size: var(--title-display);
   line-height: 1.06;
   letter-spacing: -0.02em;
   max-width: 17ch;

@@ -32,7 +32,7 @@
   min-width: 1.125rem;
   height: 1.125rem;
   padding: 0 0.25rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--blue);
   color: #fff;
   font-family: var(--font-mono);
@@ -51,9 +51,7 @@
   flex-direction: column;
   background: var(--paper);
   border-radius: var(--radius-panel);
-  box-shadow:
-    0 24px 60px -24px rgba(8, 13, 36, 0.45),
-    0 0 0 1px var(--fiber);
+  box-shadow: var(--shadow-overlay);
   overflow: hidden;
   animation: drop var(--dur-fast) var(--ease);
 }
@@ -72,7 +70,7 @@
   padding: 0.875rem 1rem;
   border-bottom: 1px solid var(--fiber);
   font-family: var(--font-serif);
-  font-size: 1.125rem;
+  font-size: var(--title-panel);
 }
 .head span {
   font-family: var(--font-sans);

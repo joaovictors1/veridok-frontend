@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
   Button,
+  CellStack,
   ConfirmDialog,
   DataTable,
   DialogPresence,
@@ -32,6 +33,14 @@ import type { Payment } from "@/types/domain";
 import { CaseLink } from "../helpers";
 import styles from "./finance-view.module.css";
 
+/** "Laudo pericial grafotécnico · 2 escritas · urgente": what was charged, under the client's name. */
+function serviceLine(p: Payment): string {
+  const parts: string[] = [SERVICE_LABELS[p.service]];
+  if (p.signatures) parts.push(`${p.signatures} ${p.signatures === 1 ? "escrita" : "escritas"}`);
+  if (p.urgent) parts.push("urgente");
+  return parts.join(" · ");
+}
+
 export function FinanceView() {
   const store = useDemoStore();
   const toast = useToast();
@@ -54,7 +63,6 @@ export function FinanceView() {
   return (
     <>
       <PageHeader
-        eyebrow="Operação"
         title="Financeiro"
         description="Recebimentos por caso, com valores calculados pela tabela pública (preço por escrita; urgência +50%)."
       />
@@ -127,13 +135,24 @@ export function FinanceView() {
           rowKey={(p) => p.id}
           rowAttributes={(p) => ({ "data-status": p.status })}
           columns={[
-            { header: "Data", cell: (p) => formatDate(p.date) },
-            { header: "Caso", cell: (p) => <CaseLink store={store} caseId={p.caseId} /> },
-            { header: "Cliente", cell: (p) => store.user(p.userId)?.name },
-            { header: "Serviço", cell: (p) => SERVICE_LABELS[p.service] },
-            { header: "Escritas", cell: (p) => `${p.signatures ?? "—"}${p.urgent ? " · urgente" : ""}` },
-            { header: "Valor", cell: (p) => formatCurrency(p.amount) },
-            { header: "Forma", cell: (p) => PAYMENT_METHOD_LABELS[p.method] },
+            {
+              header: "Lançamento",
+              cell: (p) => (
+                <CellStack sub={<span className="mono">{formatDate(p.date)}</span>}>
+                  <CaseLink store={store} caseId={p.caseId} />
+                </CellStack>
+              ),
+            },
+            {
+              header: "Cliente e serviço",
+              wrap: true,
+              minWidth: "10rem",
+              cell: (p) => <CellStack sub={serviceLine(p)}>{store.user(p.userId)?.name}</CellStack>,
+            },
+            {
+              header: "Valor",
+              cell: (p) => <CellStack sub={PAYMENT_METHOD_LABELS[p.method]}>{formatCurrency(p.amount)}</CellStack>,
+            },
             { header: "Status", cell: (p) => <StatusPill status={PAYMENT_STATUS[p.status]} /> },
             {
               header: "Ações",
@@ -141,8 +160,13 @@ export function FinanceView() {
                 canOperate && (p.status === "pending" || p.status === "overdue") ? (
                   <>
                     <div className={styles.rowActions}>
-                      <Button size="sm" variant="outline" onClick={() => setConfirming(p)}>
-                        Confirmar pagamento
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setConfirming(p)}
+                        aria-label={`Confirmar pagamento ${p.id}`}
+                      >
+                        Confirmar
                       </Button>
                       {p.method === "bankSlip" && (
                         <Button

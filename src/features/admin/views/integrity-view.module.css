@@ -2,7 +2,7 @@
   border-radius: var(--radius-panel);
   padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
   margin-bottom: 1.75rem;
-  box-shadow: 0 30px 60px -36px rgba(8, 13, 36, 0.85);
+  box-shadow: var(--shadow-hero);
 }
 .heroHead {
   display: flex;
@@ -11,19 +11,12 @@
   gap: 1.25rem;
   flex-wrap: wrap;
 }
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--exam-muted);
-}
 .title {
   font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  font-weight: 300;
+  font-size: var(--title-page);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
   margin: 0.5rem 0;
 }
 .lede {
@@ -31,20 +24,27 @@
   font-size: 0.9375rem;
 }
 
+/* The figures read as one ruled strip across the hero, not as boxes inside it */
 .metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
   margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--exam-line);
 }
 .metric {
-  padding: 1rem 1.125rem;
+  padding: 0.25rem 1.5rem;
   display: flex;
   flex-direction: column;
+  border-left: 1px solid var(--exam-line);
+}
+.metric:first-child {
+  padding-left: 0;
+  border-left: 0;
 }
 .metricValue {
   font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 1.3rem + 0.8vw, 2.1rem);
+  font-size: var(--title-metric);
   line-height: 1.1;
   font-variant-numeric: tabular-nums lining-nums;
 }
@@ -53,13 +53,10 @@
   color: var(--exam-muted);
   margin-top: 0.25rem;
 }
-.metricAlert {
-  border-color: rgba(229, 72, 77, 0.45);
-}
-/* A clean manual scan: the last-check card takes the seal's green, once, and keeps it until the next scan. */
-.metricSealed {
-  border-color: rgba(76, 195, 138, 0.5);
-  transition: border-color var(--dur-slow) var(--ease);
+/* A clean manual scan: the last-check figure takes the seal's green, once, until the next scan. */
+.metricSealed .metricValue {
+  color: #8fe0b8;
+  transition: color var(--dur-slow) var(--ease);
 }
 .metricSealed .metricValue {
   display: inline-flex;
@@ -113,7 +110,7 @@
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--graphite);
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   padding: 0.0625rem 0.25rem;
   margin-left: -0.25rem;
 }
@@ -128,7 +125,7 @@
   position: relative;
   width: 3rem;
   height: 3px;
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   background: var(--fiber);
   overflow: hidden;
 }
@@ -137,7 +134,7 @@
   position: absolute;
   inset: 0;
   width: 40%;
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   background: var(--blue);
   animation: run 0.9s ease-in-out infinite;
 }
@@ -166,6 +163,11 @@
 @media (max-width: 40rem) {
   .metrics {
     grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .metric {
+    padding: 0;
+    border-left: 0;
   }
 }
 
@@ -186,7 +188,6 @@
   gap: 0.875rem 1rem;
   align-items: start;
   padding: 1rem 1.125rem;
-  border: 1px solid var(--red-line);
   border-radius: var(--radius-card);
   background: var(--red-bg);
 }

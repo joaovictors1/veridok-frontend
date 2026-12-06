@@ -14,9 +14,6 @@ export function Method() {
     <section id="como-funciona" className={`${styles.section} ${shared.section}`} aria-labelledby="method-title">
       <div className={shared.container}>
         <header className={styles.header}>
-          <Reveal as="p" className={`${shared.eyebrow} ${styles.eyebrow}`}>
-            04 / Método
-          </Reveal>
           <RevealLines id="method-title" className={`${shared.title} ${styles.title}`}>
             Do primeiro documento à entrega técnica.
           </RevealLines>

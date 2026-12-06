@@ -11,6 +11,9 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  /* Browser-drawn parts carry the palette: checkboxes, radios, range, progress, and the page scrollbar */
+  accent-color: var(--blue);
+  scrollbar-color: var(--fiber-strong) var(--surface);
 }
 
 html.lenis,
@@ -42,9 +45,48 @@ h4,
 p {
   margin: 0;
 }
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
 
 a {
   color: var(--blue-ink);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+input,
+textarea {
+  caret-color: var(--blue);
+}
+
+/* Everything that acts answers the pointer the same way */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+select:not(:disabled),
+summary,
+label[for] {
+  cursor: pointer;
+}
+::placeholder {
+  color: var(--graphite);
+  opacity: 0.75;
+}
+
+/* Scroll areas inside the page (tables, lists, menus): a thin rail that only shows its thumb */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--fiber-strong) transparent;
+}
+html {
+  scrollbar-width: auto;
 }
 
 button,
@@ -65,8 +107,19 @@ textarea {
   outline-offset: 2px;
 }
 
+/* Icons draw in a fine line, the weight of the serif titles; small ones keep enough ink to read */
+svg.lucide {
+  stroke-width: 1.5;
+}
+svg.lucide[width="12"],
+svg.lucide[width="13"],
+svg.lucide[width="14"] {
+  stroke-width: 1.75;
+}
+
 .mono {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
 }
 
 .sr-only {

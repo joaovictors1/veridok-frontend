@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CountUp, Stagger, StaggerItem, useSafeReducedMotion } from "@/components/motion";
 import { HashInk } from "@/components/shared/hash-ink";
-import { Button, DataTable, ExamSurface, Panel, StatusPill, useSafeAction, useToast } from "@/components/ui";
+import { Button, CellStack, DataTable, ExamSurface, Panel, StatusPill, useSafeAction, useToast } from "@/components/ui";
 import { FILE_TYPE_LABELS } from "@/lib/constants";
 import { formatDate, pluralize, shortHash } from "@/lib/format";
 import { rowsRevealed } from "@/lib/scan";
@@ -128,7 +128,6 @@ export function IntegrityView() {
         <ExamSurface as="section" className={`${styles.hero} ${busy ? styles.scanning : ""}`}>
           <div className={styles.heroHead}>
             <div>
-              <p className={styles.eyebrow}>Cadeia de custódia</p>
               <h1 className={styles.title}>Integridade de arquivos</h1>
               <p className={`${ExamSurface.mutedClass} ${styles.lede}`}>
                 Todos os arquivos recebidos e laudos emitidos, com o hash SHA-256 registrado no momento do recebimento.
@@ -148,7 +147,7 @@ export function IntegrityView() {
               label={pluralize(diverging, "divergência", "divergências")}
               alert={diverging > 0}
             />
-            <div className={`${ExamSurface.panelClass} ${styles.metric} ${sealed ? styles.metricSealed : ""}`}>
+            <div className={`${styles.metric} ${sealed ? styles.metricSealed : ""}`}>
               <span className={styles.metricValue}>
                 {lastCheck ? formatDate(lastCheck, true).slice(11, 16) : "—"}
                 {sealed && <ShieldCheck className={styles.sealedIcon} size={22} aria-hidden="true" />}
@@ -234,26 +233,35 @@ export function IntegrityView() {
               return { id: `${ANCHOR}${f.id}`, className: classes.filter(Boolean).join(" ") };
             }}
             columns={[
-              { header: "Arquivo", cell: (f) => <span className={styles.file}>{f.name}</span> },
               {
-                header: "Caso",
+                header: "Arquivo",
+                wrap: true,
+                minWidth: "12rem",
                 cell: (f) => (
-                  <Link className="mono" href={`/admin/cases/${f.caseId}`}>
-                    {f.caseId}
-                  </Link>
+                  <CellStack
+                    sub={
+                      <>
+                        <Link className="mono" href={`/admin/cases/${f.caseId}`}>
+                          {f.caseId}
+                        </Link>{" "}
+                        · {FILE_TYPE_LABELS[f.type]}
+                      </>
+                    }
+                  >
+                    <span className={styles.file}>{f.name}</span>
+                  </CellStack>
                 ),
               },
-              { header: "Tipo", cell: (f) => FILE_TYPE_LABELS[f.type] },
               {
-                header: "Recebido em",
-                cell: (f) => <span className="mono">{formatDate(f.receivedAt, true)}</span>,
-              },
-              {
-                header: "SHA-256",
+                header: "SHA-256 no recebimento",
                 cell: (f) => {
                   const index = indexById.get(f.id) ?? -1;
                   const read = inked && (!revealing || index < revealed);
-                  return <HashInk value={shortHash(f.sha256)} group={0} play={read} className={styles.hash} />;
+                  return (
+                    <CellStack sub={<span className="mono">{formatDate(f.receivedAt, true)}</span>}>
+                      <HashInk value={shortHash(f.sha256)} group={0} play={read} className={styles.hash} />
+                    </CellStack>
+                  );
                 },
               },
               {
@@ -292,7 +300,7 @@ export function IntegrityView() {
 
 function Metric({ value, label, alert }: { value: number; label: string; alert?: boolean }) {
   return (
-    <div className={`${ExamSurface.panelClass} ${styles.metric} ${alert ? styles.metricAlert : ""}`}>
+    <div className={`${styles.metric} ${alert ? styles.metricAlert : ""}`}>
       <span className={styles.metricValue}>
         <CountUp value={value} duration={600} />
       </span>

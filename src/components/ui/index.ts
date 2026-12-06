@@ -2,7 +2,7 @@ export { Alert } from "./alert";
 export { Avatar } from "./avatar";
 export { Button, TextButton } from "./button";
 export { DialogPresence } from "./dialog-presence";
-export { DataTable, TableFooter } from "./data-table";
+export { CellStack, DataTable, TableFooter } from "./data-table";
 export type { Column } from "./data-table";
 export { EmptyState } from "./empty-state";
 export { ExamSurface } from "./exam-surface";

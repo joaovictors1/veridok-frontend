@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import { Alert, Button, PageHeader, Panel, StatusPill, useToast } from "@/components/ui";
 import { DEMO_CLIENT_ID } from "@/data/seed";
 import { CLIENT_FIELD_LABELS, CLIENT_REQUEST_STATUS } from "@/lib/constants";
@@ -24,7 +25,6 @@ export function RequestsView() {
   return (
     <>
       <PageHeader
-        eyebrow="Meus dados"
         title="Pedidos de alteração"
         description="Pedidos de alteração de cadastro e de troca de senha, com a situação de cada um."
         actions={<Button onClick={dialogs.openChange}>Novo pedido</Button>}
@@ -49,7 +49,7 @@ export function RequestsView() {
               ) : (
                 <>
                   <span className={styles.before}>{r.before || "—"}</span>
-                  <span aria-hidden="true">→</span>
+                  <ArrowRight size={14} aria-hidden="true" />
                   <span className={styles.after}>{r.after}</span>
                 </>
               )}

@@ -7,7 +7,8 @@ import { THEME_SCRIPT } from "./theme-script";
 const spectral = Spectral({
   variable: "--font-spectral",
   subsets: ["latin"],
-  weight: ["400", "600"],
+  weight: ["300", "400", "600"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 

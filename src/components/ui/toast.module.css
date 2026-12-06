@@ -17,7 +17,7 @@
   background: rgba(11, 17, 48, 0.96);
   color: #fff;
   padding: 0.8rem 1.1rem 0.8rem 0.9rem;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   font-size: 0.9375rem;
   max-width: 26rem;
   box-shadow:

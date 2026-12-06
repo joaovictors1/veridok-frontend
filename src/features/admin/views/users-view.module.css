@@ -1,18 +1,6 @@
-/* Two-line cells keep the table inside the panel: who (name, e-mail) and what document (number, qualification) */
-.stack {
-  display: grid;
-  justify-items: start;
-  gap: 0.125rem;
-  min-width: 0;
-}
 .name {
   font-weight: 500;
   color: var(--ink);
-}
-.sub {
-  font-size: var(--text-xs);
-  color: var(--graphite);
-  overflow-wrap: anywhere;
 }
 .pending {
   display: inline-block;

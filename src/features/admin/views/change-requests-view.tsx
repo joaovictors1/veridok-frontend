@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, Lock, Paperclip } from "lucide-react";
+import { ArrowRight, FileText, Lock, Paperclip } from "lucide-react";
 import { useParams } from "next/navigation";
 import { useId, useState } from "react";
 import {
@@ -91,7 +91,6 @@ export function ChangeRequestsView() {
   return (
     <>
       <PageHeader
-        eyebrow="Clientes"
         title="Pedidos de alteração"
         description="Alterações cadastrais solicitadas pelos clientes. Nada muda no cadastro sem aprovação, e toda decisão fica no histórico do usuário e no registro de acessos."
       />
@@ -155,7 +154,7 @@ export function ChangeRequestsView() {
             {dialogRequest.type !== "password" && (
               <div className={styles.change}>
                 <span className={styles.before}>{dialogRequest.before}</span>
-                <span aria-hidden="true">→</span>
+                <ArrowRight size={14} aria-hidden="true" />
                 <span className={styles.after}>{dialogRequest.after}</span>
               </div>
             )}
@@ -244,7 +243,7 @@ function RequestCard({ request: r, onApprove, onRefuse, onSimulateConfirmation }
         ) : (
           <>
             <span className={styles.before}>{r.before || "—"}</span>
-            <span aria-hidden="true">→</span>
+            <ArrowRight size={14} aria-hidden="true" />
             <span className={styles.after}>{r.after}</span>
           </>
         )}

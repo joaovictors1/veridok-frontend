@@ -9,6 +9,8 @@
   width: 100%;
   border-collapse: collapse;
   font-size: var(--text-sm);
+  /* Money, dates and counts line up column by column */
+  font-variant-numeric: tabular-nums lining-nums;
 }
 .table th {
   text-align: left;
@@ -29,6 +31,23 @@
   vertical-align: top;
   white-space: nowrap;
   transition: background-color var(--dur-fast) var(--ease);
+}
+/* CellStack: main fact over a quieter one */
+.stack {
+  display: grid;
+  justify-items: start;
+  gap: 0.125rem;
+  min-width: 0;
+}
+.sub {
+  font-size: var(--text-xs);
+  color: var(--graphite);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* Dates, IDs, IPs and hashes stay whole; only prose and e-mails wrap */
+.sub :global(.mono) {
+  white-space: nowrap;
 }
 .table td.wrap {
   white-space: normal;

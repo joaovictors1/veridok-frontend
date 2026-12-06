@@ -8,7 +8,7 @@
 .empty h1 {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: 1.6rem;
+  font-size: var(--title-section);
   margin-bottom: 0.5rem;
 }
 .empty p {

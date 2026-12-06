@@ -5,18 +5,7 @@
   width: min(100%, 28rem);
   min-height: 0;
 }
-.eyebrow {
-  text-align: center;
-}
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #9db5ee;
-  margin-bottom: 1.5rem;
-  animation: rise 700ms var(--ease) both;
-}
+
 @keyframes rise {
   from {
     opacity: 0;

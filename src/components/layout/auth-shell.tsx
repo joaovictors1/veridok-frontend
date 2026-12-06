@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ExamSurface, Logo } from "@/components/ui";
@@ -20,7 +21,7 @@ export function AuthShell({ variant, title, description, children, footer }: Aut
       <ExamSurface as="aside" className={styles.side}>
         <Logo href="/" variant="dark" suffix={admin ? "admin" : undefined} />
 
-        <AuthArt variant={variant} />
+        <AuthArt />
 
         <p className={styles.quote}>
           {admin ? "Cadeia de custódia, laudos e equipe em um só painel." : "A precisão deixa vestígios."}
@@ -34,10 +35,9 @@ export function AuthShell({ variant, title, description, children, footer }: Aut
 
       <main id="main-content" className={styles.main}>
         <Link href="/" className={styles.back}>
-          ← Voltar ao site
+          <ArrowLeft size={15} aria-hidden="true" /> Voltar ao site
         </Link>
         <div className={styles.card}>
-          {admin && <span className={styles.badge}>Acesso interno</span>}
           <h1>{title}</h1>
           <p className={styles.description}>{description}</p>
           <div className={styles.demo} role="note">

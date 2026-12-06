@@ -9,20 +9,12 @@
   padding-block: clamp(4rem, 2.5rem + 6vw, 8rem);
   scroll-margin-top: 4.5rem;
 }
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--graphite);
-  margin-bottom: 1.25rem;
-}
 .title {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 300;
   font-size: clamp(2rem, 1.2rem + 3.2vw, 4rem);
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+  line-height: 1.06;
+  letter-spacing: -0.022em;
   text-wrap: balance;
 }
 .lead {

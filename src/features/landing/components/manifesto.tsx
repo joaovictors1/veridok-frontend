@@ -18,9 +18,6 @@ export function Manifesto() {
 
       <div className={`${shared.container} ${styles.grid}`}>
         <div>
-          <Reveal as="p" className={shared.eyebrow}>
-            01 / O olhar técnico
-          </Reveal>
           <RevealLines id="manifesto-title" className={`${shared.title} ${styles.title}`} emphasis="cada traço.">
             Onde um olhar vê uma assinatura, a perícia investiga
           </RevealLines>

@@ -1,15 +1,5 @@
-.client {
-  display: flex;
-  flex-direction: column;
-  min-width: 12rem;
-}
-.client small {
-  color: var(--graphite);
-  font-size: var(--text-xs);
-}
-.open {
+.clientName {
   font-weight: 500;
-  text-decoration: none;
 }
 .rowActions {
   display: inline-flex;

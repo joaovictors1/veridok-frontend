@@ -220,12 +220,12 @@ Uma paleta fria e controlada, de tinta e papel, com um único azul elétrico de 
 - **Stat**: números de cartões de indicador, sempre com algarismos tabulares e alinhados.
 - **Body**: texto corrido e interface, 1rem com entrelinha 1.55.
 - **Body small**: legendas, subtítulos de painel, rótulos de campo.
-- **Label**: sobretítulos (eyebrows) em mono, caixa alta, espaçamento 0.1em, cor grafite.
+- **Label**: rótulos de componente (kickers de sheet, ActionRail, migalhas) em mono, caixa alta, espaçamento 0.1em, cor grafite. Páginas do painel não levam sobretítulo acima do h1: as migalhas e a navegação já dizem onde se está.
 - **Label small**: rótulos de grupos de navegação, rótulos de campos de leitura (`dt`) e contadores.
 
 **The Three Voices Rule.** Serifada para o que se lê como título ou número, sans para o que se usa, mono para o que se registra. Um hash, um ID de caso ou uma data técnica sempre vai em mono.
 
-**The Regular Serif Rule.** A Spectral aparece em peso regular (400). A ênfase vem do tamanho e do itálico, não do negrito.
+**The Regular Serif Rule.** A Spectral aparece leve (300) nos títulos de página e heros, com tracking apertado (-0.02em), e regular (400) em títulos menores e números. A ênfase vem do tamanho e do itálico de verdade (carregado), nunca do negrito.
 
 ## Layout
 

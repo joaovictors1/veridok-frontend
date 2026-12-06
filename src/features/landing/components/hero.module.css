@@ -90,21 +90,13 @@
   width: 100%;
 }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #9db5ee;
-  margin-bottom: 1.5rem;
-}
 .title {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 300;
   /* Sized from the text column so the editorial two-line break holds at any width */
   font-size: clamp(3rem, 12.5cqi, 7.5rem);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.028em;
 }
 /* Masked line reveal; padding keeps accents and descenders from being clipped */
 .line {

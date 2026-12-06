@@ -3,7 +3,16 @@
 import { useState } from "react";
 import { Heatmap } from "@/components/charts";
 import { dailyCounts } from "@/lib/charts";
-import { DataTable, FilterBar, PageHeader, Panel, Select, TableFooter, selectOptions } from "@/components/ui";
+import {
+  CellStack,
+  DataTable,
+  FilterBar,
+  PageHeader,
+  Panel,
+  Select,
+  TableFooter,
+  selectOptions,
+} from "@/components/ui";
 import { ROLE_LABELS } from "@/lib/constants";
 import { formatDate, TODAY } from "@/lib/format";
 import { useDemoStore } from "@/store/use-demo-store";
@@ -29,7 +38,6 @@ export function AccessLogView() {
   return (
     <>
       <PageHeader
-        eyebrow="Custódia"
         title="Registro de acessos"
         description="Linha do tempo de todas as ações feitas no painel — quem fez, o quê e quando. Cada ação feita nesta demonstração aparece aqui."
       />
@@ -61,12 +69,21 @@ export function AccessLogView() {
           rows={rows}
           rowKey={(a) => `${a.at}-${a.actor}-${a.action}-${a.detail}`}
           columns={[
-            { header: "Quando", cell: (a) => <span className="mono">{formatDate(a.at, true)}</span> },
-            { header: "Quem", cell: (a) => a.actor },
-            { header: "Perfil", cell: (a) => ROLE_LABELS[a.role] ?? "—" },
-            { header: "Ação", cell: (a) => a.action },
-            { header: "Detalhe", wrap: true, cell: (a) => a.detail },
-            { header: "IP", cell: (a) => <span className="mono">{a.ip}</span> },
+            {
+              header: "Quando e onde",
+              cell: (a) => (
+                <CellStack sub={<span className="mono">IP {a.ip}</span>}>
+                  <span className="mono">{formatDate(a.at, true)}</span>
+                </CellStack>
+              ),
+            },
+            { header: "Quem", cell: (a) => <CellStack sub={ROLE_LABELS[a.role] ?? "—"}>{a.actor}</CellStack> },
+            {
+              header: "Ação",
+              wrap: true,
+              minWidth: "12rem",
+              cell: (a) => <CellStack sub={a.detail}>{a.action}</CellStack>,
+            },
           ]}
         />
         <TableFooter>

@@ -156,7 +156,6 @@ export function OverviewView() {
       <StaggerItem>
         <ExamSurface as="section" className={styles.hero}>
           <div className={styles.heroText}>
-            <p className={styles.eyebrow}>Visão geral · {formatDate(TODAY)}</p>
             <h1 className={styles.headline}>
               {queue.length === 0 ? (
                 <>
@@ -169,7 +168,7 @@ export function OverviewView() {
               )}
             </h1>
             <p className={`${ExamSurface.mutedClass} ${styles.lede}`}>
-              Bom dia, {firstName}.{" "}
+              Bom dia, {firstName}. <time dateTime={TODAY}>{formatDate(TODAY)}</time>.{" "}
               {urgent
                 ? divergences > 0
                   ? `${divergences} ${pluralize(divergences, "divergência de custódia vem", "divergências de custódia vêm")} primeiro.`

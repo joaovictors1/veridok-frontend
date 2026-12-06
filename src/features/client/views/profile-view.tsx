@@ -18,7 +18,6 @@ export function ProfileView() {
   return (
     <>
       <PageHeader
-        eyebrow="Área do cliente"
         title="Meus dados"
         description="Por segurança, alterações no cadastro são feitas por pedido e conferidas pela equipe da Veridok antes de valer."
         actions={

@@ -30,6 +30,8 @@
   display: flex;
   flex-direction: column;
   background: radial-gradient(120% 50% at 0% 0%, rgba(47, 107, 255, 0.16), transparent 60%), var(--navy);
+  /* A hairline of light where the navy meets the page, so the edge is cut rather than painted */
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.06);
   color: var(--sidebar-ink);
   padding: 1.25rem 0.875rem 1rem;
   overflow-y: auto;
@@ -56,7 +58,7 @@
   background: none;
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: #fff;
-  border-radius: 8px;
+  border-radius: var(--radius-button);
   width: 2.75rem;
   height: 2.75rem;
   display: grid;
@@ -89,7 +91,7 @@
   gap: 0.75rem;
   min-height: 2.75rem;
   padding: 0 0.75rem;
-  border-radius: 9px;
+  border-radius: var(--radius-button);
   color: var(--sidebar-ink);
   text-decoration: none;
   font-size: 0.9375rem;
@@ -103,7 +105,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-radius: 9px;
+  border-radius: var(--radius-button);
   background: rgba(255, 255, 255, 0.07);
   opacity: 0;
   transform: scale(0.9);
@@ -148,7 +150,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-radius: 9px;
+  border-radius: var(--radius-button);
   background: rgba(111, 151, 255, 0.16);
   box-shadow: inset 0 0 0 1px rgba(111, 151, 255, 0.22);
 }
@@ -160,7 +162,7 @@
   min-width: 1.375rem;
   height: 1.375rem;
   padding: 0 0.375rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   display: inline-grid;
   place-items: center;
   font-size: 0.6875rem;
@@ -175,7 +177,7 @@
 .sideFoot {
   margin-top: auto;
   padding: 1rem 0.75rem 0.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   font-size: 0.8125rem;
   color: #6f7da8;
   display: flex;
@@ -183,6 +185,9 @@
   gap: 0.375rem;
 }
 .sideFoot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
   color: var(--sidebar-ink);
   text-decoration: none;
 }
@@ -217,7 +222,7 @@
   background: var(--topbar-bg);
   -webkit-backdrop-filter: saturate(1.4) blur(10px);
   backdrop-filter: saturate(1.4) blur(10px);
-  border-bottom: 1px solid rgba(225, 230, 240, 0.8);
+  border-bottom: 1px solid var(--fiber);
   /* Own snapshot group, so route-slide snapshots of the page never paint over the sticky bar. */
   view-transition-name: shell-topbar;
 }
@@ -334,7 +339,7 @@
   height: 2.25rem;
   padding: 0 0.25rem;
   border: 1px solid var(--fiber-strong);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--paper);
   color: var(--graphite);
   cursor: pointer;
@@ -402,7 +407,7 @@
     margin-left: auto;
     padding: 0;
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 9px;
+    border-radius: var(--radius-button);
     background: none;
     color: var(--sidebar-ink);
     cursor: pointer;
@@ -509,7 +514,7 @@
     top: var(--tip-y, 0);
     z-index: 50;
     padding: 0.375rem 0.625rem;
-    border-radius: 7px;
+    border-radius: var(--radius-sm);
     background: var(--ink);
     color: var(--paper);
     font-size: 0.8125rem;

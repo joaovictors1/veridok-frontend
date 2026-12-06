@@ -39,5 +39,6 @@
   flex-wrap: wrap;
 }
 .body {
-  padding: 1.375rem;
+  --panel-pad: 1.375rem;
+  padding: var(--panel-pad);
 }

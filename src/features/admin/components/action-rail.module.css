@@ -125,7 +125,7 @@
 }
 .amount {
   font-family: var(--font-serif);
-  font-size: 1.75rem;
+  font-size: var(--title-metric);
   line-height: 1.1;
   font-variant-numeric: tabular-nums lining-nums;
 }

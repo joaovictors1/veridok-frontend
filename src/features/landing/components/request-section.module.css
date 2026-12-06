@@ -24,9 +24,6 @@
   border-radius: 50%;
   pointer-events: none;
 }
-.sideEyebrow {
-  color: #9db5ee;
-}
 .sideTitle {
   color: #fff;
   font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3.25rem);

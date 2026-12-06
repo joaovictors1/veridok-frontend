@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -106,7 +107,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
       sideFooter={
         <>
           <span>Mockup visual · dados fictícios</span>
-          <Link href="/client/dashboard">Abrir área do cliente →</Link>
+          <Link href="/client/dashboard">
+            Abrir área do cliente <ArrowRight size={13} aria-hidden="true" />
+          </Link>
         </>
       }
       topbar={

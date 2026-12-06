@@ -104,3 +104,16 @@ export function DataTable<T>({
 export function TableFooter({ children }: { children: ReactNode }) {
   return <div className={styles.footer}>{children}</div>;
 }
+
+/**
+ * Two related facts in one cell (name over e-mail, value over method), so a table fits beside the sidebar
+ * instead of scrolling sideways. `sub` is quieter and may wrap.
+ */
+export function CellStack({ children, sub }: { children: ReactNode; sub?: ReactNode }) {
+  return (
+    <span className={styles.stack}>
+      <span>{children}</span>
+      {sub != null && sub !== false && <span className={styles.sub}>{sub}</span>}
+    </span>
+  );
+}

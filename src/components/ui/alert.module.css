@@ -2,7 +2,7 @@
   padding: 0.875rem 1.125rem;
   border: 1px solid;
   border-left-width: 3px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   font-size: 0.9375rem;
   margin: 0.875rem 0;
   display: flex;
