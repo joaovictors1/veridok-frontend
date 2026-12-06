@@ -323,6 +323,14 @@ A superfície escura dos momentos especiais: fundo radial marinho, grade de 28px
 ### Timeline
 As etapas do caso que o cliente acompanha: o componente que materializa o princípio de transparência do produto.
 
+### Momentos de encanto
+Raros e ligados a fatos reais da custódia; nunca para um clique comum. Todos param sob `prefers-reduced-motion` e nenhum atrasa a tarefa.
+- **Hash escrito à tinta (`HashInk`):** os caracteres de um hash assentam da esquerda para a direita, do azul para a cor do texto, como se a leitura passasse pelo arquivo. Leitores de tela recebem o valor uma vez.
+- **Laudo entregue:** na primeira vez que o navegador mostra um caso entregue, o selo da carta é carimbado (cai girando, pressiona e a tinta se espalha uma vez) e o SHA-256 do laudo se escreve. Visitas seguintes mostram a carta pronta.
+- **Recibo lacrado:** ao enviar um complemento, o diálogo vira um recibo ("Recebido e lacrado às 14:02") com arquivo, caso, hora e o hash completo, em vez de um toast que some.
+- **Bancada limpa:** com a fila de decisões vazia, a visão geral diz "Bancada limpa." e mostra o que segue andando sem a pessoa (casos em exame, casos com o cliente, último laudo), escondendo contagens zero.
+- **Leitura de integridade:** na verificação manual cada hash se escreve quando sua linha é lida; uma leitura sem divergências deixa o cartão da última verificação verde, com "tudo confere", até a próxima.
+
 ### Ícones
 - Só ícones Lucide. Ícone dentro de texto usa a classe `.inline-icon` para alinhar à linha. Nada de emoji nem símbolos unicode (✓, ⚠, 🔒) como ícone.
 

@@ -91,7 +91,7 @@ export function HeroLamina() {
         <small>Caso VD-1042</small>
         <span className={styles.row}>
           <span className={styles.pulse} />
-          Em exame · etapa 5 de 7
+          Em exame · etapa 5 de 6
         </span>
       </div>
       <div className={`${styles.chip} ${styles.chipFile}`} aria-hidden="true">

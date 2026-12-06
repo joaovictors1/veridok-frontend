@@ -116,7 +116,7 @@ export function ClientAreaSection() {
           <div className={`${styles.chip} ${styles.chipB}`} aria-hidden="true">
             <small>Caso VD-1042</small>
             <span>
-              <i className={styles.pulse} /> Em exame · etapa 5 de 7
+              <i className={styles.pulse} /> Em exame · etapa 5 de 6
             </span>
           </div>
           <p className={styles.caption}>Prévia ilustrativa da área do cliente</p>

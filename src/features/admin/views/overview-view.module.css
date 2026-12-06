@@ -103,10 +103,87 @@
   background: var(--red);
   box-shadow: 0 0 0 4px var(--red-bg);
 }
-.none {
-  padding: 1.375rem;
+/* Empty queue: the bench is clear, and what keeps moving is one click away */
+.clear {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem 2rem;
+  padding: 1.75rem 1.375rem;
+  flex-wrap: wrap;
+}
+.bench {
+  flex: none;
+  width: 10.5rem;
+  height: auto;
+}
+.sheet rect {
+  fill: var(--paper-2);
+  stroke: var(--fiber-strong);
+}
+.sheet path {
+  fill: none;
+  stroke: var(--fiber);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.lens {
+  transform-origin: 104px 56px;
+  animation: rest 900ms var(--ease) 200ms backwards;
+}
+.glass {
+  fill: rgba(21, 83, 232, 0.06);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.handle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.glint {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+/* The lens is set down once: slides in and settles, then stays still. */
+@keyframes rest {
+  from {
+    opacity: 0;
+    transform: translate(18px, -10px) rotate(12deg);
+  }
+}
+.clearText {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.clearText p {
+  margin: 0;
   color: var(--graphite);
   font-size: var(--text-sm);
+  max-width: 55ch;
+}
+.clearText .clearTitle {
+  margin-bottom: 0.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  color: var(--ink);
+}
+.clearFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1.5rem;
+  margin: 0.875rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lens {
+    animation: none;
+  }
 }
 
 @media (max-width: 40rem) {

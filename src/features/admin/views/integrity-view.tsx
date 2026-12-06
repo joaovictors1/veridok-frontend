@@ -4,6 +4,7 @@ import { ShieldAlert, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CountUp, Stagger, StaggerItem, useSafeReducedMotion } from "@/components/motion";
+import { HashInk } from "@/components/shared/hash-ink";
 import { Button, DataTable, ExamSurface, Panel, StatusPill, useSafeAction, useToast } from "@/components/ui";
 import { FILE_TYPE_LABELS } from "@/lib/constants";
 import { formatDate, pluralize, shortHash } from "@/lib/format";
@@ -45,6 +46,9 @@ export function IntegrityView() {
   const [revealed, setRevealed] = useState(files.length);
   // File targeted by a deep link (#arquivo-<id>), highlighted until another one is picked.
   const [focused, setFocused] = useState<string | null>(null);
+  // After a manual scan, each row's hash is written in as it is read; a clean scan seals the last-check metric.
+  const [inked, setInked] = useState(false);
+  const [sealed, setSealed] = useState(false);
 
   useEffect(() => {
     if (revealStart === null) return;
@@ -90,6 +94,8 @@ export function IntegrityView() {
   const routine = lastCheck === ROUTINE_SWEEP_AT;
 
   async function verifyAll() {
+    setSealed(false);
+    setInked(true);
     const results = await store.verifyFiles(files.map((f) => f.id));
     setRevealed(0);
     setRevealStart(performance.now());
@@ -100,7 +106,10 @@ export function IntegrityView() {
       toastTimer.current = null;
       if (bad.length === 1) toast(`Divergência em ${bad[0].name} (${bad[0].caseId}).`, "error");
       else if (bad.length > 1) toast(`Divergência em ${bad.length} arquivos. Veja a lista no topo.`, "error");
-      else toast(`Todos os ${files.length} arquivos estão íntegros.`);
+      else {
+        setSealed(true);
+        toast(`Leitura concluída: os ${files.length} arquivos conferem com o hash do recebimento.`);
+      }
     }, wait);
   }
 
@@ -139,11 +148,14 @@ export function IntegrityView() {
               label={pluralize(diverging, "divergência", "divergências")}
               alert={diverging > 0}
             />
-            <div className={`${ExamSurface.panelClass} ${styles.metric}`}>
-              <span className={styles.metricValue}>{lastCheck ? formatDate(lastCheck, true).slice(11, 16) : "—"}</span>
+            <div className={`${ExamSurface.panelClass} ${styles.metric} ${sealed ? styles.metricSealed : ""}`}>
+              <span className={styles.metricValue}>
+                {lastCheck ? formatDate(lastCheck, true).slice(11, 16) : "—"}
+                {sealed && <ShieldCheck className={styles.sealedIcon} size={22} aria-hidden="true" />}
+              </span>
               <span className={styles.metricLabel}>
                 {lastCheck
-                  ? `última verificação · ${routine ? "rotina automática (ilustrativa)" : "manual"}`
+                  ? `última verificação · ${routine ? "rotina automática (ilustrativa)" : "manual"}${sealed ? " · tudo confere" : ""}`
                   : "nenhuma verificação registrada"}
               </span>
             </div>
@@ -240,10 +252,8 @@ export function IntegrityView() {
                 header: "SHA-256",
                 cell: (f) => {
                   const index = indexById.get(f.id) ?? -1;
-                  const fresh = revealing && index === revealed - 1;
-                  return (
-                    <span className={`${styles.hash} ${fresh ? styles.hashFresh : ""}`}>{shortHash(f.sha256)}</span>
-                  );
+                  const read = inked && (!revealing || index < revealed);
+                  return <HashInk value={shortHash(f.sha256)} group={0} play={read} className={styles.hash} />;
                 },
               },
               {

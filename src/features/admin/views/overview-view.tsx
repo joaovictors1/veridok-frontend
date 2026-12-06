@@ -140,6 +140,14 @@ export function OverviewView() {
   queue.sort((a, b) => a.severity - b.severity || a.since.localeCompare(b.since));
 
   const firstName = store.session.actor.split(" ")[0];
+  // What keeps moving without this profile: the reassurance behind an empty queue.
+  const stages = cases.map((c) => stageOfCase(c, store.db.payments));
+  const inExam = stages.filter((st) => st === "examination").length;
+  const withClient = stages.filter((st) => st === "insufficient" || st === "awaitingPayment").length;
+  const visibleIds = new Set(cases.map((c) => c.id));
+  const lastReport = store.db.reports
+    .filter((r) => visibleIds.has(r.caseId))
+    .sort((a, b) => b.issuedAt.localeCompare(a.issuedAt))[0];
   const urgent = queue[0];
   const divergences = queue.filter((q) => q.severity === 0).length;
 
@@ -152,7 +160,7 @@ export function OverviewView() {
             <h1 className={styles.headline}>
               {queue.length === 0 ? (
                 <>
-                  Nada esperando <em>decisão.</em>
+                  Bancada <em>limpa.</em>
                 </>
               ) : (
                 <>
@@ -166,7 +174,9 @@ export function OverviewView() {
                 ? divergences > 0
                   ? `${divergences} ${pluralize(divergences, "divergência de custódia vem", "divergências de custódia vêm")} primeiro.`
                   : `A mais urgente: ${urgent.kind.toLowerCase()}.`
-                : "Quando algo precisar do seu perfil, aparece aqui, do mais grave ao mais leve."}
+                : inExam + withClient > 0
+                  ? `Nada espera decisão sua agora. ${movingLabel(inExam, withClient)} seguem sem você.`
+                  : "Nada espera decisão sua agora."}
             </p>
           </div>
           {urgent && (
@@ -185,9 +195,28 @@ export function OverviewView() {
           padded={false}
         >
           {queue.length === 0 ? (
-            <p className={styles.none}>
-              Nada pendente para o seu perfil. Casos em andamento estão em <Link href="/admin/cases">Casos</Link>.
-            </p>
+            <div className={styles.clear}>
+              <BenchDrawing />
+              <div className={styles.clearText}>
+                <p className={styles.clearTitle}>Nenhuma decisão na fila.</p>
+                <p>Quando algo precisar do seu perfil, aparece aqui, do mais grave ao mais leve.</p>
+                <ul className={styles.clearFacts}>
+                  {inExam > 0 && (
+                    <li>
+                      <Link href="/admin/cases">
+                        {inExam} {pluralize(inExam, "caso em exame", "casos em exame")}
+                      </Link>
+                    </li>
+                  )}
+                  {withClient > 0 && <li>{withClientLabel(withClient)}</li>}
+                  {lastReport && (
+                    <li>
+                      Último laudo <span className="mono">{lastReport.id}</span>, {formatDate(lastReport.issuedAt)}
+                    </li>
+                  )}
+                </ul>
+              </div>
+            </div>
           ) : (
             <ol className={styles.queue}>
               {queue.map((item, i) => (
@@ -212,5 +241,33 @@ export function OverviewView() {
         </Panel>
       </StaggerItem>
     </Stagger>
+  );
+}
+
+function movingLabel(inExam: number, withClient: number): string {
+  const parts = [];
+  if (inExam) parts.push(`${inExam} ${pluralize(inExam, "caso em exame", "casos em exame")}`);
+  if (withClient) parts.push(withClientLabel(withClient));
+  return parts.join(" e ").replace(/^./, (c) => c.toUpperCase());
+}
+
+function withClientLabel(n: number): string {
+  return `${n} ${pluralize(n, "caso com o cliente", "casos com os clientes")}`;
+}
+
+/** An empty bench: the ruled sheet put away, the lens resting on it. */
+function BenchDrawing() {
+  return (
+    <svg className={styles.bench} viewBox="0 0 168 104" aria-hidden="true">
+      <g className={styles.sheet}>
+        <rect x="18" y="14" width="104" height="76" rx="4" />
+        <path d="M32 34h76M32 46h76M32 58h56M32 70h40" />
+      </g>
+      <g className={styles.lens}>
+        <path d="M120 68l30 22" className={styles.handle} />
+        <circle cx="104" cy="56" r="22" className={styles.glass} />
+        <path d="M92 46a14 14 0 0 1 10-6" className={styles.glint} />
+      </g>
+    </svg>
   );
 }

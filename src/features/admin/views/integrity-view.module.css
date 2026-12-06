@@ -56,6 +56,20 @@
 .metricAlert {
   border-color: rgba(229, 72, 77, 0.45);
 }
+/* A clean manual scan: the last-check card takes the seal's green, once, and keeps it until the next scan. */
+.metricSealed {
+  border-color: rgba(76, 195, 138, 0.5);
+  transition: border-color var(--dur-slow) var(--ease);
+}
+.metricSealed .metricValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sealedIcon {
+  color: #4cc38a;
+  animation: settle 520ms var(--ease) backwards;
+}
 .metricAlert .metricValue {
   color: #ff8a8d;
 }
@@ -102,19 +116,6 @@
   border-radius: 4px;
   padding: 0.0625rem 0.25rem;
   margin-left: -0.25rem;
-}
-.hashFresh {
-  animation: flash 700ms var(--ease);
-}
-@keyframes flash {
-  0% {
-    background: rgba(21, 83, 232, 0.18);
-    color: var(--blue-ink);
-  }
-  100% {
-    background: transparent;
-    color: var(--graphite);
-  }
 }
 .pending {
   display: inline-flex;

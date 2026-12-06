@@ -2,6 +2,8 @@
 
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useLayoutEffect, useRef } from "react";
+import { HashInk } from "@/components/shared/hash-ink";
 import { Button, StatusPill } from "@/components/ui";
 import type { Stage } from "@/lib/case-flow";
 import { STAGE_LABELS, STAGE_TONE, stageOfCase } from "@/lib/case-flow";
@@ -20,6 +22,30 @@ const SENTENCE: Record<Stage, [string, string]> = {
   examination: ["O perito está examinando seus", "documentos."],
   delivered: ["Seu laudo está", "pronto."],
 };
+
+const STAMPED = "veridok-stamped";
+
+/**
+ * Once per delivered case, the first time this browser shows it, the letter is marked before paint: the seal is
+ * pressed and the report's fingerprint written in. Every later visit shows the finished letter at once.
+ */
+function useFirstDelivery(caseId: string, delivered: boolean) {
+  const ref = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const letter = ref.current;
+    if (!delivered || !letter) return;
+    try {
+      const seen: string[] = JSON.parse(localStorage.getItem(STAMPED) ?? "[]");
+      if (seen.includes(caseId)) return;
+      localStorage.setItem(STAMPED, JSON.stringify([...seen, caseId]));
+      letter.dataset.stamp = "";
+      letter.dataset.inkPlay = "";
+    } catch {
+      // storage blocked: no ceremony, the letter is complete either way
+    }
+  }, [caseId, delivered]);
+  return ref;
+}
 
 /** Picks the case the client should look at: the one waiting on them, else the most recent open one. */
 export function pickLetterCase(cases: CaseRecord[], stageOf: (c: CaseRecord) => Stage): CaseRecord | undefined {
@@ -52,6 +78,8 @@ export function CaseLetter({ record, greeting, files, onSupplement, onDownloadRe
   const payment = store.db.payments.find((p) => p.caseId === record.id && p.status !== "paid");
   const report = store.reportOfCase(record.id);
   const intact = files.filter((f) => f.sha256 === f.currentHash).length;
+  const reportFile = report ? store.fileById(report.reportFileId) : undefined;
+  const letterRef = useFirstDelivery(record.id, stage === "delivered");
 
   let next: React.ReactNode;
   if (stage === "insufficient") {
@@ -79,6 +107,12 @@ export function CaseLetter({ record, greeting, files, onSupplement, onDownloadRe
         <p>
           Laudo {report.id}, emitido em {formatDate(report.issuedAt)}.
           <small>O PDF tem código de integridade: qualquer alteração aparece na verificação.</small>
+          {reportFile && (
+            <span className={styles.code}>
+              <span className={styles.codeLabel}>SHA-256</span>
+              <HashInk value={reportFile.sha256} delay={900} group={8} />
+            </span>
+          )}
         </p>
         {onDownloadReport ? (
           <Button variant="outline" onClick={onDownloadReport}>
@@ -105,7 +139,7 @@ export function CaseLetter({ record, greeting, files, onSupplement, onDownloadRe
   }
 
   return (
-    <section className={styles.letter} aria-labelledby="case-letter-title">
+    <section ref={letterRef} className={styles.letter} aria-labelledby="case-letter-title">
       <div className={styles.head}>
         <div className={styles.text}>
           <p className={styles.hello}>{greeting}</p>
