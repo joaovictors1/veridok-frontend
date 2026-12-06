@@ -1,0 +1,648 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T13:35:22.195Z",
+  "title": "Design System: Veridok",
+  "extensions": {
+    "colorMeta": {
+      "investigation-blue": {
+        "role": "primary",
+        "displayName": "Azul de Investigação",
+        "canonical": "#1553e8",
+        "tonalRamp": [
+          "#101d3c",
+          "#17306e",
+          "#1942a4",
+          "#1651df",
+          "#4c79e6",
+          "#88a4e7",
+          "#bfccee",
+          "#ecf0f9"
+        ]
+      },
+      "investigation-blue-deep": {
+        "role": "primary",
+        "displayName": "Azul de Investigação Profundo",
+        "canonical": "#0e42be",
+        "tonalRamp": [
+          "#101d3d",
+          "#16306e",
+          "#1841a5",
+          "#1451e1",
+          "#4a79e8",
+          "#87a4e8",
+          "#beccee",
+          "#ecf0f9"
+        ]
+      },
+      "investigation-blue-wash": {
+        "role": "primary",
+        "displayName": "Lavagem Azul",
+        "canonical": "#e8effd",
+        "tonalRamp": [
+          "#101f3c",
+          "#17346e",
+          "#1847a4",
+          "#1559df",
+          "#4b7fe7",
+          "#87a8e8",
+          "#beceee",
+          "#ecf0f9"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#0b1130",
+        "tonalRamp": [
+          "#161b37",
+          "#222c63",
+          "#2a3b93",
+          "#2f47c6",
+          "#5f72d3",
+          "#949fdc",
+          "#c4cae8",
+          "#edeff7"
+        ]
+      },
+      "deep-navy": {
+        "role": "secondary",
+        "displayName": "Marinho Profundo",
+        "canonical": "#16224f",
+        "tonalRamp": [
+          "#171e35",
+          "#253160",
+          "#2f438d",
+          "#3753be",
+          "#657bcd",
+          "#97a5d8",
+          "#c6cde6",
+          "#eef0f7"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Papel 2",
+        "canonical": "#f8f9fc",
+        "tonalRamp": [
+          "#1c2131",
+          "#2e3857",
+          "#3d4e80",
+          "#4a62aa",
+          "#7486be",
+          "#a1accf",
+          "#cbd1e2",
+          "#eff1f5"
+        ]
+      },
+      "bench-surface": {
+        "role": "neutral",
+        "displayName": "Superfície da Bancada",
+        "canonical": "#f4f6fb",
+        "tonalRamp": [
+          "#1a2132",
+          "#2a385b",
+          "#374e85",
+          "#4262b2",
+          "#6e86c4",
+          "#9dacd2",
+          "#c9d1e3",
+          "#eff1f6"
+        ]
+      },
+      "fiber": {
+        "role": "neutral",
+        "displayName": "Fibra",
+        "canonical": "#e1e6f0",
+        "tonalRamp": [
+          "#1e232f",
+          "#313d54",
+          "#43557a",
+          "#526da2",
+          "#7a8fb8",
+          "#a5b1cb",
+          "#cdd3e0",
+          "#f0f1f5"
+        ]
+      },
+      "fiber-strong": {
+        "role": "neutral",
+        "displayName": "Fibra Forte",
+        "canonical": "#c9d2e4",
+        "tonalRamp": [
+          "#1e232f",
+          "#313d54",
+          "#43557a",
+          "#526da2",
+          "#7a8fb8",
+          "#a5b1cb",
+          "#cdd3e0",
+          "#f0f1f5"
+        ]
+      },
+      "line-soft": {
+        "role": "neutral",
+        "displayName": "Linha Suave",
+        "canonical": "#edf0f6",
+        "tonalRamp": [
+          "#1e232f",
+          "#313d54",
+          "#43557a",
+          "#526da2",
+          "#7a8fb8",
+          "#a5b1cb",
+          "#cdd3e0",
+          "#f0f1f5"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Grafite",
+        "canonical": "#5a6478",
+        "tonalRamp": [
+          "#23252a",
+          "#3b404a",
+          "#525a6a",
+          "#69758c",
+          "#8c95a6",
+          "#afb5c0",
+          "#d2d5da",
+          "#f1f2f3"
+        ]
+      },
+      "verified-green": {
+        "role": "semantic",
+        "displayName": "Verde Verificado",
+        "canonical": "#1e8e5a",
+        "tonalRamp": [
+          "#153727",
+          "#206445",
+          "#289562",
+          "#2cc980",
+          "#5dd59d",
+          "#92ddba",
+          "#c4e9d8",
+          "#edf7f3"
+        ]
+      },
+      "verified-green-wash": {
+        "role": "semantic",
+        "displayName": "Lavagem Verde",
+        "canonical": "#e7f5ee",
+        "tonalRamp": [
+          "#1b3126",
+          "#2d5842",
+          "#3c815e",
+          "#49ac7a",
+          "#73bf99",
+          "#a0cfb8",
+          "#cbe2d6",
+          "#eff5f2"
+        ]
+      },
+      "caution-amber": {
+        "role": "semantic",
+        "displayName": "Âmbar de Atenção",
+        "canonical": "#8a6412",
+        "tonalRamp": [
+          "#3a2e12",
+          "#6a511a",
+          "#9e761e",
+          "#d79c1e",
+          "#e0b352",
+          "#e4c88c",
+          "#ecdec0",
+          "#f8f4ec"
+        ]
+      },
+      "caution-amber-wash": {
+        "role": "semantic",
+        "displayName": "Lavagem Âmbar",
+        "canonical": "#fdf6e4",
+        "tonalRamp": [
+          "#3d3010",
+          "#6e5616",
+          "#a57e18",
+          "#e1a714",
+          "#e8bc4a",
+          "#e8cd87",
+          "#eee1be",
+          "#f9f5ec"
+        ]
+      },
+      "caution-amber-line": {
+        "role": "semantic",
+        "displayName": "Linha Âmbar",
+        "canonical": "#d9a93a",
+        "tonalRamp": [
+          "#382d15",
+          "#65501f",
+          "#977526",
+          "#cc9b29",
+          "#d8b25a",
+          "#dec791",
+          "#e9dec3",
+          "#f7f4ed"
+        ]
+      },
+      "alert-red": {
+        "role": "semantic",
+        "displayName": "Vermelho de Alerta",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#391614",
+          "#67211d",
+          "#9a2923",
+          "#d02e25",
+          "#db5e57",
+          "#e0938f",
+          "#eac4c2",
+          "#f8eded"
+        ]
+      },
+      "alert-red-wash": {
+        "role": "semantic",
+        "displayName": "Lavagem Vermelha",
+        "canonical": "#fdecea",
+        "tonalRamp": [
+          "#3c1511",
+          "#6d2017",
+          "#a3281a",
+          "#de2c17",
+          "#e65c4c",
+          "#e79288",
+          "#eec4bf",
+          "#f9edec"
+        ]
+      },
+      "alert-red-line": {
+        "role": "semantic",
+        "displayName": "Linha Vermelha",
+        "canonical": "#f1c4c0",
+        "tonalRamp": [
+          "#371816",
+          "#632721",
+          "#933229",
+          "#c73a2e",
+          "#d4685e",
+          "#dc9993",
+          "#e8c7c4",
+          "#f7eeed"
+        ]
+      },
+      "neutral-wash": {
+        "role": "neutral",
+        "displayName": "Lavagem Neutra",
+        "canonical": "#eef0f4",
+        "tonalRamp": [
+          "#21242c",
+          "#373f4d",
+          "#4c5870",
+          "#617294",
+          "#8592ad",
+          "#abb4c4",
+          "#d0d4dc",
+          "#f1f2f4"
+        ]
+      },
+      "exam-ink": {
+        "role": "tertiary",
+        "displayName": "Tinta de Exame",
+        "canonical": "#e8ecf8",
+        "tonalRamp": [
+          "#181f34",
+          "#27345e",
+          "#32488b",
+          "#3a5abb",
+          "#6780cb",
+          "#99a8d6",
+          "#c7cfe5",
+          "#eef0f6"
+        ]
+      },
+      "exam-muted": {
+        "role": "tertiary",
+        "displayName": "Exame Esmaecido",
+        "canonical": "#8a95b8",
+        "tonalRamp": [
+          "#20232d",
+          "#363c4f",
+          "#4a5473",
+          "#5d6b98",
+          "#828db0",
+          "#aab0c6",
+          "#cfd3dd",
+          "#f0f1f4"
+        ]
+      },
+      "exam-accent": {
+        "role": "tertiary",
+        "displayName": "Acento de Exame",
+        "canonical": "#8fb0ff",
+        "tonalRamp": [
+          "#101d3d",
+          "#16306e",
+          "#1841a5",
+          "#1450e1",
+          "#4a79e8",
+          "#87a4e8",
+          "#beccee",
+          "#ecf0f9"
+        ]
+      },
+      "sidebar-ink": {
+        "role": "tertiary",
+        "displayName": "Texto da Sidebar",
+        "canonical": "#aab4d4",
+        "tonalRamp": [
+          "#1e222f",
+          "#313953",
+          "#43507a",
+          "#5366a2",
+          "#7b89b7",
+          "#a5aeca",
+          "#cdd1df",
+          "#f0f1f5"
+        ]
+      },
+      "sidebar-active": {
+        "role": "tertiary",
+        "displayName": "Ativo da Sidebar",
+        "canonical": "#6f97ff",
+        "tonalRamp": [
+          "#101c3d",
+          "#162f6e",
+          "#183fa5",
+          "#144de1",
+          "#4a76e8",
+          "#87a2e8",
+          "#beccee",
+          "#eceff9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título do hero da landing."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de página e de seção."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Título de painel."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "Números de indicadores, tabulares."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido e interface."
+      },
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Legendas, subtítulos, rótulos de campo."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sobretítulos em mono, caixa alta."
+      },
+      "label-small": {
+        "displayName": "Label small",
+        "purpose": "Grupos de navegação, rótulos de leitura, contadores."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-card",
+        "value": "0 1px 2px rgba(11, 17, 48, 0.04)",
+        "purpose": "Apoio: cartões e botões de contorno em repouso."
+      },
+      {
+        "name": "shadow-raised",
+        "value": "0 1px 2px rgba(11, 17, 48, 0.04), 0 12px 30px -20px rgba(11, 17, 48, 0.35)",
+        "purpose": "Elevado: painéis e cartões clicáveis no hover."
+      },
+      {
+        "name": "shadow-pop",
+        "value": "0 20px 50px rgba(11, 17, 48, 0.3)",
+        "purpose": "Pop: menus, paleta de comandos, modais e toasts."
+      },
+      {
+        "name": "glow-action",
+        "value": "0 8px 18px -8px rgba(21, 83, 232, 0.6)",
+        "purpose": "Brilho de ação: botão primário no hover."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Curva padrão de todas as transições."
+      },
+      {
+        "name": "dur-fast",
+        "value": "160ms",
+        "purpose": "Cor, borda e deslocamento de controles."
+      },
+      {
+        "name": "dur",
+        "value": "320ms",
+        "purpose": "Sombras, elevação de cartões, abas."
+      },
+      {
+        "name": "dur-slow",
+        "value": "700ms",
+        "purpose": "Revelações e entradas de seção."
+      },
+      {
+        "name": "stagger",
+        "value": "60ms",
+        "purpose": "Atraso entre itens de uma lista que entra."
+      },
+      {
+        "name": "press",
+        "value": "80ms scale(0.98)",
+        "purpose": "Pressão do botão no clique."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "30rem"
+      },
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "md",
+        "value": "56.25rem"
+      },
+      {
+        "name": "lg",
+        "value": "62.5rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal; uma por área de tela.",
+      "html": "<button class=\"ds-btn-primary\">Solicitar análise</button>",
+      "css": ".ds-btn-primary{font-family: var(--font-sans, 'IBM Plex Sans', system-ui, sans-serif);display:inline-flex;align-items:center;min-height:2.75rem;padding:.5rem 1.125rem;font-size:.9375rem;font-weight:500;letter-spacing:.005em;color:#fff;background:var(--blue,#1553e8);border:1px solid transparent;border-radius:8px;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 1px 2px rgba(11,17,48,.18);cursor:pointer;transition:background-color 160ms cubic-bezier(.16,1,.3,1),box-shadow 320ms cubic-bezier(.16,1,.3,1),transform 160ms cubic-bezier(.16,1,.3,1)}.ds-btn-primary:hover{background:var(--blue-dark,#0e42be);transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 8px 18px -8px rgba(21,83,232,.6)}.ds-btn-primary:active{transform:scale(.98);transition-duration:80ms}.ds-btn-primary:focus-visible{outline:2px solid var(--blue,#1553e8);outline-offset:2px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Ação secundária ao lado do primário.",
+      "html": "<button class=\"ds-btn-outline\">Conhecer os serviços</button>",
+      "css": ".ds-btn-outline{font-family: var(--font-sans, 'IBM Plex Sans', system-ui, sans-serif);display:inline-flex;align-items:center;min-height:2.75rem;padding:.5rem 1.125rem;font-size:.9375rem;font-weight:500;color:var(--ink,#0b1130);background:var(--paper,#fff);border:1px solid var(--fiber-strong,#c9d2e4);border-radius:8px;box-shadow:0 1px 2px rgba(11,17,48,.04);cursor:pointer;transition:border-color 160ms cubic-bezier(.16,1,.3,1),box-shadow 320ms cubic-bezier(.16,1,.3,1),transform 160ms cubic-bezier(.16,1,.3,1)}.ds-btn-outline:hover{border-color:var(--ink,#0b1130);transform:translateY(-1px);box-shadow:0 6px 14px -10px rgba(11,17,48,.45)}.ds-btn-outline:active{transform:scale(.98)}.ds-btn-outline:focus-visible{outline:2px solid var(--blue,#1553e8);outline-offset:2px}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Ação destrutiva.",
+      "html": "<button class=\"ds-btn-danger\">Recusar pedido</button>",
+      "css": ".ds-btn-danger{font-family: var(--font-sans, 'IBM Plex Sans', system-ui, sans-serif);display:inline-flex;align-items:center;min-height:2.75rem;padding:.5rem 1.125rem;font-size:.9375rem;font-weight:500;color:var(--red,#b3261e);background:var(--paper,#fff);border:1px solid var(--red-line,#f1c4c0);border-radius:8px;cursor:pointer;transition:background-color 160ms cubic-bezier(.16,1,.3,1),transform 160ms cubic-bezier(.16,1,.3,1)}.ds-btn-danger:hover{background:var(--red-bg,#fdecea);transform:translateY(-1px)}.ds-btn-danger:focus-visible{outline:2px solid var(--blue,#1553e8);outline-offset:2px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo de formulário com rótulo e dica.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Número do processo</span><input class=\"ds-input\" placeholder=\"0000000-00.0000.0.00.0000\"><span class=\"ds-field-hint\">Opcional</span></label>",
+      "css": ".ds-field{font-family: var(--font-sans, 'IBM Plex Sans', system-ui, sans-serif);display:flex;flex-direction:column;gap:.4rem;max-width:22rem}.ds-field-label{font-size:.875rem;font-weight:500;color:var(--ink,#0b1130)}.ds-field-hint{font-size:.8125rem;color:var(--graphite,#5a6478)}.ds-input{font:inherit;font-size:1rem;min-height:2.75rem;padding:.5rem .8rem;color:var(--ink,#0b1130);background:var(--paper,#fff);border:1px solid var(--fiber-strong,#c9d2e4);border-radius:8px;box-shadow:0 1px 2px rgba(11,17,48,.04) inset;transition:border-color 160ms cubic-bezier(.16,1,.3,1),box-shadow 320ms cubic-bezier(.16,1,.3,1)}.ds-input:hover{border-color:#aebad3}.ds-input:focus-visible{outline:none;border-color:var(--blue,#1553e8);box-shadow:0 0 0 4px rgba(21,83,232,.14)}"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "status-pill-green",
+      "description": "Status de caso ou arquivo; cor semântica com ponto.",
+      "html": "<span class=\"ds-pill ds-pill-green\">Entregue</span> <span class=\"ds-pill ds-pill-amber\">Pendente</span> <span class=\"ds-pill ds-pill-blue\">Em exame</span> <span class=\"ds-pill ds-pill-red\">Divergente</span>",
+      "css": ".ds-pill{font-family: var(--font-sans, 'IBM Plex Sans', system-ui, sans-serif);display:inline-flex;align-items:center;gap:.375rem;padding:.2rem .65rem .2rem .55rem;border-radius:999px;font-size:.75rem;font-weight:500;letter-spacing:.01em;line-height:1.4;border:1px solid transparent}.ds-pill::before{content:\"\";width:.375rem;height:.375rem;border-radius:50%;background:currentColor;opacity:.85}.ds-pill-green{background:#e7f5ee;color:#1e8e5a;border-color:#c4e6d4}.ds-pill-amber{background:#fdf6e4;color:#8a6412;border-color:#f1dfb2}.ds-pill-blue{background:#e8effd;color:#0e42be;border-color:#d3e0fb}.ds-pill-red{background:#fdecea;color:#b3261e;border-color:#f1c4c0}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Contêiner principal dos painéis, com título em serifada.",
+      "html": "<section class=\"ds-panel\"><header class=\"ds-panel-head\"><h2>Cadeia de custódia</h2><span>52 / 53 arquivos íntegros</span></header><div class=\"ds-panel-body\">Conteúdo do painel.</div></section>",
+      "css": ".ds-panel{font-family: var(--font-sans, 'IBM Plex Sans', system-ui, sans-serif);background:var(--paper,#fff);border:1px solid var(--fiber,#e1e6f0);border-radius:18px;box-shadow:0 1px 2px rgba(11,17,48,.04),0 12px 30px -20px rgba(11,17,48,.35);overflow:hidden;max-width:28rem;color:var(--ink,#0b1130)}.ds-panel-head{padding:1.125rem 1.375rem;border-bottom:1px solid var(--fiber,#e1e6f0);display:flex;flex-direction:column;gap:.125rem}.ds-panel-head h2{margin:0;font-family:Spectral,Georgia,serif;font-weight:400;font-size:1.25rem;line-height:1.3}.ds-panel-head span{font-size:.875rem;color:var(--graphite,#5a6478)}.ds-panel-body{padding:1.375rem}"
+    },
+    {
+      "name": "Stat Card",
+      "kind": "card",
+      "refersTo": "stat-card",
+      "description": "Indicador clicável com número em serifada tabular.",
+      "html": "<a class=\"ds-stat\" href=\"#\"><strong>18</strong><span>casos em andamento</span></a>",
+      "css": ".ds-stat{font-family: var(--font-sans, 'IBM Plex Sans', system-ui, sans-serif);display:flex;flex-direction:column;width:13rem;padding:1.125rem 1.25rem 1.25rem;background:var(--paper,#fff);border:1px solid var(--fiber,#e1e6f0);border-radius:14px;box-shadow:0 1px 2px rgba(11,17,48,.04);color:var(--ink,#0b1130);text-decoration:none;transition:transform 320ms cubic-bezier(.16,1,.3,1),box-shadow 320ms cubic-bezier(.16,1,.3,1),border-color 320ms cubic-bezier(.16,1,.3,1)}.ds-stat strong{font-family:Spectral,Georgia,serif;font-weight:400;font-size:2.25rem;line-height:1.1;font-variant-numeric:tabular-nums lining-nums}.ds-stat span{font-size:.875rem;color:var(--graphite,#5a6478);margin-top:.25rem}.ds-stat:hover{transform:translateY(-2px);border-color:#c3d0ec;box-shadow:0 1px 2px rgba(11,17,48,.04),0 12px 30px -20px rgba(11,17,48,.35)}.ds-stat:focus-visible{outline:2px solid var(--blue,#1553e8);outline-offset:2px}"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tabs",
+      "description": "Navegação entre seções de uma tela, com contador em mono.",
+      "html": "<nav class=\"ds-tabs\"><a class=\"active\" href=\"#\">Dados <span>3</span></a><a href=\"#\">Arquivos <span>12</span></a><a href=\"#\">Histórico</a></nav>",
+      "css": ".ds-tabs{font-family: var(--font-sans, 'IBM Plex Sans', system-ui, sans-serif);display:flex;gap:.25rem;border-bottom:1px solid var(--fiber,#e1e6f0)}.ds-tabs a{position:relative;display:inline-flex;align-items:center;min-height:2.75rem;padding:.75rem 1rem;margin-bottom:-1px;font-size:.9375rem;color:var(--graphite,#5a6478);text-decoration:none;border-radius:8px 8px 0 0;transition:color 320ms cubic-bezier(.16,1,.3,1),background-color 320ms cubic-bezier(.16,1,.3,1)}.ds-tabs a:hover{color:var(--ink,#0b1130);background:rgba(21,83,232,.04)}.ds-tabs a.active{color:var(--blue,#1553e8);font-weight:500}.ds-tabs a.active::after{content:\"\";position:absolute;left:.75rem;right:.75rem;bottom:0;height:2px;border-radius:2px;background:var(--blue,#1553e8)}.ds-tabs a span{font-family:'IBM Plex Mono',monospace;font-size:.6875rem;margin-left:.5rem;padding:.0625rem .45rem;border-radius:999px;background:#eef0f4;color:#5a6478}.ds-tabs a.active span{background:#e8effd;color:#0e42be}.ds-tabs a:focus-visible{outline:2px solid var(--blue,#1553e8);outline-offset:2px}"
+    },
+    {
+      "name": "Sidebar Nav",
+      "kind": "nav",
+      "refersTo": "sidebar",
+      "description": "Moldura marinho dos painéis, com grupos em mono.",
+      "html": "<nav class=\"ds-side\"><p>Operação</p><a class=\"active\" href=\"#\">Visão geral</a><a href=\"#\">Casos</a><p>Cadeia de custódia</p><a href=\"#\">Integridade de arquivos</a></nav>",
+      "css": ".ds-side{font-family: var(--font-sans, 'IBM Plex Sans', system-ui, sans-serif);display:flex;flex-direction:column;gap:.125rem;width:248px;padding:1rem .875rem;background:radial-gradient(120% 50% at 0% 0%,rgba(47,107,255,.16),transparent 60%),#16224f;border-radius:12px}.ds-side p{margin:.75rem .75rem .375rem;font-family:'IBM Plex Mono',monospace;font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:#aab4d4;opacity:.7}.ds-side a{padding:.625rem .75rem;border-radius:8px;color:#aab4d4;text-decoration:none;font-size:.9375rem;transition:background-color 160ms cubic-bezier(.16,1,.3,1),color 160ms cubic-bezier(.16,1,.3,1)}.ds-side a:hover{background:rgba(255,255,255,.05);color:#fff}.ds-side a.active{background:rgba(255,255,255,.09);box-shadow:inset 2px 0 0 #6f97ff;color:#fff}.ds-side a:focus-visible{outline:2px solid #8fb0ff;outline-offset:2px}"
+    },
+    {
+      "name": "Sala de exame",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Superfície escura dos momentos especiais, com grade e painel de vidro.",
+      "html": "<div class=\"ds-exam\"><p class=\"ds-exam-eyebrow\">Integridade · 13/11/2026</p><p class=\"ds-exam-title\">52 de 53 arquivos íntegros</p><div class=\"ds-exam-panel\">sha256 806e…c358 <b>íntegro</b></div></div>",
+      "css": ".ds-exam{font-family: var(--font-sans, 'IBM Plex Sans', system-ui, sans-serif);position:relative;isolation:isolate;overflow:hidden;padding:2rem;border-radius:18px;color:#e8ecf8;background:radial-gradient(120% 80% at 80% 0%,#1b2b66 0%,#0d1638 45%,#080d24 100%);max-width:30rem}.ds-exam::before{content:\"\";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(70% 70% at 75% 15%,#000,transparent);mask-image:radial-gradient(70% 70% at 75% 15%,#000,transparent)}.ds-exam-eyebrow{margin:0 0 .5rem;font-family:'IBM Plex Mono',monospace;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#8a95b8}.ds-exam-title{margin:0 0 1.25rem;font-family:Spectral,Georgia,serif;font-size:2rem;line-height:1.1}.ds-exam-panel{padding:.875rem 1rem;font-family:'IBM Plex Mono',monospace;font-size:.8125rem;color:#8a95b8;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.1);border-radius:14px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.ds-exam-panel b{color:#8fb0ff;font-weight:500;margin-left:.5rem}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Bancada de Exame",
+    "overview": "Tudo na Veridok se lê como um documento sob análise numa bancada bem iluminada. O dia a dia acontece sobre papel claro e frio (`bench-surface` e `paper`), com linhas finas de fibra, títulos em serifada editorial e metadados em monoespaçada, como anotações de um perito à margem do documento. O azul de investigação marca o ponto que merece atenção e a ação seguinte, e quase nada mais.\n\nEm poucos momentos a luz se apaga e o produto entra na **Sala de exame**: um campo marinho profundo com luz radial, grade milimétrica esmaecida e painéis de vidro escuro. Esses momentos são raros e merecidos: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue. A raridade é o que dá peso a eles.\n\nOs componentes são táteis e confiantes. Botões têm brilho interno, sobem um pixel ao passar o mouse e afundam ao pressionar. Painéis e cartões ficam apoiados na bancada com sombra suave e ganham elevação ao responder ao cursor. A densidade é a de uma ferramenta de trabalho diário: generosa na landing e controlada no painel, onde a equipe passa o dia todo.",
+    "keyCharacteristics": [
+      "Papel claro e frio como superfície padrão; Sala de exame escura só em momentos especiais.",
+      "Três vozes de texto: Spectral (títulos e números), IBM Plex Sans (interface), IBM Plex Mono (rótulos, IDs, hashes, datas).",
+      "Azul de investigação como único acento de ação.",
+      "Componentes táteis: brilho interno, elevação no hover, pressão no clique.",
+      "Marinho profundo para a moldura (sidebar) e para os campos de contraste.",
+      "Modo escuro dos painéis mantém os mesmos papéis de cor com valores próprios."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "O azul de investigação é o único acento de ação. Se dois elementos na mesma tela pedem o clique com o mesmo azul, um deles está errado.",
+        "section": "colors"
+      },
+      {
+        "name": "The Earned Dark Rule",
+        "body": "A Sala de exame aparece só em momentos que a merecem: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue. Uma nova tela escura precisa de um motivo desse porte.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Gold Rule",
+        "body": "Nada de dourado, roxo ou lavanda. O âmbar é semântico (atenção), nunca decorativo.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Voices Rule",
+        "body": "Serifada para o que se lê como título ou número, sans para o que se usa, mono para o que se registra. Um hash, um ID de caso ou uma data técnica sempre vai em mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Regular Serif Rule",
+        "body": "A Spectral aparece em peso regular (400). A ênfase vem do tamanho e do itálico, não do negrito.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lift On Response Rule",
+        "body": "A elevação responde à interação. Um cartão clicável sobe 2px e ganha a sombra elevada no hover; um cartão estático não muda.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar o azul de investigação só para a ação principal, o foco e o ponto que pede atenção.",
+      "**Do** escrever hashes, IDs de caso, datas técnicas e rótulos de seção em IBM Plex Mono.",
+      "**Do** usar a Spectral em peso 400 para títulos e números, com algarismos tabulares nos indicadores.",
+      "**Do** dar resposta tátil aos controles: brilho interno no primário, subida de 1px no hover e pressão de 98% no clique.",
+      "**Do** reservar a Sala de exame para login, cabeçalho da visão geral, integridade de arquivos e laudo entregue.",
+      "**Do** manter a faixa âmbar de protótipo visível enquanto os dados forem fictícios.",
+      "**Do** manter todo movimento em repouso, sem esconder conteúdo, sob `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "**Don't** usar martelos, balanças, colunas gregas, apertos de mão, dourado ou bibliotecas de livros.",
+      "**Don't** usar roxo ou lavanda, nem mesmo em status.",
+      "**Don't** escurecer telas inteiras do painel fora dos momentos da Sala de exame; a equipe usa o admin o dia inteiro.",
+      "**Don't** transformar o painel em um kit genérico de dashboard com cartões iguais, gradientes neon ou vidro em todo bloco.",
+      "**Don't** escrever a marca em caixa alta; \"Veri\" em azul e \"dok\" em tinta ou marinho.",
+      "**Don't** usar negrito na Spectral para criar ênfase."
+    ]
+  }
+}
