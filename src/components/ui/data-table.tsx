@@ -12,6 +12,8 @@ export interface Column<T> {
   cell: (row: T) => ReactNode;
   /** Allow text to wrap instead of forcing a single line. */
   wrap?: boolean;
+  /** With `wrap`: the narrowest the column may get (default 14rem), for tables that must fit beside the sidebar. */
+  minWidth?: string;
 }
 
 interface DataTableProps<T> {
@@ -81,7 +83,11 @@ export function DataTable<T>({
                   {...rowAttributes?.(row)}
                 >
                   {columns.map((c, i) => (
-                    <td key={c.header || i} className={c.wrap ? styles.wrap : undefined}>
+                    <td
+                      key={c.header || i}
+                      className={c.wrap ? styles.wrap : undefined}
+                      style={c.wrap && c.minWidth ? { minWidth: c.minWidth } : undefined}
+                    >
                       {c.cell(row)}
                     </td>
                   ))}

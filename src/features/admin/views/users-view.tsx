@@ -17,6 +17,7 @@ import { USER_STATUS } from "@/lib/constants";
 import { formatDate, maskDocument, normalizeText } from "@/lib/format";
 import { useDemoStore } from "@/store/use-demo-store";
 import type { ClientUser } from "@/types/domain";
+import styles from "./users-view.module.css";
 
 export function UsersView() {
   const store = useDemoStore();
@@ -67,39 +68,46 @@ export function UsersView() {
           rowKey={(u) => u.id}
           columns={[
             {
-              header: "Nome",
+              header: "Cliente",
+              wrap: true,
+              minWidth: "10rem",
               cell: (u) => (
-                <>
-                  <strong style={{ fontWeight: 500 }}>{u.name}</strong>
-                  {hasPending(u) && (
-                    <span
-                      title="Pedido de alteração pendente"
-                      aria-label="Pedido de alteração pendente"
-                      style={{
-                        display: "inline-block",
-                        width: 8,
-                        height: 8,
-                        borderRadius: "50%",
-                        background: "#e5484d",
-                        marginLeft: 6,
-                      }}
-                    />
-                  )}
-                </>
+                <span className={styles.stack}>
+                  <span className={styles.name}>
+                    <Link href={`/admin/users/${u.id}/data`} className={styles.open}>
+                      {u.name}
+                    </Link>
+                    {hasPending(u) && (
+                      <span className={styles.pending} title="Pedido de alteração pendente">
+                        <span className="sr-only">Pedido de alteração pendente</span>
+                      </span>
+                    )}
+                  </span>
+                  <span className={styles.sub}>{u.email}</span>
+                </span>
               ),
             },
-            { header: "CPF/CNPJ", cell: (u) => <span className="mono">{maskDocument(u.document)}</span> },
-            { header: "Qualificação", cell: (u) => u.qualification.split(" — ")[0] },
-            { header: "E-mail (login)", cell: (u) => u.email },
-            { header: "Casos", cell: (u) => store.db.cases.filter((c) => c.userId === u.id).length },
-            { header: "Cadastro", cell: (u) => formatDate(u.registeredAt) },
-            { header: "Situação", cell: (u) => <StatusPill status={USER_STATUS[u.status]} /> },
             {
-              header: "",
+              header: "Documento",
+              wrap: true,
+              minWidth: "10rem",
               cell: (u) => (
-                <Link href={`/admin/users/${u.id}/data`} style={{ fontWeight: 500, textDecoration: "none" }}>
-                  Abrir ficha
-                </Link>
+                <span className={styles.stack}>
+                  <span className="mono">{maskDocument(u.document)}</span>
+                  <span className={styles.sub}>{u.qualification.split(" — ")[0]}</span>
+                </span>
+              ),
+            },
+            { header: "Casos", cell: (u) => store.db.cases.filter((c) => c.userId === u.id).length },
+            {
+              header: "Situação",
+              cell: (u) => (
+                <span className={styles.stack}>
+                  <StatusPill status={USER_STATUS[u.status]} />
+                  <span className={styles.sub}>
+                    cadastro em <span className="mono">{formatDate(u.registeredAt)}</span>
+                  </span>
+                </span>
               ),
             },
           ]}
