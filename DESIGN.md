@@ -148,211 +148,36 @@ components:
 
 # Design System: Veridok
 
-## Overview
-
-**Creative North Star: "A Bancada de Exame"**
-
-Tudo na Veridok se lê como um documento sob análise numa bancada bem iluminada. O dia a dia acontece sobre papel claro e frio (`bench-surface` e `paper`), com linhas finas de fibra, títulos em serifada editorial e metadados em monoespaçada, como anotações de um perito à margem do documento. O azul de investigação marca o ponto que merece atenção e a ação seguinte, e quase nada mais.
-
-Em poucos momentos a luz se apaga e o produto entra na **Sala de exame**: um campo marinho profundo com luz radial, grade milimétrica esmaecida e painéis de vidro escuro. Esses momentos são raros e merecidos: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue. A raridade é o que dá peso a eles.
-
-Os componentes são táteis e confiantes. Botões têm brilho interno, sobem um pixel ao passar o mouse e afundam ao pressionar. Painéis e cartões ficam apoiados na bancada com sombra suave e ganham elevação ao responder ao cursor. A densidade é a de uma ferramenta de trabalho diário: generosa na landing e controlada no painel, onde a equipe passa o dia todo.
-
-**Key Characteristics:**
-- Papel claro e frio como superfície padrão; Sala de exame escura só em momentos especiais.
-- Três vozes de texto: Spectral (títulos e números), IBM Plex Sans (interface), IBM Plex Mono (rótulos, IDs, hashes, datas).
-- Azul de investigação como único acento de ação.
-- Componentes táteis: brilho interno, elevação no hover, pressão no clique.
-- Marinho profundo para a moldura (sidebar) e para os campos de contraste.
-- Modo escuro dos painéis mantém os mesmos papéis de cor com valores próprios.
-
-## Colors
-
-Uma paleta fria e controlada, de tinta e papel, com um único azul elétrico de investigação e cores semânticas discretas.
-
-### Primary
-- **Azul de Investigação** (investigation-blue): ação principal, links, foco, aba ativa, seleção e o ponto do documento que merece atenção.
-- **Azul de Investigação Profundo** (investigation-blue-deep): hover do botão primário e texto sobre a lavagem azul.
-- **Lavagem Azul** (investigation-blue-wash): fundo de seleção, de ícones informativos, de pílulas "em exame" e da contagem ativa nas abas.
-
-### Secondary
-- **Marinho Profundo** (deep-navy): moldura dos painéis (sidebar com luz radial azul no canto), grandes campos de contraste na landing e o "dok" da marca.
-
-### Neutral
-- **Tinta** (ink): texto principal e títulos.
-- **Grafite** (graphite): texto secundário, legendas, rótulos em mono.
-- **Papel** (paper): painéis, cartões, campos e botões de contorno.
-- **Papel 2** (paper-2): faixas de filtro e superfícies internas.
-- **Superfície da Bancada** (bench-surface): fundo de página dos painéis e da landing.
-- **Fibra** (fiber) e **Fibra Forte** (fiber-strong): bordas de painéis, divisórias e contorno de campos e botões.
-- **Linha Suave** (line-soft): divisórias internas de listas e tabelas.
-- **Lavagem Neutra** (neutral-wash): pílulas neutras e contagens inativas.
-
-### Semantic
-- **Verde Verificado** (verified-green + wash): arquivo íntegro, caso entregue, sucesso.
-- **Âmbar de Atenção** (caution-amber + wash + line): pendência, material insuficiente, aviso de protótipo; a linha âmbar marca cartões que pedem decisão.
-- **Vermelho de Alerta** (alert-red + wash + line): erro, divergência de hash, ação destrutiva, badge de contagem urgente.
-
-### Sala de exame
-- **Tinta de Exame** (exam-ink), **Exame Esmaecido** (exam-muted) e **Acento de Exame** (exam-accent): texto, legenda e destaque sobre o fundo radial `#1b2b66 → #0d1638 → #080d24`. O acento claro substitui o azul de investigação, que não tem contraste suficiente no escuro.
-
-### Texto azul (`--blue-ink`)
-- Todo texto ou ícone azul sobre superfície (links, contagens ativas, rótulos "em exame") usa `--blue-ink`, nunca `--blue` direto. No claro ele é o próprio azul de investigação (`#1553e8`); no modo escuro vira o acento claro (`#8fb0ff`). `--blue` fica para fundos de botão, foco e barras.
-
-**The One Signal Rule.** O azul de investigação é o único acento de ação. Se dois elementos na mesma tela pedem o clique com o mesmo azul, um deles está errado.
-
-**The Earned Dark Rule.** A Sala de exame aparece só em momentos que a merecem: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue. Uma nova tela escura precisa de um motivo desse porte.
-
-**The No-Gold Rule.** Nada de dourado, roxo ou lavanda. O âmbar é semântico (atenção), nunca decorativo.
-
-## Typography
-
-**Display Font:** Spectral (com Georgia, serif)
-**Body Font:** IBM Plex Sans (com system-ui, sans-serif)
-**Label/Mono Font:** IBM Plex Mono (com ui-monospace, monospace)
-
-**Character:** A serifada dá o tom de publicação técnica e jurídica; a Plex Sans mantém a interface neutra e legível; a Plex Mono é a voz do registro: hashes, IDs de caso, datas, contadores e rótulos de seção.
-
-### Hierarchy
-- **Display**: título do hero da landing, dimensionado pela coluna de texto para manter a quebra editorial em duas linhas. Uma palavra pode ir em itálico na cor de acento ("nos *detalhes.*").
-- **Headline**: título de página nos painéis e títulos de seção na landing.
-- **Title**: título de painel (`Panel`), em serifada de peso regular.
-- **Stat**: números de cartões de indicador, sempre com algarismos tabulares e alinhados.
-- **Body**: texto corrido e interface, 1rem com entrelinha 1.55.
-- **Body small**: legendas, subtítulos de painel, rótulos de campo.
-- **Label**: sobretítulos (eyebrows) em mono, caixa alta, espaçamento 0.1em, cor grafite.
-- **Label small**: rótulos de grupos de navegação, rótulos de campos de leitura (`dt`) e contadores.
-
-**The Three Voices Rule.** Serifada para o que se lê como título ou número, sans para o que se usa, mono para o que se registra. Um hash, um ID de caso ou uma data técnica sempre vai em mono.
-
-**The Regular Serif Rule.** A Spectral aparece em peso regular (400). A ênfase vem do tamanho e do itálico, não do negrito.
-
-## Layout
-
-- Container máximo de 90rem, com margem lateral fluida (`gutter`).
-- Pontos de quebra em uso: 30rem, 40rem, 56.25rem e 62.5rem (a partir de 62.5rem a sidebar fica sempre visível).
-- Painéis: sidebar fixa de 248px em marinho no desktop, recolhível para um trilho de ícones e transformada em menu lateral sobreposto no mobile. Começa sempre aberta; recolhe só por escolha da pessoa, guardada por aba (outra aba não muda esta) e aplicada antes da primeira pintura. Barra superior translúcida com desfoque sobre a superfície da bancada.
-- Controles com altura mínima de 2.75rem (2.375rem na variante pequena), o que garante alvos de toque adequados.
-- Grades de cartões em `auto-fit` com mínimo de 13rem (indicadores) e 15rem (campos de leitura).
-- Painéis com cabeçalho de 1.125rem × 1.375rem e corpo de 1.375rem, separados por uma linha de fibra.
-- A landing alterna seções de pesos diferentes (hero dramático, manifesto com respiro, lista editorial, demonstração ampla, blocos de conversão), em vez de repetir blocos iguais.
-- Um aviso de protótipo em faixa âmbar fica no topo dos painéis enquanto os dados forem fictícios.
-
-## Elevation & Depth
-
-Sistema híbrido: superfícies claras ficam apoiadas na bancada com sombras suaves tingidas de tinta, e a elevação aumenta em resposta ao cursor. Na Sala de exame a profundidade vem da luz radial, da grade esmaecida e de painéis de vidro escuro com desfoque.
-
-### Shadow Vocabulary
-- **Apoio** (`0 1px 2px rgba(11, 17, 48, 0.04)`): cartões e botões de contorno em repouso.
-- **Elevado** (`0 1px 2px rgba(11,17,48,.04), 0 12px 30px -20px rgba(11,17,48,.35)`): painéis em repouso e cartões clicáveis no hover.
-- **Pop** (`0 20px 50px rgba(11, 17, 48, 0.3)`): menus, paleta de comandos, modais e toasts.
-- **Brilho de ação** (`0 8px 18px -8px rgba(21, 83, 232, 0.6)`): botão primário no hover.
-
-**The Lift On Response Rule.** A elevação responde à interação. Um cartão clicável sobe 2px e ganha a sombra elevada no hover; um cartão estático não muda.
-
-## Shapes
-
-Cantos suavemente arredondados, crescendo com o tamanho da superfície: 8px em botões e campos, 14px em cartões, 18px em painéis e pílulas totalmente arredondadas para status e contadores. Bordas de 1px em fibra delimitam quase tudo. As abas têm cantos de 8px só em cima e um indicador de 2px que desliza entre elas. O símbolo da marca é um escudo com check.
-
-## Components
-
-### Buttons
-Táteis e confiantes.
-- **Shape:** cantos de 8px, altura mínima de 2.75rem (2.375rem no tamanho pequeno), peso 500.
-- **Primary:** fundo azul de investigação, texto branco, brilho interno de 1px no topo e sombra curta.
-- **Hover / Focus:** sobe 1px; o primário escurece para o azul profundo e ganha o brilho de ação. Foco com contorno azul de 2px afastado 2px.
-- **Active:** volta à posição e encolhe para 98% em 80ms.
-- **Outline:** fundo papel, borda fibra forte; no hover a borda vira tinta.
-- **Danger:** fundo papel, texto e borda vermelhos; no hover ganha a lavagem vermelha.
-- **Light:** branco com texto marinho, para uso sobre a Sala de exame e campos marinhos.
-- **Disabled:** opacidade 45%, sem movimento.
-
-### Chips (Status Pill)
-- **Style:** pílula totalmente arredondada, texto de 0.75rem e peso 500, com um ponto de 6px na cor do texto.
-- **State:** verde (entregue, íntegro), âmbar (pendente), azul (em exame), vermelho (problema), cinza (neutro). No modo escuro a borda some.
-
-### Cards / Containers
-- **Panel:** fundo papel, borda fibra, cantos de 18px, sombra elevada; cabeçalho com título em serifada e ações à direita.
-- **Stat card:** cantos de 14px, sombra de apoio, ícone em quadrado de 8px com a lavagem da cor semântica, número em serifada tabular. Variante de destaque com a borda inteira na linha âmbar. Os clicáveis sobem 2px no hover.
-
-### Inputs / Fields
-- **Style:** fundo papel, borda fibra forte de 1px, cantos de 8px, sombra interna leve, texto de 1rem.
-- **Hover:** a borda escurece levemente.
-- **Focus:** borda azul com anel de 4px em azul a 14%.
-- **Filtros:** faixa em papel 2 acima das tabelas, com campos lado a lado.
-
-### Navigation
-- **Sidebar:** marinho profundo com luz radial azul no canto superior; item ativo com fundo branco a 9% e uma barra interna de 2px em azul claro; badges de contagem em vermelho (azul quando a contagem é informativa, não urgente). O botão de recolher é um quadrado só com ícone ao lado da marca, nunca no pé da lista, onde um clique perdido recolheria o menu. A lista rola por dentro da sidebar; o botão fica sempre visível. No trilho recolhido cada ícone mostra o nome numa dica ao passar o mouse ou focar.
-- **Seções do admin:** seis entradas fixas, na ordem Início, Casos, Clientes, Financeiro, Custódia, Equipe. Uma seção com mais de uma página mostra as **abas de seção** acima do conteúdo (ex.: Custódia → Integridade, Acessos, Exportar auditoria). O link da seção leva à primeira página que o perfil pode ver; seções sem nenhuma página permitida somem. As URLs antigas continuam valendo; páginas de detalhe (um caso, um membro) não mostram as abas.
-- **Área do cliente:** três entradas (Painel, Meus casos, Meus dados). Meus dados reúne "Dados cadastrais" e "Pedidos de alteração" como abas de seção, com contagem azul dos pedidos que aguardam a pessoa.
-- **Abas de seção (`SectionTabs`):** trilho em pílula com uma placa marinho (azul no escuro) que desliza até a aba ativa; contagem em pílula vermelha ou azul (`tone`). Rótulo acessível próprio ("Páginas de Custódia").
-- **Tabs internas:** texto grafite, ativo em azul com peso 500, indicador de 2px que desliza entre abas, contador em mono numa pílula.
-- **Landing:** cabeçalho sobre o hero com marca à esquerda, navegação no centro e ações à direita.
-
-### Paleta de comandos (Ctrl K)
-- Busca páginas, casos, clientes e **ações**. Com a busca vazia mostra as ações disponíveis e depois todas as páginas. Cada palavra digitada precisa casar ("designar 1041").
-- **Ações** (ícone de raio): designar perito, aceitar e cobrar, confirmar pagamento, aprovar pedido. Só aparecem para quem tem a permissão; um pedido de identidade sem anexo nunca vira ação.
-- Toda ação passa por um **passo de confirmação** no próprio painel (`alertdialog`), com a frase completa do que vai acontecer e o porquê da escolha ("é quem tem menos casos em exame agora"). Enter confirma, Esc volta à lista sem fechar. O resultado aparece num toast.
-
-### Prévia lateral (Sheet)
-- Painel que desliza da direita (até 30rem), com foco preso, Esc e botão "Fechar prévia". Esc não fecha a prévia quando há um modal acima dela.
-- **Prévia do caso:** fatos do caso, aviso de divergência de arquivos e o trilho de ações (`ActionRail`) para agir sem sair da lista. O rodapé leva ao caso completo com botão de contorno: o azul fica com a ação do trilho.
-
-### Trilho de ações (ActionRail)
-- A próxima ação do caso, conforme a etapa e o perfil, em um único botão primário com o motivo em uma linha. Aparece no detalhe e na prévia do caso.
-
-### Notificações
-- Sino na barra superior com contagem azul de novidades não vistas e um ponto azul em cada item novo. Lista os eventos de custódia que vêm de outras pessoas (novo caso, complemento, pagamento, atribuição, laudo) e os pedidos de alteração pendentes, do mais novo ao mais antigo. Fechar o painel marca tudo como visto.
-
-### Fluxo do caso
-- **Trilho do caso (`CaseTrack`):** seis etapas (triagem, aguardando pagamento, material insuficiente, pago, em exame, entregue) com pontos sobre a linha; a grade de rótulos acompanha o número de etapas.
-- **Idade na etapa (`StageAge`):** quantos dias úteis o caso está parado; acima de 3 dias úteis vira alerta âmbar e o caso conta como parado.
-- **Filtro segmentado:** pílulas para alternar recortes de lista (ex.: todos, parados, meus) com contagem.
-- **Carta e selo do caso:** o cliente lê o caso como uma carta com o selo da etapa, não como uma tabela.
-- **Triagem de pedidos:** cartões de pedido de alteração com aprovar e recusar; aprovar fica desabilitado, com a explicação ligada por `aria-describedby`, quando falta o anexo obrigatório. Quem não pode decidir não vê os botões.
-
-### Tabelas vazias
-- Quando um filtro zera a tabela, o estado vazio diz isso e oferece "Limpar filtros" (botão de contorno), em vez de esconder a tabela.
-
-### Gráficos
-- Barras com o valor de cada mês escrito acima do rótulo, numa linha só, para que o número se leia sem passar o mouse. Valores em dinheiro vão em milhares (2,3) com a unidade no subtítulo ("barras em R$ mil"); contagens vão inteiras.
-
-### Sala de exame (Exam Surface)
-A superfície escura dos momentos especiais: fundo radial marinho, grade de 28px esmaecida por máscara radial e painéis de vidro com gradiente branco de 7% a 2,5%, borda branca a 10% e desfoque de 8px. Texto em tinta de exame; legendas em exame esmaecido; destaques em acento de exame.
-
-### Timeline
-As etapas do caso que o cliente acompanha: o componente que materializa o princípio de transparência do produto.
-
-### Momentos de encanto
-Raros e ligados a fatos reais da custódia; nunca para um clique comum. Todos param sob `prefers-reduced-motion` e nenhum atrasa a tarefa.
-- **Hash escrito à tinta (`HashInk`):** os caracteres de um hash assentam da esquerda para a direita, do azul para a cor do texto, como se a leitura passasse pelo arquivo. Leitores de tela recebem o valor uma vez.
-- **Laudo entregue:** na primeira vez que o navegador mostra um caso entregue, o selo da carta é carimbado (cai girando, pressiona e a tinta se espalha uma vez) e o SHA-256 do laudo se escreve. Visitas seguintes mostram a carta pronta.
-- **Recibo lacrado:** ao enviar um complemento, o diálogo vira um recibo ("Recebido e lacrado às 14:02") com arquivo, caso, hora e o hash completo, em vez de um toast que some.
-- **Bancada limpa:** com a fila de decisões vazia, a visão geral diz "Bancada limpa." e mostra o que segue andando sem a pessoa (casos em exame, casos com o cliente, último laudo), escondendo contagens zero.
-- **Leitura de integridade:** na verificação manual cada hash se escreve quando sua linha é lida; uma leitura sem divergências deixa o cartão da última verificação verde, com "tudo confere", até a próxima.
-
-### Ícones
-- Só ícones Lucide. Ícone dentro de texto usa a classe `.inline-icon` para alinhar à linha. Nada de emoji nem símbolos unicode (✓, ⚠, 🔒) como ícone.
-
-## Do's and Don'ts
-
-### Do:
-- **Do** usar o azul de investigação só para a ação principal, o foco e o ponto que pede atenção.
-- **Do** escrever hashes, IDs de caso, datas técnicas e rótulos de seção em IBM Plex Mono.
-- **Do** usar a Spectral em peso 400 para títulos e números, com algarismos tabulares nos indicadores.
-- **Do** dar resposta tátil aos controles: brilho interno no primário, subida de 1px no hover e pressão de 98% no clique.
-- **Do** reservar a Sala de exame para login, cabeçalho da visão geral, integridade de arquivos e laudo entregue.
-- **Do** manter a faixa âmbar de protótipo visível enquanto os dados forem fictícios.
-- **Do** manter todo movimento em repouso, sem esconder conteúdo, sob `prefers-reduced-motion`.
-- **Do** tocar entradas escalonadas e contadores só na primeira visita a uma rota na aba; ao voltar, a página aparece pronta com os números finais.
-- **Do** confirmar toda ação rápida (paleta, prévia) com a frase completa do que vai acontecer.
-
-### Don't:
-- **Don't** usar martelos, balanças, colunas gregas, apertos de mão, dourado ou bibliotecas de livros.
-- **Don't** usar roxo ou lavanda, nem mesmo em status.
-- **Don't** escurecer telas inteiras do painel fora dos momentos da Sala de exame; a equipe usa o admin o dia inteiro.
-- **Don't** transformar o painel em um kit genérico de dashboard com cartões iguais, gradientes neon ou vidro em todo bloco.
-- **Don't** escrever a marca em caixa alta; "Veri" em azul e "dok" em tinta ou marinho.
-- **Don't** usar negrito na Spectral para criar ênfase.
-- **Don't** usar barras laterais coloridas (`border-left` grossa) para marcar cartões ou avisos.
-- **Don't** criar uma sétima seção no admin: uma página nova entra como aba de uma seção existente.
+<!-- impeccable:design-map -->
+Name: Veridok
+Colors: primary: investigation-blue #1553e8; secondary: deep-navy #16224f; tertiary: exam-ink #e8ecf8; neutral: ink #0b1130; semantic: verified-green #1e8e5a; primary: investigation-blue-deep #0e42be (+20 more in the sidecar)
+Fonts: Spectral (display, headline, title, stat); IBM Plex Sans (body, body-small); IBM Plex Mono (label, label-small)
+Spacing: gutter clamp(1.25rem, 0.5rem + 3vw, 2rem), container 90rem, control 2.75rem, control-sm 2.375rem, sidebar 248px
+Radius: button 8px, field 8px, card 14px, panel 18px, pill 999px
+North Star: "A Bancada de Exame"
+Rules:
+- The One Signal Rule. O azul de investigação é o único acento de ação.
+- The Earned Dark Rule. A Sala de exame aparece só em momentos que a merecem: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue.
+- The No-Gold Rule. Nada de dourado, roxo ou lavanda.
+- The Three Voices Rule. Serifada para o que se lê como título ou número, sans para o que se usa, mono para o que se registra.
+- The Regular Serif Rule. A Spectral aparece em peso regular (400).
+- The Lift On Response Rule. A elevação responde à interação.
+Elevation:
+- Apoio: 0 1px 2px rgba(11, 17, 48, 0.04)
+- Elevado: 0 1px 2px rgba(11,17,48,.04), 0 12px 30px -20px rgba(11,17,48,.35)
+- Pop: 0 20px 50px rgba(11, 17, 48, 0.3)
+- Brilho de ação: 0 8px 18px -8px rgba(21, 83, 232, 0.6)
+Don't:
+- Don't usar martelos, balanças, colunas gregas, apertos de mão, dourado ou bibliotecas de livros.
+- Don't usar roxo ou lavanda, nem mesmo em status.
+- Don't escurecer telas inteiras do painel fora dos momentos da Sala de exame; a equipe usa o admin o dia inteiro.
+- Don't transformar o painel em um kit genérico de dashboard com cartões iguais, gradientes neon ou vidro em todo bloco.
+- Don't escrever a marca em caixa alta; "Veri" em azul e "dok" em tinta ou marinho.
+- Don't usar negrito na Spectral para criar ênfase.
+- Don't usar barras laterais coloridas (`border-left` grossa) para marcar cartões ou avisos.
+- Don't criar uma sétima seção no admin: uma página nova entra como aba de uma seção existente.
+Do:
+- Do usar o azul de investigação só para a ação principal, o foco e o ponto que pede atenção.
+- Do escrever hashes, IDs de caso, datas técnicas e rótulos de seção em IBM Plex Mono.
+- (+7 more)
+Full: .impeccable/design-full.md (read a section when you need its detail)
