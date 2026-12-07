@@ -79,6 +79,17 @@
   /* Shell */
   --sidebar-w: 248px;
   --topbar-bg: rgba(244, 246, 251, 0.82);
+  /* Canvas behind the panels, the recessed sidebar surface and the active nav item */
+  --canvas: #eef1f7;
+  --surface-inset: var(--paper);
+  --nav-active-bg: var(--blue-light);
+  --nav-active-ink: var(--blue-dark);
+  /* Titles use the sans voice at semibold, with slightly tightened tracking */
+  --font-title: var(--font-sans);
+  --title-weight: 600;
+  --title-tracking: -0.02em;
+  /* Gap between a recessed inset surface and its contents */
+  --inset-gap: 12px;
 
   /* Surfaces the panels theme between light and dark */
   --paper-2: #f8f9fc;
@@ -137,4 +148,9 @@
   --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 40px -24px rgba(0, 0, 0, 0.8);
   --shadow-overlay: 0 0 0 1px var(--fiber), 0 30px 80px -20px rgba(0, 0, 0, 0.75);
   --ring-field: 0 0 0 4px rgba(111, 151, 255, 0.22);
+  /* Canvas, recessed sidebar and active nav in the dark theme */
+  --canvas: #070b20;
+  --surface-inset: var(--navy);
+  --nav-active-bg: rgba(111, 151, 255, 0.14);
+  --nav-active-ink: #c7d6ff;
 }
