@@ -1,17 +1,27 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Receipt, ShieldExclamationPoint, Timer, UserPen } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Stagger, StaggerItem } from "@/components/motion";
 import { Button, ExamSurface, Panel } from "@/components/ui";
+import { StatCard, StatGrid } from "@/components/ui/stat-card";
 import { FIELDS_REQUIRING_ATTACHMENT, REQUEST_TYPE_LABELS } from "@/lib/constants";
 import { stageOfCase, stageSince } from "@/lib/case-flow";
 import { businessDaysSince, formatCurrency, formatDate, pluralize, TODAY } from "@/lib/format";
 import { useDemoStore } from "@/store/use-demo-store";
 import { visibleCases } from "../helpers";
+import { overviewCounts, type OverviewCount } from "../overview-counts";
 import styles from "./overview-view.module.css";
 
 type Tone = "red" | "amber" | "blue";
+
+const COUNT_ICONS: Record<OverviewCount["key"], ReactNode> = {
+  divergent: <ShieldExclamationPoint size={16} />,
+  overdue: <Receipt size={16} />,
+  stalled: <Timer size={16} />,
+  requests: <UserPen size={16} />,
+};
 
 interface QueueItem {
   /** Lower is more serious. Ties are broken by age, oldest first. */
@@ -34,7 +44,8 @@ function waitingLabel(since: string): string {
 
 /**
  * The overview is the team's decision queue: what needs someone, most serious first.
- * Trends live where they are decided on (finance, cases, access log), not here.
+ * The status strip above it shows counts, not trends: trends live where they are decided on
+ * (finance, cases, access log).
  */
 export function OverviewView() {
   const store = useDemoStore();
@@ -150,6 +161,7 @@ export function OverviewView() {
     .sort((a, b) => b.issuedAt.localeCompare(a.issuedAt))[0];
   const urgent = queue[0];
   const divergences = queue.filter((q) => q.severity === 0).length;
+  const counts = overviewCounts(store);
 
   return (
     <Stagger>
@@ -186,6 +198,16 @@ export function OverviewView() {
           )}
         </ExamSurface>
       </StaggerItem>
+
+      {counts.length > 0 && (
+        <StaggerItem>
+          <StatGrid>
+            {counts.map((c) => (
+              <StatCard key={c.key} value={c.value} label={c.label} href={c.href} tone={c.tone} icon={COUNT_ICONS[c.key]} />
+            ))}
+          </StatGrid>
+        </StaggerItem>
+      )}
 
       <StaggerItem>
         <Panel
