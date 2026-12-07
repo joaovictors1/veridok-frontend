@@ -8,8 +8,6 @@ export const IMAGES = {
   stroke: "/images/landing/stroke-macro.webp",
   examA: "/images/landing/exam-a.webp",
   examB: "/images/landing/exam-b.webp",
-  method: "/images/landing/method-bench.webp",
-  close: "/images/landing/close.webp",
 } as const;
 
 export interface LandingService {
@@ -50,6 +48,40 @@ export const LANDING_SERVICES: LandingService[] = [
     alt: "Documento examinado sob luz rasante em laboratório escuro, com lupa e régua de escala ao lado.",
   },
 ];
+
+export interface Audience {
+  key: "lawyers" | "firms" | "individuals";
+  title: string;
+  text: string;
+  services: ServiceKey[];
+}
+
+export const AUDIENCES: Audience[] = [
+  {
+    key: "lawyers",
+    title: "Advogados",
+    text: "Apoio técnico para formular quesitos, avaliar um laudo adverso ou instruir a petição com um exame.",
+    services: ["questions", "challenge", "counterExam"],
+  },
+  {
+    key: "firms",
+    title: "Escritórios",
+    text: "Vários casos acompanhados em uma só área, com arquivos registrados e etapas visíveis para a equipe.",
+    services: ["report", "challenge"],
+  },
+  {
+    key: "individuals",
+    title: "Pessoas físicas",
+    text: "Um serviço avulso para esclarecer uma dúvida sobre uma assinatura ou um documento.",
+    services: ["report"],
+  },
+];
+
+export const NEXT_STEPS = [
+  "Você recebe a confirmação da solicitação.",
+  "A triagem avalia o material e diz se falta algo.",
+  "Você acompanha cada etapa na área do cliente.",
+] as const;
 
 export const SERVICE_OPTIONS: ReadonlyArray<readonly [RequestedService | "", string]> = [
   ["", "Selecione um serviço"],

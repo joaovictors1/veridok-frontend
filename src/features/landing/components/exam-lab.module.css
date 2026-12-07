@@ -1,5 +1,12 @@
 .section {
-  background: var(--paper);
+  background: var(--navy);
+  color: #fff;
+}
+.section :is(.lead, p) {
+  color: #c6cfe6;
+}
+.section .label {
+  color: #fff;
 }
 .grid {
   display: grid;

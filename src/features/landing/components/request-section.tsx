@@ -2,8 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent, RefObject } from "react";
-import { IMAGES, PROFILE_OPTIONS, SERVICE_OPTIONS } from "../content";
-import { LandingPhoto } from "./landing-photo";
+import { NEXT_STEPS, PROFILE_OPTIONS, SERVICE_OPTIONS } from "../content";
 import type { RequestedService } from "../content";
 import { Reveal } from "./reveal";
 import { RevealLines } from "./reveal-lines";
@@ -90,16 +89,18 @@ export function RequestSection({ service, onServiceChange, serviceFieldRef }: Re
       <div className={shared.container}>
         <Reveal className={styles.panel}>
           <div className={styles.side}>
-            <LandingPhoto
-              src={IMAGES.close}
-              alt="Mão desliza uma pasta de documentos sobre a mesa em direção a quem fará o exame."
-              sizes="(min-width: 62.5rem) 36vw, 100vw"
-              className={styles.sidePhoto}
-            />
             <RevealLines id="request-title" className={`${shared.title} ${styles.sideTitle}`}>
               O próximo passo começa com uma pergunta.
             </RevealLines>
             <p className={styles.sideText}>Conte o que precisa esclarecer e indique o serviço de interesse.</p>
+            <h3 id="request-next" className={styles.nextTitle}>
+              O que acontece depois
+            </h3>
+            <ol aria-labelledby="request-next" className={styles.next}>
+              {NEXT_STEPS.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
           </div>
 
           <div className={styles.formArea}>

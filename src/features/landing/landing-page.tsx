@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useFinePointer, useSafeReducedMotion } from "@/components/motion";
 import type { ServiceKey } from "@/types/domain";
 import type { RequestedService } from "./content";
+import { Audiences } from "./components/audiences";
 import { ClientAreaSection } from "./components/client-area-section";
 import { ExamLab } from "./components/exam-lab";
 import { Faq } from "./components/faq";
@@ -42,6 +43,7 @@ export function LandingPage() {
       <main id="main-content">
         <Hero />
         <Manifesto />
+        <Audiences onSelect={selectService} />
         <Services onSelect={selectService} />
         <ExamLab />
         <Method />

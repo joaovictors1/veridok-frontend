@@ -1,18 +1,5 @@
 .section {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: #070b1f;
-  color: #fff;
-}
-.section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(50% 60% at 12% 0%, rgba(34, 55, 127, 0.6), transparent 70%),
-    radial-gradient(40% 50% at 95% 100%, rgba(21, 83, 232, 0.18), transparent 70%);
+  background: var(--paper);
 }
 .header {
   display: flex;
@@ -22,11 +9,10 @@
   flex-wrap: wrap;
 }
 .title {
-  color: #fff;
   max-width: 13ch;
 }
 .intro {
-  color: #c3cbe6;
+  color: var(--graphite);
   max-width: 40ch;
   line-height: 1.65;
   font-size: 1.0625rem;
@@ -48,8 +34,8 @@
   isolation: isolate;
   flex: 1;
   aspect-ratio: 3 / 4.4;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
+  border: 1px solid var(--fiber);
+  border-radius: var(--radius-panel);
   overflow: hidden;
   padding: 0;
   background: var(--navy);
@@ -80,8 +66,8 @@
 .card:hover,
 .card:focus-visible {
   transform: translateY(-6px);
-  border-color: rgba(143, 176, 255, 0.45);
-  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.85);
+  border-color: var(--blue);
+  box-shadow: 0 32px 56px -32px rgba(11, 17, 48, 0.45);
 }
 .card:hover .photo :global(img),
 .card:focus-visible .photo :global(img) {
