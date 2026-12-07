@@ -243,7 +243,7 @@ export function CommandPalette({ items }: { items: CommandItem[] }) {
     <>
       <button type="button" className={styles.trigger} onClick={openPalette} aria-haspopup="dialog">
         <Search size={16} aria-hidden="true" />
-        <span>Buscar</span>
+        <span className={styles.triggerLabel}>Buscar</span>
         <kbd className={styles.shortcut} aria-hidden="true">
           Ctrl K
         </kbd>

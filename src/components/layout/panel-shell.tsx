@@ -78,7 +78,7 @@ export function PanelShell({
               aria-controls={`${area}-sidebar`}
             >
               <Menu size={18} aria-hidden="true" />
-              Menu
+              <span className={styles.menuLabel}>Menu</span>
             </button>
             <div className={styles.topRight}>
               <CommandPalette items={commands} />

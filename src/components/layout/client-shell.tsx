@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleHelp, LogOut } from "lucide-react";
+import { ArrowUpRight, CircleHelp, LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -66,18 +66,20 @@ export function ClientShell({ children }: { children: ReactNode }) {
         <>
           <span>Veridok — perícia grafotécnica e documentoscopia</span>
           <Link href="/">Site institucional</Link>
-          <Link href="/admin/change-requests">Ver pedidos no admin (demonstração) ↗</Link>
+          <Link href="/admin/change-requests">
+            Ver pedidos no admin (demonstração) <ArrowUpRight size={13} aria-hidden="true" />
+          </Link>
         </>
       }
       topbar={
         <>
           <Link href="/#duvidas" className={styles.topLink}>
             <CircleHelp size={16} aria-hidden="true" />
-            Ajuda
+            <span className={styles.topLinkLabel}>Ajuda</span>
           </Link>
           <Link href="/client/login" className={styles.topLink}>
             <LogOut size={16} aria-hidden="true" />
-            Sair
+            <span className={styles.topLinkLabel}>Sair</span>
           </Link>
           <div className={styles.who}>
             <Avatar name={user.name} />

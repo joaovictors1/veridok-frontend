@@ -69,7 +69,7 @@
 .facts dd {
   margin: 0;
   font-size: 0.8125rem;
-  color: #8a95b8;
+  color: var(--exam-muted);
   line-height: 1.4;
   max-width: 14ch;
 }

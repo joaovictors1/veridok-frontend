@@ -40,7 +40,7 @@
 }
 .demoNotice {
   background: var(--amber-bg);
-  border-left: 3px solid var(--amber-line);
+  border-radius: var(--radius-md);
   color: var(--amber-ink);
   padding: 0.75rem 1rem;
   font-size: 0.9375rem;

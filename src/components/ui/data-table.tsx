@@ -85,6 +85,7 @@ export function DataTable<T>({
                   {columns.map((c, i) => (
                     <td
                       key={c.header || i}
+                      data-label={c.header}
                       className={c.wrap ? styles.wrap : undefined}
                       style={c.wrap && c.minWidth ? { minWidth: c.minWidth } : undefined}
                     >

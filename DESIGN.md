@@ -14,7 +14,7 @@ colors:
   fiber-strong: "#c9d2e4"
   line-soft: "#edf0f6"
   graphite: "#5a6478"
-  verified-green: "#1e8e5a"
+  verified-green: "#177449"
   verified-green-wash: "#e7f5ee"
   caution-amber: "#8a6412"
   caution-amber-wash: "#fdf6e4"
@@ -24,7 +24,7 @@ colors:
   alert-red-line: "#f1c4c0"
   neutral-wash: "#eef0f4"
   exam-ink: "#e8ecf8"
-  exam-muted: "#8a95b8"
+  exam-muted: "#9aa5c6"
   exam-accent: "#8fb0ff"
   sidebar-ink: "#aab4d4"
   sidebar-active: "#6f97ff"
@@ -150,7 +150,7 @@ components:
 
 <!-- impeccable:design-map -->
 Name: Veridok
-Colors: primary: investigation-blue #1553e8; secondary: deep-navy #16224f; tertiary: exam-ink #e8ecf8; neutral: ink #0b1130; semantic: verified-green #1e8e5a; primary: investigation-blue-deep #0e42be (+20 more in the sidecar)
+Colors: primary: investigation-blue #1553e8; secondary: deep-navy #16224f; tertiary: exam-ink #e8ecf8; neutral: ink #0b1130; semantic: verified-green #177449; primary: investigation-blue-deep #0e42be (+20 more in the sidecar)
 Fonts: Spectral (display, headline, title, stat); IBM Plex Sans (body, body-small); IBM Plex Mono (label, label-small)
 Spacing: gutter clamp(1.25rem, 0.5rem + 3vw, 2rem), container 90rem, control 2.75rem, control-sm 2.375rem, sidebar 248px
 Radius: xs 4px, sm 6px, button/field 8px, md 10px, card 14px, panel 18px, pill 999px (tokens only, no raw px)

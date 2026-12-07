@@ -79,7 +79,7 @@
       "verified-green": {
         "role": "semantic",
         "displayName": "Verde Verificado",
-        "canonical": "#1e8e5a",
+        "canonical": "#177449",
         "tonalRamp": ["#153727", "#206445", "#289562", "#2cc980", "#5dd59d", "#92ddba", "#c4e9d8", "#edf7f3"]
       },
       "verified-green-wash": {
@@ -139,7 +139,7 @@
       "exam-muted": {
         "role": "tertiary",
         "displayName": "Exame Esmaecido",
-        "canonical": "#8a95b8",
+        "canonical": "#9aa5c6",
         "tonalRamp": ["#20232d", "#363c4f", "#4a5473", "#5d6b98", "#828db0", "#aab0c6", "#cfd3dd", "#f0f1f4"]
       },
       "exam-accent": {
@@ -317,7 +317,7 @@
       "refersTo": "status-pill-green",
       "description": "Status de caso ou arquivo; cor semântica com ponto.",
       "html": "<span class=\"ds-pill ds-pill-green\">Entregue</span> <span class=\"ds-pill ds-pill-amber\">Pendente</span> <span class=\"ds-pill ds-pill-blue\">Em exame</span> <span class=\"ds-pill ds-pill-red\">Divergente</span>",
-      "css": ".ds-pill{font-family: var(--font-sans, 'IBM Plex Sans', system-ui, sans-serif);display:inline-flex;align-items:center;gap:.375rem;padding:.2rem .65rem .2rem .55rem;border-radius:999px;font-size:.75rem;font-weight:500;letter-spacing:.01em;line-height:1.4;border:1px solid transparent}.ds-pill::before{content:\"\";width:.375rem;height:.375rem;border-radius:50%;background:currentColor;opacity:.85}.ds-pill-green{background:#e7f5ee;color:#1e8e5a;border-color:#c4e6d4}.ds-pill-amber{background:#fdf6e4;color:#8a6412;border-color:#f1dfb2}.ds-pill-blue{background:#e8effd;color:#0e42be;border-color:#d3e0fb}.ds-pill-red{background:#fdecea;color:#b3261e;border-color:#f1c4c0}"
+      "css": ".ds-pill{font-family: var(--font-sans, 'IBM Plex Sans', system-ui, sans-serif);display:inline-flex;align-items:center;gap:.375rem;padding:.2rem .65rem .2rem .55rem;border-radius:999px;font-size:.75rem;font-weight:500;letter-spacing:.01em;line-height:1.4;border:1px solid transparent}.ds-pill::before{content:\"\";width:.375rem;height:.375rem;border-radius:50%;background:currentColor;opacity:.85}.ds-pill-green{background:#e7f5ee;color:#177449;border-color:#c4e6d4}.ds-pill-amber{background:#fdf6e4;color:#8a6412;border-color:#f1dfb2}.ds-pill-blue{background:#e8effd;color:#0e42be;border-color:#d3e0fb}.ds-pill-red{background:#fdecea;color:#b3261e;border-color:#f1c4c0}"
     },
     {
       "name": "Panel",
@@ -357,7 +357,7 @@
       "refersTo": null,
       "description": "Superfície escura dos momentos especiais, com grade e painel de vidro.",
       "html": "<div class=\"ds-exam\"><p class=\"ds-exam-eyebrow\">Integridade · 13/11/2026</p><p class=\"ds-exam-title\">52 de 53 arquivos íntegros</p><div class=\"ds-exam-panel\">sha256 806e…c358 <b>íntegro</b></div></div>",
-      "css": ".ds-exam{font-family: var(--font-sans, 'IBM Plex Sans', system-ui, sans-serif);position:relative;isolation:isolate;overflow:hidden;padding:2rem;border-radius:18px;color:#e8ecf8;background:radial-gradient(120% 80% at 80% 0%,#1b2b66 0%,#0d1638 45%,#080d24 100%);max-width:30rem}.ds-exam::before{content:\"\";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(70% 70% at 75% 15%,#000,transparent);mask-image:radial-gradient(70% 70% at 75% 15%,#000,transparent)}.ds-exam-eyebrow{margin:0 0 .5rem;font-family:'IBM Plex Mono',monospace;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#8a95b8}.ds-exam-title{margin:0 0 1.25rem;font-family:Spectral,Georgia,serif;font-size:2rem;line-height:1.1}.ds-exam-panel{padding:.875rem 1rem;font-family:'IBM Plex Mono',monospace;font-size:.8125rem;color:#8a95b8;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.1);border-radius:14px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.ds-exam-panel b{color:#8fb0ff;font-weight:500;margin-left:.5rem}"
+      "css": ".ds-exam{font-family: var(--font-sans, 'IBM Plex Sans', system-ui, sans-serif);position:relative;isolation:isolate;overflow:hidden;padding:2rem;border-radius:18px;color:#e8ecf8;background:radial-gradient(120% 80% at 80% 0%,#1b2b66 0%,#0d1638 45%,#080d24 100%);max-width:30rem}.ds-exam::before{content:\"\";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(70% 70% at 75% 15%,#000,transparent);mask-image:radial-gradient(70% 70% at 75% 15%,#000,transparent)}.ds-exam-eyebrow{margin:0 0 .5rem;font-family:'IBM Plex Mono',monospace;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#9aa5c6}.ds-exam-title{margin:0 0 1.25rem;font-family:Spectral,Georgia,serif;font-size:2rem;line-height:1.1}.ds-exam-panel{padding:.875rem 1rem;font-family:'IBM Plex Mono',monospace;font-size:.8125rem;color:#9aa5c6;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.1);border-radius:14px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.ds-exam-panel b{color:#8fb0ff;font-weight:500;margin-left:.5rem}"
     },
     {
       "name": "Section Tabs",

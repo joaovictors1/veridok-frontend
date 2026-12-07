@@ -14,7 +14,8 @@
   --graphite: #5a6478;
 
   /* Semantic palette */
-  --green: #1e8e5a;
+  /* Deep enough to read as text on white (5.8:1) and on --green-bg (5.2:1) */
+  --green: #177449;
   --green-bg: #e7f5ee;
   --green-ink: #175e3e;
   --amber: #8a6412;
@@ -86,6 +87,10 @@
   --chart-muted: #c9d2e4;
   --chart-track: #eef1f6;
   --sidebar-ink: #aab4d4;
+  /* Labels and fine print on the navy sidebar: >=5.4:1 even on its lighter gradient corner */
+  --sidebar-muted: #95a2c8;
+  /* Count badge that needs attention: white figures at 5.3:1 */
+  --badge-alert: #c8323a;
   --sidebar-active: #6f97ff;
 
   /* "Sala de exame" — dark moments (login, overview header, integrity, delivered report) */
@@ -93,7 +98,8 @@
   --exam-line: rgba(255, 255, 255, 0.1);
   --exam-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
   --exam-ink: #e8ecf8;
-  --exam-muted: #8a95b8;
+  /* Secondary text in the dark rooms: >=5:1 even on their lightest panels */
+  --exam-muted: #9aa5c6;
   --exam-accent: #8fb0ff;
 }
 

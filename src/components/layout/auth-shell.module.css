@@ -94,9 +94,9 @@
 }
 .demo {
   margin: 0.875rem 0 1rem;
+  /* A tinted note inside the form card, not a second card */
   background: var(--amber-bg);
-  border: 1px solid #f1dfb2;
-  border-radius: 8px;
+  border-radius: var(--radius-button);
   color: var(--amber-ink);
   padding: 0.5rem 0.75rem;
   font-size: 0.8125rem;

@@ -33,6 +33,20 @@
   .shortcut {
     display: none;
   }
+  /* On a phone the search is its icon; the label stays for screen readers */
+  .trigger {
+    width: var(--control-height);
+    padding: 0;
+    justify-content: center;
+  }
+  .triggerLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
 }
 
 .backdrop {
