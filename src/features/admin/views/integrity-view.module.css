@@ -12,11 +12,11 @@
   flex-wrap: wrap;
 }
 .title {
-  font-family: var(--font-serif);
-  font-weight: 300;
+  font-family: var(--font-title);
+  font-weight: var(--title-weight);
   font-size: var(--title-page);
   line-height: 1.08;
-  letter-spacing: -0.022em;
+  letter-spacing: var(--title-tracking);
   margin: 0.5rem 0;
 }
 .lede {
@@ -43,7 +43,9 @@
   border-left: 0;
 }
 .metricValue {
-  font-family: var(--font-serif);
+  font-family: var(--font-title);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-tracking);
   font-size: var(--title-metric);
   line-height: 1.1;
   font-variant-numeric: tabular-nums lining-nums;

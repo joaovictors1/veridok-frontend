@@ -36,10 +36,10 @@
   margin-bottom: 0.375rem;
 }
 .cta h2 {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-title);
+  font-weight: var(--title-weight);
   font-size: var(--title-section);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--title-tracking);
   margin-bottom: 0.375rem;
 }
 .cta p:last-child {
@@ -85,8 +85,9 @@
   transform: translateY(-2px);
 }
 .count b {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-title);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-tracking);
   font-size: var(--title-section);
 }
 .count span {
@@ -97,8 +98,9 @@
   padding: 2rem 0 1.5rem;
 }
 .welcome h1 {
-  font-family: var(--font-serif);
-  font-weight: 300;
+  font-family: var(--font-title);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-tracking);
   font-size: var(--title-page);
 }
 .welcome p {

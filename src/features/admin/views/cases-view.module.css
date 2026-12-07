@@ -39,7 +39,9 @@
 }
 .none p {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-title);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-tracking);
   font-size: var(--title-panel);
   color: var(--ink);
 }

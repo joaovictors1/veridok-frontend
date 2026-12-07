@@ -156,7 +156,9 @@
 }
 .confirmText {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-title);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-tracking);
   font-size: var(--title-panel);
   line-height: 1.4;
   text-wrap: pretty;

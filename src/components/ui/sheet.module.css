@@ -37,8 +37,9 @@
 }
 .title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-title);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-tracking);
   font-size: var(--title-section);
   line-height: 1.2;
   overflow-wrap: anywhere;

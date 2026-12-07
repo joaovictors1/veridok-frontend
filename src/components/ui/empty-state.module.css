@@ -6,8 +6,9 @@
   text-align: center;
 }
 .empty h1 {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-title);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-tracking);
   font-size: var(--title-section);
   margin-bottom: 0.5rem;
 }

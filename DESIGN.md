@@ -141,8 +141,8 @@ components:
     textColor: "{colors.alert-red}"
     rounded: "{rounded.pill}"
   sidebar:
-    backgroundColor: "{colors.deep-navy}"
-    textColor: "{colors.sidebar-ink}"
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.graphite}"
     width: "{spacing.sidebar}"
 ---
 
@@ -160,8 +160,7 @@ Rules:
 - The One Signal Rule. O azul de investigação é o único acento de ação.
 - The Earned Dark Rule. A Sala de exame aparece só em momentos que a merecem: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue.
 - The No-Gold Rule. Nada de dourado, roxo ou lavanda.
-- The Three Voices Rule. Serifada para o que se lê como título ou número, sans para o que se usa, mono para o que se registra.
-- The Regular Serif Rule. Spectral 300 nos títulos de display, 400 no resto; ênfase por tamanho e itálico, nunca negrito.
+- The Moments Rule. A Spectral aparece nos momentos (landing, login, carta do caso, recibo, laudo); nos painéis, títulos e números usam Plex Sans 600 com tracking −0,02em, via `--font-title`.
 - The Lift On Response Rule. A elevação responde à interação.
 Elevation:
 - Apoio: 0 1px 2px rgba(11, 17, 48, 0.04)
