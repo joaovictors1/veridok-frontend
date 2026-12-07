@@ -85,7 +85,7 @@ export function Method() {
                 </h3>
                 <p>{s.text}</p>
                 <div className={styles.mini} aria-hidden="true">
-                  <CaseTrack record={STEP_CASES[i]} share={false} />
+                  <CaseTrack record={STEP_CASES[i]} share={false} idle />
                 </div>
               </li>
             ))}
@@ -99,7 +99,7 @@ export function Method() {
                   {step.number} · {step.title}
                 </span>
               </div>
-              <CaseTrack key={active} record={STEP_CASES[active]} share={false} />
+              <CaseTrack key={active} record={STEP_CASES[active]} share={false} idle />
               <p className={styles.caption}>{STAGE_CAPTIONS[active]}</p>
               <small className={styles.stageNote}>Prévia ilustrativa · dados fictícios</small>
             </div>

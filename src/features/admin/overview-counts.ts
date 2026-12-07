@@ -17,7 +17,7 @@ export function overviewCounts(store: DemoStore): OverviewCount[] {
     counts.push({
       key: "divergent",
       label: "Divergências de integridade",
-      value: store.divergentFiles().length,
+      value: store.divergentFiles().filter((f) => !store.incidents[f.id]).length,
       href: "/admin/integrity",
       tone: "red",
     });

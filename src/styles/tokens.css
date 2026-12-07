@@ -100,9 +100,6 @@
   --sidebar-ink: #aab4d4;
   /* Labels and fine print on the navy sidebar: >=5.4:1 even on its lighter gradient corner */
   --sidebar-muted: #95a2c8;
-  /* Count badge that needs attention: white figures at 5.3:1 */
-  --badge-alert: #c8323a;
-  --sidebar-active: #6f97ff;
 
   /* "Sala de exame" — dark moments (login, overview header, integrity, delivered report) */
   --exam-bg: radial-gradient(120% 80% at 80% 0%, #1b2b66 0%, #0d1638 45%, #080d24 100%);
@@ -112,6 +109,9 @@
   /* Secondary text in the dark rooms: >=5:1 even on their lightest panels */
   --exam-muted: #9aa5c6;
   --exam-accent: #8fb0ff;
+  /* Brand shield: bright half and deep half */
+  --logo-bright: #1553E8;
+  --logo-deep: #0e2a8a;
 }
 
 /* Dark mode for the client area and the admin panel (set on <html> while a panel is open). */
@@ -153,4 +153,6 @@
   --surface-inset: var(--navy);
   --nav-active-bg: rgba(111, 151, 255, 0.14);
   --nav-active-ink: #c7d6ff;
+  --logo-bright: #3d7bff;
+  --logo-deep: #1d3fae;
 }

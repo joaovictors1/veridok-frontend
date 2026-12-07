@@ -12,6 +12,13 @@ describe("design tokens", () => {
     expect(block(":root")).toContain(`${t}:`);
     expect(block(':root[data-theme="dark"]')).toContain(`${t}:`);
   });
+  it.each([
+    ["--logo-bright", "#1553E8", "#3d7bff"],
+    ["--logo-deep", "#0e2a8a", "#1d3fae"],
+  ])("%s is themed", (t, light, dark) => {
+    expect(block(":root")).toContain(`${t}: ${light}`);
+    expect(block(':root[data-theme="dark"]')).toContain(`${t}: ${dark}`);
+  });
   it("titles default to the sans voice", () => {
     expect(block(":root")).toMatch(/--font-title:\s*var\(--font-sans\)/);
     expect(block(":root")).toMatch(/--title-weight:\s*600/);

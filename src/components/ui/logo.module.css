@@ -35,6 +35,8 @@
   border-radius: var(--radius-xs);
 }
 .dark {
+  --logo-bright: #3d7bff;
+  --logo-deep: #1d3fae;
   color: #fff;
 }
 .mark {

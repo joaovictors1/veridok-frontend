@@ -85,7 +85,7 @@ export function ClientAreaSection() {
                 <span className={styles.status}>Em exame</span>
               </div>
               <div className={styles.realTrack}>
-                <CaseTrack record={PREVIEW_CASE} share={false} />
+                <CaseTrack record={PREVIEW_CASE} share={false} idle />
               </div>
               <ul className={styles.files}>
                 {FILES.map(([name, type]) => (
@@ -100,21 +100,6 @@ export function ClientAreaSection() {
               </ul>
               <div className={styles.request}>Solicitação de complemento disponível quando necessário</div>
             </div>
-          </div>
-          <div className={`${styles.chip} ${styles.chipA}`} aria-hidden="true">
-            <small>documento_questionado.pdf</small>
-            <span>
-              <b className={styles.hash}>806e…c358</b>{" "}
-              <b className={styles.chipOk}>
-                <Check size={12} className="inline-icon" aria-hidden="true" /> íntegro
-              </b>
-            </span>
-          </div>
-          <div className={`${styles.chip} ${styles.chipB}`} aria-hidden="true">
-            <small>Caso VD-1042</small>
-            <span>
-              <i className={styles.pulse} /> Em exame · etapa 5 de 6
-            </span>
           </div>
           <p className={styles.caption}>Prévia ilustrativa da área do cliente</p>
           <p className={styles.explain}>

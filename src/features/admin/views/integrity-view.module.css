@@ -12,11 +12,11 @@
   flex-wrap: wrap;
 }
 .title {
-  font-family: var(--font-title);
-  font-weight: var(--title-weight);
+  font-family: var(--font-serif);
+  font-weight: 300;
   font-size: var(--title-page);
   line-height: 1.08;
-  letter-spacing: var(--title-tracking);
+  letter-spacing: -0.022em;
   margin: 0.5rem 0;
 }
 .lede {

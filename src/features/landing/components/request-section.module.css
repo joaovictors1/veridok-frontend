@@ -3,14 +3,14 @@
 }
 .panel {
   display: grid;
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--fiber);
   border-radius: var(--radius-panel);
   overflow: hidden;
 }
 .side {
   background: var(--navy);
-  color: #fff;
+  color: var(--exam-ink);
   padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
   position: relative;
 }
@@ -25,12 +25,12 @@
   pointer-events: none;
 }
 .sideTitle {
-  color: #fff;
+  color: var(--exam-ink);
   font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3.25rem);
 }
 .sideText {
   margin-top: 1.5rem;
-  color: #c6cfe6;
+  color: var(--exam-muted);
   line-height: 1.65;
   max-width: 30ch;
 }
@@ -84,7 +84,7 @@
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  background: #fff;
+  background: var(--paper);
   border-color: var(--blue);
 }
 .field [aria-invalid="true"] {
@@ -149,7 +149,7 @@
   font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--blue-light);
+  color: var(--exam-accent);
 }
 .next {
   list-style: none;
@@ -167,7 +167,7 @@
   gap: 0.75rem;
   align-items: start;
   line-height: 1.5;
-  color: #fff;
+  color: var(--exam-ink);
 }
 .next li::before {
   content: counter(next);
@@ -179,5 +179,5 @@
   border-radius: 50%;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
-  color: var(--blue-light);
+  color: var(--exam-accent);
 }

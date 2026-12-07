@@ -85,7 +85,7 @@
   align-items: center;
   gap: 0.3rem;
   padding: 0.15rem 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--green-bg);
   color: var(--green-ink);
   font-size: 0.8125rem;

@@ -19,6 +19,9 @@
     border-color 300ms var(--ease),
     color 300ms var(--ease);
 }
+.header:not(.compact) :focus-visible {
+  outline-color: var(--exam-accent);
+}
 .header[data-mode="hidden"] {
   transform: translateY(calc(-100% - var(--inset-gap) - 2px));
 }
@@ -41,7 +44,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  transition: padding 300ms var(--ease);
 }
 .compact {
   background: color-mix(in srgb, var(--paper) 82%, transparent);

@@ -19,7 +19,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--fiber);
   border-radius: var(--radius-card);
   padding: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
@@ -71,7 +71,7 @@
 }
 .service:hover {
   border-color: var(--blue);
-  background: #fff;
+  background: var(--paper);
 }
 .service:focus-visible {
   outline: 2px solid var(--blue);

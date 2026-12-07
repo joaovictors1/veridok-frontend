@@ -72,6 +72,10 @@
   color: var(--amber);
 }
 
+.idle .dot.current {
+  animation: none;
+}
+
 @keyframes pulse {
   0%,
   100% {

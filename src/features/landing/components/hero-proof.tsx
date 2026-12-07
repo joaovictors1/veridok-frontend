@@ -57,7 +57,7 @@ export function HeroProof({ plate }: { plate?: string }) {
           <small>Caso VD-1042</small>
           <span className={styles.stage}>Em exame · etapa 5 de 6</span>
         </div>
-        <CaseTrack record={DEMO_CASE} share={false} />
+        <CaseTrack record={DEMO_CASE} share={false} idle />
       </div>
 
       <div className={cls(`${styles.card} ${styles.file}`)} style={enter(1)} aria-hidden="true">

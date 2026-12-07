@@ -124,8 +124,6 @@
   }
   .step.current .number {
     opacity: 1;
-  }
-  .step.current .number {
     -webkit-text-stroke-color: var(--blue-ink);
   }
   .line {
@@ -177,7 +175,7 @@
   .stageNote {
     margin-top: 1rem;
     font-size: 0.625rem;
-    color: var(--exam-muted);
+    color: var(--graphite);
   }
 }
 

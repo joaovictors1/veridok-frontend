@@ -2,7 +2,7 @@
   overflow: auto;
   /* The table scrolls inside its own box so the header can stay put (sticky sticks to this
      container, not the page: the panel around it clips overflow). */
-  max-height: min(70vh, 44rem);
+  max-height: max(20rem, min(70dvh, 44rem));
   scrollbar-width: thin;
 }
 .scroll:focus-visible {

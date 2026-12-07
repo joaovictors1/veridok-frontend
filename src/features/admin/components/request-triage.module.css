@@ -189,9 +189,8 @@
 }
 .reason {
   margin: 0;
-  font-family: var(--font-title);
-  font-weight: var(--title-weight);
-  letter-spacing: var(--title-tracking);
+  font-family: var(--font-serif);
+  font-weight: 400;
   font-style: italic;
   font-size: var(--title-panel);
   line-height: 1.4;

@@ -217,7 +217,7 @@
   }
 }
 
-/* Elevated preview: the real pen-stroke timeline and floating glass chips */
+/* Elevated preview: the real pen-stroke timeline */
 .previewWrap {
   position: relative;
 }
@@ -232,70 +232,4 @@
 }
 .realTrack > div {
   margin-top: 0.5rem;
-}
-.chip {
-  position: absolute;
-  z-index: 2;
-  padding: 0.75rem 0.95rem;
-  border-radius: 14px;
-  background: rgba(12, 19, 50, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 30px 60px -24px rgba(7, 11, 31, 0.7);
-  color: #fff;
-  font-size: 0.8125rem;
-  white-space: nowrap;
-}
-.chip small {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--exam-muted);
-  margin-bottom: 0.3rem;
-}
-.chip b {
-  font-weight: 500;
-}
-.chipA {
-  right: -1.5rem;
-  top: 38%;
-  animation: float 6s ease-in-out infinite;
-}
-.chipB {
-  left: -2rem;
-  top: -1.75rem;
-  animation: float 7s ease-in-out -2s infinite;
-}
-.hash {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: #c3cbe6;
-}
-.chipOk {
-  color: #6fd3a0;
-}
-.pulse {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #6fd3a0;
-  margin-right: 0.35rem;
-  box-shadow: 0 0 0 4px rgba(111, 211, 160, 0.2);
-}
-@keyframes float {
-  50% {
-    transform: translateY(-8px);
-  }
-}
-@media (max-width: 40rem) {
-  .chipA {
-    right: -0.5rem;
-  }
-  .chipB {
-    left: -0.5rem;
-  }
 }

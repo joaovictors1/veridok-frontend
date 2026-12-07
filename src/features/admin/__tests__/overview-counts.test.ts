@@ -9,7 +9,7 @@ describe("overviewCounts", () => {
   it("counts match the queue sources for the owner", () => {
     demoStore.setRole("owner");
     const byKey = Object.fromEntries(overviewCounts(demoStore).map((c) => [c.key, c.value]));
-    expect(byKey.divergent).toBe(demoStore.divergentFiles().length);
+    expect(byKey.divergent ?? 0).toBe(demoStore.divergentFiles().filter((f) => !demoStore.incidents[f.id]).length);
     expect(byKey.overdue).toBe(demoStore.db.payments.filter((p) => p.status === "overdue").length);
   });
 

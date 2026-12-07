@@ -18,9 +18,9 @@ export function Logo({ href = "/", variant = "light", suffix, size = "md" }: Log
       <svg className={styles.mark} width={(height * 26) / 30} height={height} viewBox="0 0 26 30" aria-hidden="true">
         <path
           d="M13 1.2 24.6 4.6v10.6c0 6.9-4.9 11.5-11.6 13.9C6.3 26.7 1.4 22.1 1.4 15.2V4.6z"
-          fill={dark ? "#3d7bff" : "#1553E8"}
+          fill="var(--logo-bright)"
         />
-        <path d="M13 1.2 24.6 4.6v10.6c0 6.9-4.9 11.5-11.6 13.9z" fill={dark ? "#1d3fae" : "#0e2a8a"} />
+        <path d="M13 1.2 24.6 4.6v10.6c0 6.9-4.9 11.5-11.6 13.9z" fill="var(--logo-deep)" />
         <path
           className={styles.check}
           d="M7.2 14.6 12 19.2 25.4 5"
