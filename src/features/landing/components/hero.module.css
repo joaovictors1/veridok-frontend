@@ -12,17 +12,13 @@
   flex-direction: column;
   isolation: isolate;
 }
-/* Fine editorial grid behind the composition */
+/* Night field: a soft radial glow, no grid */
 .panel::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 44px 44px,
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 44px 44px,
-    radial-gradient(70% 70% at 78% 32%, #22377f 0%, #101a45 42%, #070b1f 82%);
-  -webkit-mask-image: none;
+  background: radial-gradient(70% 70% at 78% 32%, #22377f 0%, #101a45 42%, #070b1f 82%);
 }
 /* Fine film grain over the night surface */
 .grain {
@@ -169,8 +165,7 @@
   width: 100%;
 }
 .plate {
-  width: min(100%, 30rem);
-  padding: 0 2rem 2.5rem;
+  width: min(100%, 34rem);
 }
 .plate.fade {
   animation-name: plate-in;
@@ -253,6 +248,6 @@
     padding-top: 8rem;
   }
   .plate {
-    width: min(100%, 31rem);
+    width: min(100%, 36rem);
   }
 }

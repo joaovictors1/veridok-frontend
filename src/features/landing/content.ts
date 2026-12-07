@@ -4,7 +4,7 @@ export type RequestedService = ServiceKey | "guidance";
 
 /** Every landing photograph lives here; replacing an image = saving a new file at the same path. */
 export const IMAGES = {
-  hero: "/images/landing/hero.webp",
+  heroPlate: "/images/landing/hero-plate.webp",
   stroke: "/images/landing/stroke-macro.webp",
   examA: "/images/landing/exam-a.webp",
   examB: "/images/landing/exam-b.webp",

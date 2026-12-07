@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { CountUp, Magnetic, useSafeReducedMotion } from "@/components/motion";
+import { IMAGES } from "../content";
 import { HeroLamina } from "./hero-lamina";
 import shared from "./shared.module.css";
 import styles from "./hero.module.css";
@@ -72,7 +73,7 @@ export function Hero() {
           <div className={styles.figure}>
             <motion.div className={styles.parallax} style={{ y: reduce ? 0 : parallaxY }}>
               <div className={`${styles.plate} ${styles.fade}`} style={{ animationDelay: "300ms" }}>
-                <HeroLamina />
+                <HeroLamina plate={IMAGES.heroPlate} />
               </div>
             </motion.div>
           </div>
