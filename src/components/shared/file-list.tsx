@@ -82,24 +82,28 @@ export function FileList({ files, mode, checks = {}, verifying = {}, onDownload,
                       )}
                     </>
                   )}
-                  {mode !== "client" && verifying[file.id] && <div className={styles.calc}>Recalculando hash…</div>}
-                  {mode !== "client" &&
-                    !verifying[file.id] &&
-                    check &&
-                    (check.ok ? (
-                      <div className={styles.ok}>
-                        <Check size={12} className="inline-icon" aria-hidden="true" /> Íntegro · idêntico ao recebido em{" "}
-                        {formatDate(file.receivedAt, true)}
-                      </div>
-                    ) : (
-                      <>
-                        <div className={styles.fail}>
-                          ✕ Divergência: o hash atual não corresponde ao registrado no recebimento
-                        </div>
-                        <span className={styles.note}>Hash atual:</span>
-                        <code className={styles.fullHash}>{check.currentHash}</code>
-                      </>
-                    ))}
+                  {mode !== "client" && (
+                    // Always mounted, so the reading and its result are announced as they arrive.
+                    <div aria-live="polite">
+                      {verifying[file.id] && <div className={styles.calc}>Recalculando hash…</div>}
+                      {!verifying[file.id] &&
+                        check &&
+                        (check.ok ? (
+                          <div className={styles.ok}>
+                            <Check size={12} className="inline-icon" aria-hidden="true" /> Íntegro · idêntico ao
+                            recebido em {formatDate(file.receivedAt, true)}
+                          </div>
+                        ) : (
+                          <>
+                            <div className={styles.fail}>
+                              ✕ Divergência: o hash atual não corresponde ao registrado no recebimento
+                            </div>
+                            <span className={styles.note}>Hash atual:</span>
+                            <code className={styles.fullHash}>{check.currentHash}</code>
+                          </>
+                        ))}
+                    </div>
+                  )}
                 </td>
               </tr>
             );

@@ -37,7 +37,12 @@ export function Manifesto() {
           />
           {/* A real magnifier: the same photograph, enlarged inside the lens */}
           <span className={styles.lens} aria-hidden="true">
-            <LandingPhoto src={IMAGES.stroke} alt="" sizes="40rem" className={styles.lensPhoto} />
+            <LandingPhoto
+              src={IMAGES.stroke}
+              alt=""
+              sizes="(min-width: 62rem) 120vw, 300vw"
+              className={styles.lensPhoto}
+            />
             <span className={styles.lensTag}>× 3</span>
           </span>
         </Reveal>

@@ -90,7 +90,7 @@ export function Modal({
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!presentRef.current) return;
+    if (!presentRef.current || busy) return;
     setError("");
     setBusy(true);
     try {
@@ -154,7 +154,7 @@ export function Modal({
               <Button variant="outline" onClick={onClose}>
                 Cancelar
               </Button>
-              <Button type="submit" variant={danger ? "danger" : "primary"} disabled={busy}>
+              <Button type="submit" variant={danger ? "danger" : "primary"} busy={busy}>
                 {submitLabel}
               </Button>
             </>

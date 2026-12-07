@@ -134,7 +134,7 @@ export function IntegrityView() {
                 A verificação recalcula cada hash e compara com o registro.
               </p>
             </div>
-            <Button variant="light" onClick={verifyAll} disabled={busy}>
+            <Button variant="light" onClick={verifyAll} busy={busy}>
               <ShieldCheck size={16} aria-hidden="true" />
               {running ? "Recalculando…" : revealing ? "Conferindo…" : "Verificar agora"}
             </Button>

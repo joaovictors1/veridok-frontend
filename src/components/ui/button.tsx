@@ -13,7 +13,14 @@ interface CommonProps {
 }
 
 type NativeButtonProps = CommonProps &
-  Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof CommonProps> & { href?: undefined };
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof CommonProps> & {
+    href?: undefined;
+    /**
+     * Work in progress: the button refuses clicks and reads as disabled, but keeps focus, so a keyboard user who
+     * pressed it is not dropped back to the top of the page. Prefer it to `disabled` for a button that waits.
+     */
+    busy?: boolean;
+  };
 
 type LinkButtonProps = CommonProps & {
   href: string;
@@ -48,11 +55,26 @@ export function Button(props: NativeButtonProps | LinkButtonProps) {
     children: _children,
     href: _href,
     type,
+    busy,
+    onClick,
     ...rest
   } = props;
   void [_variant, _size, _className, _children, _href];
   return (
-    <button className={classes} type={type ?? "button"} {...rest}>
+    <button
+      className={classes}
+      type={type ?? "button"}
+      aria-disabled={busy || undefined}
+      aria-busy={busy || undefined}
+      onClick={(e) => {
+        if (busy) {
+          e.preventDefault();
+          return;
+        }
+        onClick?.(e);
+      }}
+      {...rest}
+    >
       {children}
     </button>
   );
