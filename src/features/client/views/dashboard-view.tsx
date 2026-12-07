@@ -1,9 +1,8 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { ArrowRight, FileCheck, FolderOpen } from "lucide-react";
 import { Stagger, StaggerItem } from "@/components/motion";
-import { Alert, Button, Panel, useToast } from "@/components/ui";
+import { Alert, Button, Panel, StatCard, useToast } from "@/components/ui";
 import { stageOfCase } from "@/lib/case-flow";
 import { SERVICE_LABELS } from "@/lib/constants";
 import { DEMO_CLIENT_ID } from "@/data/seed";
@@ -73,18 +72,19 @@ export function DashboardView() {
 
       <StaggerItem>
         <div className={styles.strip}>
-          <Link href="/client/cases" className={styles.count}>
-            <b>
-              {inProgress} {pluralize(inProgress, "caso", "casos")}
-            </b>
-            <span>em andamento</span>
-          </Link>
-          <Link href="/client/cases" className={styles.count}>
-            <b>
-              {reports} {pluralize(reports, "laudo", "laudos")}
-            </b>
-            <span>{pluralize(reports, "disponível para baixar", "disponíveis para baixar")}</span>
-          </Link>
+          <StatCard
+            value={inProgress}
+            label={`${pluralize(inProgress, "caso", "casos")} em andamento`}
+            href="/client/cases"
+            icon={<FolderOpen size={16} />}
+          />
+          <StatCard
+            value={reports}
+            label={`${pluralize(reports, "laudo", "laudos")} ${pluralize(reports, "disponível para baixar", "disponíveis para baixar")}`}
+            href="/client/cases"
+            icon={<FileCheck size={16} />}
+            tone="green"
+          />
           <section className={styles.cta}>
             <div>
               <h2>Enviar um novo caso</h2>

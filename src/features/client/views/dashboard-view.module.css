@@ -47,7 +47,7 @@
   max-width: 52ch;
 }
 
-/* Under the letter: the counts as two quiet links, and the navy "new case" block */
+/* Under the letter: the two stat cards and the navy "new case" block */
 .strip {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -65,35 +65,6 @@
 .strip .cta p {
   font-size: var(--text-sm);
 }
-.count {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.125rem;
-  padding: 1.125rem 1.375rem;
-  background: var(--paper);
-  border: 1px solid var(--fiber);
-  border-radius: var(--radius-card);
-  color: var(--ink);
-  text-decoration: none;
-  transition:
-    border-color var(--dur-fast) var(--ease),
-    transform var(--dur) var(--ease);
-}
-.count:hover {
-  border-color: var(--fiber-strong);
-  transform: translateY(-2px);
-}
-.count b {
-  font-family: var(--font-title);
-  font-weight: var(--title-weight);
-  letter-spacing: var(--title-tracking);
-  font-size: var(--title-section);
-}
-.count span {
-  font-size: var(--text-sm);
-  color: var(--graphite);
-}
 .welcome {
   padding: 2rem 0 1.5rem;
 }
@@ -110,10 +81,5 @@
 @media (min-width: 56.25rem) {
   .strip {
     grid-template-columns: 1fr 1fr 1.6fr;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .count:hover {
-    transform: none;
   }
 }
