@@ -82,6 +82,8 @@
 /* Below 900px there is no stage: each step carries its own mini track */
 .mini {
   margin-top: 1.25rem;
+  position: relative;
+  margin-left: -4.5rem; /* bleeds under the number column so six labels fit on narrow screens */
   padding: 0.75rem 1rem 0.5rem;
   border-radius: var(--radius-card);
   border: 1px solid var(--fiber);
@@ -108,10 +110,19 @@
   .step {
     min-height: 55vh;
     padding-bottom: 0;
+  }
+  /* Only the number and title dim; body text always keeps its full contrast */
+  .step h3 {
     opacity: 0.45;
     transition: opacity 400ms var(--ease);
   }
-  .step.current {
+  .step.current h3 {
+    opacity: 1;
+  }
+  .number {
+    opacity: 0.6;
+  }
+  .step.current .number {
     opacity: 1;
   }
   .step.current .number {
@@ -175,7 +186,7 @@
     transform: none;
     transition: none;
   }
-  .step,
+  .step h3,
   .number {
     transition: none;
   }
