@@ -123,4 +123,4 @@ WhatsApp/LinkedIn) a partir dele. Não precisa gerar separado.
 
 > Ultra-macro photograph of a single fictional handwritten signature stroke in deep blue ink (#1553e8) crossing cream cotton paper, lit by low raking light from the right so the paper fibers and the pressure groove of the stroke cast fine shadows. The paper fades into deep navy darkness (#0b1130) toward the left two thirds of the frame, leaving that area almost black and empty for interface overlays. Cool color temperature, no warm tones, no gold, no brass, no magnifying glass, no tools, no hands, no readable text or letters, no logos. Shallow depth of field, crisp focus on the ink edge, subtle film grain, editorial scientific look. Aspect ratio 21:9.
 
-O herói usa só o campo marinho enquanto a imagem não existir.
+A imagem já existe e é usada no herói: a composição de interface (HeroProof) fica sobre esta prancha, com o campo marinho nos dois terços da esquerda.
