@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "lucide-react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { useRef, type PointerEvent } from "react";
 import { useFinePointer, useSafeReducedMotion } from "@/components/motion";
@@ -90,14 +91,16 @@ export function HeroLamina() {
         <small>Caso VD-1042</small>
         <span className={styles.row}>
           <span className={styles.pulse} />
-          Em exame · etapa 5 de 7
+          Em exame · etapa 5 de 6
         </span>
       </div>
       <div className={`${styles.chip} ${styles.chipFile}`} aria-hidden="true">
         <small>documento_questionado.pdf</small>
         <span className={styles.row}>
           <span className={styles.hash}>806e…c358</span>
-          <span className={styles.ok}>✓ íntegro</span>
+          <span className={styles.ok}>
+            <Check size={12} className="inline-icon" aria-hidden="true" /> íntegro
+          </span>
         </span>
       </div>
 

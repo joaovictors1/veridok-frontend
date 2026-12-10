@@ -1,6 +1,6 @@
+/* Inside a panel the table runs to the panel's edges instead of drawing a second box */
 .wrapper {
-  border: 1px solid var(--fiber);
-  border-radius: var(--radius-card);
+  margin-inline: calc(var(--panel-pad, 0px) * -1);
   overflow-x: auto;
   scrollbar-width: thin;
 }
@@ -26,6 +26,14 @@
   border-top: 1px solid var(--line-soft);
   vertical-align: top;
 }
+.table th:first-child,
+.table td:first-child {
+  padding-left: max(1rem, var(--panel-pad, 0px));
+}
+.table th:last-child,
+.table td:last-child {
+  padding-right: max(1rem, var(--panel-pad, 0px));
+}
 .table tbody tr {
   transition: background-color var(--dur-fast) var(--ease);
 }
@@ -41,11 +49,11 @@
   flex: none;
   width: 1.75rem;
   height: 1.75rem;
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   display: grid;
   place-items: center;
   background: var(--blue-light);
-  color: var(--blue);
+  color: var(--blue-ink);
   margin-top: -0.2rem;
 }
 .table td strong {
@@ -70,7 +78,7 @@
   background: var(--surface);
   border: 1px solid var(--fiber);
   padding: 0.375rem 0.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   display: block;
 }
 .inline {
@@ -85,7 +93,7 @@
   font-size: 0.6875rem;
   color: var(--graphite);
   border: 1px solid var(--fiber);
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   padding: 0.0625rem 0.375rem;
 }
 .ok {
@@ -99,7 +107,7 @@
   color: var(--green);
   background: var(--green-bg);
   border: 1px solid #c4e6d4;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 0 0.45rem;
   font-weight: 600;
   margin-right: 0.25rem;

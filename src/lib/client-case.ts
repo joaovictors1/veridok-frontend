@@ -1,9 +1,9 @@
 import { SERVICE_LABELS } from "@/lib/constants";
 import type { CaseRecord, CustodyEvent } from "@/types/domain";
 
-export const CASE_STAGES = ["Cadastro", "Formulário", "Envio", "Triagem", "Exame", "Revisão", "Entrega"] as const;
+export const CASE_STAGES = ["Cadastro", "Formulário", "Envio", "Triagem", "Exame", "Entrega"] as const;
 
-/** 1-based index of the stage a case is currently in (8 = all stages complete). */
+/** 1-based index of the stage a case is currently in (8 = past the last stage: all complete). */
 export function stageOf(record: CaseRecord): number {
   switch (record.status) {
     case "triage":

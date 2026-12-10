@@ -13,9 +13,7 @@
   background: var(--paper);
   width: min(34rem, 100%);
   border-radius: var(--radius-panel);
-  box-shadow:
-    0 30px 80px -20px rgba(8, 13, 36, 0.55),
-    0 0 0 1px rgba(11, 17, 48, 0.06);
+  box-shadow: var(--shadow-overlay);
   max-height: 92vh;
   overflow: auto;
 }
@@ -26,7 +24,7 @@
 .header h2 {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: 1.4rem;
+  font-size: var(--title-section);
   letter-spacing: -0.01em;
 }
 .body {
@@ -49,4 +47,28 @@
   justify-content: flex-end;
   gap: 0.5rem;
   flex-wrap: wrap;
+}
+.acknowledge {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  margin-top: 1rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--fiber-strong);
+  border-radius: var(--radius-field);
+  background: var(--paper-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+.acknowledge input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0.0625rem 0 0;
+  flex: none;
+  accent-color: var(--blue);
+}
+.acknowledge:has(input:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }

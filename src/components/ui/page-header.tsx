@@ -10,13 +10,12 @@ export interface Crumb {
 
 interface PageHeaderProps {
   title: ReactNode;
-  eyebrow?: string;
   description?: ReactNode;
   actions?: ReactNode;
   breadcrumbs?: Crumb[];
 }
 
-export function PageHeader({ title, eyebrow, description, actions, breadcrumbs }: PageHeaderProps) {
+export function PageHeader({ title, description, actions, breadcrumbs }: PageHeaderProps) {
   return (
     <div className={styles.header}>
       <div className={styles.text}>
@@ -36,7 +35,6 @@ export function PageHeader({ title, eyebrow, description, actions, breadcrumbs }
             ))}
           </nav>
         )}
-        {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
         <h1>{title}</h1>
         {description && <p className={styles.description}>{description}</p>}
       </div>

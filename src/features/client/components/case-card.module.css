@@ -37,7 +37,7 @@
   text-decoration: none;
 }
 .head h3 a:hover {
-  color: var(--blue);
+  color: var(--blue-ink);
 }
 .meta {
   font-size: var(--text-sm);

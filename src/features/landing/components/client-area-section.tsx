@@ -1,3 +1,4 @@
+import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 import { CaseTrack } from "@/features/client/components/case-track";
 import type { CaseRecord } from "@/types/domain";
@@ -20,9 +21,6 @@ export function ClientAreaSection() {
     <section id="area-do-cliente" className={`${styles.section} ${shared.section}`} aria-labelledby="client-title">
       <div className={`${shared.container} ${styles.grid}`}>
         <div className={styles.text}>
-          <Reveal as="p" className={shared.eyebrow}>
-            05 / Área do cliente
-          </Reveal>
           <RevealLines id="client-title" className={shared.title}>
             Seu caso, com mais clareza em cada etapa.
           </RevealLines>
@@ -55,7 +53,7 @@ export function ClientAreaSection() {
             <Link href="/client/login" className={`${shared.btn} ${shared.btnPrimary}`}>
               Acessar área do cliente{" "}
               <span className={shared.arrow} aria-hidden="true">
-                →
+                <ArrowRight size={16} />
               </span>
             </Link>
           </Reveal>
@@ -94,7 +92,9 @@ export function ClientAreaSection() {
                   <li key={name}>
                     <span>{name}</span>
                     <em>{type}</em>
-                    <span className={styles.ok}>✓ Registrado</span>
+                    <span className={styles.ok}>
+                      <Check size={12} className="inline-icon" aria-hidden="true" /> Registrado
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -104,13 +104,16 @@ export function ClientAreaSection() {
           <div className={`${styles.chip} ${styles.chipA}`} aria-hidden="true">
             <small>documento_questionado.pdf</small>
             <span>
-              <b className={styles.hash}>806e…c358</b> <b className={styles.chipOk}>✓ íntegro</b>
+              <b className={styles.hash}>806e…c358</b>{" "}
+              <b className={styles.chipOk}>
+                <Check size={12} className="inline-icon" aria-hidden="true" /> íntegro
+              </b>
             </span>
           </div>
           <div className={`${styles.chip} ${styles.chipB}`} aria-hidden="true">
             <small>Caso VD-1042</small>
             <span>
-              <i className={styles.pulse} /> Em exame · etapa 5 de 7
+              <i className={styles.pulse} /> Em exame · etapa 5 de 6
             </span>
           </div>
           <p className={styles.caption}>Prévia ilustrativa da área do cliente</p>

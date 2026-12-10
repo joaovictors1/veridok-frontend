@@ -27,7 +27,6 @@ export function SettingsView() {
   return (
     <>
       <PageHeader
-        eyebrow="Sistema"
         title="Configurações"
         description="Dados da empresa e parâmetros usados pelo painel. Somente leitura nesta demonstração."
       />
@@ -48,7 +47,7 @@ export function SettingsView() {
             columns={[
               { header: "Escritas", cell: (r) => r.label },
               { header: "Valor", cell: (r) => r.base },
-              { header: "Com urgência (+50%)", cell: (r) => r.urgent },
+              { header: "Urgente (+50%)", cell: (r) => r.urgent },
             ]}
           />
         </Panel>

@@ -1,0 +1,41 @@
+.hash {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.group {
+  display: inline-block;
+  margin-right: 0.5em;
+}
+.group:last-child {
+  margin-right: 0;
+}
+.ch {
+  display: inline-block;
+}
+/* Each character settles from blue ink to the text colour, left to right: the reading passing over the file. */
+.play .ch,
+:global([data-ink-play]) .ch {
+  animation: ink 300ms var(--ease) both;
+  animation-delay: calc(var(--d, 0ms) + var(--i) * 16ms);
+}
+@keyframes ink {
+  from {
+    opacity: 0;
+    color: var(--blue-ink);
+    transform: translateY(0.25em);
+    filter: blur(2px);
+  }
+  55% {
+    opacity: 1;
+    color: var(--blue-ink);
+    transform: none;
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .play .ch,
+  :global([data-ink-play]) .ch {
+    animation: none;
+  }
+}

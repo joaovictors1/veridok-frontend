@@ -66,7 +66,21 @@ export function ShellSidebar({
       data-collapsed={collapsed}
     >
       <div className={styles.brand}>
-        <Logo href={brand.href} variant="dark" suffix={brand.suffix} size="sm" />
+        <Logo href={brand.href} variant="dark" suffix={brand.suffix} />
+        {/* at the top, beside the logo: always in view and away from the page links */}
+        <button
+          type="button"
+          className={styles.collapse}
+          onClick={onToggleCollapse}
+          aria-expanded={!collapsed}
+          aria-controls={`${area}-sidebar`}
+          aria-label={collapsed ? "Expandir menu" : "Recolher menu"}
+          data-tooltip={collapsed ? "Expandir menu" : "Recolher menu"}
+          onPointerEnter={placeTip}
+          onFocus={placeTip}
+        >
+          <PanelLeftClose size={17} strokeWidth={1.6} aria-hidden="true" />
+        </button>
         <button ref={closeButton} type="button" className={styles.close} onClick={onCloseMenu} aria-label="Fechar menu">
           <X size={18} />
         </button>
@@ -114,20 +128,6 @@ export function ShellSidebar({
       </nav>
 
       <div className={styles.sideFoot}>{footer}</div>
-
-      <button
-        type="button"
-        className={styles.collapse}
-        onClick={onToggleCollapse}
-        aria-expanded={!collapsed}
-        aria-controls={`${area}-sidebar`}
-        data-tooltip={collapsed ? "Expandir menu" : undefined}
-        onPointerEnter={placeTip}
-        onFocus={placeTip}
-      >
-        <PanelLeftClose size={17} strokeWidth={1.6} aria-hidden="true" />
-        <span className={styles.label}>Recolher menu</span>
-      </button>
     </aside>
   );
 }

@@ -5,7 +5,6 @@ import { positionFromPointer } from "@/lib/pointer";
 import { IMAGES } from "../content";
 import { LandingPhoto } from "./landing-photo";
 import { RevealLines } from "./reveal-lines";
-import { Reveal } from "./reveal";
 import shared from "./shared.module.css";
 import styles from "./exam-lab.module.css";
 
@@ -51,9 +50,6 @@ export function ExamLab() {
     <section id="exame" className={`${shared.section} ${styles.section}`} aria-labelledby="exam-title">
       <div className={`${shared.container} ${styles.grid}`}>
         <div className={styles.text}>
-          <Reveal as="p" className={shared.eyebrow}>
-            03 / Exame visual
-          </Reveal>
           <RevealLines id="exam-title" className={shared.title}>
             Um traço sob duas luzes.
           </RevealLines>

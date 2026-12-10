@@ -33,7 +33,7 @@
 .field select:focus {
   outline: none;
   border-color: var(--blue);
-  box-shadow: 0 0 0 4px rgba(21, 83, 232, 0.14);
+  box-shadow: var(--ring-field);
 }
 .field [aria-invalid="true"] {
   border-color: var(--red);
@@ -75,6 +75,6 @@
 }
 .passwordWrap button:hover,
 .passwordWrap button[aria-pressed="true"] {
-  color: var(--blue);
+  color: var(--blue-ink);
   background: var(--blue-light);
 }

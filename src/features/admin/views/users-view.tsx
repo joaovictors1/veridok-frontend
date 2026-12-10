@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
-  Button,
+  CellStack,
   DataTable,
   FilterBar,
   Input,
@@ -18,6 +18,7 @@ import { USER_STATUS } from "@/lib/constants";
 import { formatDate, maskDocument, normalizeText } from "@/lib/format";
 import { useDemoStore } from "@/store/use-demo-store";
 import type { ClientUser } from "@/types/domain";
+import styles from "./users-view.module.css";
 
 export function UsersView() {
   const store = useDemoStore();
@@ -34,16 +35,8 @@ export function UsersView() {
   return (
     <>
       <PageHeader
-        eyebrow="Operação"
-        title="Usuários"
+        title="Cadastros"
         description="Clientes cadastrados na plataforma. Os dados cadastrais só mudam a partir de um pedido do próprio cliente, aprovado aqui no painel."
-        actions={
-          store.can("view.requests") && (
-            <Button variant="outline" href="/admin/change-requests/pending">
-              Pedidos de alteração
-            </Button>
-          )
-        }
       />
       <Panel padded={false}>
         <FilterBar>
@@ -62,44 +55,60 @@ export function UsersView() {
           </Select>
         </FilterBar>
         <DataTable<ClientUser>
+          onClearFilters={
+            search || status
+              ? () => {
+                  setSearch("");
+                  setStatus("");
+                }
+              : undefined
+          }
           caption="Usuários"
           rows={rows}
           rowKey={(u) => u.id}
           columns={[
             {
-              header: "Nome",
+              header: "Cliente",
+              wrap: true,
+              minWidth: "10rem",
               cell: (u) => (
-                <>
-                  <strong style={{ fontWeight: 500 }}>{u.name}</strong>
-                  {hasPending(u) && (
-                    <span
-                      title="Pedido de alteração pendente"
-                      aria-label="Pedido de alteração pendente"
-                      style={{
-                        display: "inline-block",
-                        width: 8,
-                        height: 8,
-                        borderRadius: "50%",
-                        background: "#e5484d",
-                        marginLeft: 6,
-                      }}
-                    />
-                  )}
-                </>
+                <CellStack sub={u.email}>
+                  <span className={styles.name}>
+                    <Link href={`/admin/users/${u.id}/data`} className={styles.open}>
+                      {u.name}
+                    </Link>
+                    {hasPending(u) && (
+                      <span className={styles.pending} title="Pedido de alteração pendente">
+                        <span className="sr-only">Pedido de alteração pendente</span>
+                      </span>
+                    )}
+                  </span>
+                </CellStack>
               ),
             },
-            { header: "CPF/CNPJ", cell: (u) => <span className="mono">{maskDocument(u.document)}</span> },
-            { header: "Qualificação", cell: (u) => u.qualification.split(" — ")[0] },
-            { header: "E-mail (login)", cell: (u) => u.email },
-            { header: "Casos", cell: (u) => store.db.cases.filter((c) => c.userId === u.id).length },
-            { header: "Cadastro", cell: (u) => formatDate(u.registeredAt) },
-            { header: "Situação", cell: (u) => <StatusPill status={USER_STATUS[u.status]} /> },
             {
-              header: "",
+              header: "Documento",
+              wrap: true,
+              minWidth: "10rem",
               cell: (u) => (
-                <Link href={`/admin/users/${u.id}/data`} style={{ fontWeight: 500, textDecoration: "none" }}>
-                  Abrir ficha
-                </Link>
+                <CellStack sub={u.qualification.split(" — ")[0]}>
+                  <span className="mono">{maskDocument(u.document)}</span>
+                </CellStack>
+              ),
+            },
+            { header: "Casos", cell: (u) => store.db.cases.filter((c) => c.userId === u.id).length },
+            {
+              header: "Situação",
+              cell: (u) => (
+                <CellStack
+                  sub={
+                    <>
+                      cadastro em <span className="mono">{formatDate(u.registeredAt)}</span>
+                    </>
+                  }
+                >
+                  <StatusPill status={USER_STATUS[u.status]} />
+                </CellStack>
               ),
             },
           ]}

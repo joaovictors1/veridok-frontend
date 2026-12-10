@@ -9,9 +9,6 @@ export function Faq() {
     <section id="duvidas" className={`${styles.section} ${shared.section}`} aria-labelledby="faq-title">
       <div className={`${shared.container} ${styles.grid}`}>
         <header>
-          <Reveal as="p" className={shared.eyebrow}>
-            06 / Dúvidas
-          </Reveal>
           <RevealLines id="faq-title" className={shared.title}>
             Antes de começar.
           </RevealLines>

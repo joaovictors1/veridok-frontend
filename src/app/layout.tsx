@@ -7,7 +7,9 @@ import { THEME_SCRIPT } from "./theme-script";
 const spectral = Spectral({
   variable: "--font-spectral",
   subsets: ["latin"],
-  weight: ["400", "600"],
+  // Light for display, regular for the rest, each with its true italic; the serif is never bold
+  weight: ["300", "400"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 

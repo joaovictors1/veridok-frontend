@@ -23,7 +23,7 @@
   font-weight: 500;
 }
 .points svg {
-  color: var(--blue);
+  color: var(--blue-ink);
   flex: none;
 }
 
@@ -66,8 +66,8 @@
   color: var(--navy);
 }
 .brand b {
-  color: var(--blue);
-  font-weight: 600;
+  color: var(--blue-ink);
+  font-weight: 400;
 }
 .brand small {
   font-family: var(--font-sans);
@@ -184,7 +184,7 @@
   margin-top: 0.875rem;
   padding: 0.75rem;
   background: var(--blue-light);
-  border-left: 3px solid var(--blue);
+  border-radius: var(--radius-sm);
   font-size: 0.8125rem;
   color: var(--navy);
 }
@@ -253,7 +253,7 @@
   font-size: 0.65rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #8a95b8;
+  color: var(--exam-muted);
   margin-bottom: 0.3rem;
 }
 .chip b {

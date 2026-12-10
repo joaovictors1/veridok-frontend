@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veridok · Wireframe de UI do fluxo de casos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:#0b1130; --navy:#16224f; --blue:#1553e8; --blue-light:#e8effd; --paper:#fff; --surface:#f4f6fb;
+    --fiber:#e1e6f0; --fiber-strong:#c9d2e4; --graphite:#5a6478; --line-soft:#edf0f6;
+    --green:#1e8e5a; --green-bg:#e7f5ee; --green-ink:#175e3e;
+    --amber-bg:#fdf6e4; --amber-line:#d9a93a; --amber-ink:#6e5010;
+    --red:#b3261e; --red-bg:#fdecea; --red-ink:#7a2a24; --red-line:#f1c4c0; --gray-bg:#eef0f4;
+    --radius-panel:18px; --radius-button:8px;
+    --serif:Spectral, Georgia, serif; --sans:"IBM Plex Sans", system-ui, sans-serif; --mono:"IBM Plex Mono", ui-monospace, monospace;
+    --exam-bg:radial-gradient(120% 80% at 80% 0%, #1b2b66 0%, #0d1638 45%, #080d24 100%);
+    --shadow-raised:0 1px 2px rgba(11,17,48,.04), 0 12px 30px -20px rgba(11,17,48,.35);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#dfe4ee; color:var(--ink); font:400 15px/1.5 var(--sans); }
+  .doc { max-width:1320px; margin:0 auto; padding:48px 32px 96px; }
+  .doc > header h1 { font:400 40px/1.1 var(--serif); margin:0 0 8px; letter-spacing:-.01em; }
+  .doc > header p { color:var(--graphite); max-width:70ch; margin:0; }
+  section.frame { margin-top:56px; }
+  .frame-head { display:flex; align-items:baseline; gap:16px; margin-bottom:14px; flex-wrap:wrap; }
+  .frame-head h2 { font:400 26px/1.2 var(--serif); margin:0; }
+  .frame-head span { font:500 12px var(--mono); color:var(--graphite); text-transform:uppercase; letter-spacing:.1em; }
+  .row { display:flex; gap:28px; align-items:flex-start; flex-wrap:wrap; }
+  .screen { background:var(--surface); border-radius:14px; box-shadow:0 30px 60px -40px rgba(11,17,48,.6); overflow:hidden; border:1px solid var(--fiber-strong); }
+  .desk { flex:1 1 860px; min-width:0; }
+  .phone { width:360px; flex:0 0 360px; border-radius:28px; }
+  .bar { height:34px; background:var(--paper); border-bottom:1px solid var(--fiber); display:flex; align-items:center; padding:0 14px; gap:6px; }
+  .bar i { width:9px; height:9px; border-radius:50%; background:var(--fiber-strong); }
+  .bar b { margin-left:12px; font:400 12px var(--mono); color:var(--graphite); }
+  .app { display:grid; grid-template-columns:180px 1fr; min-height:640px; }
+  .side { background:var(--navy); padding:18px 14px; color:#aab4d4; font-size:13px; }
+  .side .logo { color:#fff; font:400 19px var(--serif); margin-bottom:22px; }
+  .side div { padding:7px 10px; border-radius:8px; }
+  .side .on { background:rgba(111,151,255,.16); color:#fff; }
+  .main { padding:24px 28px; min-width:0; }
+  .phone .main { padding:18px 16px; }
+  .crumbs { font:400 12px var(--mono); color:var(--graphite); }
+  .eyebrow, .kicker { font:500 11px var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--graphite); }
+  h3.page { font:400 30px/1.15 var(--serif); margin:6px 0 18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .panel { background:var(--paper); border:1px solid var(--fiber); border-radius:var(--radius-panel); padding:18px 20px; margin-bottom:16px; }
+  .panel.flush { padding:0; overflow:hidden; }
+  .panel h4 { font:400 19px/1.25 var(--serif); margin:0 0 4px; }
+  .panel .sub { color:var(--graphite); font-size:13px; margin:0 0 12px; }
+  .pill { display:inline-flex; align-items:center; gap:6px; font:500 12px var(--sans); padding:3px 10px; border-radius:999px; background:var(--gray-bg); color:var(--ink); white-space:nowrap; }
+  .pill.blue { background:var(--blue-light); color:var(--blue); }
+  .pill.amber { background:var(--amber-bg); color:var(--amber-ink); box-shadow:inset 0 0 0 1px var(--amber-line); }
+  .pill.green { background:var(--green-bg); color:var(--green-ink); }
+  .pill.red { background:var(--red-bg); color:var(--red-ink); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:40px; padding:0 16px; border-radius:var(--radius-button); font:500 14px var(--sans); border:1px solid var(--fiber-strong); background:var(--paper); color:var(--ink); white-space:nowrap; }
+  .btn.primary { background:var(--blue); color:#fff; border-color:var(--blue); box-shadow:0 1px 0 rgba(255,255,255,.2) inset, 0 6px 14px -8px rgba(21,83,232,.8); }
+  .btn.danger { color:var(--red); border-color:var(--red-line); }
+  .btn.light { background:#fff; color:var(--navy); border-color:#fff; }
+  .btn.sm { height:34px; padding:0 12px; font-size:13px; }
+  .btn.block { width:100%; }
+  .mono { font-family:var(--mono); font-size:13px; }
+  .muted { color:var(--graphite); }
+  .ph { background:repeating-linear-gradient(135deg, var(--line-soft) 0 8px, var(--paper) 8px 16px); border:1px dashed var(--fiber-strong); border-radius:10px; color:var(--graphite); font:400 12px var(--mono); display:grid; place-items:center; }
+  .note { font:400 12px/1.45 var(--sans); color:var(--blue); background:var(--blue-light); border-radius:8px; padding:8px 10px; margin-top:10px; }
+  .note b { font-weight:600; }
+  .anno { list-style:none; padding:0; margin:14px 0 0; display:grid; gap:6px; font-size:13px; color:var(--graphite); max-width:860px; }
+  .anno li::before { content:attr(data-n); display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--ink); color:#fff; font:500 11px var(--mono); margin-right:8px; }
+  .tag { position:relative; }
+  .tag::after { content:attr(data-n); position:absolute; top:-9px; right:-9px; width:20px; height:20px; border-radius:50%; background:var(--ink); color:#fff; font:500 11px/20px var(--mono); text-align:center; z-index:2; }
+
+  /* case detail */
+  .detail { display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:18px; align-items:start; }
+  .rail { background:var(--paper); border:1px solid var(--fiber); border-radius:var(--radius-panel); padding:18px; box-shadow:var(--shadow-raised); }
+  .rail .top { display:flex; justify-content:space-between; }
+  .rail h5 { font:400 21px/1.2 var(--serif); margin:8px 0 12px; }
+  .who { display:flex; align-items:center; gap:10px; font-size:14px; margin-bottom:8px; }
+  .av { width:26px; height:26px; border-radius:50%; background:var(--blue-light); color:var(--blue); display:grid; place-items:center; font:600 11px var(--sans); }
+  .actions { border-top:1px solid var(--line-soft); margin-top:14px; padding-top:14px; display:grid; gap:8px; }
+  .field-label { font-size:12px; color:var(--graphite); }
+  .select { height:40px; border:1px solid var(--fiber-strong); border-radius:8px; display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-size:14px; }
+  .railfoot { font-size:12px; color:var(--graphite); margin-top:12px; }
+  .railfoot a { color:var(--blue); }
+  .blocked { display:flex; gap:8px; font-size:13px; color:var(--graphite); }
+  .track { display:flex; gap:6px; align-items:center; }
+  .track span { flex:1; height:4px; border-radius:4px; background:var(--fiber); }
+  .track span.done { background:var(--blue); }
+  .track-labels { display:flex; justify-content:space-between; font:400 11px var(--mono); color:var(--graphite); margin-top:6px; }
+  .exam { background:var(--exam-bg); border-radius:var(--radius-panel); height:150px; color:#8a95b8; display:grid; place-items:center; font:400 12px var(--mono); margin-bottom:16px; }
+  .states { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:14px; margin-top:20px; }
+  .states .rail { box-shadow:none; padding:14px; }
+  .states h5 { font-size:17px; margin:6px 0 8px; }
+
+  /* list */
+  .seg { display:inline-flex; background:var(--gray-bg); border-radius:9px; padding:3px; gap:2px; }
+  .seg span { padding:6px 12px; border-radius:7px; font:500 13px var(--sans); color:var(--graphite); }
+  .seg span.on { background:var(--paper); color:var(--ink); box-shadow:0 1px 2px rgba(11,17,48,.12); }
+  .seg em { font-style:normal; font-family:var(--mono); font-size:12px; margin-left:6px; color:var(--graphite); }
+  .filterbar { display:flex; gap:10px; align-items:center; padding:14px 18px; border-bottom:1px solid var(--line-soft); flex-wrap:wrap; }
+  .input { height:36px; border:1px solid var(--fiber-strong); border-radius:8px; padding:0 12px; display:flex; align-items:center; color:var(--graphite); font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; font:500 11px var(--mono); text-transform:uppercase; letter-spacing:.08em; color:var(--graphite); padding:10px 18px; border-bottom:1px solid var(--fiber); }
+  td { padding:12px 18px; border-bottom:1px solid var(--line-soft); vertical-align:middle; }
+  td.mono { white-space:nowrap; }
+  td small { display:block; color:var(--graphite); font-size:12px; }
+  .r { text-align:right; }
+  a.open { color:var(--blue); font-weight:500; text-decoration:none; }
+  .funnel { display:grid; grid-template-columns:2fr 1fr 3fr 4fr; gap:6px; }
+  .funnel div { border-radius:8px; padding:8px 10px; font-size:12px; background:var(--gray-bg); }
+  .funnel div b { display:block; font:400 20px var(--serif); }
+  .funnel .a { background:var(--amber-bg); box-shadow:inset 0 0 0 2px var(--amber-line); }
+  .funnel .b { background:var(--blue-light); }
+  .funnel .g { background:var(--green-bg); }
+  .mlist div.item { padding:12px 16px; border-bottom:1px solid var(--line-soft); display:grid; gap:4px; }
+  .mlist .l1 { display:flex; justify-content:space-between; align-items:center; }
+
+  /* requests */
+  .md { display:grid; grid-template-columns:240px 1fr; min-height:470px; }
+  .qlist { border-right:1px solid var(--fiber); }
+  .qitem { padding:12px 16px; border-bottom:1px solid var(--line-soft); display:grid; gap:2px; }
+  .qitem.on { background:var(--blue-light); }
+  .qitem .l1 { display:flex; justify-content:space-between; gap:8px; }
+  .qdetail { display:flex; flex-direction:column; }
+  .qbody { padding:20px 22px; flex:1; }
+  .diff { display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center; background:var(--surface); border-radius:12px; padding:14px; margin:14px 0; }
+  .diff .before { color:var(--graphite); }
+  .quote { border-left:0; background:var(--surface); border-radius:10px; padding:12px 14px; font-style:italic; font-family:var(--serif); font-size:16px; margin-bottom:12px; }
+  .attach { display:flex; align-items:center; gap:10px; border:1px solid var(--fiber); border-radius:10px; padding:10px 12px; font-size:13px; margin-bottom:10px; }
+  .alert-amber { background:var(--amber-bg); color:var(--amber-ink); border-radius:10px; padding:10px 12px; font-size:13px; }
+  .decision { border-top:1px solid var(--fiber); padding:12px 22px; display:flex; align-items:center; gap:10px; background:var(--paper); }
+  .decision .count { margin-right:auto; white-space:nowrap; }
+  .stickyfoot { position:relative; border-top:1px solid var(--fiber); background:var(--paper); padding:12px 16px; display:flex; gap:8px; box-shadow:0 -12px 24px -20px rgba(11,17,48,.5); }
+
+  /* client */
+  .clienttop { display:flex; justify-content:space-between; align-items:center; padding:14px 28px; background:var(--paper); border-bottom:1px solid var(--fiber); }
+  .nextcard { background:var(--paper); border:1px solid var(--fiber); border-radius:var(--radius-panel); padding:24px 26px; box-shadow:var(--shadow-raised); margin-bottom:12px; }
+  .nextcard .sentence { font:400 34px/1.12 var(--serif); letter-spacing:-.01em; margin:10px 0 18px; max-width:22ch; }
+  .nextline { display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid var(--line-soft); padding-top:16px; margin-top:18px; flex-wrap:wrap; }
+  .counts { font-size:14px; color:var(--graphite); margin:0 0 18px 4px; }
+  .counts a { color:var(--blue); text-decoration:none; }
+  .navy { background:radial-gradient(90% 140% at 100% 0%, rgba(47,107,255,.35), transparent 60%), var(--navy); color:#fff; border-radius:var(--radius-panel); padding:20px 22px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .navy p { margin:0; color:#aab4d4; font-size:13px; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .legend { display:flex; gap:22px; flex-wrap:wrap; margin-top:12px; font-size:13px; color:var(--graphite); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header>
+    <p class="eyebrow">Veridok · /impeccable shape · 06/12/2026</p>
+    <h1>Fluxo de casos: plano de UI</h1>
+    <p>Wireframe de média fidelidade, desenhado com os tokens reais de "A Bancada de Exame". Dados fictícios. Círculos numerados apontam para as notas abaixo de cada tela. Especificação completa: seção 8 de <span class="mono">2026-12-06-shape-fluxo-de-casos.md</span>.</p>
+  </header>
+
+  <!-- A. CASE DETAIL -->
+  <section class="frame">
+    <div class="frame-head"><span>Superfície A</span><h2>Detalhe do caso: a bancada de trabalho</h2></div>
+    <div class="row">
+      <div class="screen desk">
+        <div class="bar"><i></i><i></i><i></i><b>/admin/cases/C-1042 · perfil Atendimento</b></div>
+        <div class="app">
+          <nav class="side"><div class="logo">Veridok</div><div>Visão geral</div><div class="on">Casos</div><div>Laudos</div><div>Pedidos</div><div>Financeiro</div><div>Integridade</div></nav>
+          <main class="main">
+            <div class="crumbs">Casos / C-1042</div>
+            <h3 class="page">Exame grafotécnico <span class="pill blue">Pago</span></h3>
+            <div class="detail">
+              <div>
+                <div class="panel"><h4>Andamento</h4>
+                  <div class="track" style="margin-top:12px"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span></span><span></span></div>
+                  <div class="track-labels"><span>Cadastro</span><span>Formulário</span><span>Envio</span><span>Triagem</span><span>Exame</span><span>Entrega</span></div>
+                </div>
+                <div class="panel"><h4>Dados do caso</h4><div class="ph" style="height:96px">Field grid atual: solicitante, documento, processo, valor, perito…</div></div>
+                <div class="exam">Bancada de exame (o único momento escuro, sem mudança)</div>
+                <div class="panel"><h4>Arquivos e hash SHA-256</h4><div class="ph" style="height:60px">FileList atual</div></div>
+                <div class="panel" id="custodia"><h4>Registro de custódia</h4><div class="ph" style="height:60px">Timeline: cada ação do trilho vira um evento aqui</div></div>
+              </div>
+              <aside class="rail tag" data-n="1">
+                <div class="top"><span class="kicker">Próxima ação</span><span class="mono muted">Etapa 4 de 6</span></div>
+                <h5>Pago, aguardando perito</h5>
+                <div class="who"><span class="muted" style="width:52px">Vez de</span><span class="av">AT</span>Atendimento</div>
+                <div class="who"><span class="muted" style="width:52px">Há</span><span class="pill amber tag" data-n="2">Parado · 4 dias úteis</span></div>
+                <div class="actions tag" data-n="3">
+                  <span class="field-label">Perito</span>
+                  <div class="select">Dra. Helena Prado <span class="muted">▾</span></div>
+                  <span class="btn primary block">Designar perito</span>
+                </div>
+                <p class="railfoot">Cada ação entra no <a href="#custodia">registro de custódia</a>.</p>
+              </aside>
+            </div>
+          </main>
+        </div>
+      </div>
+      <div class="screen phone">
+        <div class="bar"><b>390 · celular</b></div>
+        <main class="main">
+          <div class="crumbs">Casos / C-1042</div>
+          <h3 class="page" style="font-size:24px">Exame grafotécnico <span class="pill blue">Pago</span></h3>
+          <aside class="rail tag" data-n="4" style="margin-bottom:16px">
+            <div class="top"><span class="kicker">Próxima ação</span><span class="mono muted">4 de 6</span></div>
+            <h5>Pago, aguardando perito</h5>
+            <div class="who"><span class="av">AT</span>Atendimento · <span class="pill amber">Parado · 4 d.u.</span></div>
+            <div class="actions"><div class="select">Dra. Helena Prado <span class="muted">▾</span></div><span class="btn primary block" style="height:44px">Designar perito</span></div>
+          </aside>
+          <div class="panel"><h4>Andamento</h4><div class="ph" style="height:50px">CaseTrack</div></div>
+          <div class="panel"><h4>Dados do caso</h4><div class="ph" style="height:90px">Field grid</div></div>
+        </main>
+      </div>
+    </div>
+    <ol class="anno">
+      <li data-n="1">Trilho fixo (sticky) na coluna direita a partir de 62.5rem. Painel claro com <code>--shadow-raised</code>; é o único lugar com azul na tela.</li>
+      <li data-n="2"><code>StageAge</code>: com 3 ou mais dias úteis vira a pílula âmbar com a palavra "Parado"; abaixo disso, texto mono "há 2 dias úteis".</li>
+      <li data-n="3">A área de ação muda por etapa (veja os estados abaixo). Designar é direto, sem diálogo; o evento de custódia é o registro.</li>
+      <li data-n="4">No celular o trilho vem antes de tudo, não é fixo, e o botão tem 44px de altura e ocupa a largura toda.</li>
+    </ol>
+
+    <div class="states">
+      <div class="rail"><span class="kicker">Triagem</span><h5>Triagem</h5><div class="who"><span class="av">AT</span>Atendimento</div><div class="muted" style="font-size:13px">há 1 dia útil</div>
+        <div class="actions"><span class="btn primary block sm">Aceitar e cobrar R$ 1.800</span><span class="btn block sm">Pedir complemento</span></div></div>
+      <div class="rail"><span class="kicker">Insuficiente</span><h5>Material insuficiente</h5><div class="who"><span class="av">CL</span>Cliente</div><span class="pill amber">Parado · 5 d.u.</span>
+        <div class="actions"><span class="btn block sm">Lembrar cliente</span><span class="muted" style="font-size:12px">Último lembrete: nunca</span></div></div>
+      <div class="rail"><span class="kicker">Em exame · perito</span><h5>Em exame</h5><div class="who"><span class="av">HP</span>Dra. Helena Prado</div><div class="muted" style="font-size:13px">há 2 dias úteis</div>
+        <div class="actions"><span class="btn primary block sm">Registrar exame e emitir laudo</span></div></div>
+      <div class="rail"><span class="kicker">Em exame · outro perfil</span><h5>Em exame</h5><div class="who"><span class="av">HP</span>Dra. Helena Prado</div>
+        <div class="actions"><p class="blocked" style="margin:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Esta etapa é do perito designado: Dra. Helena Prado.</p></div></div>
+      <div class="rail"><span class="kicker">Entregue</span><h5>Laudo entregue</h5><p class="mono muted" style="margin:0 0 4px">L-0142 · 02/12 14:10</p><p class="mono muted" style="margin:0">hash a3f9…c21e</p>
+        <div class="actions"><span class="btn block sm">Ver laudo</span></div></div>
+    </div>
+    <p class="note"><b>Ícone de bloqueio:</b> no código é o <code>Lock</code> do lucide-react, com 16px. Erros de ação aparecem em <code>--red-ink</code>, com <code>role="alert"</code>, logo abaixo dos botões.</p>
+  </section>
+
+  <!-- B. CASES LIST -->
+  <section class="frame">
+    <div class="frame-head"><span>Superfície B</span><h2>Lista de casos: triagem</h2></div>
+    <div class="row">
+      <div class="screen desk">
+        <div class="bar"><i></i><i></i><i></i><b>/admin/cases</b></div>
+        <div class="app">
+          <nav class="side"><div class="logo">Veridok</div><div>Visão geral</div><div class="on">Casos</div><div>Laudos</div><div>Pedidos</div><div>Financeiro</div></nav>
+          <main class="main">
+            <span class="eyebrow">Operação</span>
+            <h3 class="page">Casos</h3>
+            <div class="panel tag" data-n="1"><h4>Casos por etapa</h4><p class="sub">Toque numa etapa para filtrar a tabela.</p>
+              <div class="funnel"><div>Triagem<b>4</b></div><div class="a">Insuficiente<b>2</b></div><div class="b">Em exame<b>7</b></div><div class="g">Entregues<b>10</b></div></div>
+            </div>
+            <div class="panel flush">
+              <div style="padding:16px 18px 0"><h4>Casos</h4><p class="sub">Parados primeiro; depois, há mais tempo na etapa.</p></div>
+              <div class="filterbar">
+                <span class="seg tag" data-n="2"><span class="on">Minha vez<em>4</em></span><span>Todos<em>23</em></span></span>
+                <span class="input" style="flex:1; min-width:200px">Buscar por nome ou nº do caso</span>
+                <span class="input">Todos os serviços ▾</span>
+              </div>
+              <table>
+                <thead><tr><th>Caso</th><th>Solicitante</th><th>Etapa</th><th>Vez de</th><th class="r">Na etapa há</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">C-1042</td><td>Marques &amp; Teixeira Advogados Associados<small>Exame grafotécnico · 3 escritas</small></td><td><span class="pill blue">Pago</span></td><td>Atendimento</td><td class="r"><span class="pill amber tag" data-n="3">Parado · 4 d.u.</span></td><td><a class="open">Abrir</a></td></tr>
+                  <tr><td class="mono">C-1038</td><td>Renata Calvo<small>Contraexame</small></td><td><span class="pill">Triagem</span></td><td>Atendimento</td><td class="r"><span class="pill amber">Parado · 3 d.u.</span></td><td><a class="open">Abrir</a></td></tr>
+                  <tr><td class="mono">C-1049</td><td>Oliveira Lima Sociedade de Advogados<small>Exame grafotécnico · 1 escrita</small></td><td><span class="pill">Triagem</span></td><td>Atendimento</td><td class="r mono muted">há 1 dia útil</td><td><a class="open">Abrir</a></td></tr>
+                  <tr><td class="mono">C-1051</td><td>Paulo Andrade<small>Documentoscopia</small></td><td><span class="pill blue">Pago</span></td><td>Atendimento</td><td class="r mono muted">hoje</td><td><a class="open">Abrir</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </main>
+        </div>
+      </div>
+      <div class="screen phone">
+        <div class="bar"><b>390 · celular</b></div>
+        <main class="main">
+          <h3 class="page" style="font-size:24px">Casos</h3>
+          <span class="seg" style="margin-bottom:12px"><span class="on">Minha vez<em>4</em></span><span>Todos<em>23</em></span></span>
+          <div class="panel flush mlist tag" data-n="4" style="margin-top:12px">
+            <div class="item"><div class="l1"><span class="mono">C-1042</span><span class="pill amber">Parado · 4 d.u.</span></div><span>Marques &amp; Teixeira Advogados…</span><span><span class="pill blue">Pago</span> <span class="muted" style="font-size:13px">· vez de Atendimento</span></span></div>
+            <div class="item"><div class="l1"><span class="mono">C-1038</span><span class="pill amber">Parado · 3 d.u.</span></div><span>Renata Calvo</span><span><span class="pill">Triagem</span> <span class="muted" style="font-size:13px">· vez de Atendimento</span></span></div>
+            <div class="item"><div class="l1"><span class="mono">C-1049</span><span class="mono muted">1 d.u.</span></div><span>Oliveira Lima Sociedade…</span><span><span class="pill">Triagem</span> <span class="muted" style="font-size:13px">· vez de Atendimento</span></span></div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <ol class="anno">
+      <li data-n="1">O funil fica onde está; cada segmento vira um botão que filtra pela etapa (<code>aria-pressed</code>). O filtro de status sai.</li>
+      <li data-n="2"><code>SegmentedFilter</code>: "Minha vez" é o padrão. Para o perito, mostra os casos designados a ele em exame.</li>
+      <li data-n="3">Parado é marcado só pela pílula âmbar com texto: nada de faixa lateral nem linha colorida. CPF, IP e valor saem da lista.</li>
+      <li data-n="4">Abaixo de 56rem, cada caso vira uma linha inteira clicável em três níveis. Nomes longos são cortados com reticências, sem rolagem lateral.</li>
+    </ol>
+  </section>
+
+  <!-- C. REQUESTS -->
+  <section class="frame">
+    <div class="frame-head"><span>Superfície C</span><h2>Pedidos de alteração: um de cada vez</h2></div>
+    <div class="row">
+      <div class="screen desk">
+        <div class="bar"><i></i><i></i><i></i><b>/admin/change-requests/pending</b></div>
+        <div class="app">
+          <nav class="side"><div class="logo">Veridok</div><div>Visão geral</div><div>Casos</div><div>Laudos</div><div class="on">Pedidos</div><div>Financeiro</div></nav>
+          <main class="main">
+            <span class="eyebrow">Atendimento</span>
+            <h3 class="page">Pedidos de alteração</h3>
+            <div class="panel flush">
+              <div class="md">
+                <div class="qlist tag" data-n="1">
+                  <div class="qitem on"><div class="l1"><span class="kicker" style="color:var(--blue)">CPF/CNPJ</span><span class="mono muted">3 d</span></div><span>Renata Calvo</span></div>
+                  <div class="qitem"><div class="l1"><span class="kicker">Nome</span><span class="mono muted">2 d</span></div><span>Paulo Andrade</span></div>
+                  <div class="qitem"><div class="l1"><span class="kicker">Telefone</span><span class="mono muted">1 d</span></div><span>Marques &amp; Teixeira…</span></div>
+                  <div class="qitem"><div class="l1"><span class="kicker">Endereço</span><span class="mono muted">hoje</span></div><span>Oliveira Lima…</span></div>
+                  <div class="qitem"><div class="l1"><span class="kicker">E-mail</span><span class="mono muted">hoje</span></div><span>Lúcia Ferraz</span></div>
+                </div>
+                <div class="qdetail">
+                  <div class="qbody">
+                    <span class="kicker">Pedido de alteração · CPF/CNPJ</span>
+                    <h4 style="font:400 22px var(--serif); margin:6px 0 2px">Renata Calvo</h4>
+                    <span class="muted" style="font-size:13px">pedido há 3 dias · 03/12 09:14</span>
+                    <div class="diff tag" data-n="2"><span class="mono before">123.456.789-00</span><span class="muted">→</span><span class="mono">123.456.789-09</span></div>
+                    <div class="quote">“O CPF foi digitado errado no cadastro; o certo é o do documento anexo.”</div>
+                    <div class="attach"><span class="mono">rg-renata-calvo.pdf</span><span class="muted" style="margin-left:auto">Ver documento</span></div>
+                    <div class="alert-amber">2 laudos já entregues mostram o CPF antigo. Eles não mudam; a alteração vale daqui em diante.</div>
+                  </div>
+                  <div class="decision tag" data-n="3"><span class="count mono muted">1 de 5 · ↑↓ para navegar</span><span class="btn danger sm">Recusar</span><span class="btn primary sm">Aprovar e ir para o próximo</span></div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+      <div class="screen phone">
+        <div class="bar"><b>390 · celular · detalhe aberto</b></div>
+        <main class="main" style="padding-bottom:0">
+          <span class="mono" style="color:var(--blue)">← Pedidos</span>
+          <p class="kicker" style="margin:14px 0 0">CPF/CNPJ · 1 de 5</p>
+          <h4 style="font:400 22px var(--serif); margin:4px 0">Renata Calvo</h4>
+          <div class="diff" style="grid-template-columns:1fr"><span class="mono before">123.456.789-00</span><span class="mono">→ 123.456.789-09</span></div>
+          <div class="quote" style="font-size:15px">“O CPF foi digitado errado no cadastro…”</div>
+          <div class="attach"><span class="mono">rg-renata-calvo.pdf</span></div>
+          <div class="alert-amber" style="margin-bottom:16px">2 laudos já entregues mostram o CPF antigo.</div>
+        </main>
+        <div class="stickyfoot tag" data-n="4"><span class="btn danger" style="height:44px">Recusar</span><span class="btn primary" style="flex:1; height:44px">Aprovar e próximo</span></div>
+      </div>
+    </div>
+    <ol class="anno">
+      <li data-n="1">Lista com botões de linha inteira e <code>aria-current</code>. O ativo usa <code>--blue-light</code>; nada de faixa lateral.</li>
+      <li data-n="2">Antes → depois: antes em graphite, depois em ink, ambos em mono quando o campo é documento.</li>
+      <li data-n="3">Barra de decisão no pé do painel. "Aprovar…" continua abrindo o <code>ConfirmDialog</code> com a caixa "Conferi o anexo" nos pedidos de identidade; ao confirmar, o foco vai para o próximo pedido.</li>
+      <li data-n="4">No celular, a barra fica presa ao rodapé da tela (sticky), com alvos de 44px.</li>
+    </ol>
+  </section>
+
+  <!-- D. CLIENT -->
+  <section class="frame">
+    <div class="frame-head"><span>Superfície D</span><h2>Área do cliente: em que pé está e o que eu faço</h2></div>
+    <div class="row">
+      <div class="screen desk">
+        <div class="bar"><i></i><i></i><i></i><b>/client/dashboard · vez do cliente</b></div>
+        <div class="clienttop"><span style="font:400 19px var(--serif)">Veridok</span><span class="muted" style="font-size:13px">Painel · Casos · Pedidos · Perfil</span></div>
+        <main class="main" style="max-width:920px">
+          <span class="eyebrow">Painel do cliente</span>
+          <h3 class="page">Olá, Renata.</h3>
+          <div class="nextcard tag" data-n="1">
+            <div style="display:flex; justify-content:space-between; align-items:center"><span class="mono muted">C-1038 · Contraexame</span><span class="pill amber">Precisamos de mais material</span></div>
+            <p class="sentence">Faltam documentos para o perito começar.</p>
+            <div class="track"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span></span><span></span></div>
+            <div class="track-labels"><span>Cadastro</span><span>Formulário</span><span>Envio</span><span>Triagem</span><span>Exame</span><span>Entrega</span></div>
+            <div class="nextline"><span>Envie o complemento pedido até <b>12/12</b>. Sem ele, o caso fica parado na triagem.</span><span class="btn primary">Enviar complemento</span></div>
+          </div>
+          <p class="counts tag" data-n="2" style="display:inline-block">3 casos em andamento · <a>1 laudo disponível</a></p>
+          <div class="split">
+            <div class="panel"><h4>Seus arquivos</h4><p class="sub">Cada envio recebe data, hora e código de integridade</p><div class="ph" style="height:70px">CustodySummary atual</div></div>
+            <div class="navy tag" data-n="3"><div><p class="kicker" style="color:#8a95b8">Nova solicitação</p><span style="font:400 20px var(--serif)">Enviar um novo caso</span></div><span class="btn light sm">Enviar novo caso</span></div>
+          </div>
+          <div class="panel"><h4>Casos recentes</h4><div class="ph" style="height:60px">CaseCard atual</div></div>
+        </main>
+      </div>
+      <div class="screen phone">
+        <div class="bar"><b>390 · nada a fazer</b></div>
+        <main class="main">
+          <h3 class="page" style="font-size:24px">Olá, Renata.</h3>
+          <div class="nextcard tag" data-n="4" style="padding:18px">
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap"><span class="mono muted">C-1042</span><span class="pill blue">Em exame pelo perito</span></div>
+            <p class="sentence" style="font-size:26px">O perito está examinando seus documentos.</p>
+            <div class="track"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span></span></div>
+            <div class="nextline"><span class="muted">Nada a fazer agora. Avisamos quando o laudo sair.</span></div>
+          </div>
+          <p class="counts">2 casos em andamento · <a>1 laudo</a></p>
+          <div class="navy" style="flex-direction:column; align-items:flex-start"><span style="font:400 18px var(--serif)">Enviar um novo caso</span><span class="btn light sm">Enviar novo caso</span></div>
+        </main>
+      </div>
+    </div>
+    <ol class="anno">
+      <li data-n="1"><code>NextActionCard</code> no lugar dos três StatCards. Mostra o caso que pede algo do cliente ou, se nenhum pede, o mais recente. A frase vem em Spectral grande e a linha do tempo tem 6 etapas, sem "Revisão".</li>
+      <li data-n="2">Os números viram uma linha de links discreta.</li>
+      <li data-n="3">O bloco navy existente continua; o botão segue <code>light</code>. O único azul é o "Enviar complemento".</li>
+      <li data-n="4">Quando não é a vez do cliente, não há botão nenhum: só a frase "Nada a fazer agora".</li>
+    </ol>
+  </section>
+
+  <section class="frame">
+    <div class="frame-head"><span>Legenda</span><h2>Sinais usados</h2></div>
+    <div class="legend">
+      <span><span class="btn primary sm">Primário</span> uma vez por tela</span>
+      <span><span class="pill amber">Parado · 4 d.u.</span> 3+ dias úteis na etapa</span>
+      <span><span class="pill blue">Pago</span> <span class="pill">Triagem</span> <span class="pill green">Entregue</span> pílulas de etapa existentes</span>
+      <span><span class="ph" style="display:inline-grid; width:110px; height:24px">existente</span> sem mudança</span>
+    </div>
+  </section>
+</div>
+</body>
+</html>

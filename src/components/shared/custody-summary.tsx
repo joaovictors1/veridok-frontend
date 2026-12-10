@@ -1,6 +1,7 @@
+import { Check, TriangleAlert } from "lucide-react";
 import { Ring } from "@/components/charts";
 import { shortHash } from "@/lib/format";
-import type { CaseFile } from "@/types/domain";
+import type { CaseFile, IntegrityCheck } from "@/types/domain";
 import styles from "./custody-summary.module.css";
 
 interface CustodySummaryProps {
@@ -9,11 +10,14 @@ interface CustodySummaryProps {
   recent?: number;
   /** Line under the count, e.g. "arquivos com hash idêntico ao do recebimento". */
   caption: string;
+  /** Last known integrity checks; when given they decide each file's state (the admin's single source of truth). */
+  checks?: Record<string, IntegrityCheck>;
 }
 
 /** Integrity ring for a set of files plus the most recent ones as page thumbnails with their hash. */
-export function CustodySummary({ files, recent = 4, caption }: CustodySummaryProps) {
-  const intact = files.filter((f) => f.sha256 === f.currentHash).length;
+export function CustodySummary({ files, recent = 4, caption, checks }: CustodySummaryProps) {
+  const isIntact = (f: CaseFile) => (checks?.[f.id] ? checks[f.id].ok : f.sha256 === f.currentHash);
+  const intact = files.filter(isIntact).length;
   const latest = files
     .slice()
     .sort((a, b) => b.receivedAt.localeCompare(a.receivedAt))
@@ -40,10 +44,14 @@ export function CustodySummary({ files, recent = 4, caption }: CustodySummaryPro
                 {f.caseId} · {shortHash(f.sha256)}
               </span>
             </span>
-            {f.sha256 === f.currentHash ? (
-              <span className={styles.ok}>✓ íntegro</span>
+            {isIntact(f) ? (
+              <span className={styles.ok}>
+                <Check size={12} className="inline-icon" aria-hidden="true" /> íntegro
+              </span>
             ) : (
-              <span className={styles.bad}>⚠ divergente</span>
+              <span className={styles.bad}>
+                <TriangleAlert size={12} className="inline-icon" aria-hidden="true" /> divergente
+              </span>
             )}
           </li>
         ))}

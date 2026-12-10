@@ -15,7 +15,7 @@
   background: var(--paper);
   border: 1px dashed var(--fiber-strong);
   padding: 0.25rem 0.375rem 0.25rem 0.75rem;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 .viewAs :global(select) {
   min-height: 2.25rem;

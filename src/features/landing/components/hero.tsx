@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { CountUp, Magnetic, useSafeReducedMotion } from "@/components/motion";
@@ -19,9 +20,6 @@ export function Hero() {
         <span className={styles.grain} aria-hidden="true" />
         <div className={`${shared.container} ${styles.grid}`}>
           <div className={styles.text}>
-            <p className={`${styles.eyebrow} ${styles.fade}`} style={{ animationDelay: "0ms" }}>
-              Perícia grafotécnica e documentoscopia
-            </p>
             <h1 id="hero-title" className={styles.title}>
               <span className={styles.line}>
                 <span style={{ animationDelay: "100ms" }}>A verdade está</span>
@@ -41,7 +39,7 @@ export function Hero() {
                 <a href="#solicitar" className={`${shared.btn} ${shared.btnPrimary}`}>
                   Solicitar análise{" "}
                   <span className={shared.arrow} aria-hidden="true">
-                    →
+                    <ArrowRight size={16} />
                   </span>
                 </a>
               </Magnetic>

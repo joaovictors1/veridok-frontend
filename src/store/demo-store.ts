@@ -8,7 +8,7 @@ import {
   ROLE_LABELS,
   SERVICE_LABELS,
 } from "@/lib/constants";
-import { formatCurrency, nowIso } from "@/lib/format";
+import { formatCurrency, nowIso, TODAY } from "@/lib/format";
 import { fakeHash } from "@/lib/hash";
 import { OWNER_ONLY_PERMISSIONS, PERMISSION_LABELS, ROLE_PERMISSIONS, permissionsOf } from "@/lib/permissions";
 import type {
@@ -23,11 +23,29 @@ import type {
   IntegrityCheck,
   Payment,
   Permission,
+  ReportConclusion,
   Role,
   TeamMember,
 } from "@/types/domain";
 
 type Listener = () => void;
+
+/** Time of the demo's routine integrity sweep (illustrative: there is no scheduler in the prototype). */
+export const ROUTINE_SWEEP_AT = `${TODAY}T03:00:00`;
+
+function checkOf(file: CaseFile, checkedAt: string): IntegrityCheck {
+  return {
+    ok: file.sha256 === file.currentHash,
+    registeredHash: file.sha256,
+    currentHash: file.currentHash,
+    receivedAt: file.receivedAt,
+    checkedAt,
+  };
+}
+
+function sweepChecks(files: CaseFile[], checkedAt: string): Record<string, IntegrityCheck> {
+  return Object.fromEntries(files.map((f) => [f.id, checkOf(f, checkedAt)]));
+}
 
 export interface InviteInput {
   name: string;
@@ -57,8 +75,16 @@ function requireReason(reason: string | undefined): string {
 export class DemoStore {
   db: Database = createSeedDatabase();
   session: AdminSession = { role: "owner", actor: DEMO_OWNER_NAME, memberId: "e-01" };
-  checks: Record<string, IntegrityCheck> = {};
+  /**
+   * Last known integrity state of every file. Seeded from the routine sweep so every screen reads the same
+   * truth from the first render; "Verificar agora" and new uploads overwrite entries.
+   */
+  checks: Record<string, IntegrityCheck> = sweepChecks(this.db.files, ROUTINE_SWEEP_AT);
   verifying: Record<string, boolean> = {};
+  /** When a divergence was formally registered as a custody incident, by file id. */
+  incidents: Record<string, string> = {};
+  /** Last reminder sent to the client, by case id (simulated: nothing is sent). */
+  reminders: Record<string, string> = {};
 
   private version = 0;
   private listeners = new Set<Listener>();
@@ -241,6 +267,7 @@ export class DemoStore {
     };
     file.currentHash = file.sha256;
     this.db.files.push(file);
+    this.checks[file.id] = checkOf(file, at);
     record.fileIds.push(file.id);
     record.custody.push({
       at,
@@ -382,12 +409,150 @@ export class DemoStore {
     return request;
   }
 
+  // --------------------------------------------------------- admin: case flow
+  /** Team members who can be designated as the case's expert: active, with a professional licence. */
+  experts(): TeamMember[] {
+    return this.db.team.filter(
+      (m) => m.status === "active" && m.license && (m.role === "expert" || m.role === "owner"),
+    );
+  }
+
+  private caseOrThrow(caseId: string): CaseRecord {
+    const record = this.caseById(caseId);
+    if (!record) throw new Error("Caso não encontrado");
+    return record;
+  }
+
+  /** Triage accepted: opens the charge, so the client's move is to pay. */
+  acceptAndCharge(caseId: string): Payment {
+    this.require("case.operate");
+    const record = this.caseOrThrow(caseId);
+    if (record.status !== "triage") throw new Error("Só casos em triagem podem ser aceitos");
+    if (this.db.payments.some((p) => p.caseId === caseId && p.status !== "paid")) {
+      throw new Error("Este caso já tem uma cobrança em aberto");
+    }
+    if (!record.amount) throw new Error("Defina o valor do caso antes de cobrar");
+    const at = nowIso();
+    const method = record.paymentMethod ?? "pix";
+    record.paymentMethod = method;
+    const payment: Payment = {
+      id: `P-${caseId.slice(-4)}-${this.db.payments.length + 1}`,
+      caseId,
+      userId: record.userId,
+      service: record.service,
+      signatures: record.signatures,
+      urgent: record.urgent,
+      date: at.slice(0, 10),
+      method,
+      status: "pending",
+      amount: record.amount,
+    };
+    this.db.payments.push(payment);
+    record.custody.push({
+      at,
+      text: `Triagem deferida por ${this.session.actor} — cobrança de ${formatCurrency(record.amount)} emitida (${PAYMENT_METHOD_LABELS[method]})`,
+    });
+    this.log("Triagem deferida e cobrança emitida", `${caseId} · ${formatCurrency(record.amount)}`);
+    this.emit();
+    return payment;
+  }
+
+  /** Triage found the material insufficient: the client's move is to send a supplement. */
+  requestSupplement(caseId: string, note: string): void {
+    this.require("case.operate");
+    const record = this.caseOrThrow(caseId);
+    if (record.status !== "triage") throw new Error("Só casos em triagem podem pedir complemento");
+    const what = requireReason(note);
+    record.status = "insufficient";
+    record.clientNote = what;
+    record.custody.push({
+      at: nowIso(),
+      text: `Triagem: material insuficiente — cliente notificado; nenhum valor cobrado`,
+    });
+    this.log("Complemento pedido ao cliente", `${caseId} · ${what}`);
+    this.emit();
+  }
+
+  /** Simulated reminder to the client; recorded in the access log, not in the custody chain. */
+  remindClient(caseId: string): void {
+    this.require("case.operate");
+    this.caseOrThrow(caseId);
+    this.reminders[caseId] = nowIso();
+    this.log("Lembrete enviado ao cliente (simulado)", caseId);
+    this.emit();
+  }
+
+  /** Paid case handed to an expert: it moves to examination. */
+  assignExpert(caseId: string, memberId: string): void {
+    this.require("case.operate");
+    const record = this.caseOrThrow(caseId);
+    if (record.status !== "paid") throw new Error("Só casos pagos podem receber perito");
+    const expert = this.experts().find((m) => m.id === memberId);
+    if (!expert) throw new Error("Escolha um perito ativo");
+    const at = nowIso();
+    record.expert = expert.name;
+    record.status = "examination";
+    record.custody.push({ at, text: `Caso atribuído ao perito ${expert.name} por ${this.session.actor}` });
+    this.log("Perito designado", `${caseId} · ${expert.name}`);
+    this.emit();
+  }
+
+  /** The designated expert records the exam and issues the report: the case is delivered. */
+  issueReport(caseId: string, conclusion: ReportConclusion): ExpertReport {
+    this.require("report.issue");
+    const record = this.caseOrThrow(caseId);
+    if (record.status !== "examination") throw new Error("Só casos em exame podem receber laudo");
+    if (record.expert !== this.session.actor)
+      throw new Error(`Só o perito designado (${record.expert}) emite este laudo`);
+    const at = nowIso();
+    const id = `L-2026-${caseId.slice(-3)}`;
+    const file: CaseFile = {
+      id: `a-${caseId}-laudo`,
+      caseId,
+      name: `laudo_${id}.pdf`,
+      type: "report",
+      size: "8,4 MB",
+      receivedAt: at,
+      sha256: fakeHash(caseId + id + at),
+      currentHash: "",
+    };
+    file.currentHash = file.sha256;
+    this.db.files.push(file);
+    this.checks[file.id] = checkOf(file, at);
+    const report: ExpertReport = {
+      id,
+      caseId,
+      requester: this.user(record.userId)?.name ?? "",
+      expert: record.expert,
+      issuedAt: at,
+      conclusion,
+      reportFileId: file.id,
+      examinedFileIds: record.fileIds.slice(),
+    };
+    this.db.reports.push(report);
+    record.fileIds.push(file.id);
+    record.status = "delivered";
+    record.deliveredAt = at;
+    record.custody.push({ at, text: `Laudo ${id} emitido e assinado digitalmente — hash do PDF registrado` });
+    this.log("Laudo emitido", `${id} · ${caseId}`);
+    this.emit();
+    return report;
+  }
+
   // ----------------------------------------------------------- admin: finance
   confirmPayment(paymentId: string): void {
     this.require("finance.operate");
     const payment = this.paymentById(paymentId)!;
     payment.status = "paid";
     payment.confirmedAt = nowIso();
+    const record = this.caseById(payment.caseId);
+    if (record && record.status === "triage") {
+      record.status = "paid";
+      record.custody.push({
+        at: payment.confirmedAt,
+        text: `Pagamento confirmado — ${PAYMENT_METHOD_LABELS[payment.method]} — deferimento da triagem`,
+      });
+    }
     this.log(
       "Pagamento confirmado",
       `${payment.id} · ${payment.caseId} · ${PAYMENT_METHOD_LABELS[payment.method]} · ${formatCurrency(payment.amount)}`,
@@ -427,13 +592,7 @@ export class DemoStore {
         const results = fileIds.map((id) => {
           delete this.verifying[id];
           const file = this.fileById(id)!;
-          const check: IntegrityCheck = {
-            ok: file.sha256 === file.currentHash,
-            registeredHash: file.sha256,
-            currentHash: file.currentHash,
-            receivedAt: file.receivedAt,
-            checkedAt: nowIso(),
-          };
+          const check = checkOf(file, nowIso());
           this.checks[id] = check;
           this.log(
             "Verificação de integridade",
@@ -445,6 +604,37 @@ export class DemoStore {
         resolve(results);
       }, 900);
     });
+  }
+
+  /** Files whose last known check diverges from the hash registered on receipt, most recent first. */
+  divergentFiles(): CaseFile[] {
+    return this.db.files
+      .filter((f) => this.checks[f.id] && !this.checks[f.id].ok)
+      .sort((a, b) => b.receivedAt.localeCompare(a.receivedAt));
+  }
+
+  /** The most recent check time across all files (the sweep, or a later manual verification). */
+  lastCheckAt(): string | null {
+    const times = Object.values(this.checks).map((c) => c.checkedAt);
+    return times.length ? times.sort().at(-1)! : null;
+  }
+
+  /** Records a divergence in the case's custody log and the access log. Idempotent per file. */
+  registerIncident(fileId: string): void {
+    this.require("view.custody");
+    const file = this.fileById(fileId);
+    if (!file) throw new Error("Arquivo não encontrado");
+    const check = this.checks[fileId];
+    if (!check || check.ok) throw new Error("Este arquivo não tem divergência registrada");
+    if (this.incidents[fileId]) return;
+    const at = nowIso();
+    this.incidents[fileId] = at;
+    this.caseById(file.caseId)?.custody.push({
+      at,
+      text: `Incidente de integridade: ${file.name} — o hash atual não corresponde ao registrado no recebimento. Registrado por ${this.session.actor}.`,
+    });
+    this.log("Incidente de integridade registrado", `${file.name} · ${file.caseId}`);
+    this.emit();
   }
 
   logDownload(fileId: string): void {
@@ -561,11 +751,11 @@ export class DemoStore {
 
   togglePermission(memberId: string, permission: Permission): void {
     if (OWNER_ONLY_PERMISSIONS.includes(permission)) {
-      throw new Error("Permissão exclusiva do Dono — não pode ser delegada");
+      throw new Error("Permissão exclusiva do Admin — não pode ser delegada");
     }
     this.require("team.manage");
     const member = this.memberById(memberId)!;
-    if (member.role === "owner") throw new Error("O Dono tem todas as permissões");
+    if (member.role === "owner") throw new Error("O Admin tem todas as permissões");
     const base = ROLE_PERMISSIONS[member.role];
     const has = permissionsOf(member).includes(permission);
     if (has) {

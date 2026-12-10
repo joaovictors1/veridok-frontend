@@ -1,7 +1,8 @@
 "use client";
 
+import { ArrowRight, FileText, Lock, Paperclip } from "lucide-react";
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useId, useState } from "react";
 import {
   Alert,
   Button,
@@ -15,9 +16,11 @@ import {
   useToast,
 } from "@/components/ui";
 import { REQUEST_STATUS, REQUEST_TYPE_LABELS } from "@/lib/constants";
-import { formatDate, maskEmail } from "@/lib/format";
+import { formatDate, maskEmail, pluralize } from "@/lib/format";
 import { useDemoStore } from "@/store/use-demo-store";
 import type { ChangeRequest, ChangeRequestStatus } from "@/types/domain";
+import type { Decision } from "../components/request-triage";
+import { RequestTriage } from "../components/request-triage";
 import { UserLink } from "../helpers";
 import styles from "./change-requests-view.module.css";
 
@@ -53,6 +56,7 @@ export function ChangeRequestsView() {
   const store = useDemoStore();
   const toast = useToast();
   const [dialog, setDialog] = useState<Dialog>(null);
+  const [decided, setDecided] = useState<Decision[]>([]);
 
   const status = SEGMENT_STATUS[segment];
   if (!status) {
@@ -74,6 +78,8 @@ export function ChangeRequestsView() {
     .filter((r) => r.status === status)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const dialogRequest = dialog ? store.requestById(dialog.id) : undefined;
+  // The pending queue is worked oldest first, one request at a time.
+  const queue = status === "pending" ? list.slice().reverse() : [];
 
   function approveToast(r: ChangeRequest) {
     const user = store.user(r.userId)!;
@@ -85,7 +91,6 @@ export function ChangeRequestsView() {
   return (
     <>
       <PageHeader
-        eyebrow="Operação"
         title="Pedidos de alteração"
         description="Alterações cadastrais solicitadas pelos clientes. Nada muda no cadastro sem aprovação, e toda decisão fica no histórico do usuário e no registro de acessos."
       />
@@ -98,31 +103,48 @@ export function ChangeRequestsView() {
           active: key === status,
         }))}
       />
-      <Panel padded={false}>
-        {list.length === 0 && <p className={styles.none}>Nenhum pedido nesta situação.</p>}
-        {list.map((r) => (
-          <RequestCard
-            key={r.id}
-            request={r}
-            onApprove={() => setDialog({ kind: "approve", id: r.id })}
-            onRefuse={() => setDialog({ kind: "refuse", id: r.id })}
-            onSimulateConfirmation={() => {
-              store.confirmEmailChange(r.id);
-              toast("Cliente confirmou o novo e-mail (simulado). Login atualizado.");
-            }}
-          />
-        ))}
-      </Panel>
+      {status === "pending" ? (
+        <RequestTriage
+          queue={queue}
+          decided={decided}
+          paused={dialog !== null}
+          onApprove={(r) => setDialog({ kind: "approve", id: r.id })}
+          onRefuse={(r) => setDialog({ kind: "refuse", id: r.id })}
+          renderNote={(r) => <DeliveredReportsNote request={r} />}
+        />
+      ) : (
+        <Panel padded={false}>
+          {list.length === 0 && <p className={styles.none}>Nenhum pedido nesta situação.</p>}
+          {list.map((r) => (
+            <RequestCard
+              key={r.id}
+              request={r}
+              onApprove={() => setDialog({ kind: "approve", id: r.id })}
+              onRefuse={() => setDialog({ kind: "refuse", id: r.id })}
+              onSimulateConfirmation={() => {
+                store.confirmEmailChange(r.id);
+                toast("Cliente confirmou o novo e-mail (simulado). Login atualizado.");
+              }}
+            />
+          ))}
+        </Panel>
+      )}
 
       <DialogPresence>
         {dialog?.kind === "approve" && dialogRequest && (
           <ConfirmDialog
             key={`approve-${dialogRequest.id}`}
             title={`Aprovar ${REQUEST_TYPE_LABELS[dialogRequest.type].toLowerCase()}`}
-            confirmLabel="Aprovar"
+            confirmLabel={status === "pending" ? "Aprovar e ir para o próximo" : "Aprovar"}
+            acknowledge={
+              dialogRequest.attachment && store.permissionForRequest(dialogRequest) === "request.approveIdentity"
+                ? `Conferi ${dialogRequest.attachment} e ele comprova a alteração.`
+                : undefined
+            }
             onClose={() => setDialog(null)}
             onConfirm={() => {
               store.approveRequest(dialogRequest.id);
+              setDecided((d) => [...d, { id: dialogRequest.id, outcome: "approved" }]);
               toast(approveToast(dialogRequest));
             }}
           >
@@ -132,10 +154,15 @@ export function ChangeRequestsView() {
             {dialogRequest.type !== "password" && (
               <div className={styles.change}>
                 <span className={styles.before}>{dialogRequest.before}</span>
-                <span aria-hidden="true">→</span>
+                <ArrowRight size={14} aria-hidden="true" />
                 <span className={styles.after}>{dialogRequest.after}</span>
               </div>
             )}
+            <p className={styles.reason}>Motivo informado: “{dialogRequest.reason}”</p>
+            {dialogRequest.attachment && (
+              <AttachmentPreview name={dialogRequest.attachment} sentAt={dialogRequest.createdAt} />
+            )}
+            <DeliveredReportsNote request={dialogRequest} />
             <p className={styles.hint}>
               {dialogRequest.type === "email"
                 ? "Um link de confirmação será enviado ao novo e-mail. O login muda quando o cliente confirmar."
@@ -157,6 +184,7 @@ export function ChangeRequestsView() {
             onClose={() => setDialog(null)}
             onConfirm={(reason) => {
               store.refuseRequest(dialogRequest.id, reason);
+              setDecided((d) => [...d, { id: dialogRequest.id, outcome: "refused" }]);
               toast("Pedido recusado. O cliente verá o motivo.", "warning");
             }}
           >
@@ -183,15 +211,15 @@ function RequestCard({ request: r, onApprove, onRefuse, onSimulateConfirmation }
   const user = store.user(r.userId)!;
   const permission = store.permissionForRequest(r);
   const allowed = store.can(permission);
+  const hintId = useId();
   const identity = permission === "request.approveIdentity";
-  const deliveredCount = store.deliveredCount(user.id);
   const missingAttachment = identity && !r.attachment;
   const hint =
     missingAttachment && allowed
       ? "Pedido sem documento comprobatório — peça o anexo ao cliente ou recuse"
       : !allowed
         ? identity
-          ? "Somente o Dono aprova alteração de identidade"
+          ? "Somente o Admin aprova alteração de identidade"
           : "Seu perfil não aprova pedidos"
         : "";
 
@@ -215,22 +243,15 @@ function RequestCard({ request: r, onApprove, onRefuse, onSimulateConfirmation }
         ) : (
           <>
             <span className={styles.before}>{r.before || "—"}</span>
-            <span aria-hidden="true">→</span>
+            <ArrowRight size={14} aria-hidden="true" />
             <span className={styles.after}>{r.after}</span>
           </>
         )}
       </div>
       <p className={styles.reason}>Motivo informado: “{r.reason}”</p>
-      {r.attachment && <span className={styles.attachment}>📎 {r.attachment}</span>}
+      {r.attachment && <AttachmentPreview name={r.attachment} sentAt={r.createdAt} />}
 
-      {identity && deliveredCount > 0 && (
-        <Alert tone="amber">
-          <span>
-            Este cadastro tem <strong>{deliveredCount} laudo(s) emitido(s)</strong>. A alteração não modifica laudos
-            anteriores — eles continuam com o nome/documento da data de emissão.
-          </span>
-        </Alert>
-      )}
+      <DeliveredReportsNote request={r} />
       {missingAttachment && <Alert tone="red">Pedido sem documento comprobatório — não deve ser aprovado.</Alert>}
       {r.type === "password" && (
         <Alert tone="blue">
@@ -256,13 +277,27 @@ function RequestCard({ request: r, onApprove, onRefuse, onSimulateConfirmation }
       <div className={styles.actions}>
         {r.status === "pending" && (
           <>
-            <Button size="sm" disabled={!allowed || missingAttachment} title={hint} onClick={onApprove}>
-              Aprovar
-            </Button>
-            <Button size="sm" variant="danger" disabled={!allowed} title={allowed ? "" : hint} onClick={onRefuse}>
-              Recusar
-            </Button>
-            {hint && <span className={styles.meta}>🔒 {hint}</span>}
+            {allowed && (
+              <>
+                <Button
+                  size="sm"
+                  disabled={missingAttachment}
+                  aria-describedby={hint ? hintId : undefined}
+                  onClick={onApprove}
+                >
+                  Aprovar
+                </Button>
+                <Button size="sm" variant="danger" onClick={onRefuse}>
+                  Recusar
+                </Button>
+              </>
+            )}
+            {hint && (
+              <span id={hintId} className={`${styles.meta} ${styles.lockHint}`}>
+                <Lock size={14} aria-hidden="true" />
+                {hint}
+              </span>
+            )}
           </>
         )}
         {r.status === "awaitingConfirmation" && (
@@ -278,5 +313,65 @@ function RequestCard({ request: r, onApprove, onRefuse, onSimulateConfirmation }
         </Button>
       </div>
     </article>
+  );
+}
+
+/** Identity changes on a client with issued reports: past reports keep the data they were issued with. */
+function DeliveredReportsNote({ request }: { request: ChangeRequest }) {
+  const store = useDemoStore();
+  const count = store.deliveredCount(request.userId);
+  if (store.permissionForRequest(request) !== "request.approveIdentity" || count === 0) return null;
+  return (
+    <Alert tone="amber">
+      <span>
+        Este cadastro tem{" "}
+        <strong>
+          {count} {pluralize(count, "laudo emitido", "laudos emitidos")}
+        </strong>
+        . A alteração não modifica laudos anteriores: eles continuam com o nome/documento da data de emissão.
+      </span>
+    </Alert>
+  );
+}
+
+/** The client's supporting document, opened in place so the decision is made looking at it. */
+function AttachmentPreview({ name, sentAt }: { name: string; sentAt: string }) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const title = name
+    .replace(/\.[a-z0-9]+$/i, "")
+    .replace(/[_-]+/g, " ")
+    .replace(/^./, (c) => c.toUpperCase());
+
+  return (
+    <div className={styles.attachmentBlock}>
+      <button
+        type="button"
+        className={styles.attachment}
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <Paperclip size={15} aria-hidden="true" />
+        <span className={styles.attachmentName}>{name}</span>
+        <span className={styles.attachmentAction}>{open ? "Ocultar documento" : "Ver documento"}</span>
+      </button>
+      {open && (
+        <figure id={panelId} className={styles.preview}>
+          <div className={styles.sheet} aria-hidden="true">
+            <FileText size={18} className={styles.sheetIcon} />
+            <p className={styles.sheetTitle}>{title}</p>
+            {Array.from({ length: 7 }, (_, i) => (
+              <span key={i} className={styles.sheetLine} style={{ width: `${[92, 100, 86, 97, 74, 100, 58][i]}%` }} />
+            ))}
+            <span className={styles.sheetSignature} />
+          </div>
+          <figcaption className={styles.previewCaption}>
+            Enviado pelo cliente em {formatDate(sentAt, true)}. Pré-visualização ilustrativa: o arquivo é fictício nesta
+            demonstração.
+          </figcaption>
+        </figure>
+      )}
+    </div>
   );
 }

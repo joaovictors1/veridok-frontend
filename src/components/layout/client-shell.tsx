@@ -1,15 +1,16 @@
 "use client";
 
-import { CircleHelp, LogOut } from "lucide-react";
+import { ArrowUpRight, CircleHelp, LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Avatar } from "@/components/ui";
-import { buildClientCommands, CLIENT_NAV } from "@/features/client/commands";
+import { buildClientCommands, CLIENT_DATA_TABS, CLIENT_NAV } from "@/features/client/commands";
 import { DEMO_CLIENT_ID } from "@/data/seed";
 import { useDemoStore } from "@/store/use-demo-store";
 import { PanelShell } from "./panel-shell";
 import type { ShellNavGroup } from "./panel-shell";
+import { SectionTabs } from "./section-tabs";
 import styles from "./shell.module.css";
 
 export function ClientShell({ children }: { children: ReactNode }) {
@@ -27,14 +28,30 @@ export function ClientShell({ children }: { children: ReactNode }) {
       items: CLIENT_NAV.map((item) => ({
         key: item.href,
         ...item,
-        active: pathname.startsWith(item.href),
+        active:
+          pathname.startsWith(item.href) ||
+          (item.href === "/client/profile" && pathname.startsWith("/client/requests")),
         badge:
-          item.href === "/client/requests"
-            ? { count: awaiting, label: "aguardando confirmação", tone: "blue" as const }
+          item.href === "/client/profile"
+            ? { count: awaiting, label: "pedidos aguardando sua confirmação", tone: "blue" as const }
             : undefined,
       })),
     },
   ];
+
+  const inData = CLIENT_DATA_TABS.some((t) => pathname === t.href);
+  const subnav = inData ? (
+    <SectionTabs
+      label="Páginas de Meus dados"
+      tabs={CLIENT_DATA_TABS.map((t) => ({
+        ...t,
+        active: pathname === t.href,
+        count: t.href === "/client/requests" ? awaiting : undefined,
+        countLabel: "aguardando sua confirmação",
+        tone: "blue" as const,
+      }))}
+    />
+  ) : null;
 
   return (
     <PanelShell
@@ -44,22 +61,25 @@ export function ClientShell({ children }: { children: ReactNode }) {
       navLabel="Área do cliente"
       groups={groups}
       commands={buildClientCommands(store, user.id)}
+      subnav={subnav}
       sideFooter={
         <>
           <span>Veridok — perícia grafotécnica e documentoscopia</span>
           <Link href="/">Site institucional</Link>
-          <Link href="/admin/change-requests">Ver pedidos no admin (demonstração) ↗</Link>
+          <Link href="/admin/change-requests">
+            Ver pedidos no admin (demonstração) <ArrowUpRight size={13} aria-hidden="true" />
+          </Link>
         </>
       }
       topbar={
         <>
           <Link href="/#duvidas" className={styles.topLink}>
             <CircleHelp size={16} aria-hidden="true" />
-            Ajuda
+            <span className={styles.topLinkLabel}>Ajuda</span>
           </Link>
           <Link href="/client/login" className={styles.topLink}>
             <LogOut size={16} aria-hidden="true" />
-            Sair
+            <span className={styles.topLinkLabel}>Sair</span>
           </Link>
           <div className={styles.who}>
             <Avatar name={user.name} />

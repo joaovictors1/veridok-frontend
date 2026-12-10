@@ -25,6 +25,8 @@ interface PanelShellProps {
   topbar: ReactNode;
   /** Extra class for the page wrapper (e.g. a wider max-width). */
   wrapClassName?: string;
+  /** Tabs of the current section, kept outside the page transition so they stay put between tabs. */
+  subnav?: ReactNode;
   children: ReactNode;
 }
 
@@ -39,6 +41,7 @@ export function PanelShell({
   sideFooter,
   topbar,
   wrapClassName,
+  subnav,
   children,
 }: PanelShellProps) {
   const { open, setOpen, button, closeButton, content } = useMobileMenu();
@@ -75,7 +78,7 @@ export function PanelShell({
               aria-controls={`${area}-sidebar`}
             >
               <Menu size={18} aria-hidden="true" />
-              Menu
+              <span className={styles.menuLabel}>Menu</span>
             </button>
             <div className={styles.topRight}>
               <CommandPalette items={commands} />
@@ -85,6 +88,7 @@ export function PanelShell({
           </header>
 
           <main id="main-content" className={styles.main}>
+            {subnav && <div className={`${styles.wrap} ${wrapClassName ?? ""}`}>{subnav}</div>}
             <PageTransition className={`${styles.wrap} ${wrapClassName ?? ""}`}>{children}</PageTransition>
           </main>
         </div>

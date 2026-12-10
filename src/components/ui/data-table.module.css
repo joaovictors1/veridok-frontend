@@ -9,6 +9,8 @@
   width: 100%;
   border-collapse: collapse;
   font-size: var(--text-sm);
+  /* Money, dates and counts line up column by column */
+  font-variant-numeric: tabular-nums lining-nums;
 }
 .table th {
   text-align: left;
@@ -30,6 +32,23 @@
   white-space: nowrap;
   transition: background-color var(--dur-fast) var(--ease);
 }
+/* CellStack: main fact over a quieter one */
+.stack {
+  display: grid;
+  justify-items: start;
+  gap: 0.125rem;
+  min-width: 0;
+}
+.sub {
+  font-size: var(--text-xs);
+  color: var(--graphite);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* Dates, IDs, IPs and hashes stay whole; only prose and e-mails wrap */
+.sub :global(.mono) {
+  white-space: nowrap;
+}
 .table td.wrap {
   white-space: normal;
   min-width: 14rem;
@@ -46,6 +65,10 @@
   padding: 2.5rem 1rem !important;
   white-space: normal !important;
 }
+.emptyAction {
+  display: block;
+  margin-top: 0.75rem;
+}
 .footer {
   padding: 0.875rem 1.375rem;
   font-size: var(--text-sm);
@@ -56,4 +79,78 @@
   flex-wrap: wrap;
   border-top: 1px solid var(--fiber);
   background: var(--paper-2);
+}
+
+/* Phone: each row becomes a card. The first column leads at full width; the others sit in two
+   columns under it, each named by its header, so nothing hides behind a sideways scroll. */
+@media (max-width: 39.99rem) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .table,
+  .table tbody {
+    display: block;
+  }
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+    padding: 1rem 1.125rem;
+    border-bottom: 1px solid var(--line-soft);
+    transition: background-color var(--dur-fast) var(--ease);
+  }
+  .table tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .table tbody tr:hover {
+    background: var(--hover);
+  }
+  .table tbody tr:hover td {
+    background: none;
+  }
+  .table td,
+  .table td.wrap {
+    display: block;
+    min-width: 0 !important;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .table td:first-child {
+    grid-column: 1 / -1;
+  }
+  .table td:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+  /* A column without a header holds the row's actions: full width, at the end */
+  .table td[data-label=""] {
+    grid-column: 1 / -1;
+  }
+  .table td[data-label=""]::before {
+    display: none;
+  }
+  .table td.empty {
+    grid-column: 1 / -1;
+  }
+  /* A cell with nothing in it (no action for a paid entry) leaves no orphan label */
+  .table td:empty {
+    display: none;
+  }
+  /* Documents, IDs and dates stay whole; only names and e-mails may break */
+  .table td :global(.mono) {
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
 }

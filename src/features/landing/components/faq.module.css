@@ -28,7 +28,7 @@
   display: none;
 }
 .item summary:hover {
-  color: var(--blue);
+  color: var(--blue-ink);
 }
 .item summary:focus-visible {
   outline-offset: 4px;

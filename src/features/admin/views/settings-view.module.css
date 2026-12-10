@@ -4,8 +4,9 @@
   gap: 0 1.5rem;
   align-items: start;
 }
-@media (min-width: 62.5rem) {
+/* Two columns only when the content area, beside the sidebar, has room for the price table */
+@media (min-width: 75rem) {
   .columns {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }

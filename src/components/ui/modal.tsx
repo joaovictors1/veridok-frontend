@@ -18,15 +18,32 @@ interface ModalProps {
   submitLabel?: string;
   danger?: boolean;
   onClose: () => void;
-  /** Receives the form data. Throw an Error to show its message inside the dialog. */
-  onSubmit: (data: FormData) => void | Promise<void>;
+  /**
+   * Receives the form data. Throw an Error to show its message inside the dialog. Return content to keep the
+   * dialog open as a receipt of what was done, with `doneTitle` and a single "Pronto" button.
+   */
+  onSubmit: (data: FormData) => void | ReactNode | Promise<void | ReactNode>;
+  doneTitle?: string;
 }
 
-export function Modal({ title, children, submitLabel = "Confirmar", danger, onClose, onSubmit }: ModalProps) {
+export function Modal({
+  title,
+  children,
+  submitLabel = "Confirmar",
+  danger,
+  onClose,
+  onSubmit,
+  doneTitle,
+}: ModalProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const titleId = useId();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState<ReactNode>(null);
+
+  useEffect(() => {
+    if (done) formRef.current?.querySelector<HTMLElement>("footer button")?.focus();
+  }, [done]);
   // While the exit animation plays the dialog is inert: no keys, no submit, no pointer events.
   const isPresent = useIsPresent();
   const presentRef = useRef(true);
@@ -73,13 +90,14 @@ export function Modal({ title, children, submitLabel = "Confirmar", danger, onCl
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!presentRef.current) return;
+    if (!presentRef.current || busy) return;
     setError("");
     setBusy(true);
     try {
-      await onSubmit(new FormData(e.currentTarget));
-      onClose();
+      const receipt = await onSubmit(new FormData(e.currentTarget));
       setBusy(false); // a dialog re-opened during its exit animation reuses this instance
+      if (receipt != null && typeof receipt !== "boolean") setDone(receipt);
+      else onClose();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Não foi possível concluir a ação");
       setBusy(false);
@@ -114,21 +132,33 @@ export function Modal({ title, children, submitLabel = "Confirmar", danger, onCl
         noValidate
       >
         <header className={styles.header}>
-          <h2 id={titleId}>{title}</h2>
+          <h2 id={titleId}>{done ? (doneTitle ?? title) : title}</h2>
         </header>
-        <div className={styles.body}>
-          {children}
-          <p className={styles.error} role="alert">
-            {error}
-          </p>
-        </div>
+        {done ? (
+          <div className={styles.body} role="status">
+            {done}
+          </div>
+        ) : (
+          <div className={styles.body}>
+            {children}
+            <p className={styles.error} role="alert">
+              {error}
+            </p>
+          </div>
+        )}
         <footer className={styles.footer}>
-          <Button variant="outline" onClick={onClose}>
-            Cancelar
-          </Button>
-          <Button type="submit" variant={danger ? "danger" : "primary"} disabled={busy}>
-            {submitLabel}
-          </Button>
+          {done ? (
+            <Button onClick={onClose}>Pronto</Button>
+          ) : (
+            <>
+              <Button variant="outline" onClick={onClose}>
+                Cancelar
+              </Button>
+              <Button type="submit" variant={danger ? "danger" : "primary"} busy={busy}>
+                {submitLabel}
+              </Button>
+            </>
+          )}
         </footer>
       </motion.form>
     </motion.div>,
@@ -143,6 +173,8 @@ interface ConfirmDialogProps {
   danger?: boolean;
   /** When set, a required reason textarea is shown with this label. */
   reasonLabel?: string;
+  /** When set, the action stays blocked until this statement is ticked (e.g. "Conferi o documento"). */
+  acknowledge?: string;
   onClose: () => void;
   onConfirm: (reason: string) => void | Promise<void>;
 }
@@ -153,6 +185,7 @@ export function ConfirmDialog({
   confirmLabel,
   danger,
   reasonLabel,
+  acknowledge,
   onClose,
   onConfirm,
 }: ConfirmDialogProps) {
@@ -165,10 +198,17 @@ export function ConfirmDialog({
       onSubmit={(data) => {
         const reason = String(data.get("reason") ?? "").trim();
         if (reasonLabel && !reason) throw new Error("Informe o motivo");
+        if (acknowledge && data.get("acknowledge") !== "on") throw new Error("Marque a confirmação para continuar");
         return onConfirm(reason);
       }}
     >
       {children}
+      {acknowledge && (
+        <label className={styles.acknowledge}>
+          <input type="checkbox" name="acknowledge" />
+          <span>{acknowledge}</span>
+        </label>
+      )}
       {reasonLabel && <FormField label={reasonLabel}>{(id) => <Textarea id={id} name="reason" />}</FormField>}
     </Modal>
   );

@@ -53,9 +53,6 @@
   max-width: 44rem;
   margin-bottom: clamp(3rem, 6vw, 5rem);
 }
-.eyebrow {
-  color: #9db5ee;
-}
 .title {
   color: #fff;
 }

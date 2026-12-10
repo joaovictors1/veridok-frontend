@@ -18,7 +18,6 @@ export function ProfileView() {
   return (
     <>
       <PageHeader
-        eyebrow="Área do cliente"
         title="Meus dados"
         description="Por segurança, alterações no cadastro são feitas por pedido e conferidas pela equipe da Veridok antes de valer."
         actions={
@@ -35,7 +34,7 @@ export function ProfileView() {
         <Alert tone="blue">
           <span>
             Você tem {open.length} {open.length === 1 ? "pedido" : "pedidos"} em aberto.{" "}
-            <Link href="/client/requests">Acompanhar em Meus pedidos</Link>
+            <Link href="/client/requests">Acompanhar em Pedidos de alteração</Link>
           </span>
         </Alert>
       )}

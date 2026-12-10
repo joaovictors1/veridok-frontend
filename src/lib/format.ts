@@ -77,6 +77,23 @@ export function normalizeText(s: string | null | undefined): string {
     .replace(/[̀-ͯ]/g, "");
 }
 
+/**
+ * Whole business days (Monday to Friday) from an ISO date to the demo's today.
+ * The start day itself does not count, so something that arrived today is 0.
+ */
+export function businessDaysSince(since: string, today: string = TODAY): number {
+  const day = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00`);
+  const end = day(today);
+  const cursor = day(since);
+  let count = 0;
+  while (cursor < end) {
+    cursor.setDate(cursor.getDate() + 1);
+    const weekday = cursor.getDay();
+    if (weekday !== 0 && weekday !== 6) count += 1;
+  }
+  return count;
+}
+
 export function pluralize(count: number, singular: string, plural: string): string {
   return count === 1 ? singular : plural;
 }

@@ -1,0 +1,95 @@
+.receipt {
+  display: grid;
+  gap: 1rem;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--title-section);
+  line-height: 1.2;
+}
+.seal {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  overflow: visible;
+}
+.ring,
+.check {
+  fill: none;
+  stroke: var(--green);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.ring {
+  stroke-width: 1.5;
+  animation: draw 520ms var(--ease) both;
+  transform-origin: center;
+  transform: rotate(-90deg);
+}
+.inner {
+  fill: var(--green-bg);
+  stroke: var(--green);
+  stroke-width: 1;
+  stroke-dasharray: 1.5 3;
+  animation: press 420ms var(--ease) 320ms both;
+  transform-origin: center;
+}
+.check {
+  stroke-width: 2.5;
+  animation: draw 360ms var(--ease) 520ms both;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes press {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+.facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  margin: 0;
+  padding: 0.875rem 1rem;
+  background: var(--paper-2);
+  border: 1px dashed var(--fiber-strong);
+  border-radius: var(--radius-card);
+  font-size: var(--text-sm);
+}
+.facts dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  color: var(--graphite);
+  padding-top: 0.125rem;
+}
+.facts dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--graphite);
+  max-width: 60ch;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .inner,
+  .check {
+    animation: none;
+  }
+}

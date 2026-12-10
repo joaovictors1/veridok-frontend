@@ -1,11 +1,13 @@
 "use client";
 
+import { Lock } from "lucide-react";
 import Link from "next/link";
 import { NAV_FORWARD } from "@/lib/view-transitions";
 import { useState } from "react";
 import {
   Avatar,
   Button,
+  CellStack,
   DataTable,
   FormField,
   Input,
@@ -22,6 +24,7 @@ import { MEMBER_STATUS, ROLE_LABELS } from "@/lib/constants";
 import { formatDate } from "@/lib/format";
 import { useDemoStore } from "@/store/use-demo-store";
 import type { Role, TeamMember } from "@/types/domain";
+import styles from "./team-view.module.css";
 
 const INVITABLE_ROLES = (Object.keys(ROLE_LABELS) as Role[])
   .filter((r) => r !== "owner")
@@ -35,7 +38,6 @@ export function TeamView() {
   return (
     <>
       <PageHeader
-        eyebrow="Sistema"
         title="Peritos e equipe"
         description="Pessoas com acesso ao painel. Cada uma recebe um perfil base, que pode ser ajustado permissão por permissão."
         actions={store.can("team.manage") && <Button onClick={() => setInviting(true)}>+ Convidar pessoa</Button>}
@@ -48,39 +50,47 @@ export function TeamView() {
           rowKey={(m) => m.id}
           columns={[
             {
-              header: "Nome",
+              header: "Membro",
+              wrap: true,
+              minWidth: "12rem",
               cell: (m) => (
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+                <span className={styles.member}>
                   <Avatar name={m.name} size="sm" />
-                  {m.name}
+                  <CellStack sub={m.email}>
+                    <Link href={`/admin/team/${m.id}`} transitionTypes={[NAV_FORWARD]} className={styles.open}>
+                      {m.name}
+                    </Link>
+                  </CellStack>
                 </span>
               ),
             },
             {
               header: "Perfil",
               cell: (m) => (
-                <>
+                <CellStack sub={m.license || "Sem registro profissional"}>
                   {ROLE_LABELS[m.role]}
                   {(m.extraPermissions.length > 0 || m.removedPermissions.length > 0) && (
-                    <span style={{ fontSize: "0.8125rem", color: "var(--graphite)" }}> (ajustado)</span>
+                    <span className={styles.adjusted}> (ajustado)</span>
                   )}
-                </>
+                </CellStack>
               ),
             },
-            { header: "Registro profissional", cell: (m) => m.license || "—" },
-            { header: "E-mail", cell: (m) => m.email },
-            { header: "Situação", cell: (m) => <StatusPill status={MEMBER_STATUS[m.status]} /> },
-            { header: "Último acesso", cell: (m) => (m.lastAccessAt ? formatDate(m.lastAccessAt, true) : "—") },
             {
-              header: "",
+              header: "Situação",
               cell: (m) => (
-                <Link
-                  href={`/admin/team/${m.id}`}
-                  transitionTypes={[NAV_FORWARD]}
-                  style={{ fontWeight: 500, textDecoration: "none" }}
+                <CellStack
+                  sub={
+                    m.lastAccessAt ? (
+                      <>
+                        último acesso <span className="mono">{formatDate(m.lastAccessAt, true)}</span>
+                      </>
+                    ) : (
+                      "nunca acessou"
+                    )
+                  }
                 >
-                  Abrir
-                </Link>
+                  <StatusPill status={MEMBER_STATUS[m.status]} />
+                </CellStack>
               ),
             },
           ]}
@@ -91,7 +101,7 @@ export function TeamView() {
         <DataTable
           caption="Perfis base"
           rows={[
-            { role: "Dono", sees: "Tudo", can: "Tudo, inclusive gerenciar a equipe" },
+            { role: "Admin", sees: "Tudo", can: "Tudo, inclusive gerenciar a equipe" },
             { role: "Perito", sees: "Casos atribuídos a ele, laudos que emitiu", can: "Registrar exame, emitir laudo" },
             {
               role: "Atendimento",
@@ -108,8 +118,8 @@ export function TeamView() {
           ]}
         />
         <p style={{ padding: "1rem 1.25rem", fontSize: "0.9375rem", color: "var(--graphite)" }}>
-          🔒 Sempre exclusivas do Dono: gerenciar a equipe, aprovar troca de nome/CPF/CNPJ e exportar a auditoria
-          completa.
+          <Lock size={14} className="inline-icon" aria-hidden="true" /> Sempre exclusivas do Admin: gerenciar a equipe,
+          aprovar troca de nome/CPF/CNPJ e exportar a auditoria completa.
         </p>
       </Panel>
 

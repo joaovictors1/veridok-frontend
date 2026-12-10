@@ -65,7 +65,18 @@ export function AreaChart({
 }
 
 /** Vertical bars; the last one (the current period) in the accent colour. */
-export function BarChart({ values, labels, label }: { values: number[]; labels: string[]; label: string }) {
+export function BarChart({
+  values,
+  labels,
+  label,
+  format = String,
+}: {
+  values: number[];
+  labels: string[];
+  label: string;
+  /** How each bar's value is written under it, e.g. compact currency. */
+  format?: (value: number) => string;
+}) {
   const rects = barRects(values, 400, 120, 14);
   return (
     <figure className={styles.figure}>
@@ -88,8 +99,11 @@ export function BarChart({ values, labels, label }: { values: number[]; labels: 
         style={{ gridTemplateColumns: `repeat(${labels.length}, minmax(0, 1fr))` }}
         aria-hidden="true"
       >
-        {labels.map((l) => (
-          <span key={l}>{l}</span>
+        {labels.map((l, i) => (
+          <span key={l}>
+            <b className={styles.barValue}>{format(values[i])}</b>
+            {l}
+          </span>
         ))}
       </figcaption>
     </figure>
@@ -142,8 +156,21 @@ export interface FunnelSegment {
   tone: "muted" | "soft" | "blue" | "green" | "amber";
 }
 
-/** Proportional bar of the case pipeline, with a legend. */
-export function Funnel({ segments, label }: { segments: FunnelSegment[]; label: string }) {
+/**
+ * Proportional bar of the case pipeline, with a legend. With `onSelect`, each legend entry is a toggle button
+ * that filters by that segment (`selected` is the active label).
+ */
+export function Funnel({
+  segments,
+  label,
+  selected,
+  onSelect,
+}: {
+  segments: FunnelSegment[];
+  label: string;
+  selected?: string | null;
+  onSelect?: (label: string | null) => void;
+}) {
   const total = segments.reduce((s, x) => s + x.value, 0) || 1;
   return (
     <div className={styles.funnel}>
@@ -151,20 +178,38 @@ export function Funnel({ segments, label }: { segments: FunnelSegment[]; label: 
         {segments.map((s) => (
           <i
             key={s.label}
-            className={styles[`seg_${s.tone}`]}
+            className={`${styles[`seg_${s.tone}`]} ${selected && selected !== s.label ? styles.dim : ""}`}
             style={{ flexGrow: s.value || 0.0001, flexBasis: 0 }}
             title={`${s.label}: ${s.value}`}
           />
         ))}
       </div>
       <ul className={styles.legend}>
-        {segments.map((s) => (
-          <li key={s.label}>
-            <i className={styles[`seg_${s.tone}`]} aria-hidden="true" />
-            {s.label} <strong>{s.value}</strong>
-            <span className={styles.share}>{Math.round((s.value / total) * 100)}%</span>
-          </li>
-        ))}
+        {segments.map((s) => {
+          const body = (
+            <>
+              <i className={styles[`seg_${s.tone}`]} aria-hidden="true" />
+              {s.label} <strong>{s.value}</strong>
+              <span className={styles.share}>{Math.round((s.value / total) * 100)}%</span>
+            </>
+          );
+          return (
+            <li key={s.label}>
+              {onSelect ? (
+                <button
+                  type="button"
+                  className={styles.legendButton}
+                  aria-pressed={selected === s.label}
+                  onClick={() => onSelect(selected === s.label ? null : s.label)}
+                >
+                  {body}
+                </button>
+              ) : (
+                body
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

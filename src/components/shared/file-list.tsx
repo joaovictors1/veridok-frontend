@@ -1,4 +1,4 @@
-import { FileText, ImageIcon } from "lucide-react";
+import { Check, FileText, ImageIcon } from "lucide-react";
 import { FILE_TYPE_LABELS } from "@/lib/constants";
 import { formatDate, shortHash } from "@/lib/format";
 import type { CaseFile, IntegrityCheck } from "@/types/domain";
@@ -72,31 +72,38 @@ export function FileList({ files, mode, checks = {}, verifying = {}, onDownload,
                       </span>
                       {mode === "client" ? (
                         <span className={styles.ok}>
-                          <span className={styles.okBadge}>✓ Registrado</span> recebido em{" "}
-                          {formatDate(file.receivedAt, true)}
+                          <span className={styles.okBadge}>
+                            <Check size={12} className="inline-icon" aria-hidden="true" /> Registrado
+                          </span>{" "}
+                          recebido em {formatDate(file.receivedAt, true)}
                         </span>
                       ) : (
                         <span className={styles.note}> · {formatDate(file.receivedAt, true)}</span>
                       )}
                     </>
                   )}
-                  {mode !== "client" && verifying[file.id] && <div className={styles.calc}>Recalculando hash…</div>}
-                  {mode !== "client" &&
-                    !verifying[file.id] &&
-                    check &&
-                    (check.ok ? (
-                      <div className={styles.ok}>
-                        ✓ Íntegro · idêntico ao recebido em {formatDate(file.receivedAt, true)}
-                      </div>
-                    ) : (
-                      <>
-                        <div className={styles.fail}>
-                          ✕ Divergência: o hash atual não corresponde ao registrado no recebimento
-                        </div>
-                        <span className={styles.note}>Hash atual:</span>
-                        <code className={styles.fullHash}>{check.currentHash}</code>
-                      </>
-                    ))}
+                  {mode !== "client" && (
+                    // Always mounted, so the reading and its result are announced as they arrive.
+                    <div aria-live="polite">
+                      {verifying[file.id] && <div className={styles.calc}>Recalculando hash…</div>}
+                      {!verifying[file.id] &&
+                        check &&
+                        (check.ok ? (
+                          <div className={styles.ok}>
+                            <Check size={12} className="inline-icon" aria-hidden="true" /> Íntegro · idêntico ao
+                            recebido em {formatDate(file.receivedAt, true)}
+                          </div>
+                        ) : (
+                          <>
+                            <div className={styles.fail}>
+                              ✕ Divergência: o hash atual não corresponde ao registrado no recebimento
+                            </div>
+                            <span className={styles.note}>Hash atual:</span>
+                            <code className={styles.fullHash}>{check.currentHash}</code>
+                          </>
+                        ))}
+                    </div>
+                  )}
                 </td>
               </tr>
             );

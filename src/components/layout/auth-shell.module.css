@@ -28,9 +28,10 @@
 }
 .quote {
   font-family: var(--font-serif);
+  font-weight: 300;
   font-size: 2.125rem;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
   max-width: 16ch;
   animation: rise 800ms var(--ease) 200ms both;
 }
@@ -80,10 +81,10 @@
 }
 .card h1 {
   font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 2rem;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  font-weight: 300;
+  font-size: clamp(2rem, 1.7rem + 0.8vw, 2.375rem);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
 }
 .description {
   color: var(--graphite);
@@ -91,24 +92,11 @@
   line-height: 1.5;
   font-size: 0.9375rem;
 }
-.badge {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  background: var(--blue-light);
-  color: var(--navy);
-  padding: 0.1875rem 0.625rem;
-  border-radius: 999px;
-  margin-bottom: 0.625rem;
-}
 .demo {
   margin: 0.875rem 0 1rem;
+  /* A tinted note inside the form card, not a second card */
   background: var(--amber-bg);
-  border: 1px solid #f1dfb2;
-  border-left: 3px solid var(--amber-line);
-  border-radius: 8px;
+  border-radius: var(--radius-button);
   color: var(--amber-ink);
   padding: 0.5rem 0.75rem;
   font-size: 0.8125rem;
@@ -123,7 +111,7 @@
   line-height: 1.5;
 }
 .footer a {
-  color: var(--blue);
+  color: var(--blue-ink);
   font-weight: 500;
 }
 .back {
@@ -136,9 +124,10 @@
   min-height: 2.75rem;
   display: inline-flex;
   align-items: center;
+  gap: 0.375rem;
 }
 .back:hover {
-  color: var(--blue);
+  color: var(--blue-ink);
   text-decoration: underline;
 }
 

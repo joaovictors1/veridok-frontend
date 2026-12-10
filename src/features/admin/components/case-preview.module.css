@@ -1,0 +1,21 @@
+.facts {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  margin: 0 0 1.25rem;
+  font-size: var(--text-sm);
+}
+.facts dt {
+  color: var(--graphite);
+}
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.warn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.5rem;
+  color: var(--amber-ink);
+}

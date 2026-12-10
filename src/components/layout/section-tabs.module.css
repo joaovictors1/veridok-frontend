@@ -1,0 +1,74 @@
+/* Section tabs: a quiet pill track above the page, so they read as "where am I in this section" */
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: 1.5rem;
+  padding: 0.25rem;
+  border: 1px solid var(--fiber);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: var(--radius-pill);
+  color: var(--graphite);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease);
+}
+.tab:hover {
+  color: var(--ink);
+}
+.tab:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.active {
+  color: #fff;
+  font-weight: 500;
+}
+.active:hover {
+  color: #fff;
+}
+.plate {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--navy);
+}
+.text,
+.count {
+  position: relative;
+}
+.count {
+  min-width: 1.25rem;
+  padding: 0 0.375rem;
+  border-radius: var(--radius-pill);
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.25rem;
+  text-align: center;
+}
+.countBlue {
+  background: var(--blue);
+}
+:global(:root[data-theme="dark"]) .plate {
+  background: var(--blue);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab {
+    transition: none;
+  }
+}

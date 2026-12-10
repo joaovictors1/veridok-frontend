@@ -28,7 +28,8 @@ export type Permission =
   | "report.issue"
   | "team.manage"
   | "audit.export"
-  | "user.suspend";
+  | "user.suspend"
+  | "case.operate";
 
 export type ReportConclusion = "authentic" | "notAuthentic" | "inconclusive";
 

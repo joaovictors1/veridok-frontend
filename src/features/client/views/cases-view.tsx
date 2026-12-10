@@ -16,7 +16,6 @@ export function CasesView() {
   return (
     <>
       <PageHeader
-        eyebrow="Área do cliente"
         title="Meus casos"
         description="Cada arquivo que você envia recebe um registro de integridade (hash SHA-256) no momento do recebimento. O original nunca é alterado."
       />
