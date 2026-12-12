@@ -1,0 +1,15 @@
+/*
+ * The landing speaks the language of the Veridok deliverables (reports and e-book):
+ * Playfair Display at weight 600 for display type, and graph paper under the evidence.
+ * Scoped here so the panels keep Spectral.
+ */
+.landing {
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --serif-weight: 600;
+  /* Graph paper: a 32px grid, as on the report letterhead */
+  --grid-light: linear-gradient(rgba(21, 83, 232, 0.07) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(21, 83, 232, 0.07) 1px, transparent 1px) 0 0 / 32px 32px;
+  /* The same grid on the night surfaces, as on the e-book cover */
+  --grid-dark: linear-gradient(rgba(143, 176, 255, 0.07) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(143, 176, 255, 0.07) 1px, transparent 1px) 0 0 / 48px 48px;
+}

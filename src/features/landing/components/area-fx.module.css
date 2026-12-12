@@ -1,0 +1,305 @@
+/* Per-area moments. Hidden at rest; each one plays when its card carries [data-active]. */
+.fx {
+  position: absolute;
+  inset: 2.85rem 0.85rem 5.6rem;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Grafotécnica: the signature writes itself ── */
+.signature {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.signature path {
+  fill: none;
+  stroke: #7fa8ff;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 6px rgba(61, 123, 255, 0.8));
+  transition: stroke-dashoffset 0.3s ease;
+}
+.signature .underline {
+  stroke-width: 1.6;
+  stroke: rgba(255, 255, 255, 0.55);
+  filter: none;
+}
+[data-active] .signature path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.8s cubic-bezier(0.55, 0.1, 0.35, 1) 250ms;
+}
+[data-active] .signature .underline {
+  transition-delay: 1.8s;
+  transition-duration: 0.6s;
+}
+
+/* ── Papiloscopia: scan and points of comparison ── */
+.scan {
+  position: absolute;
+  left: -0.85rem;
+  right: -0.85rem;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #7fd6ff 20%, #fff 50%, #7fd6ff 80%, transparent);
+  box-shadow: 0 0 14px 3px rgba(127, 214, 255, 0.55);
+  opacity: 0;
+}
+[data-active] .scan {
+  opacity: 1;
+  animation: scan 2.4s ease-in-out infinite alternate;
+}
+@keyframes scan {
+  to {
+    top: 100%;
+  }
+}
+.point {
+  position: absolute;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: -0.55rem 0 0 -0.55rem;
+  border: 1.5px solid #7fd6ff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(127, 214, 255, 0.7);
+  opacity: 0;
+  transform: scale(1.8);
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+}
+.point small {
+  position: absolute;
+  left: 1.2rem;
+  top: -0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  color: #d8f3ff;
+  text-shadow: 0 1px 3px #000;
+}
+[data-active] .point {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 400ms ease var(--d, 0ms),
+    transform 500ms var(--ease) var(--d, 0ms);
+}
+
+/* ── Documentoscopia: a UV sweep reveals the security print ── */
+.uv {
+  position: absolute;
+  inset: -0.5rem -0.85rem;
+  opacity: 0;
+  transition: opacity 500ms ease;
+  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent);
+  mask-image: radial-gradient(closest-side, #000 30%, transparent);
+  -webkit-mask-size: 55% 140%;
+  mask-size: 55% 140%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: -60% 50%;
+  mask-position: -60% 50%;
+}
+.uv svg {
+  width: 100%;
+  height: 100%;
+}
+.uv path {
+  fill: none;
+  stroke: #8ff0ff;
+  stroke-width: 0.8;
+  filter: drop-shadow(0 0 3px #36d6ff);
+}
+[data-active] .uv {
+  opacity: 1;
+  animation: uv-sweep 3s ease-in-out infinite alternate;
+}
+@keyframes uv-sweep {
+  from {
+    -webkit-mask-position: -40% 50%;
+    mask-position: -40% 50%;
+  }
+  to {
+    -webkit-mask-position: 140% 50%;
+    mask-position: 140% 50%;
+  }
+}
+.tag {
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(143, 240, 255, 0.5);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.08em;
+  color: #c9f8ff;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+[data-active] .tag {
+  opacity: 1;
+}
+
+/* ── Shared glass panel for the three "readout" areas ── */
+.sheet,
+.ledger,
+.sample {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--radius-md);
+  background: rgba(7, 11, 31, 0.62);
+  border: 1px solid rgba(143, 176, 255, 0.22);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: #d5ddf2;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease;
+}
+[data-active] .sheet,
+[data-active] .ledger,
+[data-active] .sample {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 500ms var(--ease) 150ms,
+    transform 500ms var(--ease) 150ms;
+}
+.sheet small,
+.ledger small,
+.sample small {
+  font-size: 0.5625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--exam-accent);
+}
+
+/* ── PJe-Calc: the sheet fills in ── */
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+.row b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+[data-active] .row {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 400ms ease var(--d, 0ms),
+    transform 400ms var(--ease) var(--d, 0ms);
+}
+.total {
+  margin-top: 0.15rem;
+  padding-top: 0.25rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.25);
+}
+.total b {
+  color: #8fb0ff;
+}
+
+/* ── Contábil: the balance rises ── */
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.3rem;
+  height: 2.6rem;
+  margin-top: 0.25rem;
+}
+.bars i {
+  flex: 1;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(180deg, #6f9dff, #1553e8);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 200ms ease;
+}
+[data-active] .bars i {
+  transform: none;
+  transition: transform 700ms var(--ease) var(--d, 0ms);
+}
+.bars .flag {
+  background: linear-gradient(180deg, #f3c969, #d9a93a);
+  box-shadow: 0 0 10px rgba(217, 169, 58, 0.6);
+}
+
+/* ── Ambiental: the sample is analysed ── */
+.sampleHead {
+  display: flex;
+  justify-content: space-between;
+}
+.done {
+  color: #4ade80 !important;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+[data-active] .done {
+  opacity: 1;
+  transition-delay: 2.1s;
+}
+.progress {
+  height: 4px;
+  margin: 0.2rem 0 0.15rem;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #4ade80, #6f9dff);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease;
+}
+[data-active] .progress i {
+  transform: none;
+  transition: transform 1.8s cubic-bezier(0.4, 0, 0.2, 1) 300ms;
+}
+.readings {
+  display: flex;
+  gap: 0.6rem;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.readings b {
+  font-weight: 500;
+  color: #fff;
+}
+[data-active] .readings {
+  opacity: 1;
+  transition: opacity 500ms ease 2.1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx *,
+  .fx *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

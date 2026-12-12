@@ -1,0 +1,129 @@
+/* The report page: graph paper under the evidence */
+.section {
+  background: var(--grid-light), var(--paper-2);
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem 3rem;
+  flex-wrap: wrap;
+}
+.title {
+  max-width: 14ch;
+}
+.intro {
+  color: var(--graphite);
+  max-width: 40ch;
+  line-height: 1.65;
+  font-size: 1.0625rem;
+}
+.list {
+  list-style: none;
+  margin: 3.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--fiber);
+}
+.list > li {
+  border-bottom: 1px solid var(--fiber);
+}
+.row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 1.25rem 0.5rem;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius-button);
+  transition:
+    background-color 250ms var(--ease),
+    padding 350ms var(--ease);
+}
+.row:hover {
+  background: var(--paper);
+  padding-inline: 1rem;
+}
+.row:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.number {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  color: var(--graphite);
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  background: var(--blue-light);
+  color: var(--blue-ink);
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.name {
+  font-family: var(--font-serif);
+  font-weight: var(--serif-weight, 400);
+  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.text {
+  grid-column: 3;
+  color: var(--graphite);
+  line-height: 1.55;
+  font-size: 0.9375rem;
+}
+.go {
+  grid-column: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  color: var(--blue-ink);
+}
+.go svg {
+  transition: transform 250ms var(--ease);
+}
+.row:hover .go svg {
+  transform: translateX(4px);
+}
+
+@media (min-width: 56.25rem) {
+  .row {
+    grid-template-columns: 3rem 2.5rem minmax(0, 1.1fr) minmax(0, 1.3fr) auto;
+    gap: 1.5rem;
+    padding-block: 1.6rem;
+  }
+  .text,
+  .go {
+    grid-column: auto;
+  }
+  .go {
+    opacity: 0.55;
+    transition: opacity 250ms var(--ease);
+  }
+  .row:hover .go {
+    opacity: 1;
+  }
+}

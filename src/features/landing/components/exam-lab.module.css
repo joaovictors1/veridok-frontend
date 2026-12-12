@@ -1,5 +1,5 @@
 .section {
-  background: var(--navy);
+  background: var(--grid-dark), var(--navy);
   color: var(--exam-ink);
 }
 .section :is(p) {

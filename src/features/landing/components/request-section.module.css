@@ -9,10 +9,12 @@
   overflow: hidden;
 }
 .side {
-  background: var(--navy);
+  background: var(--grid-dark), var(--navy);
   color: var(--exam-ink);
   padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
   position: relative;
+  /* Keeps the decorative ring inside the navy column, off the form */
+  overflow: hidden;
 }
 .side::after {
   content: "";
@@ -113,7 +115,7 @@
 }
 .result h3 {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: var(--serif-weight, 400);
   font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
   margin-bottom: 1rem;
   outline: none;

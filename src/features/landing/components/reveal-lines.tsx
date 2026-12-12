@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type CSSProperties, type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useInViewOnce } from "./reveal";
 import styles from "./reveal-lines.module.css";
 
@@ -30,18 +30,11 @@ function words(text: string, offset: number): ReactNode[] {
 }
 
 /**
- * Headline whose words rise out of a mask, 40ms apart, when it scrolls into view.
- * The text stays one readable string; the effect is armed by JS only for headlines below the fold,
- * so without JS (or under reduced motion) every word is simply visible.
+ * Section headline. The per-word mask is kept in the markup, but it is no longer armed on scroll:
+ * the page has one orchestrated reveal (the hero) and section titles are simply there when you arrive.
  */
 export function RevealLines({ as = "h2", id, className = "", children, emphasis }: RevealLinesProps) {
   const ref = useInViewOnce<HTMLElement>();
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
-    el.dataset.revealLines = "armed";
-  }, [ref]);
 
   const Tag = as;
   const lead = children.split(/\s+/).filter(Boolean).length;

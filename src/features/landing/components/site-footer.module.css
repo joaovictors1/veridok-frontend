@@ -3,7 +3,7 @@
   background: var(--surface);
 }
 .panel {
-  background: var(--ink);
+  background: var(--grid-dark), var(--ink);
   color: #fff;
   border-radius: var(--radius-panel);
   padding-top: clamp(3rem, 2rem + 4vw, 5rem);
@@ -78,4 +78,13 @@
     grid-template-columns: 1.4fr 1fr;
     align-items: end;
   }
+}
+
+.legal {
+  display: grid;
+  gap: 0.35rem;
+}
+.legal a {
+  color: inherit;
+  text-underline-offset: 3px;
 }

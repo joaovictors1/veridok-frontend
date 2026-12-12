@@ -16,6 +16,8 @@ interface LandingPhotoProps {
   hoverZoom?: boolean;
   /** CSS object-position, to keep the subject off the words. */
   position?: string;
+  /** Encoding quality; must be listed in images.qualities (next.config.ts). */
+  quality?: number;
 }
 
 /**
@@ -31,6 +33,7 @@ export function LandingPhoto({
   className = "",
   hoverZoom,
   position,
+  quality,
 }: LandingPhotoProps) {
   const [failed, setFailed] = useState(false);
   return (
@@ -47,6 +50,7 @@ export function LandingPhoto({
           fill
           sizes={sizes}
           priority={priority}
+          quality={quality}
           className={styles.img}
           style={position ? { objectPosition: position } : undefined}
           onError={() => setFailed(true)}

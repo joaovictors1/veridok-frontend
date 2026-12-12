@@ -10,7 +10,7 @@ export { EmptyIllustration } from "./empty-illustration";
 export { PageSkeleton, Skeleton } from "./skeleton";
 export { Field, FieldGrid } from "./field";
 export { FilterBar, FormField, Input, Select, Textarea, selectOptions } from "./form";
-export { Logo } from "./logo";
+export { BrandShield, Logo } from "./logo";
 export { ConfirmDialog, Modal } from "./modal";
 export { PageHeader } from "./page-header";
 export { Panel } from "./panel";

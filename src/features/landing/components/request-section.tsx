@@ -8,6 +8,7 @@ import { Reveal } from "./reveal";
 import { RevealLines } from "./reveal-lines";
 import shared from "./shared.module.css";
 import styles from "./request-section.module.css";
+import { SectionMark } from "./section-mark";
 
 type Phase = "idle" | "preparing" | "done";
 type Errors = Partial<Record<"name" | "email" | "profile" | "service" | "context", string>>;
@@ -89,6 +90,7 @@ export function RequestSection({ service, onServiceChange, serviceFieldRef }: Re
       <div className={shared.container}>
         <Reveal className={styles.panel}>
           <div className={styles.side}>
+            <SectionMark n={9} tone="dark">Solicitação</SectionMark>
             <RevealLines id="request-title" className={`${shared.title} ${styles.sideTitle}`}>
               O próximo passo começa com uma pergunta.
             </RevealLines>

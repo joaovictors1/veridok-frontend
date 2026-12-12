@@ -10,13 +10,16 @@ export function SiteFooter() {
         <div className={`${shared.container} ${styles.grid}`}>
           <div className={styles.brand}>
             <Logo href="/" variant="dark" />
-            <p className={styles.tagline}>Perícia grafotécnica e documentoscopia</p>
+            <p className={styles.tagline}>Central de perícias</p>
             <p className={styles.phrase}>Clareza para questões que exigem um olhar técnico.</p>
           </div>
 
           <nav aria-label="Rodapé" className={styles.nav}>
-            <a href="#servicos">Serviços</a>
+            <a href="#areas">Áreas periciais</a>
+            <a href="#servicos">Perícia grafotécnica</a>
+            <a href="#equipe">Equipe</a>
             <a href="#como-funciona">Como funciona</a>
+            <a href="#ebook">E-book</a>
             <a href="#duvidas">Dúvidas</a>
             <a href="#solicitar">Solicitar análise</a>
             <Link href="/client/login">Área do cliente</Link>
@@ -24,7 +27,14 @@ export function SiteFooter() {
         </div>
 
         <div className={`${shared.container} ${styles.bottom}`}>
-          <p>© 2026 Veridok. Página demonstrativa. As áreas vinculadas utilizam dados fictícios.</p>
+          <div className={styles.legal}>
+            {/* Same line as the footer of the Veridok report letterhead */}
+            <p>
+              CNPJ 70.121.763/0001-78 · Rua Rio Grande do Sul, 1240, Sala 04, Novo Paraíso, Aracaju/SE ·{" "}
+              <a href="tel:+557933021078">(79) 3302-1078</a>
+            </p>
+            <p>© 2026 Veridok. A área do cliente desta página usa dados fictícios.</p>
+          </div>
           <Link href="/admin/login" className={styles.internal}>
             Acesso interno
           </Link>

@@ -10,7 +10,7 @@ import { headerMode, pickActiveSection, type HeaderMode } from "../lib/header-mo
 import { setSmoothScrollPaused } from "../lib/smooth-scroll";
 import styles from "./site-header.module.css";
 
-const SECTION_IDS = ["servicos", "exame", "como-funciona", "area-do-cliente", "duvidas", "solicitar"];
+const SECTION_IDS = ["areas", "servicos", "exame", "equipe", "como-funciona", "ebook", "area-do-cliente", "duvidas", "solicitar"];
 // Anchors land 152px below the section top (scroll-margin + scroll-padding); the active line sits just past that.
 const ACTIVE_OFFSET = 200;
 const FOCUSABLE = "a[href], button:not([disabled])";

@@ -2,20 +2,22 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useFinePointer, useSafeReducedMotion } from "@/components/motion";
-import type { ServiceKey } from "@/types/domain";
 import type { RequestedService } from "./content";
-import { Audiences } from "./components/audiences";
 import { ClientAreaSection } from "./components/client-area-section";
+import { Ebook } from "./components/ebook";
 import { ExamLab } from "./components/exam-lab";
 import { Faq } from "./components/faq";
 import { Hero } from "./components/hero";
 import { Manifesto } from "./components/manifesto";
 import { Method } from "./components/method";
+import { PracticeAreas } from "./components/practice-areas";
 import { RequestSection } from "./components/request-section";
 import { Services } from "./components/services";
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
+import { Team } from "./components/team";
 import { createSmoothScroll, scrollToElement } from "./lib/smooth-scroll";
+import styles from "./landing.module.css";
 
 export function LandingPage() {
   const [service, setService] = useState<RequestedService | "">("");
@@ -30,7 +32,7 @@ export function LandingPage() {
   }, [reduce, finePointer]);
 
   /** Selecting a service row preselects it in the form and moves the visitor there. */
-  function selectService(key: ServiceKey) {
+  function selectService(key: RequestedService) {
     setService(key);
     scrollToElement(document.getElementById("solicitar"));
     history.replaceState(null, "", "#solicitar");
@@ -38,20 +40,22 @@ export function LandingPage() {
   }
 
   return (
-    <>
+    <div className={styles.landing}>
       <SiteHeader />
       <main id="main-content">
-        <Hero />
+        <Hero onSelect={selectService} />
         <Manifesto />
-        <Audiences onSelect={selectService} />
+        <PracticeAreas onSelect={selectService} />
         <Services onSelect={selectService} />
         <ExamLab />
+        <Team />
         <Method />
+        <Ebook />
         <ClientAreaSection />
         <Faq />
         <RequestSection service={service} onServiceChange={setService} serviceFieldRef={serviceField} />
       </main>
       <SiteFooter />
-    </>
+    </div>
   );
 }

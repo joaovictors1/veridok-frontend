@@ -1,68 +1,67 @@
-.section {
-  background: var(--surface);
+/* "Para quem", folded into the areas section: three flat columns, no boxes */
+.block {
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--fiber-strong);
 }
-.title {
-  max-width: 16ch;
+.label {
+  margin-bottom: 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--graphite);
 }
 .cards {
   list-style: none;
-  margin: 3.5rem 0 0;
+  margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.125rem;
-}
-.cards > li {
-  display: flex;
+  gap: 2rem;
 }
 .card {
-  flex: 1;
   display: flex;
   flex-direction: column;
-  background: var(--paper);
-  border: 1px solid var(--fiber);
-  border-radius: var(--radius-card);
-  padding: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
-}
-.icon {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: var(--radius-md);
-  background: var(--blue-light);
-  color: var(--blue-ink);
+  height: 100%;
 }
 .name {
-  margin: 1.5rem 0 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.5rem;
   font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 1.75rem;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-weight: var(--serif-weight, 400);
+  font-size: 1.375rem;
+  line-height: 1.15;
   color: var(--navy);
+}
+.name svg {
+  color: var(--blue);
+  flex: none;
 }
 .text {
   color: var(--graphite);
-  line-height: 1.65;
+  line-height: 1.6;
+  max-width: 40ch;
 }
 .services {
   list-style: none;
   margin: auto 0 0;
-  padding: 1.5rem 0 0;
+  padding: 1rem 0 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 .service {
-  min-height: 2.75rem;
-  padding: 0.5rem 0.875rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.8rem;
   border: 1px solid var(--fiber-strong);
   border-radius: var(--radius-button);
-  background: var(--surface);
+  background: var(--paper);
   color: var(--navy);
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   text-align: left;
   cursor: pointer;
   transition:
@@ -71,7 +70,6 @@
 }
 .service:hover {
   border-color: var(--blue);
-  background: var(--paper);
 }
 .service:focus-visible {
   outline: 2px solid var(--blue);
@@ -81,5 +79,6 @@
 @media (min-width: 62rem) {
   .cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem;
   }
 }

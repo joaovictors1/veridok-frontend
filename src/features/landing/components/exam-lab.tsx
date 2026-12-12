@@ -7,6 +7,7 @@ import { LandingPhoto } from "./landing-photo";
 import { RevealLines } from "./reveal-lines";
 import shared from "./shared.module.css";
 import styles from "./exam-lab.module.css";
+import { SectionMark } from "./section-mark";
 
 const valueText = (pos: number) => `Luz rasante visível em ${100 - pos}% da imagem`;
 
@@ -50,6 +51,7 @@ export function ExamLab() {
     <section id="exame" className={`${shared.section} ${styles.section}`} aria-labelledby="exam-title">
       <div className={`${shared.container} ${styles.grid}`}>
         <div className={styles.text}>
+          <SectionMark n={3} tone="dark">Exame comparativo</SectionMark>
           <RevealLines id="exam-title" className={shared.title}>
             Um traço sob duas luzes.
           </RevealLines>
