@@ -30,4 +30,10 @@ describe("OverviewView", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/decisões esperam por você/);
     expect(screen.queryByText("Nenhuma decisão na fila.")).toBeNull();
   });
+
+  it("links the overdue payments count to finance", () => {
+    render(<OverviewView />);
+    const link = screen.getByRole("link", { name: /Pagamentos em atraso/ });
+    expect(link.getAttribute("href")).toBe("/admin/finance");
+  });
 });

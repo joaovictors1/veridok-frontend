@@ -10,12 +10,14 @@ colors:
   paper: "#ffffff"
   paper-2: "#f8f9fc"
   bench-surface: "#f4f6fb"
+  canvas: "#eef1f7"
   fiber: "#e1e6f0"
   fiber-strong: "#c9d2e4"
   line-soft: "#edf0f6"
   graphite: "#5a6478"
   verified-green: "#177449"
   verified-green-wash: "#e7f5ee"
+  verified-green-ink: "#175e3e"
   caution-amber: "#8a6412"
   caution-amber-wash: "#fdf6e4"
   caution-amber-line: "#d9a93a"
@@ -27,7 +29,6 @@ colors:
   exam-muted: "#9aa5c6"
   exam-accent: "#8fb0ff"
   sidebar-ink: "#aab4d4"
-  sidebar-active: "#6f97ff"
 typography:
   display:
     fontFamily: "Spectral, Georgia, serif"
@@ -42,17 +43,17 @@ typography:
     lineHeight: 1.1
     letterSpacing: "-0.015em"
   title:
-    fontFamily: "Spectral, Georgia, serif"
+    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
     fontSize: "clamp(1.15rem, 1.1rem + 0.3vw, 1.3rem)"
-    fontWeight: 400
+    fontWeight: 600
     lineHeight: 1.3
-    letterSpacing: "-0.005em"
+    letterSpacing: "-0.02em"
   stat:
-    fontFamily: "Spectral, Georgia, serif"
+    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
     fontSize: "clamp(1.75rem, 1.35rem + 1vw, 2.25rem)"
-    fontWeight: 400
+    fontWeight: 600
     lineHeight: 1.1
-    letterSpacing: "-0.01em"
+    letterSpacing: "-0.02em"
     fontFeature: "tnum, lnum"
   body:
     fontFamily: "IBM Plex Sans, system-ui, sans-serif"
@@ -69,6 +70,10 @@ typography:
     fontSize: "0.8125rem"
     fontWeight: 400
     letterSpacing: "0.1em"
+  label-table:
+    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 500
   label-small:
     fontFamily: "IBM Plex Mono, ui-monospace, monospace"
     fontSize: "0.6875rem"
@@ -86,6 +91,7 @@ spacing:
   control: "2.75rem"
   control-sm: "2.375rem"
   sidebar: "248px"
+  inset-gap: "12px"
 components:
   button-primary:
     backgroundColor: "{colors.investigation-blue}"
@@ -125,7 +131,7 @@ components:
     padding: "1.125rem 1.25rem 1.25rem"
   status-pill-green:
     backgroundColor: "{colors.verified-green-wash}"
-    textColor: "{colors.verified-green}"
+    textColor: "{colors.verified-green-ink}"
     rounded: "{rounded.pill}"
     padding: "0.2rem 0.65rem 0.2rem 0.55rem"
   status-pill-amber:
@@ -141,9 +147,18 @@ components:
     textColor: "{colors.alert-red}"
     rounded: "{rounded.pill}"
   sidebar:
-    backgroundColor: "{colors.deep-navy}"
-    textColor: "{colors.sidebar-ink}"
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.graphite}"
+    rounded: "{rounded.panel}"
     width: "{spacing.sidebar}"
+  nav-item-active:
+    backgroundColor: "{colors.investigation-blue-wash}"
+    textColor: "{colors.investigation-blue-deep}"
+    rounded: "{rounded.pill}"
+  table-header:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.graphite}"
+    typography: "{typography.label-table}"
 ---
 
 # Design System: Veridok
@@ -151,17 +166,18 @@ components:
 <!-- impeccable:design-map -->
 Name: Veridok
 Colors: primary: investigation-blue #1553e8; secondary: deep-navy #16224f; tertiary: exam-ink #e8ecf8; neutral: ink #0b1130; semantic: verified-green #177449; primary: investigation-blue-deep #0e42be (+20 more in the sidecar)
-Fonts: Spectral (display, headline, title, stat); IBM Plex Sans (body, body-small); IBM Plex Mono (label, label-small)
+Fonts: Spectral 300/400 (display, headline: só nos momentos); IBM Plex Sans (title, stat via --font-title 600, body, body-small, label-table); IBM Plex Mono (label, label-small)
 Spacing: gutter clamp(1.25rem, 0.5rem + 3vw, 2rem), container 90rem, control 2.75rem, control-sm 2.375rem, sidebar 248px
 Radius: xs 4px, sm 6px, button/field 8px, md 10px, card 14px, panel 18px, pill 999px (tokens only, no raw px)
-Titles: display > page > metric > section 1.5rem > panel (tokens --title-*, no loose serif sizes)
+Titles: display > page > metric > section 1.5rem > panel (tokens --title-*, no loose sizes); family/weight/tracking via --font-title, --title-weight 600, --title-tracking -0.02em
+Shell: --canvas behind panels; floating inset sidebar (--inset-gap 12px, panel radius; paper in light, navy in dark); active nav = pill (--nav-active-bg/--nav-active-ink)
+Tables: sticky header in the table's own scroll region, Plex Sans 12px/500, 56px rows, --paper-2 hover; green pill text --green-ink
 North Star: "A Bancada de Exame"
 Rules:
 - The One Signal Rule. O azul de investigação é o único acento de ação.
 - The Earned Dark Rule. A Sala de exame aparece só em momentos que a merecem: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue.
 - The No-Gold Rule. Nada de dourado, roxo ou lavanda.
-- The Three Voices Rule. Serifada para o que se lê como título ou número, sans para o que se usa, mono para o que se registra.
-- The Regular Serif Rule. Spectral 300 nos títulos de display, 400 no resto; ênfase por tamanho e itálico, nunca negrito.
+- The Moments Rule. A Spectral aparece nos momentos: landing, login, carta do caso e recibo, laudo, os cabeçalhos escuros da Sala de exame (visão geral e integridade) e o motivo citado na triagem. Nos painéis, títulos e números usam Plex Sans 600 com tracking −0,02em, via `--font-title`. Spectral nunca em negrito. Reverter D1 leva duas linhas: `--font-title` de volta à serifada e `--title-weight` a 400 (só a Spectral 300/400 está carregada).
 - The Lift On Response Rule. A elevação responde à interação.
 Elevation:
 - Apoio: 0 1px 2px rgba(11, 17, 48, 0.04)
@@ -175,11 +191,14 @@ Don't:
 - Don't escurecer telas inteiras do painel fora dos momentos da Sala de exame; a equipe usa o admin o dia inteiro.
 - Don't transformar o painel em um kit genérico de dashboard com cartões iguais, gradientes neon ou vidro em todo bloco.
 - Don't escrever a marca em caixa alta; "Veri" em azul e "dok" em tinta ou marinho.
-- Don't usar negrito na Spectral para criar ênfase.
+- Don't usar negrito na Spectral (Spectral nunca em negrito); a ênfase vem do tamanho e do itálico.
 - Don't usar barras laterais coloridas (`border-left` grossa) para marcar cartões ou avisos.
 - Don't criar uma sétima seção no admin: uma página nova entra como aba de uma seção existente.
 Do:
 - Do usar o azul de investigação só para a ação principal, o foco e o ponto que pede atenção.
 - Do escrever hashes, IDs de caso, datas técnicas e rótulos de seção em IBM Plex Mono.
 - (+7 more)
+Landing: cabeçalho flutuante em pílula; HeroProof (interface do produto sobre a prancha hero-plate.webp); seção "Para quem" por público; Método com palco fixo do caso (sticky); Solicitar com "O que acontece depois" no lugar de foto; fundo escuro só no herói, no laboratório de exame e no rodapé; CaseTrack `idle` sem pulso infinito.
+Admin overview: faixa de StatCards (só contagens, sem zeros, por permissão) acima da fila de decisões.
+Referências: portal SaaS (produto como herói, abas-pílula), dashboard com canvas e painéis flutuantes, páginas de clientes (só o padrão; sem logos nem depoimentos inventados). Detalhe em docs/superpowers/specs/2026-12-06-refino-visual-design.md.
 Full: .impeccable/design-full.md (read a section when you need its detail)

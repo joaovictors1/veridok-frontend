@@ -6,6 +6,7 @@ import { Reveal } from "./reveal";
 import { RevealLines } from "./reveal-lines";
 import shared from "./shared.module.css";
 import styles from "./client-area-section.module.css";
+import { SectionMark } from "./section-mark";
 
 const POINTS = ["Etapas do caso", "Arquivos e laudos", "Solicitações de complemento"] as const;
 /** Only the fields the track reads: the preview shows the client area's own timeline component. */
@@ -21,6 +22,7 @@ export function ClientAreaSection() {
     <section id="area-do-cliente" className={`${styles.section} ${shared.section}`} aria-labelledby="client-title">
       <div className={`${shared.container} ${styles.grid}`}>
         <div className={styles.text}>
+          <SectionMark n={7}>Área do cliente</SectionMark>
           <RevealLines id="client-title" className={shared.title}>
             Seu caso, com mais clareza em cada etapa.
           </RevealLines>
@@ -85,7 +87,7 @@ export function ClientAreaSection() {
                 <span className={styles.status}>Em exame</span>
               </div>
               <div className={styles.realTrack}>
-                <CaseTrack record={PREVIEW_CASE} share={false} />
+                <CaseTrack record={PREVIEW_CASE} share={false} idle />
               </div>
               <ul className={styles.files}>
                 {FILES.map(([name, type]) => (
@@ -100,21 +102,6 @@ export function ClientAreaSection() {
               </ul>
               <div className={styles.request}>Solicitação de complemento disponível quando necessário</div>
             </div>
-          </div>
-          <div className={`${styles.chip} ${styles.chipA}`} aria-hidden="true">
-            <small>documento_questionado.pdf</small>
-            <span>
-              <b className={styles.hash}>806e…c358</b>{" "}
-              <b className={styles.chipOk}>
-                <Check size={12} className="inline-icon" aria-hidden="true" /> íntegro
-              </b>
-            </span>
-          </div>
-          <div className={`${styles.chip} ${styles.chipB}`} aria-hidden="true">
-            <small>Caso VD-1042</small>
-            <span>
-              <i className={styles.pulse} /> Em exame · etapa 5 de 6
-            </span>
           </div>
           <p className={styles.caption}>Prévia ilustrativa da área do cliente</p>
           <p className={styles.explain}>

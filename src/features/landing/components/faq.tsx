@@ -3,12 +3,14 @@ import { Reveal } from "./reveal";
 import { RevealLines } from "./reveal-lines";
 import shared from "./shared.module.css";
 import styles from "./faq.module.css";
+import { SectionMark } from "./section-mark";
 
 export function Faq() {
   return (
     <section id="duvidas" className={`${styles.section} ${shared.section}`} aria-labelledby="faq-title">
       <div className={`${shared.container} ${styles.grid}`}>
         <header>
+          <SectionMark n={8}>Dúvidas</SectionMark>
           <RevealLines id="faq-title" className={shared.title}>
             Antes de começar.
           </RevealLines>

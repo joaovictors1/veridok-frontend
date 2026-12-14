@@ -110,7 +110,9 @@
   }
 }
 .ringText {
-  font-family: var(--font-serif);
+  font-family: var(--font-title);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-tracking);
   font-size: 13px;
   fill: var(--ink);
 }

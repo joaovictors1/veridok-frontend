@@ -1,5 +1,15 @@
 .section {
-  background: var(--paper);
+  background: var(--grid-dark), var(--navy);
+  color: var(--exam-ink);
+}
+.section :is(p) {
+  color: var(--exam-muted);
+}
+.section .label {
+  color: var(--exam-ink);
+}
+.section :focus-visible {
+  outline-color: var(--exam-accent);
 }
 .grid {
   display: grid;
@@ -63,7 +73,7 @@
   left: var(--pos);
   width: 2px;
   margin-left: -1px;
-  background: #fff;
+  background: var(--paper);
   box-shadow: 0 0 0 1px rgba(11, 17, 48, 0.15);
   pointer-events: none;
 }
@@ -75,7 +85,7 @@
   height: 2.25rem;
   margin: -1.125rem 0 0 -1.125rem;
   border-radius: 50%;
-  background: #fff;
+  background: var(--paper);
   box-shadow: 0 6px 18px rgba(8, 13, 36, 0.35);
 }
 .handle::before {
@@ -107,7 +117,7 @@
 .tagB {
   right: 1rem;
   background: rgba(8, 13, 36, 0.7);
-  color: #fff;
+  color: var(--exam-ink);
 }
 
 @media (min-width: 62rem) {

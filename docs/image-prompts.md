@@ -117,3 +117,10 @@ Quando o herói estiver pronto, eu gero a imagem de compartilhamento (1200×630,
 WhatsApp/LinkedIn) a partir dele. Não precisa gerar separado.
 
 > **Trocar uma imagem:** gere de novo, converta para WebP (largura até 2400px, `stroke-macro` e `exam-*` até 1600px) e salve em `public/images/landing/` com o mesmo nome e extensão `.webp`.
+
+## Prancha do herói
+**Arquivo:** `public/images/landing/hero-plate.webp` · **Proporção 21:9 · 2520×1080** · fundo escuro
+
+> Ultra-macro photograph of a single fictional handwritten signature stroke in deep blue ink (#1553e8) crossing cream cotton paper, lit by low raking light from the right so the paper fibers and the pressure groove of the stroke cast fine shadows. The paper fades into deep navy darkness (#0b1130) toward the left two thirds of the frame, leaving that area almost black and empty for interface overlays. Cool color temperature, no warm tones, no gold, no brass, no magnifying glass, no tools, no hands, no readable text or letters, no logos. Shallow depth of field, crisp focus on the ink edge, subtle film grain, editorial scientific look. Aspect ratio 21:9.
+
+A imagem já existe e é usada no herói: a composição de interface (HeroProof) fica sobre esta prancha, com o campo marinho nos dois terços da esquerda.

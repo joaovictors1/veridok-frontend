@@ -12,17 +12,15 @@
   flex-direction: column;
   isolation: isolate;
 }
-/* Fine editorial grid behind the composition */
+/* Night field: the e-book cover's graph paper over a soft radial glow */
 .panel::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 44px 44px,
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 44px 44px,
+    var(--grid-dark),
     radial-gradient(70% 70% at 78% 32%, #22377f 0%, #101a45 42%, #070b1f 82%);
-  -webkit-mask-image: none;
 }
 /* Fine film grain over the night surface */
 .grain {
@@ -45,34 +43,6 @@
     transform: translate(2%, 2%);
   }
 }
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem 2.25rem;
-  margin: 3rem 0 0;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  max-width: 36rem;
-}
-.facts div {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-.facts dt {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  font-size: 2.1rem;
-  line-height: 1;
-  white-space: nowrap;
-}
-.facts dd {
-  margin: 0;
-  font-size: 0.8125rem;
-  color: var(--exam-muted);
-  line-height: 1.4;
-  max-width: 14ch;
-}
 .grid {
   flex: 1;
   display: grid;
@@ -90,9 +60,23 @@
   width: 100%;
 }
 
+/* The report's process tag: a solid blue pill */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 1.75rem;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--blue);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
 .title {
   font-family: var(--font-serif);
-  font-weight: 300;
+  font-weight: var(--serif-weight, 300);
   /* Sized from the text column so the editorial two-line break holds at any width */
   font-size: clamp(3rem, 12.5cqi, 7.5rem);
   line-height: 1;
@@ -169,8 +153,7 @@
   width: 100%;
 }
 .plate {
-  width: min(100%, 30rem);
-  padding: 0 2rem 2.5rem;
+  width: min(100%, 34rem);
 }
 .plate.fade {
   animation-name: plate-in;
@@ -253,6 +236,6 @@
     padding-top: 8rem;
   }
   .plate {
-    width: min(100%, 31rem);
+    width: min(100%, 36rem);
   }
 }

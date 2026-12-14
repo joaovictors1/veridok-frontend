@@ -103,7 +103,9 @@
   color: var(--graphite);
 }
 .sheetTitle {
-  font-family: var(--font-serif);
+  font-family: var(--font-title);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-tracking);
   font-size: var(--text-base);
   margin-bottom: 0.25rem;
 }

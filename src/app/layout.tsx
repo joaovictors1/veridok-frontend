@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Spectral } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Playfair_Display, Spectral } from "next/font/google";
 import { Providers } from "./providers";
 import "@/styles/globals.css";
 import { THEME_SCRIPT } from "./theme-script";
@@ -9,6 +9,15 @@ const spectral = Spectral({
   subsets: ["latin"],
   // Light for display, regular for the rest, each with its true italic; the serif is never bold
   weight: ["300", "400"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+// The landing's display serif: the same high-contrast face as the Veridok reports and the e-book.
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  weight: ["600", "700"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -30,11 +39,11 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://veridok.vercel.app"),
   title: {
-    default: "Veridok — Perícia grafotécnica e documentoscopia",
+    default: "Veridok — Central de perícias",
     template: "%s — Veridok",
   },
   description:
-    "Veridok — perícia grafotécnica e documentoscopia. Apoio técnico para advogados, escritórios e pessoas que precisam esclarecer questões sobre assinaturas e documentos.",
+    "Veridok, central de perícias em Aracaju/SE: cálculos trabalhistas (PJe-Calc), perícia grafotécnica, documentoscopia, papiloscopia, perícia ambiental e contábil, com perito responsável por área.",
   twitter: { card: "summary_large_image" },
 };
 
@@ -43,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="pt-BR"
       data-scroll-behavior="smooth"
-      className={`${spectral.variable} ${plexSans.variable} ${plexMono.variable}`}
+      className={`${spectral.variable} ${playfair.variable} ${plexSans.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
       <head>

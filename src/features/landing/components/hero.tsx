@@ -3,16 +3,17 @@
 import { ArrowRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { CountUp, Magnetic, useSafeReducedMotion } from "@/components/motion";
-import { HeroLamina } from "./hero-lamina";
+import { Magnetic, useSafeReducedMotion } from "@/components/motion";
+import type { RequestedService } from "../content";
+import { AreaConstellation } from "./area-constellation";
 import shared from "./shared.module.css";
 import styles from "./hero.module.css";
 
-export function Hero() {
+export function Hero({ onSelect }: { onSelect: (service: RequestedService) => void }) {
   const hostRef = useRef<HTMLElement | null>(null);
   const reduce = useSafeReducedMotion();
   const { scrollYProgress } = useScroll({ target: hostRef, offset: ["start start", "end start"] });
-  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 40]);
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 60]);
 
   return (
     <div className={styles.frame}>
@@ -20,6 +21,9 @@ export function Hero() {
         <span className={styles.grain} aria-hidden="true" />
         <div className={`${shared.container} ${styles.grid}`}>
           <div className={styles.text}>
+            <p className={`${styles.eyebrow} ${styles.fade}`} style={{ animationDelay: "50ms" }}>
+              Central de perícias
+            </p>
             <h1 id="hero-title" className={styles.title}>
               <span className={styles.line}>
                 <span style={{ animationDelay: "100ms" }}>A verdade está</span>
@@ -31,8 +35,8 @@ export function Hero() {
               </span>
             </h1>
             <p className={`${styles.lead} ${styles.fade}`} style={{ animationDelay: "450ms" }}>
-              Análise técnica de assinaturas e documentos para advogados, escritórios e empresas: do exame comparativo à
-              revisão de um laudo no processo.
+              Cálculos trabalhistas, grafotecnia, documentoscopia, papiloscopia, perícia ambiental e contábil em um só
+              lugar, com peritos responsáveis por área e cada caso acompanhado do envio ao laudo.
             </p>
             <div className={`${styles.ctas} ${styles.fade}`} style={{ animationDelay: "600ms" }}>
               <Magnetic>
@@ -44,42 +48,22 @@ export function Hero() {
                 </a>
               </Magnetic>
               <Magnetic>
-                <a href="#servicos" className={`${shared.btn} ${shared.btnGhostLight}`}>
-                  Conhecer os serviços
+                <a href="#areas" className={`${shared.btn} ${shared.btnGhostLight}`}>
+                  Ver todas as áreas
                 </a>
               </Magnetic>
             </div>
-            <dl className={`${styles.facts} ${styles.fade}`} style={{ animationDelay: "750ms" }}>
-              <div>
-                <dt>
-                  <CountUp value={4} duration={1200} />
-                </dt>
-                <dd>serviços periciais</dd>
-              </div>
-              <div>
-                <dt>SHA‑256</dt>
-                <dd>registro de cada arquivo recebido</dd>
-              </div>
-              <div>
-                <dt>
-                  <CountUp value={7} duration={1200} />
-                </dt>
-                <dd>etapas acompanhadas na área do cliente</dd>
-              </div>
-            </dl>
           </div>
 
           <div className={styles.figure}>
             <motion.div className={styles.parallax} style={{ y: reduce ? 0 : parallaxY }}>
-              <div className={`${styles.plate} ${styles.fade}`} style={{ animationDelay: "300ms" }}>
-                <HeroLamina />
-              </div>
+              <AreaConstellation onSelect={onSelect} />
             </motion.div>
           </div>
         </div>
 
         <div className={`${shared.container} ${styles.footer}`}>
-          <p>Observe o documento. Entenda o contexto. Conheça o método.</p>
+          <p>Escolha a área. Envie o material. Acompanhe o caso.</p>
           <a href="#manifesto" className={styles.scroll} aria-label="Rolar para o próximo conteúdo">
             <span>Rolar</span>
             <i aria-hidden="true" />

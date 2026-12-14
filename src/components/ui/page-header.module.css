@@ -10,11 +10,11 @@
   min-width: 0;
 }
 .text h1 {
-  font-family: var(--font-serif);
-  font-weight: 300;
+  font-family: var(--font-title);
+  font-weight: var(--title-weight);
   font-size: var(--title-page);
   line-height: 1.08;
-  letter-spacing: -0.022em;
+  letter-spacing: var(--title-tracking);
   overflow-wrap: anywhere;
 }
 .description {

@@ -17,10 +17,12 @@ interface CaseTrackProps {
   size?: "md" | "lg";
   /** Let the track travel between the list and the detail page (off for previews that never navigate). */
   share?: boolean;
+  /** Keep the current dot still (landing previews, where nothing should pulse). */
+  idle?: boolean;
 }
 
 /** The case's stages drawn as a pen stroke that writes itself up to the current stage. */
-export function CaseTrack({ record, size = "md", share = true }: CaseTrackProps) {
+export function CaseTrack({ record, size = "md", share = true, idle = false }: CaseTrackProps) {
   const reduce = useSafeReducedMotion();
   const canvas = useRef<HTMLDivElement>(null);
   // Drawn at the canvas's true size, so the dots (placed in %) sit exactly on the stroke.
@@ -36,7 +38,7 @@ export function CaseTrack({ record, size = "md", share = true }: CaseTrackProps)
 
   const track = (
     <div
-      className={`${styles.track} ${size === "lg" ? styles.lg : ""} ${delivered ? styles.delivered : ""}`}
+      className={`${styles.track} ${size === "lg" ? styles.lg : ""} ${delivered ? styles.delivered : ""} ${idle ? styles.idle : ""}`}
       style={{ ["--steps" as string]: steps }}
     >
       <div ref={canvas} className={styles.canvas} aria-hidden="true">

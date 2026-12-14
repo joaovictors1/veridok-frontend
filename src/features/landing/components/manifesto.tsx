@@ -1,5 +1,4 @@
-import { IMAGES } from "../content";
-import { LandingPhoto } from "./landing-photo";
+import { MacroLoupe } from "./macro-loupe";
 import { Reveal } from "./reveal";
 import { RevealLines } from "./reveal-lines";
 import shared from "./shared.module.css";
@@ -28,23 +27,7 @@ export function Manifesto() {
         </div>
 
         <Reveal index={2} className={styles.macro}>
-          <LandingPhoto
-            src={IMAGES.stroke}
-            alt="Macrofotografia de um traço de caneta azul atravessando as fibras do papel."
-            sizes="(min-width: 62rem) 40vw, 100vw"
-            hoverZoom
-            className={styles.macroPhoto}
-          />
-          {/* A real magnifier: the same photograph, enlarged inside the lens */}
-          <span className={styles.lens} aria-hidden="true">
-            <LandingPhoto
-              src={IMAGES.stroke}
-              alt=""
-              sizes="(min-width: 62rem) 120vw, 300vw"
-              className={styles.lensPhoto}
-            />
-            <span className={styles.lensTag}>× 3</span>
-          </span>
+          <MacroLoupe />
         </Reveal>
       </div>
     </section>

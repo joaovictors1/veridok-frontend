@@ -10,12 +10,14 @@ colors:
   paper: "#ffffff"
   paper-2: "#f8f9fc"
   bench-surface: "#f4f6fb"
+  canvas: "#eef1f7"
   fiber: "#e1e6f0"
   fiber-strong: "#c9d2e4"
   line-soft: "#edf0f6"
   graphite: "#5a6478"
   verified-green: "#177449"
   verified-green-wash: "#e7f5ee"
+  verified-green-ink: "#175e3e"
   caution-amber: "#8a6412"
   caution-amber-wash: "#fdf6e4"
   caution-amber-line: "#d9a93a"
@@ -27,7 +29,6 @@ colors:
   exam-muted: "#9aa5c6"
   exam-accent: "#8fb0ff"
   sidebar-ink: "#aab4d4"
-  sidebar-active: "#6f97ff"
 typography:
   display:
     fontFamily: "Spectral, Georgia, serif"
@@ -42,17 +43,17 @@ typography:
     lineHeight: 1.1
     letterSpacing: "-0.015em"
   title:
-    fontFamily: "Spectral, Georgia, serif"
+    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
     fontSize: "clamp(1.15rem, 1.1rem + 0.3vw, 1.3rem)"
-    fontWeight: 400
+    fontWeight: 600
     lineHeight: 1.3
-    letterSpacing: "-0.005em"
+    letterSpacing: "-0.02em"
   stat:
-    fontFamily: "Spectral, Georgia, serif"
+    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
     fontSize: "clamp(1.75rem, 1.35rem + 1vw, 2.25rem)"
-    fontWeight: 400
+    fontWeight: 600
     lineHeight: 1.1
-    letterSpacing: "-0.01em"
+    letterSpacing: "-0.02em"
     fontFeature: "tnum, lnum"
   body:
     fontFamily: "IBM Plex Sans, system-ui, sans-serif"
@@ -69,6 +70,10 @@ typography:
     fontSize: "0.8125rem"
     fontWeight: 400
     letterSpacing: "0.1em"
+  label-table:
+    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 500
   label-small:
     fontFamily: "IBM Plex Mono, ui-monospace, monospace"
     fontSize: "0.6875rem"
@@ -86,6 +91,7 @@ spacing:
   control: "2.75rem"
   control-sm: "2.375rem"
   sidebar: "248px"
+  inset-gap: "12px"
 components:
   button-primary:
     backgroundColor: "{colors.investigation-blue}"
@@ -125,7 +131,7 @@ components:
     padding: "1.125rem 1.25rem 1.25rem"
   status-pill-green:
     backgroundColor: "{colors.verified-green-wash}"
-    textColor: "{colors.verified-green}"
+    textColor: "{colors.verified-green-ink}"
     rounded: "{rounded.pill}"
     padding: "0.2rem 0.65rem 0.2rem 0.55rem"
   status-pill-amber:
@@ -141,9 +147,18 @@ components:
     textColor: "{colors.alert-red}"
     rounded: "{rounded.pill}"
   sidebar:
-    backgroundColor: "{colors.deep-navy}"
-    textColor: "{colors.sidebar-ink}"
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.graphite}"
+    rounded: "{rounded.panel}"
     width: "{spacing.sidebar}"
+  nav-item-active:
+    backgroundColor: "{colors.investigation-blue-wash}"
+    textColor: "{colors.investigation-blue-deep}"
+    rounded: "{rounded.pill}"
+  table-header:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.graphite}"
+    typography: "{typography.label-table}"
 ---
 
 # Design System: Veridok
@@ -152,18 +167,19 @@ components:
 
 **Creative North Star: "A Bancada de Exame"**
 
-Tudo na Veridok se lê como um documento sob análise numa bancada bem iluminada. O dia a dia acontece sobre papel claro e frio (`bench-surface` e `paper`), com linhas finas de fibra, títulos em serifada editorial e metadados em monoespaçada, como anotações de um perito à margem do documento. O azul de investigação marca o ponto que merece atenção e a ação seguinte, e quase nada mais.
+Tudo na Veridok se lê como um documento sob análise numa bancada bem iluminada. O dia a dia acontece sobre papel claro e frio (`bench-surface` e `paper`), com linhas finas de fibra, títulos em Plex Sans semibold (a serifada fica para os momentos) e metadados em monoespaçada, como anotações de um perito à margem do documento. O azul de investigação marca o ponto que merece atenção e a ação seguinte, e quase nada mais.
 
-Em poucos momentos a luz se apaga e o produto entra na **Sala de exame**: um campo marinho profundo com luz radial, grade milimétrica esmaecida e painéis de vidro escuro. Esses momentos são raros e merecidos: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue. A raridade é o que dá peso a eles.
+Em poucos momentos a luz se apaga e o produto entra na **Sala de exame**: um campo marinho profundo com luz radial, grade milimétrica esmaecida e painéis de vidro escuro. Esses momentos são raros e merecidos: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue. Nos painéis, o fundo é um `--canvas` cinza-azulado e a sidebar flutua recuada sobre ele. A raridade é o que dá peso a eles.
 
 Os componentes são táteis e confiantes. Botões têm brilho interno, sobem um pixel ao passar o mouse e afundam ao pressionar. Painéis e cartões ficam apoiados na bancada com sombra suave e ganham elevação ao responder ao cursor. A densidade é a de uma ferramenta de trabalho diário: generosa na landing e controlada no painel, onde a equipe passa o dia todo.
 
 **Key Characteristics:**
 - Papel claro e frio como superfície padrão; Sala de exame escura só em momentos especiais.
-- Três vozes de texto: Spectral (títulos e números), IBM Plex Sans (interface), IBM Plex Mono (rótulos, IDs, hashes, datas).
+- Duas vozes nos painéis e uma nos momentos: IBM Plex Sans (interface, títulos e números a 600), IBM Plex Mono (rótulos, IDs, hashes, datas) e Spectral só nos momentos.
 - Azul de investigação como único acento de ação.
 - Componentes táteis: brilho interno, elevação no hover, pressão no clique.
-- Marinho profundo para a moldura (sidebar) e para os campos de contraste.
+- Canvas + painéis flutuantes: sidebar recuada (papel no claro, marinho no escuro) e item ativo em pílula.
+- Marinho profundo para os campos de contraste e para a sidebar no escuro.
 - Modo escuro dos painéis mantém os mesmos papéis de cor com valores próprios.
 
 ## Colors
@@ -176,20 +192,21 @@ Uma paleta fria e controlada, de tinta e papel, com um único azul elétrico de 
 - **Lavagem Azul** (investigation-blue-wash): fundo de seleção, de ícones informativos, de pílulas "em exame" e da contagem ativa nas abas.
 
 ### Secondary
-- **Marinho Profundo** (deep-navy): moldura dos painéis (sidebar com luz radial azul no canto), grandes campos de contraste na landing e o "dok" da marca.
+- **Marinho Profundo** (deep-navy): sidebar no tema escuro (com luz radial azul no canto), grandes campos de contraste na landing e o "dok" da marca.
 
 ### Neutral
 - **Tinta** (ink): texto principal e títulos.
 - **Grafite** (graphite): texto secundário, legendas, rótulos em mono.
 - **Papel** (paper): painéis, cartões, campos e botões de contorno.
 - **Papel 2** (paper-2): faixas de filtro e superfícies internas.
-- **Superfície da Bancada** (bench-surface): fundo de página dos painéis e da landing.
+- **Superfície da Bancada** (bench-surface): fundo da landing.
+- **Canvas** (canvas, `--canvas`): fundo atrás dos painéis do admin e da área do cliente; a sidebar e os painéis flutuam sobre ele.
 - **Fibra** (fiber) e **Fibra Forte** (fiber-strong): bordas de painéis, divisórias e contorno de campos e botões.
 - **Linha Suave** (line-soft): divisórias internas de listas e tabelas.
 - **Lavagem Neutra** (neutral-wash): pílulas neutras e contagens inativas.
 
 ### Semantic
-- **Verde Verificado** (verified-green + wash): arquivo íntegro, caso entregue, sucesso.
+- **Verde Verificado** (verified-green + wash; o texto das pílulas verdes usa `--green-ink`, #175e3e): arquivo íntegro, caso entregue, sucesso.
 - **Âmbar de Atenção** (caution-amber + wash + line): pendência, material insuficiente, aviso de protótipo; a linha âmbar marca cartões que pedem decisão.
 - **Vermelho de Alerta** (alert-red + wash + line): erro, divergência de hash, ação destrutiva, badge de contagem urgente.
 
@@ -211,31 +228,33 @@ Uma paleta fria e controlada, de tinta e papel, com um único azul elétrico de 
 **Body Font:** IBM Plex Sans (com system-ui, sans-serif)
 **Label/Mono Font:** IBM Plex Mono (com ui-monospace, monospace)
 
-**Character:** A serifada dá o tom de publicação técnica e jurídica; a Plex Sans mantém a interface neutra e legível; a Plex Mono é a voz do registro: hashes, IDs de caso, datas, contadores e rótulos de seção.
+**Character:** A serifada dá o tom de publicação técnica e jurídica nos momentos; a Plex Sans mantém a interface, os títulos e os números dos painéis neutros e legíveis; a Plex Mono é a voz do registro: hashes, IDs de caso, datas, contadores e rótulos de seção.
 
 ### Hierarchy
 - **Display**: título do hero da landing, dimensionado pela coluna de texto para manter a quebra editorial em duas linhas. Uma palavra pode ir em itálico na cor de acento ("nos *detalhes.*").
-- **Headline**: título de página nos painéis e títulos de seção na landing.
-- **Title**: título de painel (`Panel`), em serifada de peso regular.
-- **Stat**: números de cartões de indicador, sempre com algarismos tabulares e alinhados.
+- **Headline**: títulos de seção da landing, em Spectral; nos painéis o título de página usa `--title-page` em `--font-title`.
+- **Title**: título de painel (`Panel`), em Plex Sans 600, tracking -0.02em.
+- **Stat**: números de cartões de indicador, em Plex Sans 600, sempre com algarismos tabulares e alinhados.
+- **Label table**: cabeçalhos de tabela em Plex Sans 12px, peso 500, grafite.
 - **Body**: texto corrido e interface, 1rem com entrelinha 1.55.
 - **Body small**: legendas, subtítulos de painel, rótulos de campo.
 - **Label**: rótulos de componente (kickers de sheet, ActionRail, migalhas) em mono, caixa alta, espaçamento 0.1em, cor grafite. Páginas do painel não levam sobretítulo acima do h1: as migalhas e a navegação já dizem onde se está.
 - **Label small**: rótulos de grupos de navegação, rótulos de campos de leitura (`dt`) e contadores.
 
-**The Three Voices Rule.** Serifada para o que se lê como título ou número, sans para o que se usa, mono para o que se registra. Um hash, um ID de caso ou uma data técnica sempre vai em mono.
+**The Moments Rule.** A Spectral é a voz dos momentos: landing, login, carta do caso e recibo, laudo, os cabeçalhos escuros da Sala de exame (visão geral e integridade) e o motivo citado na triagem. Nos painéis, títulos de página e de painel e números usam Plex Sans, via `--font-title`, com `--title-weight` 600 e `--title-tracking` -0.02em. Hash, ID de caso e data técnica sempre vão em mono.
 
-**The Regular Serif Rule.** A Spectral aparece leve (300) nos títulos de página e heros, com tracking apertado (-0.02em), e regular (400) em títulos menores e números. A ênfase vem do tamanho e do itálico de verdade (carregado), nunca do negrito.
+**Spectral nunca em negrito.** Só os pesos 300 e 400 estão carregados; a ênfase vem do tamanho e do itálico de verdade. Por isso reverter a decisão D1 leva duas linhas: `--font-title` de volta a `var(--font-serif)` e `--title-weight` a 400.
 
 ## Layout
 
 - Container máximo de 90rem, com margem lateral fluida (`gutter`).
 - Pontos de quebra em uso: 30rem, 40rem, 56.25rem e 62.5rem (a partir de 62.5rem a sidebar fica sempre visível).
-- Painéis: sidebar fixa de 248px em marinho no desktop, recolhível para um trilho de ícones e transformada em menu lateral sobreposto no mobile. Começa sempre aberta; recolhe só por escolha da pessoa, guardada por aba (outra aba não muda esta) e aplicada antes da primeira pintura. Barra superior translúcida com desfoque sobre a superfície da bancada.
+- Painéis: fundo `--canvas`; sidebar flutuante de 248px recuada em 12px (`--inset-gap`) com raio de painel, em papel no claro e marinho no escuro, recolhível para um trilho de ícones e transformada em menu lateral sobreposto no mobile. Começa sempre aberta; recolhe só por escolha da pessoa, guardada por aba (outra aba não muda esta) e aplicada antes da primeira pintura. Barra superior translúcida com desfoque.
 - Controles com altura mínima de 2.75rem (2.375rem na variante pequena), o que garante alvos de toque adequados.
 - Grades de cartões em `auto-fit` com mínimo de 13rem (indicadores) e 15rem (campos de leitura).
 - Painéis com cabeçalho de 1.125rem × 1.375rem e corpo de 1.375rem, separados por uma linha de fibra.
-- A landing alterna seções de pesos diferentes (hero dramático, manifesto com respiro, lista editorial, demonstração ampla, blocos de conversão), em vez de repetir blocos iguais.
+- A landing alterna seções de pesos diferentes, em vez de repetir blocos iguais; o fundo escuro fica só no herói, no laboratório de exame e no rodapé, sem grades de fundo.
+- Visão geral do admin: faixa de `StatCard` (só contagens, sem zeros, cada uma com link e visível só com a permissão) acima da fila de decisões.
 - Um aviso de protótipo em faixa âmbar fica no topo dos painéis enquanto os dados forem fictícios.
 
 ## Elevation & Depth
@@ -272,8 +291,8 @@ Táteis e confiantes.
 - **State:** verde (entregue, íntegro), âmbar (pendente), azul (em exame), vermelho (problema), cinza (neutro). No modo escuro a borda some.
 
 ### Cards / Containers
-- **Panel:** fundo papel, borda fibra, cantos de 18px, sombra elevada; cabeçalho com título em serifada e ações à direita.
-- **Stat card:** cantos de 14px, sombra de apoio, ícone em quadrado de 8px com a lavagem da cor semântica, número em serifada tabular. Variante de destaque com a borda inteira na linha âmbar. Os clicáveis sobem 2px no hover.
+- **Panel:** fundo papel, borda fibra, cantos de 18px, sombra elevada; cabeçalho com título em Plex Sans 600 e ações à direita.
+- **Stat card:** cantos de 14px, sombra de apoio, ícone em quadrado de 8px com a lavagem da cor semântica, número em Plex Sans 600 tabular. Variante de destaque com a borda inteira na linha âmbar. Os clicáveis sobem 2px no hover.
 
 ### Inputs / Fields
 - **Style:** fundo papel, borda fibra forte de 1px, cantos de 8px, sombra interna leve, texto de 1rem.
@@ -282,12 +301,22 @@ Táteis e confiantes.
 - **Filtros:** faixa em papel 2 acima das tabelas, com campos lado a lado.
 
 ### Navigation
-- **Sidebar:** marinho profundo com luz radial azul no canto superior; item ativo com fundo branco a 9% e uma barra interna de 2px em azul claro; badges de contagem em vermelho (azul quando a contagem é informativa, não urgente). O botão de recolher é um quadrado só com ícone ao lado da marca, nunca no pé da lista, onde um clique perdido recolheria o menu. A lista rola por dentro da sidebar; o botão fica sempre visível. No trilho recolhido cada ícone mostra o nome numa dica ao passar o mouse ou focar.
+- **Sidebar:** superfície flutuante recuada (`--surface-inset`): papel no claro; marinho com luz radial azul no canto superior no escuro. Item ativo em pílula (`--nav-active-bg` e `--nav-active-ink`); badges de contagem em vermelho (azul quando a contagem é informativa, não urgente). O botão de recolher é um quadrado só com ícone ao lado da marca, nunca no pé da lista, onde um clique perdido recolheria o menu. A lista rola por dentro da sidebar; o botão fica sempre visível. No trilho recolhido cada ícone mostra o nome numa dica ao passar o mouse ou focar.
 - **Seções do admin:** seis entradas fixas, na ordem Início, Casos, Clientes, Financeiro, Custódia, Equipe. Uma seção com mais de uma página mostra as **abas de seção** acima do conteúdo (ex.: Custódia → Integridade, Acessos, Exportar auditoria). O link da seção leva à primeira página que o perfil pode ver; seções sem nenhuma página permitida somem. As URLs antigas continuam valendo; páginas de detalhe (um caso, um membro) não mostram as abas.
 - **Área do cliente:** três entradas (Painel, Meus casos, Meus dados). Meus dados reúne "Dados cadastrais" e "Pedidos de alteração" como abas de seção, com contagem azul dos pedidos que aguardam a pessoa.
 - **Abas de seção (`SectionTabs`):** trilho em pílula com uma placa marinho (azul no escuro) que desliza até a aba ativa; contagem em pílula vermelha ou azul (`tone`). Rótulo acessível próprio ("Páginas de Custódia").
 - **Tabs internas:** texto grafite, ativo em azul com peso 500, indicador de 2px que desliza entre abas, contador em mono numa pílula.
-- **Landing:** cabeçalho sobre o hero com marca à esquerda, navegação no centro e ações à direita.
+- **Landing:** cabeçalho flutuante em pílula, com marca à esquerda, navegação no centro e ações à direita.
+
+### Tabelas
+- Cabeçalho fixo (sticky) dentro da própria região de rolagem da tabela, rótulos em Plex Sans 12px peso 500, linhas de 56px, hover em `--paper-2`, algarismos tabulares. O texto das pílulas verdes é `--green-ink`.
+
+### Landing
+- **HeroProof:** a interface real do produto (trilho do caso e arquivo com hash íntegro) sobre a prancha fotográfica `hero-plate.webp`.
+- **Para quem:** seção de públicos por perfil, sem logos nem depoimentos.
+- **Método:** palco do caso fixo (sticky) que acompanha o passo ativo.
+- **Solicitar:** "O que acontece depois" no lugar de foto de banco.
+- **Sem pulso infinito:** o `CaseTrack` usa `idle` na landing.
 
 ### Paleta de comandos (Ctrl K)
 - Busca páginas, casos, clientes e **ações**. Com a busca vazia mostra as ações disponíveis e depois todas as páginas. Cada palavra digitada precisa casar ("designar 1041").
@@ -339,7 +368,7 @@ Raros e ligados a fatos reais da custódia; nunca para um clique comum. Todos pa
 ### Do:
 - **Do** usar o azul de investigação só para a ação principal, o foco e o ponto que pede atenção.
 - **Do** escrever hashes, IDs de caso, datas técnicas e rótulos de seção em IBM Plex Mono.
-- **Do** usar a Spectral em peso 400 para títulos e números, com algarismos tabulares nos indicadores.
+- **Do** usar Plex Sans 600 via `--font-title` para títulos e números dos painéis, com algarismos tabulares nos indicadores; a Spectral fica para os momentos.
 - **Do** dar resposta tátil aos controles: brilho interno no primário, subida de 1px no hover e pressão de 98% no clique.
 - **Do** reservar a Sala de exame para login, cabeçalho da visão geral, integridade de arquivos e laudo entregue.
 - **Do** manter a faixa âmbar de protótipo visível enquanto os dados forem fictícios.
@@ -353,6 +382,9 @@ Raros e ligados a fatos reais da custódia; nunca para um clique comum. Todos pa
 - **Don't** escurecer telas inteiras do painel fora dos momentos da Sala de exame; a equipe usa o admin o dia inteiro.
 - **Don't** transformar o painel em um kit genérico de dashboard com cartões iguais, gradientes neon ou vidro em todo bloco.
 - **Don't** escrever a marca em caixa alta; "Veri" em azul e "dok" em tinta ou marinho.
-- **Don't** usar negrito na Spectral para criar ênfase.
+- **Don't** usar negrito na Spectral (Spectral nunca em negrito); a ênfase vem do tamanho e do itálico.
 - **Don't** usar barras laterais coloridas (`border-left` grossa) para marcar cartões ou avisos.
 - **Don't** criar uma sétima seção no admin: uma página nova entra como aba de uma seção existente.
+
+## Referências
+Um portal SaaS (produto como herói, abas-pílula), um dashboard com canvas e painéis flutuantes e páginas de clientes de SaaS (só o padrão de prova; sem logos nem depoimentos inventados). Parecer completo em `docs/superpowers/specs/2026-12-06-refino-visual-design.md`.

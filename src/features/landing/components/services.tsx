@@ -10,6 +10,7 @@ import { Reveal } from "./reveal";
 import { RevealLines } from "./reveal-lines";
 import shared from "./shared.module.css";
 import styles from "./services.module.css";
+import { SectionMark } from "./section-mark";
 
 interface ServicesProps {
   /** Called when a card is activated; the page then moves to the request form. */
@@ -22,12 +23,13 @@ export function Services({ onSelect }: ServicesProps) {
       <div className={shared.container}>
         <header className={styles.header}>
           <div>
+            <SectionMark n={2}>Perícia grafotécnica</SectionMark>
             <RevealLines id="services-title" className={`${shared.title} ${styles.title}`}>
               Apoio técnico à atuação jurídica
             </RevealLines>
           </div>
           <Reveal as="p" index={2} className={styles.intro}>
-            Quatro serviços, do exame da assinatura à revisão de um laudo já apresentado no processo.
+            Perícia grafotécnica em quatro serviços, do exame da assinatura à revisão de um laudo já apresentado no processo.
           </Reveal>
         </header>
 
@@ -57,7 +59,9 @@ function ServiceCard({ service, onSelect }: { service: LandingService; onSelect:
       <LandingPhoto
         src={service.image}
         alt={service.alt}
-        sizes="(min-width: 62rem) 25vw, (min-width: 40rem) 50vw, 100vw"
+        // Landscape photos fill tall cards: the drawn image is about twice the card's width.
+        sizes="(min-width: 62rem) 50vw, (min-width: 40rem) 100vw, 200vw"
+        quality={90}
         className={styles.photo}
       />
       <span className={styles.body}>

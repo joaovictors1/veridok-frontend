@@ -1,0 +1,111 @@
+/* A real book: closed it leans a little; open it lies on the bench and its sheets turn on the spine */
+.root {
+  --w: min(42vw, 19rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  perspective: 2200px;
+}
+.book {
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 1200 / 1697;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: rotateY(-14deg) rotateX(4deg);
+  transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Open: slide right by half a page so the spread is centred, and lay it down */
+.book[data-open] {
+  transform: translateX(50%) scale(0.86) rotateX(14deg);
+}
+.book:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 8px;
+  border-radius: 6px;
+}
+
+/* The page that stays on the right, with the stack of pages under it */
+.rest {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 2px 6px 6px 2px;
+  box-shadow:
+    3px 0 0 -1px #e9ecf3,
+    6px 0 0 -2px #d9dee9,
+    24px 34px 50px -22px rgba(11, 17, 48, 0.5);
+}
+
+.leaf {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 900ms cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+.leaf[data-turned] {
+  transform: rotateY(-180deg);
+}
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #0b1130;
+}
+.front {
+  border-radius: 2px 6px 6px 2px;
+}
+.back {
+  transform: rotateY(180deg);
+  border-radius: 6px 2px 2px 6px;
+}
+/* The gutter: pages darken toward the spine */
+.front::after,
+.back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.front::after {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.32), rgba(255, 255, 255, 0.06) 5%, transparent 12%);
+}
+.back::after {
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.32), rgba(255, 255, 255, 0.06) 5%, transparent 12%);
+}
+.rest::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.32), transparent 12%);
+}
+.img {
+  object-fit: cover;
+}
+
+.hint {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+@media (min-width: 56.25rem) {
+  .root {
+    --w: min(20vw, 19rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book,
+  .leaf {
+    transition: none;
+  }
+}

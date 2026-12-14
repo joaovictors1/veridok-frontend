@@ -160,7 +160,9 @@
 }
 .clearText .clearTitle {
   margin-bottom: 0.25rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-title);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-tracking);
   font-size: var(--title-section);
   color: var(--ink);
 }

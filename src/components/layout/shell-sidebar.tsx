@@ -44,7 +44,7 @@ function placeTip(e: SyntheticEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--tip-y", `${r.top + r.height / 2}px`);
 }
 
-/** The panels' navy sidebar: a drawer on small screens, an always-visible (collapsible) column on desktop. */
+/** The panels' inset sidebar: a drawer on small screens, an always-visible (collapsible) column on desktop. */
 export function ShellSidebar({
   area,
   brand,
@@ -66,7 +66,7 @@ export function ShellSidebar({
       data-collapsed={collapsed}
     >
       <div className={styles.brand}>
-        <Logo href={brand.href} variant="dark" suffix={brand.suffix} />
+        <Logo href={brand.href} suffix={brand.suffix} />
         {/* at the top, beside the logo: always in view and away from the page links */}
         <button
           type="button"
