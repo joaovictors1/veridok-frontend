@@ -29,6 +29,16 @@ colors:
   exam-muted: "#9aa5c6"
   exam-accent: "#8fb0ff"
   sidebar-ink: "#aab4d4"
+  night: "#070b1f"
+  night-floor: "#0b1130"
+  night-raised: "#1b2c6b"
+  on-night-soft: "#c3cce6"
+  beam: "#6f9dff"
+  uv: "#7fd6ff"
+  uv-bright: "#8ff0ff"
+  uv-ink: "#d8f3ff"
+  live: "#4ade80"
+  flag: "#f3c969"
 typography:
   display:
     fontFamily: "Spectral, Georgia, serif"
@@ -42,6 +52,12 @@ typography:
     fontWeight: 400
     lineHeight: 1.1
     letterSpacing: "-0.015em"
+  headline-landing:
+    fontFamily: "Playfair Display, Georgia, serif"
+    fontSize: "clamp(2rem, 1.2rem + 3.2vw, 4rem)"
+    fontWeight: 600
+    lineHeight: 1.06
+    letterSpacing: "-0.022em"
   title:
     fontFamily: "IBM Plex Sans, system-ui, sans-serif"
     fontSize: "clamp(1.15rem, 1.1rem + 0.3vw, 1.3rem)"
@@ -169,13 +185,13 @@ components:
 
 Tudo na Veridok se lê como um documento sob análise numa bancada bem iluminada. O dia a dia acontece sobre papel claro e frio (`bench-surface` e `paper`), com linhas finas de fibra, títulos em Plex Sans semibold (a serifada fica para os momentos) e metadados em monoespaçada, como anotações de um perito à margem do documento. O azul de investigação marca o ponto que merece atenção e a ação seguinte, e quase nada mais.
 
-Em poucos momentos a luz se apaga e o produto entra na **Sala de exame**: um campo marinho profundo com luz radial, grade milimétrica esmaecida e painéis de vidro escuro. Esses momentos são raros e merecidos: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue. Nos painéis, o fundo é um `--canvas` cinza-azulado e a sidebar flutua recuada sobre ele. A raridade é o que dá peso a eles.
+Em poucos momentos a luz se apaga e o produto entra na **Sala de exame**: um campo marinho profundo com luz radial, grade milimétrica esmaecida e painéis de vidro escuro. Esses momentos são raros e merecidos: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue. Na landing, a noite marca o começo e o fim da leitura: o herói, o laboratório "Segure a luz", a Solicitação e o rodapé. Nos painéis, o fundo é um `--canvas` cinza-azulado e a sidebar flutua recuada sobre ele. A raridade é o que dá peso a eles.
 
 Os componentes são táteis e confiantes. Botões têm brilho interno, sobem um pixel ao passar o mouse e afundam ao pressionar. Painéis e cartões ficam apoiados na bancada com sombra suave e ganham elevação ao responder ao cursor. A densidade é a de uma ferramenta de trabalho diário: generosa na landing e controlada no painel, onde a equipe passa o dia todo.
 
 **Key Characteristics:**
 - Papel claro e frio como superfície padrão; Sala de exame escura só em momentos especiais.
-- Duas vozes nos painéis e uma nos momentos: IBM Plex Sans (interface, títulos e números a 600), IBM Plex Mono (rótulos, IDs, hashes, datas) e Spectral só nos momentos.
+- Duas vozes nos painéis e uma nos momentos: IBM Plex Sans (interface, títulos e números a 600), IBM Plex Mono (rótulos, IDs, hashes, datas) e Spectral só nos momentos. A landing fala a língua dos entregáveis (laudo e e-book): Playfair Display 600 e papel milimetrado.
 - Azul de investigação como único acento de ação.
 - Componentes táteis: brilho interno, elevação no hover, pressão no clique.
 - Canvas + painéis flutuantes: sidebar recuada (papel no claro, marinho no escuro) e item ativo em pílula.
@@ -213,37 +229,49 @@ Uma paleta fria e controlada, de tinta e papel, com um único azul elétrico de 
 ### Sala de exame
 - **Tinta de Exame** (exam-ink), **Exame Esmaecido** (exam-muted) e **Acento de Exame** (exam-accent): texto, legenda e destaque sobre o fundo radial `#1b2b66 → #0d1638 → #080d24`. O acento claro substitui o azul de investigação, que não tem contraste suficiente no escuro.
 
+### Instrumentos da noite (só landing)
+Paleta escopada em `.landing` (`landing.module.css`) para os cartões das áreas e seus efeitos de exame. As variações de transparência são `color-mix()` destes tokens, nunca novos literais.
+- **Noite** (`--night`, #070b1f): vidro escuro, sombra e piso mais fundo dos cartões.
+- **Piso da noite** (`--night-floor`, #0b1130) e **Noite acesa** (`--night-raised`, #1b2c6b): o gradiente do cartão. O piso é fixo, ao contrário de `--ink`, que inverte no tema escuro dos painéis.
+- **Sobre a noite** (`--on-night`, #fff) e **Sobre a noite, suave** (`--on-night-soft`, #c3cce6): texto e linhas finas sobre os cartões.
+- **Feixe** (`--beam`, #6f9dff): a linha que liga o escudo central ao cartão ativo.
+- **UV** (`--uv` #7fd6ff, `--uv-bright` #8ff0ff, `--uv-ink` #d8f3ff): a lâmpada ultravioleta da documentoscopia. É luz de instrumento, não acento de ação.
+- **Ao vivo** (`--live`, #4ade80): "análise concluída" e o ponto parado da legenda das áreas, sem pulso.
+- **Sinalizado** (`--flag`, #f3c969, com `--amber-line`): a barra do balancete marcada para revisão. É o âmbar semântico de atenção, não ornamento.
+
 ### Texto azul (`--blue-ink`)
 - Todo texto ou ícone azul sobre superfície (links, contagens ativas, rótulos "em exame") usa `--blue-ink`, nunca `--blue` direto. No claro ele é o próprio azul de investigação (`#1553e8`); no modo escuro vira o acento claro (`#8fb0ff`). `--blue` fica para fundos de botão, foco e barras.
 
 **The One Signal Rule.** O azul de investigação é o único acento de ação. Se dois elementos na mesma tela pedem o clique com o mesmo azul, um deles está errado.
 
-**The Earned Dark Rule.** A Sala de exame aparece só em momentos que a merecem: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue. Uma nova tela escura precisa de um motivo desse porte.
+**The Earned Dark Rule.** A Sala de exame aparece só em momentos que a merecem: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue. Na landing, só o herói, o laboratório de exame, a Solicitação e o rodapé. Uma nova tela escura precisa de um motivo desse porte.
 
-**The No-Gold Rule.** Nada de dourado, roxo ou lavanda. O âmbar é semântico (atenção), nunca decorativo.
+**The No-Gold Rule.** Nada de dourado, roxo ou lavanda. O âmbar é semântico (atenção), nunca decorativo; a barra sinalizada do balancete é âmbar porque pede revisão.
 
 ## Typography
 
-**Display Font:** Spectral (com Georgia, serif)
+**Display Font:** Spectral (com Georgia, serif); na landing, Playfair Display 600 (com Georgia, serif)
 **Body Font:** IBM Plex Sans (com system-ui, sans-serif)
 **Label/Mono Font:** IBM Plex Mono (com ui-monospace, monospace)
 
 **Character:** A serifada dá o tom de publicação técnica e jurídica nos momentos; a Plex Sans mantém a interface, os títulos e os números dos painéis neutros e legíveis; a Plex Mono é a voz do registro: hashes, IDs de caso, datas, contadores e rótulos de seção.
 
 ### Hierarchy
-- **Display**: título do hero da landing, dimensionado pela coluna de texto para manter a quebra editorial em duas linhas. Uma palavra pode ir em itálico na cor de acento ("nos *detalhes.*").
-- **Headline**: títulos de seção da landing, em Spectral; nos painéis o título de página usa `--title-page` em `--font-title`.
+- **Display**: título do hero da landing, dimensionado pela coluna de texto para manter a quebra editorial em duas linhas. Uma palavra pode ir em itálico na cor de acento ("nos *detalhes.*"). A Solicitação repete essa escala no fim da página ("começa com *uma pergunta.*").
+- **Headline**: títulos de seção da landing, em Playfair Display 600; nos painéis o título de página usa `--title-page` em `--font-title`.
 - **Title**: título de painel (`Panel`), em Plex Sans 600, tracking -0.02em.
 - **Stat**: números de cartões de indicador, em Plex Sans 600, sempre com algarismos tabulares e alinhados.
 - **Label table**: cabeçalhos de tabela em Plex Sans 12px, peso 500, grafite.
 - **Body**: texto corrido e interface, 1rem com entrelinha 1.55.
 - **Body small**: legendas, subtítulos de painel, rótulos de campo.
 - **Label**: rótulos de componente (kickers de sheet, ActionRail, migalhas) em mono, caixa alta, espaçamento 0.1em, cor grafite. Páginas do painel não levam sobretítulo acima do h1: as migalhas e a navegação já dizem onde se está.
-- **Label small**: rótulos de grupos de navegação, rótulos de campos de leitura (`dt`) e contadores.
+- **Label small**: rótulos de grupos de navegação, rótulos de campos de leitura (`dt`) e contadores. É o piso: nenhum texto visível fica abaixo de 0.6875rem (11px), nem nos efeitos decorativos dos cartões.
 
-**The Moments Rule.** A Spectral é a voz dos momentos: landing, login, carta do caso e recibo, laudo, os cabeçalhos escuros da Sala de exame (visão geral e integridade) e o motivo citado na triagem. Nos painéis, títulos de página e de painel e números usam Plex Sans, via `--font-title`, com `--title-weight` 600 e `--title-tracking` -0.02em. Hash, ID de caso e data técnica sempre vão em mono.
+**The Heading Speaks Rule.** Nenhum rótulo, número de item ou pílula acima de um título, nem na landing nem nos painéis. O título carrega o próprio peso; a navegação já diz onde se está.
 
-**Spectral nunca em negrito.** Só os pesos 300 e 400 estão carregados; a ênfase vem do tamanho e do itálico de verdade. Por isso reverter a decisão D1 leva duas linhas: `--font-title` de volta a `var(--font-serif)` e `--title-weight` a 400.
+**The Moments Rule.** A serifada é a voz dos momentos: a landing (em Playfair Display 600, escopada em `.landing`), login, carta do caso e recibo, laudo, os cabeçalhos escuros da Sala de exame (visão geral e integridade) e o motivo citado na triagem. Nos painéis, títulos de página e de painel e números usam Plex Sans, via `--font-title`, com `--title-weight` 600 e `--title-tracking` -0.02em. Hash, ID de caso e data técnica sempre vão em mono.
+
+**Spectral nunca em negrito.** Vale para a Spectral dos painéis e momentos; a Playfair 600 é só da landing. Da Spectral, só os pesos 300 e 400 estão carregados; a ênfase vem do tamanho e do itálico de verdade. Por isso reverter a decisão D1 leva duas linhas: `--font-title` de volta a `var(--font-serif)` e `--title-weight` a 400.
 
 ## Layout
 
@@ -253,7 +281,8 @@ Uma paleta fria e controlada, de tinta e papel, com um único azul elétrico de 
 - Controles com altura mínima de 2.75rem (2.375rem na variante pequena), o que garante alvos de toque adequados.
 - Grades de cartões em `auto-fit` com mínimo de 13rem (indicadores) e 15rem (campos de leitura).
 - Painéis com cabeçalho de 1.125rem × 1.375rem e corpo de 1.375rem, separados por uma linha de fibra.
-- A landing alterna seções de pesos diferentes, em vez de repetir blocos iguais; o fundo escuro fica só no herói, no laboratório de exame e no rodapé, sem grades de fundo.
+- A landing alterna seções de pesos diferentes, em vez de repetir blocos iguais; o fundo escuro fica só no herói, no laboratório de exame, na Solicitação e no rodapé. O papel milimetrado (`--grid-light`, 32px; `--grid-dark`, 48px, nas superfícies escuras) fica sob as evidências, como no timbre do laudo.
+- O herói e a Solicitação são painéis recuados de 0.5rem com raio de painel; o rodapé repete a moldura. As duas pontas escuras fecham a leitura.
 - Visão geral do admin: faixa de `StatCard` (só contagens, sem zeros, cada uma com link e visível só com a permissão) acima da fila de decisões.
 - Um aviso de protótipo em faixa âmbar fica no topo dos painéis enquanto os dados forem fictícios.
 
@@ -312,11 +341,12 @@ Táteis e confiantes.
 - Cabeçalho fixo (sticky) dentro da própria região de rolagem da tabela, rótulos em Plex Sans 12px peso 500, linhas de 56px, hover em `--paper-2`, algarismos tabulares. O texto das pílulas verdes é `--green-ink`.
 
 ### Landing
-- **HeroProof:** a interface real do produto (trilho do caso e arquivo com hash íntegro) sobre a prancha fotográfica `hero-plate.webp`.
+- **Constelação das áreas (herói):** seis cartões fotográficos em volta do escudo, ligados a ele por um feixe; o cartão ativo mostra o efeito de exame da área (planilha do PJe-Calc, luz UV, pontos papilares, amostra de solo, balancete). Os efeitos são ilustração (`aria-hidden`), com valores de exemplo. No mobile os cartões viram uma faixa com rolagem por encaixe.
 - **Para quem:** seção de públicos por perfil, sem logos nem depoimentos.
-- **Método:** palco do caso fixo (sticky) que acompanha o passo ativo.
-- **Solicitar:** "O que acontece depois" no lugar de foto de banco.
-- **Sem pulso infinito:** o `CaseTrack` usa `idle` na landing.
+- **Segure a luz:** a lanterna WebGL sobre a assinatura, operável pelo teclado, com alternativa sem WebGL.
+- **Escreva e veja:** quadro de escrita que repete o gesto e mostra a velocidade da mão.
+- **Solicitação:** o pico da rolagem. A noite do herói volta com o título em escala de herói e o formulário como uma folha de papel (`--shadow-hero`) sobre a bancada escura; "O que acontece depois" e os contatos ficam ao lado.
+- **Sem pulso infinito:** nada pulsa para simular atividade; o ponto verde da legenda é parado e o `CaseTrack` usa `idle`.
 
 ### Paleta de comandos (Ctrl K)
 - Busca páginas, casos, clientes e **ações**. Com a busca vazia mostra as ações disponíveis e depois todas as páginas. Cada palavra digitada precisa casar ("designar 1041").
@@ -384,6 +414,9 @@ Raros e ligados a fatos reais da custódia; nunca para um clique comum. Todos pa
 - **Don't** escrever a marca em caixa alta; "Veri" em azul e "dok" em tinta ou marinho.
 - **Don't** usar negrito na Spectral (Spectral nunca em negrito); a ênfase vem do tamanho e do itálico.
 - **Don't** usar barras laterais coloridas (`border-left` grossa) para marcar cartões ou avisos.
+- **Don't** pôr rótulo, número de item ou pílula acima de um título (The Heading Speaks Rule).
+- **Don't** usar cor literal nos componentes da landing; os efeitos usam os instrumentos da noite e `color-mix()`.
+- **Don't** usar texto visível abaixo de 11px, nem em ilustrações.
 - **Don't** criar uma sétima seção no admin: uma página nova entra como aba de uma seção existente.
 
 ## Referências

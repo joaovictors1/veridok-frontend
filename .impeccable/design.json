@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T23:30:00.000000Z",
+  "generatedAt": "2026-12-16T00:28:48.000000Z",
   "title": "Design System: Veridok",
   "extensions": {
     "colorMeta": {
@@ -408,12 +408,162 @@
           "#cdd1df",
           "#f0f1f5"
         ]
+      },
+      "night": {
+        "role": "landing",
+        "displayName": "Noite",
+        "canonical": "#070b1f",
+        "tonalRamp": [
+          "#020308",
+          "#03050e",
+          "#050714",
+          "#06091a",
+          "#2c3041",
+          "#6a6d79",
+          "#a8aab1",
+          "#e1e2e4"
+        ]
+      },
+      "night-floor": {
+        "role": "landing",
+        "displayName": "Piso da Noite",
+        "canonical": "#0b1130",
+        "tonalRamp": [
+          "#03040c",
+          "#050816",
+          "#070b1f",
+          "#090e29",
+          "#30354f",
+          "#6d7083",
+          "#aaacb7",
+          "#e2e2e6"
+        ]
+      },
+      "night-raised": {
+        "role": "landing",
+        "displayName": "Noite Acesa",
+        "canonical": "#1b2c6b",
+        "tonalRamp": [
+          "#070b1b",
+          "#0c1430",
+          "#121d46",
+          "#17255b",
+          "#3d4c81",
+          "#7680a6",
+          "#afb5cb",
+          "#e4e6ed"
+        ]
+      },
+      "on-night-soft": {
+        "role": "landing",
+        "displayName": "Sobre a Noite, Suave",
+        "canonical": "#c3cce6",
+        "tonalRamp": [
+          "#31333a",
+          "#585c67",
+          "#7f8596",
+          "#a6adc4",
+          "#ccd4ea",
+          "#dbe0f0",
+          "#eaedf6",
+          "#f8f9fc"
+        ]
+      },
+      "beam": {
+        "role": "landing",
+        "displayName": "Feixe",
+        "canonical": "#6f9dff",
+        "tonalRamp": [
+          "#1c2740",
+          "#324773",
+          "#4866a6",
+          "#5e85d9",
+          "#85acff",
+          "#a9c4ff",
+          "#cdddff",
+          "#eef3ff"
+        ]
+      },
+      "uv": {
+        "role": "landing",
+        "displayName": "Luz UV",
+        "canonical": "#7fd6ff",
+        "tonalRamp": [
+          "#203640",
+          "#396073",
+          "#538ba6",
+          "#6cb6d9",
+          "#92dcff",
+          "#b2e6ff",
+          "#d2f1ff",
+          "#f0faff"
+        ]
+      },
+      "uv-bright": {
+        "role": "landing",
+        "displayName": "UV Intensa",
+        "canonical": "#8ff0ff",
+        "tonalRamp": [
+          "#243c40",
+          "#406c73",
+          "#5d9ca6",
+          "#7accd9",
+          "#a0f2ff",
+          "#bcf6ff",
+          "#d8faff",
+          "#f2fdff"
+        ]
+      },
+      "uv-ink": {
+        "role": "landing",
+        "displayName": "Tinta sob UV",
+        "canonical": "#d8f3ff",
+        "tonalRamp": [
+          "#363d40",
+          "#616d73",
+          "#8c9ea6",
+          "#b8cfd9",
+          "#def5ff",
+          "#e8f8ff",
+          "#f1fbff",
+          "#fafeff"
+        ]
+      },
+      "live": {
+        "role": "landing",
+        "displayName": "Ao Vivo",
+        "canonical": "#4ade80",
+        "tonalRamp": [
+          "#123820",
+          "#21643a",
+          "#309053",
+          "#3fbd6d",
+          "#65e393",
+          "#92ebb3",
+          "#c0f3d3",
+          "#e9fbf0"
+        ]
+      },
+      "flag": {
+        "role": "landing",
+        "displayName": "Sinalizado",
+        "canonical": "#f3c969",
+        "tonalRamp": [
+          "#3d321a",
+          "#6d5a2f",
+          "#9e8344",
+          "#cfab59",
+          "#f5d180",
+          "#f8dfa5",
+          "#fbecca",
+          "#fef9ed"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Título do hero da landing (Spectral, momento)."
+        "purpose": "Título do hero da landing e da Solicitação (Playfair Display 600 na landing; Spectral nos demais momentos)."
       },
       "headline": {
         "displayName": "Headline",
@@ -446,6 +596,10 @@
       "label-table": {
         "displayName": "Label table",
         "purpose": "Cabeçalhos de tabela, Plex Sans 12px peso 500."
+      },
+      "headline-landing": {
+        "displayName": "Headline da landing",
+        "purpose": "Títulos de seção da landing, Playfair Display 600, escopo .landing."
       }
     },
     "shadows": [
@@ -631,10 +785,10 @@
   ],
   "narrative": {
     "northStar": "A Bancada de Exame",
-    "overview": "Tudo na Veridok se lê como um documento sob análise numa bancada bem iluminada. O dia a dia acontece sobre papel claro e frio (`bench-surface` e `paper`), com linhas finas de fibra, títulos em Plex Sans semibold (a serifada fica para os momentos) e metadados em monoespaçada, como anotações de um perito à margem do documento. O azul de investigação marca o ponto que merece atenção e a ação seguinte, e quase nada mais.\n\nEm poucos momentos a luz se apaga e o produto entra na **Sala de exame**: um campo marinho profundo com luz radial, grade milimétrica esmaecida e painéis de vidro escuro. Esses momentos são raros e merecidos: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue. A raridade é o que dá peso a eles. Nos painéis, o fundo é um `--canvas` cinza-azulado e a sidebar flutua recuada sobre ele.\n\nOs componentes são táteis e confiantes. Botões têm brilho interno, sobem um pixel ao passar o mouse e afundam ao pressionar. Painéis e cartões ficam apoiados na bancada com sombra suave e ganham elevação ao responder ao cursor. A densidade é a de uma ferramenta de trabalho diário: generosa na landing e controlada no painel, onde a equipe passa o dia todo.",
+    "overview": "**Creative North Star: \"A Bancada de Exame\"**\n\nTudo na Veridok se lê como um documento sob análise numa bancada bem iluminada. O dia a dia acontece sobre papel claro e frio (`bench-surface` e `paper`), com linhas finas de fibra, títulos em Plex Sans semibold (a serifada fica para os momentos) e metadados em monoespaçada, como anotações de um perito à margem do documento. O azul de investigação marca o ponto que merece atenção e a ação seguinte, e quase nada mais.\n\nEm poucos momentos a luz se apaga e o produto entra na **Sala de exame**: um campo marinho profundo com luz radial, grade milimétrica esmaecida e painéis de vidro escuro. Esses momentos são raros e merecidos: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue. Na landing, a noite marca o começo e o fim da leitura: o herói, o laboratório \"Segure a luz\", a Solicitação e o rodapé. Nos painéis, o fundo é um `--canvas` cinza-azulado e a sidebar flutua recuada sobre ele. A raridade é o que dá peso a eles.\n\nOs componentes são táteis e confiantes. Botões têm brilho interno, sobem um pixel ao passar o mouse e afundam ao pressionar. Painéis e cartões ficam apoiados na bancada com sombra suave e ganham elevação ao responder ao cursor. A densidade é a de uma ferramenta de trabalho diário: generosa na landing e controlada no painel, onde a equipe passa o dia todo.",
     "keyCharacteristics": [
       "Papel claro e frio como superfície padrão; Sala de exame escura só em momentos especiais.",
-      "Duas vozes nos painéis e uma nos momentos: IBM Plex Sans (interface, títulos e números a 600), IBM Plex Mono (rótulos, IDs, hashes, datas) e Spectral só nos momentos.",
+      "Duas vozes nos painéis e uma nos momentos: IBM Plex Sans (interface, títulos e números a 600), IBM Plex Mono (rótulos, IDs, hashes, datas) e Spectral só nos momentos. A landing fala a língua dos entregáveis (laudo e e-book): Playfair Display 600 e papel milimetrado.",
       "Azul de investigação como único acento de ação.",
       "Componentes táteis: brilho interno, elevação no hover, pressão no clique.",
       "Canvas + painéis flutuantes: sidebar recuada (papel no claro, marinho no escuro) e item ativo em pílula.",
@@ -649,17 +803,22 @@
       },
       {
         "name": "The Earned Dark Rule",
-        "body": "A Sala de exame aparece só em momentos que a merecem: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue. Uma nova tela escura precisa de um motivo desse porte.",
+        "body": "A Sala de exame aparece só em momentos que a merecem: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue. Na landing, só o herói, o laboratório de exame, a Solicitação e o rodapé. Uma nova tela escura precisa de um motivo desse porte.",
         "section": "colors"
       },
       {
         "name": "The No-Gold Rule",
-        "body": "Nada de dourado, roxo ou lavanda. O âmbar é semântico (atenção), nunca decorativo.",
+        "body": "Nada de dourado, roxo ou lavanda. O âmbar é semântico (atenção), nunca decorativo; a barra sinalizada do balancete é âmbar porque pede revisão.",
         "section": "colors"
       },
       {
+        "name": "The Heading Speaks Rule",
+        "body": "Nenhum rótulo, número de item ou pílula acima de um título, nem na landing nem nos painéis. O título carrega o próprio peso; a navegação já diz onde se está.",
+        "section": "typography"
+      },
+      {
         "name": "The Moments Rule",
-        "body": "A Spectral é a voz dos momentos: landing, login, carta do caso e recibo, laudo, os cabeçalhos escuros da Sala de exame (visão geral e integridade) e o motivo citado na triagem. Nos painéis, títulos e números usam Plex Sans via --font-title, com --title-weight 600 e --title-tracking -0.02em. Spectral nunca em negrito: só os pesos 300 e 400 estão carregados, então reverter essa decisão leva duas linhas (--font-title de volta à serifada e --title-weight a 400).",
+        "body": "A serifada é a voz dos momentos: a landing (em Playfair Display 600, escopada em `.landing`), login, carta do caso e recibo, laudo, os cabeçalhos escuros da Sala de exame (visão geral e integridade) e o motivo citado na triagem. Nos painéis, títulos de página e de painel e números usam Plex Sans, via `--font-title`, com `--title-weight` 600 e `--title-tracking` -0.02em. Hash, ID de caso e data técnica sempre vão em mono.",
         "section": "typography"
       },
       {
@@ -671,7 +830,7 @@
     "dos": [
       "Do usar o azul de investigação só para a ação principal, o foco e o ponto que pede atenção.",
       "Do escrever hashes, IDs de caso, datas técnicas e rótulos de seção em IBM Plex Mono.",
-      "Do usar Plex Sans 600 via --font-title para títulos e números dos painéis, com algarismos tabulares nos indicadores; a Spectral fica para os momentos.",
+      "Do usar Plex Sans 600 via `--font-title` para títulos e números dos painéis, com algarismos tabulares nos indicadores; a Spectral fica para os momentos.",
       "Do dar resposta tátil aos controles: brilho interno no primário, subida de 1px no hover e pressão de 98% no clique.",
       "Do reservar a Sala de exame para login, cabeçalho da visão geral, integridade de arquivos e laudo entregue.",
       "Do manter a faixa âmbar de protótipo visível enquanto os dados forem fictícios.",
@@ -687,6 +846,9 @@
       "Don't escrever a marca em caixa alta; \"Veri\" em azul e \"dok\" em tinta ou marinho.",
       "Don't usar negrito na Spectral (Spectral nunca em negrito); a ênfase vem do tamanho e do itálico.",
       "Don't usar barras laterais coloridas (`border-left` grossa) para marcar cartões ou avisos.",
+      "Don't pôr rótulo, número de item ou pílula acima de um título (The Heading Speaks Rule).",
+      "Don't usar cor literal nos componentes da landing; os efeitos usam os instrumentos da noite e `color-mix()`.",
+      "Don't usar texto visível abaixo de 11px, nem em ilustrações.",
       "Don't criar uma sétima seção no admin: uma página nova entra como aba de uma seção existente."
     ],
     "references": "Portal SaaS (produto como herói, abas-pílula), dashboard com canvas e painéis flutuantes, páginas de clientes (só o padrão; sem logos nem depoimentos inventados). Parecer em docs/superpowers/specs/2026-12-06-refino-visual-design.md."
