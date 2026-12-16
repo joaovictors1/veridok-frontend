@@ -493,8 +493,18 @@
     border-color: var(--fiber-strong);
     background: var(--nav-hover-bg);
   }
+  /* logo, area suffix and collapse button share one row inside --sidebar-w */
   .brand {
     gap: 0.5rem;
+    padding-inline: 0 0.125rem;
+  }
+  .brand > a {
+    gap: 0.5rem;
+  }
+  .brand small {
+    margin-left: 0;
+    padding-inline: 0.375rem;
+    letter-spacing: 0.06em;
   }
   .collapse:hover svg {
     transform: translateX(-2px);
@@ -514,8 +524,8 @@
     gap: 0.875rem;
     padding-inline: 0;
   }
-  /* only the shield mark of the logo stays */
-  :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar) .brand a > :not(svg) {
+  /* only the shield mark of the logo stays (the wordmark is an svg too, so match by position) */
+  :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar) .brand a > :not(:first-child) {
     display: none;
   }
   :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar) .label {

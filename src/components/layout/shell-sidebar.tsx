@@ -66,7 +66,7 @@ export function ShellSidebar({
       data-collapsed={collapsed}
     >
       <div className={styles.brand}>
-        <Logo href={brand.href} suffix={brand.suffix} />
+        <Logo href={brand.href} suffix={brand.suffix} size="sm" />
         {/* at the top, beside the logo: always in view and away from the page links */}
         <button
           type="button"
