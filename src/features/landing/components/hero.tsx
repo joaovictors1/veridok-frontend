@@ -21,9 +21,6 @@ export function Hero({ onSelect }: { onSelect: (service: RequestedService) => vo
         <span className={styles.grain} aria-hidden="true" />
         <div className={`${shared.container} ${styles.grid}`}>
           <div className={styles.text}>
-            <p className={`${styles.eyebrow} ${styles.fade}`} style={{ animationDelay: "50ms" }}>
-              Central de perícias
-            </p>
             <h1 id="hero-title" className={styles.title}>
               <span className={styles.line}>
                 <span style={{ animationDelay: "100ms" }}>A verdade está</span>

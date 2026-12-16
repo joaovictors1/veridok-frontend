@@ -9,7 +9,6 @@ import { Reveal } from "./reveal";
 import { RevealLines } from "./reveal-lines";
 import shared from "./shared.module.css";
 import styles from "./method.module.css";
-import { SectionMark } from "./section-mark";
 
 /** Each method step shown as a demonstrative case. The domain has no earlier status than "triage", so steps 1 and 2 share the track position. */
 const STEP_CASES = [
@@ -74,7 +73,6 @@ export function Method() {
       <div className={shared.container}>
         <header className={styles.header}>
           <div>
-            <SectionMark n={5}>Como funciona</SectionMark>
             <RevealLines id="method-title" className={`${shared.title} ${styles.title}`}>
               Do primeiro documento à entrega técnica.
             </RevealLines>

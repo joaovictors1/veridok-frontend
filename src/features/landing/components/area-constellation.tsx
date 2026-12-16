@@ -110,7 +110,13 @@ export function AreaConstellation({ onSelect }: AreaConstellationProps) {
       duration: 700,
       easing: "cubic-bezier(0.22, 1, 0.36, 1)",
     });
-    endRef.current?.animate([{ opacity: 0, r: 0 }, { opacity: 1, r: 3.5 }], { duration: 300, delay: 550, fill: "backwards" });
+    endRef.current?.animate(
+      [
+        { opacity: 0, r: 0 },
+        { opacity: 1, r: 3.5 },
+      ],
+      { duration: 300, delay: 550, fill: "backwards" },
+    );
   }, [active, reduce]);
 
   useEffect(() => {
@@ -245,9 +251,6 @@ function AreaCard({ area, index, active, tilt, onHold, onRelease, onSelect }: Ar
       <span className={styles.top} aria-hidden="true">
         <span className={styles.icon}>
           <Icon size={16} strokeWidth={1.9} />
-        </span>
-        <span className={styles.status}>
-          <i /> ativo
         </span>
       </span>
       <span className={styles.body}>

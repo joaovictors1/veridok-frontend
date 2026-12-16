@@ -11,6 +11,8 @@
   --surface: #f4f6fb;
   --fiber: #e1e6f0;
   --fiber-strong: #c9d2e4;
+  /* Form control outline: 3.2:1 on --surface, 3.5:1 on paper (WCAG 1.4.11) */
+  --field-line: #7f8aa3;
   --graphite: #5a6478;
 
   /* Semantic palette */
@@ -126,6 +128,7 @@
   --line-soft: rgba(255, 255, 255, 0.06);
   --fiber: rgba(255, 255, 255, 0.09);
   --fiber-strong: rgba(255, 255, 255, 0.18);
+  --field-line: rgba(255, 255, 255, 0.42);
   --blue-light: rgba(111, 151, 255, 0.16);
   --blue-dark: #b9cbff;
   --blue-ink: #8fb0ff;

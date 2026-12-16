@@ -2,15 +2,25 @@
 
 import Link from "next/link";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Magnetic, useSafeReducedMotion } from "@/components/motion";
 import { Logo } from "@/components/ui";
 import { NAV_LINKS } from "../content";
 import { headerMode, pickActiveSection, type HeaderMode } from "../lib/header-mode";
-import { setSmoothScrollPaused } from "../lib/smooth-scroll";
+import { scrollToTop, setSmoothScrollPaused } from "../lib/smooth-scroll";
 import styles from "./site-header.module.css";
 
-const SECTION_IDS = ["areas", "servicos", "exame", "equipe", "como-funciona", "ebook", "area-do-cliente", "duvidas", "solicitar"];
+const SECTION_IDS = [
+  "areas",
+  "servicos",
+  "exame",
+  "equipe",
+  "como-funciona",
+  "ebook",
+  "area-do-cliente",
+  "duvidas",
+  "solicitar",
+];
 // Anchors land 152px below the section top (scroll-margin + scroll-padding); the active line sits just past that.
 const ACTIVE_OFFSET = 200;
 const FOCUSABLE = "a[href], button:not([disabled])";
@@ -32,6 +42,15 @@ export function SiteHeader() {
     setActiveId(next);
   };
   const overlayRef = useRef<HTMLDivElement>(null);
+
+  // On the landing itself, "/" is the current URL and Next would do nothing: go back to the top instead.
+  function onLogoClick(e: MouseEvent<HTMLAnchorElement>) {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || window.location.pathname !== "/") return;
+    e.preventDefault();
+    if (window.location.hash || window.location.search) history.pushState(null, "", "/");
+    setOpen(false);
+    scrollToTop(reduce);
+  }
 
   // Section tops are measured once per layout change, not per scroll frame.
   useEffect(() => {
@@ -105,7 +124,7 @@ export function SiteHeader() {
         onFocus={() => setMode((m) => (m === "hidden" ? "visible" : m))}
       >
         <div className={styles.inner}>
-          <Logo href="/" variant={compact ? "light" : "dark"} />
+          <Logo href="/" variant={compact ? "light" : "dark"} onClick={onLogoClick} />
 
           <nav className={styles.nav} aria-label="Principal">
             {NAV_LINKS.map((l) => (

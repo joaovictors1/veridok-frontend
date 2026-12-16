@@ -88,3 +88,53 @@
   color: inherit;
   text-underline-offset: 3px;
 }
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+.contactTitle {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9db5ee;
+}
+.contact a {
+  color: #fff;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.0625rem;
+  width: fit-content;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.contact a:hover {
+  color: #9db5ee;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.contactHours,
+.contactNote {
+  color: #b9c3de;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  max-width: 30ch;
+}
+.contactHours {
+  margin-top: 0.5rem;
+}
+.contactNote {
+  margin-top: 0.5rem;
+  color: #a4b0d0;
+}
+
+@media (min-width: 56.25rem) {
+  .grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}

@@ -7,9 +7,27 @@
   --font-serif: var(--font-playfair), Georgia, serif;
   --serif-weight: 600;
   /* Graph paper: a 32px grid, as on the report letterhead */
-  --grid-light: linear-gradient(rgba(21, 83, 232, 0.07) 1px, transparent 1px) 0 0 / 32px 32px,
+  --grid-light:
+    linear-gradient(rgba(21, 83, 232, 0.07) 1px, transparent 1px) 0 0 / 32px 32px,
     linear-gradient(90deg, rgba(21, 83, 232, 0.07) 1px, transparent 1px) 0 0 / 32px 32px;
   /* The same grid on the night surfaces, as on the e-book cover */
-  --grid-dark: linear-gradient(rgba(143, 176, 255, 0.07) 1px, transparent 1px) 0 0 / 48px 48px,
+  --grid-dark:
+    linear-gradient(rgba(143, 176, 255, 0.07) 1px, transparent 1px) 0 0 / 48px 48px,
     linear-gradient(90deg, rgba(143, 176, 255, 0.07) 1px, transparent 1px) 0 0 / 48px 48px;
+
+  /*
+   * Night instruments: the palette of the area cards and their exam effects.
+   * Alpha variants are color-mix() of these, never new literals.
+   */
+  --night: #070b1f; /* deepest night: glass panels, card floor, shade */
+  --night-floor: #0b1130; /* card floor; fixed, unlike --ink, which flips in the panel dark theme */
+  --night-raised: #1b2c6b; /* lit end of the card gradient */
+  --on-night: #fff; /* type and hairlines on the night cards */
+  --on-night-soft: #c3cce6; /* secondary type on the night cards */
+  --beam: #6f9dff; /* the link and active edge between hub and card */
+  --uv: #7fd6ff; /* UV lamp (documentoscopia): scan lines, points */
+  --uv-bright: #8ff0ff;
+  --uv-ink: #d8f3ff; /* type lit by the UV lamp */
+  --live: #4ade80; /* "analysis done" / live indicator on night */
+  --flag: #f3c969; /* the trial-balance bar flagged for review, with --amber-line */
 }

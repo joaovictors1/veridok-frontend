@@ -8,7 +8,6 @@ import { Reveal } from "./reveal";
 import { RevealLines } from "./reveal-lines";
 import shared from "./shared.module.css";
 import styles from "./practice-areas.module.css";
-import { SectionMark } from "./section-mark";
 
 /** The six areas in full: one numbered row each, leading to the request form with the area chosen. */
 export function PracticeAreas({ onSelect }: { onSelect: (service: RequestedService) => void }) {
@@ -17,7 +16,6 @@ export function PracticeAreas({ onSelect }: { onSelect: (service: RequestedServi
       <div className={shared.container}>
         <header className={styles.header}>
           <div>
-            <SectionMark n={1}>Áreas periciais</SectionMark>
             <RevealLines id="areas-title" className={`${shared.title} ${styles.title}`}>
               Uma central, seis áreas periciais.
             </RevealLines>

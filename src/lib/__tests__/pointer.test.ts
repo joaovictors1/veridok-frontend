@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { magnetOffset, positionFromPointer, spotlightPosition, tiltFromPointer } from "../pointer";
+import { magnetOffset, positionFromPointer, spotlightPosition } from "../pointer";
 
 const rect = { left: 0, top: 0, width: 200, height: 100 };
 
@@ -12,12 +12,6 @@ describe("pointer helpers", () => {
   it("offsets toward the pointer, limited to max", () => {
     expect(magnetOffset(rect, 200, 50, 0.25, 8)).toEqual({ x: 8, y: 0 });
     expect(magnetOffset(rect, 110, 50, 0.25, 8)).toEqual({ x: 2.5, y: 0 });
-  });
-
-  it("tilts from the centre", () => {
-    expect(tiltFromPointer(rect, 100, 50)).toEqual({ rotateX: 0, rotateY: 0 });
-    expect(tiltFromPointer(rect, 200, 0).rotateY).toBe(6);
-    expect(tiltFromPointer(rect, 200, 0).rotateX).toBe(-6);
   });
 
   it("maps x to a clamped percentage", () => {

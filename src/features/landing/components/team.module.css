@@ -47,9 +47,7 @@
 .photo {
   position: relative;
   aspect-ratio: 4 / 3.4;
-  background:
-    radial-gradient(110% 90% at 80% 0%, rgba(21, 83, 232, 0.18), transparent 60%),
-    var(--surface);
+  background: var(--surface);
   display: grid;
   place-items: center;
 }
@@ -84,7 +82,7 @@
   background: var(--amber-bg);
   color: var(--amber-ink);
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }

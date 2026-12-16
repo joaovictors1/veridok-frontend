@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui";
+import { CONTACT } from "../content";
 import shared from "./shared.module.css";
 import styles from "./site-footer.module.css";
 
@@ -24,6 +25,18 @@ export function SiteFooter() {
             <a href="#solicitar">Solicitar análise</a>
             <Link href="/client/login">Área do cliente</Link>
           </nav>
+
+          <div className={styles.contact}>
+            <h2 className={styles.contactTitle}>Contato</h2>
+            <a href={CONTACT.whatsapp.href} target="_blank" rel="noopener noreferrer">
+              WhatsApp {CONTACT.whatsapp.label}
+              <span className="sr-only"> (abre em nova aba)</span>
+            </a>
+            <a href={CONTACT.phone.href}>Telefone {CONTACT.phone.label}</a>
+            <a href={CONTACT.email.href}>{CONTACT.email.label}</a>
+            <p className={styles.contactHours}>{CONTACT.hours}</p>
+            <p className={styles.contactNote}>Documentos só pela área do cliente, com registro de integridade.</p>
+          </div>
         </div>
 
         <div className={`${shared.container} ${styles.bottom}`}>

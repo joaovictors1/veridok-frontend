@@ -1,0 +1,268 @@
+/* "Escreva e veja": a sheet on the bench, the replay timeline, and the examiner's readings beside it */
+.section {
+  background: var(--surface);
+}
+.head {
+  max-width: 46rem;
+}
+.lead {
+  margin-top: 1.25rem;
+}
+
+.bench {
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+.stageCol {
+  min-width: 0;
+}
+
+/* The sheet: paper with a faint ruled grid, lifted off the bench */
+.stage {
+  --pen: var(--navy);
+  --mark: var(--graphite);
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--fiber);
+  border-radius: var(--radius-panel);
+  background:
+    linear-gradient(var(--fiber) 1px, transparent 1px) 0 0 / 100% 2.5rem,
+    var(--paper);
+  background-blend-mode: normal;
+  box-shadow: var(--shadow-raised);
+  overflow: hidden;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+.stage[data-mode="writing"] {
+  border-color: var(--field-line);
+  cursor: crosshair;
+}
+.stage[data-mode="writing"] .canvas {
+  /* while writing, a finger on the sheet draws instead of scrolling */
+  touch-action: none;
+}
+.tag {
+  position: absolute;
+  top: 0.875rem;
+  left: 0.875rem;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  background: var(--paper);
+  border: 1px solid var(--fiber);
+  border-radius: var(--radius-xs);
+  padding: 0.25rem 0.5rem;
+  pointer-events: none;
+}
+.prompt {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-serif);
+  font-weight: var(--serif-weight, 300);
+  font-style: italic;
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  color: var(--fiber-strong);
+  pointer-events: none;
+}
+.baseline {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 68%;
+  border-top: 1px dashed var(--field-line);
+  pointer-events: none;
+}
+
+/* Transport: play, the speed curve as the scrubber, total time */
+.transport {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.875rem;
+}
+.play {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--field-line);
+  background: var(--paper);
+  color: var(--navy);
+  cursor: pointer;
+  transition:
+    border-color 200ms,
+    background-color 200ms;
+}
+.play:hover {
+  border-color: var(--navy);
+}
+.timeline {
+  position: relative;
+  height: 2.75rem;
+  border-radius: var(--radius-button);
+}
+.timeline:has(.range:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.timeline svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.profile {
+  fill: var(--fiber);
+}
+.profilePlayed {
+  fill: var(--navy);
+}
+.playhead {
+  stroke: var(--blue);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.clock {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--graphite);
+  font-variant-numeric: tabular-nums;
+  min-width: 3.5rem;
+  text-align: right;
+}
+.legend {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--graphite);
+  max-width: 60ch;
+}
+
+.actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+.actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.textBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--fiber-strong);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+.textBtn:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The readings, ruled like the summary of a report */
+.readings {
+  min-width: 0;
+}
+.readingsTitle {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.list {
+  margin: 1rem 0 0;
+  border-top: 1px solid var(--fiber-strong);
+}
+.list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--fiber);
+}
+.list dt {
+  color: var(--graphite);
+  font-size: 0.9375rem;
+}
+.list dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.list small {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--graphite);
+}
+.cap::first-letter {
+  text-transform: uppercase;
+}
+.waiting {
+  margin-top: 1rem;
+  line-height: 1.6;
+  color: var(--graphite);
+  max-width: 36ch;
+}
+.note {
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--graphite);
+  max-width: 44ch;
+}
+
+@media (min-width: 62.5rem) {
+  .bench {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: clamp(2rem, 1rem + 3vw, 4rem);
+  }
+  .stage {
+    aspect-ratio: 2 / 1;
+  }
+}
+@media (max-width: 39.99rem) {
+  .stage {
+    aspect-ratio: 4 / 3;
+  }
+}
