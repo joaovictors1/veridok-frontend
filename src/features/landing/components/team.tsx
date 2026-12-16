@@ -8,7 +8,6 @@ import { Reveal } from "./reveal";
 import { RevealLines } from "./reveal-lines";
 import shared from "./shared.module.css";
 import styles from "./team.module.css";
-import { SectionMark } from "./section-mark";
 
 const AREA_TITLE = Object.fromEntries(PRACTICE_AREAS.map((a) => [a.key, a.title]));
 
@@ -19,7 +18,6 @@ export function Team() {
       <div className={shared.container}>
         <header className={styles.header}>
           <div>
-            <SectionMark n={4}>Equipe</SectionMark>
             <RevealLines id="team-title" className={`${shared.title} ${styles.title}`}>
               Quem assina os laudos.
             </RevealLines>

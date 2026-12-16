@@ -61,6 +61,12 @@ export function scrollToElement(target: HTMLElement | null) {
   else target.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+/** Back to the top of the page: through Lenis when active, natively otherwise (instant under reduced motion). */
+export function scrollToTop(reduce: boolean) {
+  if (active) active.scrollTo(0);
+  else window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+}
+
 /** Freezes smooth scrolling while a modal surface (mobile menu) is open. */
 export function setSmoothScrollPaused(paused: boolean) {
   if (!active) return;

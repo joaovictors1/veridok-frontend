@@ -16,18 +16,18 @@
 }
 .signature path {
   fill: none;
-  stroke: #7fa8ff;
+  stroke: var(--exam-accent);
   stroke-width: 3.2;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  filter: drop-shadow(0 0 6px rgba(61, 123, 255, 0.8));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--beam) 80%, transparent));
   transition: stroke-dashoffset 0.3s ease;
 }
 .signature .underline {
   stroke-width: 1.6;
-  stroke: rgba(255, 255, 255, 0.55);
+  stroke: color-mix(in srgb, var(--on-night) 55%, transparent);
   filter: none;
 }
 [data-active] .signature path {
@@ -46,8 +46,8 @@
   right: -0.85rem;
   top: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #7fd6ff 20%, #fff 50%, #7fd6ff 80%, transparent);
-  box-shadow: 0 0 14px 3px rgba(127, 214, 255, 0.55);
+  background: linear-gradient(90deg, transparent, var(--uv) 20%, var(--on-night) 50%, var(--uv) 80%, transparent);
+  box-shadow: 0 0 14px 3px color-mix(in srgb, var(--uv) 55%, transparent);
   opacity: 0;
 }
 [data-active] .scan {
@@ -64,9 +64,9 @@
   width: 1.1rem;
   height: 1.1rem;
   margin: -0.55rem 0 0 -0.55rem;
-  border: 1.5px solid #7fd6ff;
+  border: 1.5px solid var(--uv);
   border-radius: 50%;
-  box-shadow: 0 0 10px rgba(127, 214, 255, 0.7);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--uv) 70%, transparent);
   opacity: 0;
   transform: scale(1.8);
   transition:
@@ -78,9 +78,9 @@
   left: 1.2rem;
   top: -0.35rem;
   font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  color: #d8f3ff;
-  text-shadow: 0 1px 3px #000;
+  font-size: 0.6875rem;
+  color: var(--uv-ink);
+  text-shadow: 0 1px 3px var(--night);
 }
 [data-active] .point {
   opacity: 1;
@@ -96,8 +96,8 @@
   inset: -0.5rem -0.85rem;
   opacity: 0;
   transition: opacity 500ms ease;
-  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent);
-  mask-image: radial-gradient(closest-side, #000 30%, transparent);
+  -webkit-mask-image: radial-gradient(closest-side, var(--night) 30%, transparent);
+  mask-image: radial-gradient(closest-side, var(--night) 30%, transparent);
   -webkit-mask-size: 55% 140%;
   mask-size: 55% 140%;
   -webkit-mask-repeat: no-repeat;
@@ -111,9 +111,9 @@
 }
 .uv path {
   fill: none;
-  stroke: #8ff0ff;
+  stroke: var(--uv-bright);
   stroke-width: 0.8;
-  filter: drop-shadow(0 0 3px #36d6ff);
+  filter: drop-shadow(0 0 3px var(--uv-bright));
 }
 [data-active] .uv {
   opacity: 1;
@@ -135,11 +135,11 @@
   top: 0;
   padding: 0.15rem 0.45rem;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(143, 240, 255, 0.5);
+  border: 1px solid color-mix(in srgb, var(--uv-bright) 50%, transparent);
   font-family: var(--font-mono);
-  font-size: 0.5625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.08em;
-  color: #c9f8ff;
+  color: var(--uv-ink);
   opacity: 0;
   transition: opacity 400ms ease;
 }
@@ -157,15 +157,16 @@
   top: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.55rem 0.65rem;
+  gap: 0.1rem;
+  padding: 0.45rem 0.65rem;
+  line-height: 1.3;
   border-radius: var(--radius-md);
-  background: rgba(7, 11, 31, 0.62);
-  border: 1px solid rgba(143, 176, 255, 0.22);
+  background: color-mix(in srgb, var(--night) 62%, transparent);
+  border: 1px solid color-mix(in srgb, var(--exam-accent) 22%, transparent);
   backdrop-filter: blur(10px);
   font-family: var(--font-mono);
-  font-size: 0.625rem;
-  color: #d5ddf2;
+  font-size: 0.6875rem;
+  color: var(--exam-ink);
   opacity: 0;
   transform: translateY(-6px);
   transition:
@@ -184,7 +185,7 @@
 .sheet small,
 .ledger small,
 .sample small {
-  font-size: 0.5625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--exam-accent);
@@ -204,7 +205,7 @@
 .row b {
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: #fff;
+  color: var(--on-night);
 }
 [data-active] .row {
   opacity: 1;
@@ -216,10 +217,10 @@
 .total {
   margin-top: 0.15rem;
   padding-top: 0.25rem;
-  border-top: 1px dashed rgba(255, 255, 255, 0.25);
+  border-top: 1px dashed color-mix(in srgb, var(--on-night) 25%, transparent);
 }
 .total b {
-  color: #8fb0ff;
+  color: var(--exam-accent);
 }
 
 /* ── Contábil: the balance rises ── */
@@ -233,7 +234,7 @@
 .bars i {
   flex: 1;
   border-radius: 3px 3px 1px 1px;
-  background: linear-gradient(180deg, #6f9dff, #1553e8);
+  background: linear-gradient(180deg, var(--beam), var(--blue));
   transform: scaleY(0);
   transform-origin: bottom;
   transition: transform 200ms ease;
@@ -243,8 +244,8 @@
   transition: transform 700ms var(--ease) var(--d, 0ms);
 }
 .bars .flag {
-  background: linear-gradient(180deg, #f3c969, #d9a93a);
-  box-shadow: 0 0 10px rgba(217, 169, 58, 0.6);
+  background: linear-gradient(180deg, var(--flag), var(--amber-line));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--amber-line) 60%, transparent);
 }
 
 /* ── Ambiental: the sample is analysed ── */
@@ -253,7 +254,7 @@
   justify-content: space-between;
 }
 .done {
-  color: #4ade80 !important;
+  color: var(--live) !important;
   opacity: 0;
   transition: opacity 300ms ease;
 }
@@ -265,14 +266,14 @@
   height: 4px;
   margin: 0.2rem 0 0.15rem;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.12);
+  background: color-mix(in srgb, var(--on-night) 12%, transparent);
   overflow: hidden;
 }
 .progress i {
   display: block;
   height: 100%;
   width: 100%;
-  background: linear-gradient(90deg, #4ade80, #6f9dff);
+  background: linear-gradient(90deg, var(--live), var(--beam));
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 200ms ease;
@@ -289,7 +290,7 @@
 }
 .readings b {
   font-weight: 500;
-  color: #fff;
+  color: var(--on-night);
 }
 [data-active] .readings {
   opacity: 1;

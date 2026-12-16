@@ -7,14 +7,6 @@ import styles from "./manifesto.module.css";
 export function Manifesto() {
   return (
     <section id="manifesto" className={`${styles.section} ${shared.section}`} aria-labelledby="manifesto-title">
-      <span className={styles.bigNumber} aria-hidden="true">
-        01
-      </span>
-      <div className={styles.words} aria-hidden="true">
-        <span>TRAÇO · CONTEXTO</span>
-        <span>MÉTODO · CLAREZA</span>
-      </div>
-
       <div className={`${shared.container} ${styles.grid}`}>
         <div>
           <RevealLines id="manifesto-title" className={`${shared.title} ${styles.title}`} emphasis="cada traço.">

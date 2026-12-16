@@ -17,28 +17,19 @@
   font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #b9c3de;
+  color: var(--on-night-soft);
 }
 .counter {
   margin-left: auto;
   font-variant-numeric: tabular-nums;
-  color: #fff;
+  color: var(--on-night);
 }
-.dot,
-.status i {
+.dot {
   flex: none;
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55);
-  animation: beacon 2.4s ease-out infinite;
-}
-@keyframes beacon {
-  70%,
-  100% {
-    box-shadow: 0 0 0 0.45rem rgba(74, 222, 128, 0);
-  }
+  background: var(--live);
 }
 
 .grid {
@@ -81,12 +72,12 @@
   overflow: hidden;
   text-align: left;
   font: inherit;
-  color: #fff;
+  color: var(--on-night);
   cursor: pointer;
-  background: #0b1130;
-  border: 1px solid rgba(143, 176, 255, 0.16);
+  background: var(--night-floor);
+  border: 1px solid color-mix(in srgb, var(--exam-accent) 16%, transparent);
   border-radius: var(--radius-panel);
-  box-shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 22px 44px -22px color-mix(in srgb, var(--night) 85%, transparent);
   transform: rotateX(var(--rx)) rotateY(var(--ry));
   transform-style: preserve-3d;
   transition:
@@ -106,8 +97,8 @@
   inset: 0;
   z-index: -2;
   background:
-    radial-gradient(120% 120% at 85% 0%, rgba(61, 123, 255, 0.45), transparent 60%),
-    linear-gradient(160deg, #1b2c6b, #0b1130);
+    radial-gradient(120% 120% at 85% 0%, color-mix(in srgb, var(--beam) 45%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--night-raised), var(--night-floor));
 }
 .img {
   object-fit: cover;
@@ -123,8 +114,14 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(7, 11, 31, 0.35) 0%, transparent 30%, rgba(7, 11, 31, 0.55) 55%, #070b1f 100%),
-    linear-gradient(160deg, rgba(21, 83, 232, 0.18), transparent 60%);
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--night) 35%, transparent) 0%,
+      transparent 30%,
+      color-mix(in srgb, var(--night) 55%, transparent) 55%,
+      var(--night) 100%
+    ),
+    linear-gradient(160deg, color-mix(in srgb, var(--blue) 18%, transparent), transparent 60%);
 }
 /* A soft light that follows the pointer across the glass */
 .glare {
@@ -132,7 +129,11 @@
   inset: 0;
   z-index: -1;
   opacity: 0;
-  background: radial-gradient(60% 50% at var(--gx) var(--gy), rgba(255, 255, 255, 0.16), transparent 70%);
+  background: radial-gradient(
+    60% 50% at var(--gx) var(--gy),
+    color-mix(in srgb, var(--on-night) 16%, transparent),
+    transparent 70%
+  );
   transition: opacity 400ms var(--ease);
   pointer-events: none;
 }
@@ -158,30 +159,14 @@
   width: 2rem;
   height: 2rem;
   border-radius: var(--radius-button);
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: color-mix(in srgb, var(--on-night) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--on-night) 18%, transparent);
   backdrop-filter: blur(8px);
-  color: #fff;
+  color: var(--on-night);
   transition:
     background-color 500ms var(--ease),
     color 500ms var(--ease);
 }
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.22rem 0.55rem;
-  border-radius: var(--radius-pill);
-  background: rgba(7, 11, 31, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(8px);
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #d5ddf2;
-}
-
 .body {
   position: relative;
   display: flex;
@@ -192,7 +177,7 @@
 }
 .kicker {
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--exam-accent);
@@ -209,7 +194,7 @@
   grid-template-rows: 0fr;
   font-size: 0.8rem;
   line-height: 1.45;
-  color: #c3cce6;
+  color: var(--on-night-soft);
   opacity: 0;
   transition:
     grid-template-rows 600ms var(--ease),
@@ -224,8 +209,8 @@
   width: 1.85rem;
   height: 1.85rem;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: color-mix(in srgb, var(--on-night) 10%, transparent);
+  color: var(--on-night);
   transition:
     background-color 400ms var(--ease),
     transform 400ms var(--ease);
@@ -233,11 +218,11 @@
 
 /* Spotlight */
 .card[data-active] {
-  border-color: rgba(143, 176, 255, 0.6);
+  border-color: color-mix(in srgb, var(--exam-accent) 60%, transparent);
   box-shadow:
-    0 0 0 1px rgba(21, 83, 232, 0.5),
-    0 0 40px -6px rgba(21, 83, 232, 0.55),
-    0 28px 50px -22px rgba(0, 0, 0, 0.9);
+    0 0 0 1px color-mix(in srgb, var(--blue) 50%, transparent),
+    0 18px 36px -14px color-mix(in srgb, var(--blue) 55%, transparent),
+    0 28px 50px -22px color-mix(in srgb, var(--night) 90%, transparent);
 }
 .card[data-active] .img,
 .card:hover .img {
@@ -245,7 +230,7 @@
   filter: saturate(1) brightness(0.95);
 }
 .card[data-active] .icon {
-  background: #fff;
+  background: var(--on-night);
   color: var(--blue);
 }
 .card[data-active] .go,
@@ -266,9 +251,6 @@
 .link {
   display: none;
 }
-
-
-
 
 /* Desktop: two staggered columns around the shield, floating and drifting with the pointer */
 @media (min-width: 56.25rem) {
@@ -325,20 +307,20 @@
     stroke-linecap: round;
   }
   .linkLine {
-    stroke: rgba(143, 176, 255, 0.7);
+    stroke: color-mix(in srgb, var(--exam-accent) 70%, transparent);
     stroke-width: 1.5;
     stroke-dasharray: 1;
   }
   .linkPulse {
-    stroke: #fff;
+    stroke: var(--on-night);
     stroke-width: 2.5;
     stroke-dasharray: 0.12 0.88;
-    filter: drop-shadow(0 0 4px #6f9dff);
+    filter: drop-shadow(0 0 4px var(--beam));
     animation: pulse-run 1.6s linear infinite;
   }
   .linkEnd {
-    fill: #6f9dff;
-    filter: drop-shadow(0 0 6px #6f9dff);
+    fill: var(--beam);
+    filter: drop-shadow(0 0 6px var(--beam));
   }
   .grid {
     position: relative;
@@ -346,13 +328,13 @@
   }
   .hubShield {
     position: relative;
-    filter: drop-shadow(0 12px 28px rgba(21, 83, 232, 0.55));
+    filter: drop-shadow(0 12px 28px color-mix(in srgb, var(--blue) 55%, transparent));
   }
   .ring {
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    border: 1px solid rgba(143, 176, 255, 0.28);
+    border: 1px solid color-mix(in srgb, var(--exam-accent) 28%, transparent);
     animation: ring 4s ease-out infinite;
   }
   .ringOuter {
@@ -406,17 +388,13 @@
 .still .slot,
 .still .card,
 .still .ring,
-.still .linkPulse,
-.still .dot,
-.still .status i {
+.still .linkPulse {
   animation: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .slot,
   .card,
-  .ring,
-  .dot,
-  .status i {
+  .ring {
     animation: none !important;
   }
   .card,

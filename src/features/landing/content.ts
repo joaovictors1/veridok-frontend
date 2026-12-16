@@ -7,10 +7,11 @@ export type RequestedService = ServiceKey | "guidance" | Exclude<AreaKey, "grafo
 
 /** Every landing photograph lives here; replacing an image = saving a new file at the same path. */
 export const IMAGES = {
-  heroPlate: "/images/landing/hero-plate.webp",
   stroke: "/images/landing/stroke-macro.webp",
   examA: "/images/landing/exam-a.webp",
   examB: "/images/landing/exam-b.webp",
+  /** exam-a with the ink removed: the blank sheet the signature is written on */
+  examPaper: "/images/landing/exam-paper.webp",
 } as const;
 
 export interface LandingService {
@@ -148,7 +149,11 @@ export const EBOOK = {
   /** The seven parts, in the book's own words (Sumário, p. 7). */
   parts: [
     { number: "I", title: "Fundamentos", text: "A escrita como gesto, as Leis da Escrita e o vocabulário técnico." },
-    { number: "II", title: "Os elementos de análise", text: "Qualidade do traçado, elementos genéticos e variação natural." },
+    {
+      number: "II",
+      title: "Os elementos de análise",
+      text: "Qualidade do traçado, elementos genéticos e variação natural.",
+    },
     { number: "III", title: "O material de exame", text: "Documento questionado, padrões e colheita." },
     { number: "IV", title: "As fraudes", text: "Falsificações com e sem imitação, assinatura autêntica e disfarce." },
     { number: "V", title: "O método", text: "O método grafotécnico passo a passo, tecnologia e IA." },
@@ -254,17 +259,50 @@ export const AUDIENCES: Audience[] = [
 
 export const NEXT_STEPS = [
   "Você recebe a confirmação da solicitação.",
+  "Você envia os documentos pela área do cliente, e cada arquivo recebe registro de integridade (hash).",
   "A triagem avalia o material e diz se falta algo.",
   "Você acompanha cada etapa na área do cliente.",
 ] as const;
 
+/**
+ * Contact channels. The WhatsApp number is PROVISIONAL (given by the client, 2026-12-15): swap it here only.
+ * The prefilled message stays neutral: never put case or personal data in the wa.me URL.
+ */
+const WHATSAPP_NUMBER = "5579998727065";
+export const CONTACT = {
+  whatsapp: {
+    label: "(79) 99872-7065",
+    href: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Olá, gostaria de falar sobre uma perícia.")}`,
+  },
+  phone: { label: "(79) 3302-1078", href: "tel:+557933021078" },
+  email: { label: "veridok@outlook.com.br", href: "mailto:veridok@outlook.com.br" },
+  hours: "Segunda a sexta, em horário comercial",
+} as const;
+
+export const RETURN_OPTIONS = [
+  ["whatsapp", "WhatsApp"],
+  ["phone", "Ligação"],
+  ["email", "E-mail"],
+] as const;
+
+/** The service select, grouped so people who don't know the taxonomy start from "not sure yet". */
+export const SERVICE_GROUPS: ReadonlyArray<{
+  label: string | null;
+  options: ReadonlyArray<readonly [RequestedService, string]>;
+}> = [
+  { label: null, options: [["guidance", "Ainda não sei / preciso de orientação"]] },
+  { label: "Perícia grafotécnica", options: LANDING_SERVICES.map((s) => [s.key, s.title] as const) },
+  {
+    label: "Outras áreas periciais",
+    options: PRACTICE_AREAS.filter((a) => a.key !== "grafotecnica").map(
+      (a) => [a.request, a.key === "pjecalc" ? `${a.title} (PJe-Calc)` : a.title] as const,
+    ),
+  },
+];
+
 export const SERVICE_OPTIONS: ReadonlyArray<readonly [RequestedService | "", string]> = [
   ["", "Selecione um serviço"],
-  ...LANDING_SERVICES.map((s) => [s.key, s.title] as const),
-  ...PRACTICE_AREAS.filter((a) => a.key !== "grafotecnica").map(
-    (a) => [a.request, a.key === "pjecalc" ? `${a.title} (PJe-Calc)` : a.title] as const,
-  ),
-  ["guidance", "Preciso de orientação sobre o serviço"],
+  ...SERVICE_GROUPS.flatMap((g) => g.options),
 ];
 
 export const PROFILE_OPTIONS: ReadonlyArray<readonly [string, string]> = [

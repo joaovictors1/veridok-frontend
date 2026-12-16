@@ -16,6 +16,7 @@ import { Services } from "./components/services";
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
 import { Team } from "./components/team";
+import { TraceBench } from "./components/trace-bench";
 import { createSmoothScroll, scrollToElement } from "./lib/smooth-scroll";
 import styles from "./landing.module.css";
 
@@ -48,6 +49,7 @@ export function LandingPage() {
         <PracticeAreas onSelect={selectService} />
         <Services onSelect={selectService} />
         <ExamLab />
+        <TraceBench />
         <Team />
         <Method />
         <Ebook />

@@ -1,44 +1,69 @@
+/* The closing peak: the hero's night bench again, with the request sheet laid on it */
 .section {
-  background: var(--surface);
+  padding: 0.5rem;
+  scroll-margin-top: 4.5rem;
 }
-.panel {
-  display: grid;
-  background: var(--paper);
-  border: 1px solid var(--fiber);
-  border-radius: var(--radius-panel);
-  overflow: hidden;
-}
-.side {
-  background: var(--grid-dark), var(--navy);
-  color: var(--exam-ink);
-  padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+.night {
   position: relative;
-  /* Keeps the decorative ring inside the navy column, off the form */
+  isolation: isolate;
   overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--navy);
+  color: var(--exam-ink);
+  padding-block: clamp(4.5rem, 3rem + 6vw, 9rem);
 }
-.side::after {
+.night::before {
   content: "";
   position: absolute;
-  inset: auto -20% -30% auto;
-  width: 22rem;
-  height: 22rem;
-  border: 1px solid rgba(157, 181, 238, 0.25);
-  border-radius: 50%;
-  pointer-events: none;
+  inset: 0;
+  z-index: -1;
+  background: var(--grid-dark), radial-gradient(70% 60% at 22% 12%, #22377f 0%, #101a45 45%, #070b1f 85%);
 }
-.sideTitle {
-  color: var(--exam-ink);
-  font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3.25rem);
+.head {
+  container-type: inline-size;
+  max-width: 62rem;
+}
+.title {
+  font-family: var(--font-serif);
+  font-weight: var(--serif-weight, 300);
+  font-size: clamp(2.75rem, 9.5cqi, 6rem);
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  color: #fff;
+}
+.title em {
+  font-style: italic;
+  color: #9db5ee;
+}
+.body {
+  display: grid;
+  gap: 3rem;
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  align-items: start;
+}
+.side {
+  min-width: 0;
+}
+.side > .nextTitle:first-child {
+  margin-top: 0;
 }
 .sideText {
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
   color: var(--exam-muted);
-  line-height: 1.65;
-  max-width: 30ch;
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.6;
+  max-width: 40ch;
 }
 
+/* The request sheet: paper on the night bench */
 .formArea {
+  min-width: 0;
   padding: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-hero);
 }
 .demoNotice {
   background: var(--amber-bg);
@@ -68,7 +93,7 @@
 .field textarea {
   width: 100%;
   min-height: 3rem;
-  border: 1px solid var(--fiber-strong);
+  border: 1px solid var(--field-line);
   border-radius: var(--radius-button);
   padding: 0.625rem 0.875rem;
   background: var(--surface);
@@ -95,7 +120,12 @@
 }
 .hint {
   font-size: 0.875rem;
+  line-height: 1.5;
   color: var(--graphite);
+}
+.prompts {
+  margin: 0.25rem 0 0.375rem;
+  padding-left: 1.125rem;
 }
 .error {
   font-size: 0.875rem;
@@ -125,12 +155,32 @@
   line-height: 1.65;
   max-width: 46ch;
 }
-.resultName {
-  margin: 0.75rem 0 1.75rem;
+.summary {
+  display: grid;
+  gap: 0;
+  margin: 1.5rem 0;
+  border-top: 1px solid var(--fiber);
+}
+.summary > div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--fiber);
   font-size: 0.9375rem;
 }
-.result button {
-  margin-top: 1.25rem;
+.summary dt {
+  color: var(--graphite);
+}
+.summary dd {
+  margin: 0;
+  color: var(--ink);
+}
+.resultActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
 }
 
 @media (min-width: 40rem) {
@@ -139,8 +189,9 @@
   }
 }
 @media (min-width: 62.5rem) {
-  .panel {
-    grid-template-columns: 5fr 7fr;
+  .body {
+    grid-template-columns: 4fr 7fr;
+    gap: clamp(3rem, 1rem + 4vw, 6rem);
   }
 }
 
@@ -182,4 +233,131 @@
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--exam-accent);
+}
+
+/* "Prefere conversar antes?": the human channels, beside the steps */
+.talk {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(232, 236, 248, 0.14);
+  max-width: 34ch;
+}
+.talk .nextTitle {
+  margin-top: 0;
+}
+.talkHours {
+  margin-top: 0.75rem;
+  color: var(--exam-muted);
+  line-height: 1.5;
+}
+.talkActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1.25rem;
+}
+.talkLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--exam-ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(232, 236, 248, 0.35);
+  text-underline-offset: 0.3em;
+  font-variant-numeric: tabular-nums;
+}
+.talkLink:hover {
+  text-decoration-color: currentColor;
+}
+.talkNote {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--exam-muted);
+}
+.side :focus-visible {
+  outline-color: var(--exam-accent);
+}
+
+/* Radio choices: visible, one tap each */
+fieldset.field {
+  border: 0;
+  padding: 0;
+  margin-inline: 0;
+}
+.field legend {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 0;
+  margin-bottom: 0.375rem;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition:
+    border-color 200ms,
+    background-color 200ms;
+}
+.field .choice input {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--blue);
+}
+.choice:has(input:checked) {
+  border-color: var(--blue);
+  background: var(--blue-light);
+  color: var(--ink);
+}
+.choice:has(input:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.optional {
+  font-weight: 400;
+  color: var(--graphite);
+}
+
+/* Custody: the differentiator, said where documents would otherwise leak */
+.custody {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  margin-bottom: 1.25rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--blue-light);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--graphite);
+}
+.custody svg {
+  color: var(--blue-ink);
+  margin-top: 0.125rem;
+}
+.custody a {
+  color: var(--blue-ink);
+  text-underline-offset: 0.2em;
+}
+.privacy {
+  margin-top: 0.875rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--graphite);
 }

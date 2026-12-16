@@ -105,7 +105,8 @@
 .go svg {
   transition: transform 250ms var(--ease);
 }
-.row:hover .go svg {
+.row:hover .go svg,
+.row:focus-visible .go svg {
   transform: translateX(4px);
 }
 
@@ -119,11 +120,14 @@
   .go {
     grid-column: auto;
   }
-  .go {
+  .go svg {
     opacity: 0.55;
-    transition: opacity 250ms var(--ease);
+    transition:
+      opacity 250ms var(--ease),
+      transform 250ms var(--ease);
   }
-  .row:hover .go {
+  .row:hover .go svg,
+  .row:focus-visible .go svg {
     opacity: 1;
   }
 }

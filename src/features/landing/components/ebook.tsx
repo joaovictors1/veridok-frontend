@@ -7,7 +7,6 @@ import { Reveal } from "./reveal";
 import { RevealLines } from "./reveal-lines";
 import shared from "./shared.module.css";
 import styles from "./ebook.module.css";
-import { SectionMark } from "./section-mark";
 
 /** The Veridok e-book, described from the book itself: a book that leafs through its first pages, its seven parts and the checkout link. */
 export function Ebook() {
@@ -27,12 +26,11 @@ export function Ebook() {
         </Reveal>
 
         <div className={styles.copy}>
-          <SectionMark n={6}>{`E-book · ${EBOOK.edition}`}</SectionMark>
           <RevealLines id="ebook-title" className={`${shared.title} ${styles.title}`}>
             {`${EBOOK.title}: ${EBOOK.titleTail}`}
           </RevealLines>
           <Reveal as="p" index={1} className={styles.subtitle}>
-            {EBOOK.subtitle}, por {EBOOK.author}
+            {EBOOK.subtitle}, por {EBOOK.author} · {EBOOK.edition}
           </Reveal>
           <Reveal as="p" index={1} className={styles.summary}>
             {EBOOK.summary}

@@ -32,18 +32,6 @@ export function magnetOffset(
   return { x: clamp(dx, -max, max) + 0, y: clamp(dy, -max, max) + 0 };
 }
 
-/** Rotation in degrees (up to `maxDeg`) from the pointer's offset from the centre; 0 at the centre. */
-export function tiltFromPointer(
-  rect: PointerRect,
-  x: number,
-  y: number,
-  maxDeg = 6,
-): { rotateX: number; rotateY: number } {
-  const nx = fraction(x - rect.left, rect.width) * 2 - 1;
-  const ny = fraction(y - rect.top, rect.height) * 2 - 1;
-  return { rotateX: ny * maxDeg + 0, rotateY: nx * maxDeg + 0 };
-}
-
 /** Horizontal pointer position as a percentage (0..100), clamped. */
 export function positionFromPointer(rect: PointerRect, x: number): number {
   return fraction(x - rect.left, rect.width) * 100;

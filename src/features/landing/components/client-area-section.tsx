@@ -6,7 +6,6 @@ import { Reveal } from "./reveal";
 import { RevealLines } from "./reveal-lines";
 import shared from "./shared.module.css";
 import styles from "./client-area-section.module.css";
-import { SectionMark } from "./section-mark";
 
 const POINTS = ["Etapas do caso", "Arquivos e laudos", "Solicitações de complemento"] as const;
 /** Only the fields the track reads: the preview shows the client area's own timeline component. */
@@ -22,7 +21,6 @@ export function ClientAreaSection() {
     <section id="area-do-cliente" className={`${styles.section} ${shared.section}`} aria-labelledby="client-title">
       <div className={`${shared.container} ${styles.grid}`}>
         <div className={styles.text}>
-          <SectionMark n={7}>Área do cliente</SectionMark>
           <RevealLines id="client-title" className={shared.title}>
             Seu caso, com mais clareza em cada etapa.
           </RevealLines>

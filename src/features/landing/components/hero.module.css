@@ -18,9 +18,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    var(--grid-dark),
-    radial-gradient(70% 70% at 78% 32%, #22377f 0%, #101a45 42%, #070b1f 82%);
+  background: var(--grid-dark), radial-gradient(70% 70% at 78% 32%, #22377f 0%, #101a45 42%, #070b1f 82%);
 }
 /* Fine film grain over the night surface */
 .grain {
@@ -60,20 +58,6 @@
   width: 100%;
 }
 
-/* The report's process tag: a solid blue pill */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  margin-bottom: 1.75rem;
-  padding: 0.45rem 1rem;
-  border-radius: var(--radius-pill);
-  background: var(--blue);
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
 .title {
   font-family: var(--font-serif);
   font-weight: var(--serif-weight, 300);
