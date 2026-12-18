@@ -5,7 +5,8 @@ import { useState } from "react";
 import type { PointerEvent } from "react";
 import { useToast } from "@/components/ui";
 import { SIGNATURE_A, SIGNATURE_B } from "@/features/landing/lib/strokes";
-import { FILE_TYPE_LABELS } from "@/lib/constants";
+import { fileTypeLabel } from "@/lib/area-copy";
+import type { AreaKey } from "@/lib/areas";
 import { formatDate } from "@/lib/format";
 import { pageLines } from "@/lib/page-lines";
 import type { CaseFile } from "@/types/domain";
@@ -18,7 +19,7 @@ const ZOOMS = [1, 2, 3.5] as const;
  * integrity seal beside it (registered vs. current SHA-256, received date). The page is a generated
  * preview — the demo has no real files.
  */
-export function DocumentViewer({ files }: { files: CaseFile[] }) {
+export function DocumentViewer({ files, area = "documentos" }: { files: CaseFile[]; area?: AreaKey }) {
   const toast = useToast();
   const [selectedId, setSelectedId] = useState(files[0]?.id);
   const [zoomIndex, setZoomIndex] = useState(0);
@@ -149,7 +150,7 @@ export function DocumentViewer({ files }: { files: CaseFile[] }) {
           </div>
           <div>
             <dt>Tipo</dt>
-            <dd>{FILE_TYPE_LABELS[file.type]}</dd>
+            <dd>{fileTypeLabel(file.type, area)}</dd>
           </div>
           <div>
             <dt>Tamanho</dt>

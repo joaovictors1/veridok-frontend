@@ -4,7 +4,8 @@ import Link from "next/link";
 import { NAV_FORWARD } from "@/lib/view-transitions";
 import { BarChart } from "@/components/charts";
 import { CellStack, DataTable, PageHeader, Panel, StatusPill } from "@/components/ui";
-import { CONCLUSION_LABELS, CONCLUSION_TONE } from "@/lib/constants";
+import { CONCLUSION_TONE, conclusionLabel } from "@/lib/area-copy";
+import { areaOf } from "@/lib/areas";
 import { formatDate, shortHash, TODAY } from "@/lib/format";
 import { monthKeys } from "@/lib/charts";
 
@@ -24,7 +25,7 @@ export function ReportsView() {
   const perMonth = months.map((m) => rows.filter((r) => r.issuedAt.startsWith(m)).length);
 
   function integrity(report: ExpertReport) {
-    const checks = [...report.examinedFileIds, report.reportFileId].map((id) => store.checks[id]);
+    const checks = [...report.examinedFileIds, store.reportFileId(report)].map((id) => store.checks[id]);
     if (checks.some((c) => c && !c.ok)) return <StatusPill label="Divergência" tone="red" />;
     if (checks.every(Boolean)) return <StatusPill label="Verificado" tone="green" />;
     return <StatusPill label="Aguardando verificação" tone="gray" />;
@@ -53,7 +54,14 @@ export function ReportsView() {
             {
               header: "Laudo",
               cell: (r) => (
-                <CellStack sub={<span className="mono">{r.caseId}</span>}>
+                <CellStack
+                  sub={
+                    <span className="mono">
+                      {r.caseId}
+                      {r.versions.length > 1 ? ` · v${r.versions.length}` : ""}
+                    </span>
+                  }
+                >
                   <Link
                     href={`/admin/reports/${r.id}`}
                     transitionTypes={[NAV_FORWARD]}
@@ -77,12 +85,23 @@ export function ReportsView() {
             },
             {
               header: "Conclusão",
-              cell: (r) => <StatusPill label={CONCLUSION_LABELS[r.conclusion]} tone={CONCLUSION_TONE[r.conclusion]} />,
+              cell: (r) => {
+                const specialty = store.caseById(r.caseId)!.specialty;
+                const conclusion = store.reportConclusion(r);
+                return (
+                  <StatusPill
+                    label={conclusionLabel(conclusion, areaOf(specialty), specialty)}
+                    tone={CONCLUSION_TONE[conclusion]}
+                  />
+                );
+              },
             },
             {
               header: "Integridade",
               cell: (r) => (
-                <CellStack sub={<span className="mono">PDF {shortHash(store.fileById(r.reportFileId)!.sha256)}</span>}>
+                <CellStack
+                  sub={<span className="mono">PDF {shortHash(store.fileById(store.reportFileId(r))!.sha256)}</span>}
+                >
                   {integrity(r)}
                 </CellStack>
               ),

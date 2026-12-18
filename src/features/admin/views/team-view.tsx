@@ -20,10 +20,12 @@ import {
   selectOptions,
   useToast,
 } from "@/components/ui";
+import { AREA_TITLES, type AreaKey } from "@/lib/areas";
 import { MEMBER_STATUS, ROLE_LABELS } from "@/lib/constants";
 import { formatDate } from "@/lib/format";
 import { useDemoStore } from "@/store/use-demo-store";
 import type { Role, TeamMember } from "@/types/domain";
+import { AreaPicker } from "../components/area-picker";
 import styles from "./team-view.module.css";
 
 const INVITABLE_ROLES = (Object.keys(ROLE_LABELS) as Role[])
@@ -34,13 +36,21 @@ export function TeamView() {
   const store = useDemoStore();
   const toast = useToast();
   const [inviting, setInviting] = useState(false);
+  const [inviteRole, setInviteRole] = useState<Role>("expert");
+  const [inviteAreas, setInviteAreas] = useState<AreaKey[]>([]);
+
+  function openInvite() {
+    setInviteRole("expert");
+    setInviteAreas([]);
+    setInviting(true);
+  }
 
   return (
     <>
       <PageHeader
         title="Peritos e equipe"
         description="Pessoas com acesso ao painel. Cada uma recebe um perfil base, que pode ser ajustado permissão por permissão."
-        actions={store.can("team.manage") && <Button onClick={() => setInviting(true)}>+ Convidar pessoa</Button>}
+        actions={store.can("team.manage") && <Button onClick={openInvite}>+ Convidar pessoa</Button>}
       />
 
       <Panel padded={false}>
@@ -67,7 +77,14 @@ export function TeamView() {
             {
               header: "Perfil",
               cell: (m) => (
-                <CellStack sub={m.license || "Sem registro profissional"}>
+                <CellStack
+                  sub={
+                    <>
+                      {m.license || "Sem registro profissional"}
+                      {m.areas.length > 0 && <> · {m.areas.map((a) => AREA_TITLES[a]).join(", ")}</>}
+                    </>
+                  }
+                >
                   {ROLE_LABELS[m.role]}
                   {(m.extraPermissions.length > 0 || m.removedPermissions.length > 0) && (
                     <span className={styles.adjusted}> (ajustado)</span>
@@ -135,8 +152,9 @@ export function TeamView() {
               store.inviteMember({
                 name: String(data.get("name") ?? ""),
                 email,
-                role: String(data.get("role")) as Role,
+                role: inviteRole,
                 license: String(data.get("license") ?? ""),
+                areas: inviteRole === "expert" ? inviteAreas : undefined,
               });
               toast(`Convite enviado para ${email}.`);
             }}
@@ -147,7 +165,7 @@ export function TeamView() {
             </FormField>
             <FormField label="Perfil base">
               {(id) => (
-                <Select id={id} name="role" defaultValue="expert">
+                <Select id={id} name="role" value={inviteRole} onChange={(e) => setInviteRole(e.target.value as Role)}>
                   {selectOptions(INVITABLE_ROLES)}
                 </Select>
               )}
@@ -155,6 +173,9 @@ export function TeamView() {
             <FormField label="Registro profissional (para peritos)">
               {(id) => <Input id={id} name="license" placeholder="CONPEJ 00.000.0000" />}
             </FormField>
+            {inviteRole === "expert" && (
+              <AreaPicker legend="Áreas de atuação" value={inviteAreas} onChange={setInviteAreas} />
+            )}
             <p style={{ fontSize: "0.875rem", color: "var(--graphite)" }}>
               A pessoa recebe um link por e-mail e cria a própria senha. As permissões podem ser ajustadas depois, na
               ficha.

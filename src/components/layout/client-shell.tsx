@@ -64,7 +64,7 @@ export function ClientShell({ children }: { children: ReactNode }) {
       subnav={subnav}
       sideFooter={
         <>
-          <span>Veridok — perícia grafotécnica e documentoscopia</span>
+          <span>Veridok — central de perícias</span>
           <Link href="/">Site institucional</Link>
           <Link href="/admin/change-requests">
             Ver pedidos no admin (demonstração) <ArrowUpRight size={13} aria-hidden="true" />

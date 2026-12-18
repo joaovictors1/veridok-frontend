@@ -33,15 +33,19 @@ export function SettingsView() {
       <div className={styles.columns}>
         <Panel title="Empresa">
           <FieldGrid>
-            <Field label="Nome">Veridok — perícia grafotécnica e documentoscopia</Field>
+            <Field label="Nome">Veridok — central de perícias</Field>
             <Field label="Responsável técnico">José Barbosa Silva Neto · CONPEJ 00.004.0292</Field>
             <Field label="Algoritmo de hash">SHA-256 no recebimento de cada arquivo</Field>
             <Field label="Retenção de originais">Armazenamento imutável, sem exclusão manual</Field>
           </FieldGrid>
         </Panel>
-        <Panel title="Tabela de preços" subtitle="Igual à publicada no site" padded={false}>
+        <Panel
+          title="Documentos (por escrita)"
+          subtitle="Igual à publicada no site · demais áreas sob orçamento"
+          padded={false}
+        >
           <DataTable<PriceRow>
-            caption="Tabela de preços"
+            caption="Documentos (por escrita)"
             rows={PRICE_ROWS}
             rowKey={(r) => r.label}
             columns={[

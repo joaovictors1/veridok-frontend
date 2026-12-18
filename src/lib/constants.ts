@@ -6,7 +6,6 @@ import type {
   MemberStatus,
   PaymentMethod,
   PaymentStatus,
-  ReportConclusion,
   Role,
   ServiceKey,
   UserStatus,
@@ -16,7 +15,7 @@ export type Tone = "amber" | "blue" | "green" | "red" | "gray";
 type Labeled = readonly [label: string, tone: Tone];
 
 export const SERVICE_LABELS: Record<ServiceKey, string> = {
-  report: "Laudo pericial grafotécnico",
+  report: "Laudo pericial",
   questions: "Elaboração de quesitos",
   challenge: "Impugnação técnica de laudo",
   counterExam: "Impugnação com contraexame",
@@ -26,7 +25,7 @@ export const FILE_TYPE_LABELS: Record<FileType, string> = {
   questioned: "Peça questionada",
   standard: "Padrão de confronto",
   test: "Peça de teste",
-  report: "Laudo assinado (PDF)",
+  report: "Laudo (PDF)",
   supplement: "Complemento",
 };
 
@@ -81,18 +80,6 @@ export const MEMBER_STATUS: Record<MemberStatus, Labeled> = {
   active: ["Ativo", "green"],
   invited: ["Convite pendente", "amber"],
   deactivated: ["Desativado", "gray"],
-};
-
-export const CONCLUSION_LABELS: Record<ReportConclusion, string> = {
-  authentic: "Autêntica",
-  notAuthentic: "Não autêntica",
-  inconclusive: "Inconclusivo",
-};
-
-export const CONCLUSION_TONE: Record<ReportConclusion, Tone> = {
-  authentic: "green",
-  notAuthentic: "red",
-  inconclusive: "gray",
 };
 
 export const ROLE_LABELS: Record<Role, string> = {

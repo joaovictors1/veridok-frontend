@@ -19,21 +19,28 @@ interface SheetProps {
   onClose: () => void;
   children: ReactNode;
   footer?: ReactNode;
+  /** Wider panel for forms that need room, such as the report editor. */
+  wide?: boolean;
+  /** Accessible name of the close button. */
+  closeLabel?: string;
 }
 
 /**
  * A panel that slides in from the right over the page: a quick look that keeps the list in place behind it.
  * Esc and the backdrop close it, focus stays inside, and a dialog opened from it handles its own Esc first.
  */
-export function Sheet({ title, kicker, onClose, children, footer }: SheetProps) {
+export function Sheet({ title, kicker, onClose, children, footer, wide, closeLabel = "Fechar prévia" }: SheetProps) {
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const reduce = useSafeReducedMotion();
   const isPresent = useIsPresent();
   const presentRef = useRef(true);
+  // Esc uses the latest onClose: a form inside may decide differently once it has unsaved changes.
+  const onCloseRef = useRef(onClose);
   useEffect(() => {
     presentRef.current = isPresent;
-  }, [isPresent]);
+    onCloseRef.current = onClose;
+  });
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
@@ -48,7 +55,7 @@ export function Sheet({ title, kicker, onClose, children, footer }: SheetProps) 
       if (top && top !== sheet) return;
       if (e.key === "Escape") {
         e.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (e.key !== "Tab") return;
@@ -70,7 +77,6 @@ export function Sheet({ title, kicker, onClose, children, footer }: SheetProps) 
       document.body.style.overflow = "";
       previous?.focus();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (typeof document === "undefined") return null;
@@ -88,7 +94,7 @@ export function Sheet({ title, kicker, onClose, children, footer }: SheetProps) 
     >
       <motion.div
         ref={ref}
-        className={styles.sheet}
+        className={`${styles.sheet} ${wide ? styles.wide : ""}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -104,7 +110,7 @@ export function Sheet({ title, kicker, onClose, children, footer }: SheetProps) 
               {title}
             </h2>
           </div>
-          <button type="button" className={styles.close} onClick={onClose} aria-label="Fechar prévia" data-sheet-close>
+          <button type="button" className={styles.close} onClick={onClose} aria-label={closeLabel} data-sheet-close>
             <X size={18} aria-hidden="true" />
           </button>
         </header>

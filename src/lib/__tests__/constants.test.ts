@@ -1,3 +1,4 @@
+import { CONCLUSION_TONE } from "../area-copy";
 import { describe, expect, it } from "vitest";
 import * as C from "@/lib/constants";
 
@@ -15,7 +16,7 @@ describe("status tones", () => {
   it("never use purple (brand rule: no violet)", () => {
     const tones = [
       ...Object.values(labeledMaps).flatMap((m) => Object.values(m).map(([, tone]) => tone)),
-      ...Object.values(C.CONCLUSION_TONE),
+      ...Object.values(CONCLUSION_TONE),
     ];
     expect(tones).not.toContain("purple");
   });

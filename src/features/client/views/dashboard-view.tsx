@@ -4,13 +4,14 @@ import { ArrowRight, FileCheck, FolderOpen } from "lucide-react";
 import { Stagger, StaggerItem } from "@/components/motion";
 import { Alert, Button, Panel, StatCard, useToast } from "@/components/ui";
 import { stageOfCase } from "@/lib/case-flow";
-import { SERVICE_LABELS } from "@/lib/constants";
+import { serviceLabel } from "@/lib/area-copy";
 import { DEMO_CLIENT_ID } from "@/data/seed";
 import { pluralize } from "@/lib/format";
 import { useDemoStore } from "@/store/use-demo-store";
 import { CaseCard } from "../components/case-card";
 import { CaseLetter, pickLetterCase } from "../components/case-letter";
 import { useSupplementDialog } from "../components/supplement-dialog";
+import { VerifyPanel } from "../components/verify-panel";
 import styles from "./dashboard-view.module.css";
 
 export function DashboardView() {
@@ -37,7 +38,7 @@ export function DashboardView() {
             greeting={
               <>
                 Olá, {user.name.split(" ")[0]} · caso <span className="mono">{letterCase.id}</span> ·{" "}
-                {SERVICE_LABELS[letterCase.service]}
+                {serviceLabel(letterCase.service, letterCase.specialty)}
               </>
             }
             files={files}
@@ -111,6 +112,11 @@ export function DashboardView() {
           {cases.map((c) => (
             <CaseCard key={c.id} record={c} inList onSupplement={supplement.open} />
           ))}
+        </Panel>
+      </StaggerItem>
+      <StaggerItem>
+        <Panel title="Verificar um laudo" subtitle="Confira se um laudo ou arquivo é o que a Veridok registrou">
+          <VerifyPanel userId={user.id} />
         </Panel>
       </StaggerItem>
       {supplement.dialog}

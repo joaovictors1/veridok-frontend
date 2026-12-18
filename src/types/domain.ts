@@ -1,3 +1,5 @@
+import type { AreaKey, SpecialtyKey } from "@/lib/areas";
+
 export type ServiceKey = "report" | "questions" | "challenge" | "counterExam";
 export type FileType = "questioned" | "standard" | "test" | "report" | "supplement";
 export type PaymentMethod = "pix" | "card" | "bankSlip";
@@ -31,7 +33,7 @@ export type Permission =
   | "user.suspend"
   | "case.operate";
 
-export type ReportConclusion = "authentic" | "notAuthentic" | "inconclusive";
+export type ReportConclusion = "positive" | "negative" | "inconclusive";
 
 export interface UserHistoryEntry {
   at: string;
@@ -85,6 +87,7 @@ export interface CaseRecord {
   id: string;
   userId: string;
   service: ServiceKey;
+  specialty: SpecialtyKey;
   signatures: number | null;
   urgent: boolean;
   amount: number;
@@ -102,15 +105,55 @@ export interface CaseRecord {
   deliveredAt?: string;
 }
 
+export type ReportDegree = "inconclusive" | "limited" | "moderate" | "high";
+
+/** What the report says, following the Veridok house grammar (cover blocks 01/02/03 + numbered sections). */
+export interface ReportContent {
+  /** Headline of block 01 (conclusion or recommendation). */
+  headline: string;
+  /** Short paragraph of block 01. */
+  summary: string;
+  /** Degree scale; documents only. */
+  degree?: ReportDegree;
+  /** Label/value pairs; calculations and planning only. */
+  keyFigures?: { label: string; value: string }[];
+  /** Block 03: three short numbered points. */
+  highlights: [string, string, string];
+  sections: { key: string; title: string; body: string }[];
+}
+
+export interface ReportChange {
+  /** Stable path: conclusion, headline, summary, degree, keyFigures, highlights.N, sections.<key>. */
+  field: string;
+  /** Human label used in the audit, e.g. "Seção 09 · Confronto". */
+  label: string;
+  before: string;
+  after: string;
+}
+
+export interface ReportVersion {
+  number: number;
+  issuedAt: string;
+  issuedBy: string;
+  /** The CaseFile of this version's PDF. */
+  fileId: string;
+  conclusion: ReportConclusion;
+  content: ReportContent;
+  /** Required from version 2 on. */
+  justification?: string;
+  changes?: ReportChange[];
+}
+
 export interface ExpertReport {
   id: string;
   caseId: string;
   requester: string;
   expert: string;
+  /** First issue date (version 1). */
   issuedAt: string;
-  conclusion: ReportConclusion;
-  reportFileId: string;
   examinedFileIds: string[];
+  /** Oldest first; the last one is current. */
+  versions: ReportVersion[];
 }
 
 export interface Payment {
@@ -154,12 +197,15 @@ export interface TeamMember {
   lastAccessAt: string | null;
   extraPermissions: Permission[];
   removedPermissions: Permission[];
+  /** Areas the member examines; only meaningful for members who issue reports. */
+  areas: AreaKey[];
 }
 
 export interface AccessLogEntry {
   at: string;
   actor: string;
-  role: Role;
+  /** "client" for what a client does in their own area (downloads of their reports). */
+  role: Role | "client";
   action: string;
   detail: string;
   ip: string;
@@ -182,6 +228,8 @@ export interface Database {
   payments: Payment[];
   requests: ChangeRequest[];
   accessLog: AccessLogEntry[];
+  /** Bytes of every generated report PDF, by CaseFile id. */
+  reportPdfs: Record<string, Uint8Array>;
 }
 
 export interface AdminSession {

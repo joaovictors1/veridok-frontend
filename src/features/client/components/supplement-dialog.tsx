@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { DialogPresence, FormField, Modal } from "@/components/ui";
+import { MAX_FILE_BYTES, sha256Async } from "@/lib/sha256";
 import { useDemoStore } from "@/store/use-demo-store";
 import { SupplementReceipt } from "./supplement-receipt";
 
@@ -19,10 +20,14 @@ export function useSupplementDialog() {
           submitLabel="Enviar"
           doneTitle="Complemento recebido"
           onClose={() => setCaseId(null)}
-          onSubmit={(data) => {
+          onSubmit={async (data) => {
             const file = data.get("file");
-            const name = file instanceof File ? file.name : "";
-            return <SupplementReceipt file={store.sendSupplement(caseId, name)} />;
+            if (!(file instanceof File) || !file.name) throw new Error("Selecione o arquivo complementar");
+            if (file.size === 0) throw new Error("O arquivo está vazio. Escolha outro arquivo.");
+            if (file.size > MAX_FILE_BYTES) throw new Error("Arquivos acima de 100 MB devem ser enviados em partes.");
+            // The hash of the bytes the client picked, computed here, so the file can be verified later.
+            const hash = await sha256Async(await file.arrayBuffer());
+            return <SupplementReceipt file={store.sendSupplement(caseId, file.name, hash, file.size)} />;
           }}
         >
           <p>

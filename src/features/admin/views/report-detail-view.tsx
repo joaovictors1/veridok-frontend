@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Alert,
   Button,
@@ -14,22 +14,31 @@ import {
   PageHeader,
   Panel,
   Timeline,
+  useSafeAction,
   useToast,
 } from "@/components/ui";
 import { FileList } from "@/components/shared/file-list";
-import { CONCLUSION_LABELS, SERVICE_LABELS } from "@/lib/constants";
-import { downloadText } from "@/lib/download";
+import { conclusionLabel, serviceLabel } from "@/lib/area-copy";
+import { areaOf } from "@/lib/areas";
+import { downloadBytes, downloadText } from "@/lib/download";
 import { formatDate, pluralize } from "@/lib/format";
 import { useDemoStore } from "@/store/use-demo-store";
+import { ReportEditor } from "../components/report-editor";
+import { ReportVersions } from "../components/report-versions";
 import { CaseLink, UserLink, visibleReports } from "../helpers";
 
 export function ReportDetailView() {
   const { id } = useParams<{ id: string }>();
   const store = useDemoStore();
   const toast = useToast();
+  const safely = useSafeAction();
   const [packageOpen, setPackageOpen] = useState(false);
+  const [editing, setEditing] = useState(false);
 
   const report = visibleReports(store).find((r) => r.id === id);
+
+  // Leaving the page with the review open closes it in the audit trail; a saved or closed review logs nothing more.
+  useEffect(() => () => store.endReview(id), [store, id]);
   if (!report) {
     return (
       <EmptyState
@@ -47,7 +56,9 @@ export function ReportDetailView() {
 
   const record = store.caseById(report.caseId)!;
   const owner = store.user(record.userId)!;
-  const ids = [...report.examinedFileIds, report.reportFileId];
+  const ids = [...report.examinedFileIds, ...report.versions.map((v) => v.fileId)];
+  const current = store.currentVersion(report);
+  const canReview = store.canReviewArea(areaOf(record.specialty));
   const checks = ids.map((fid) => store.checks[fid]);
   const verifying = ids.some((fid) => store.verifying[fid]);
   const badFiles = ids.filter((fid) => store.checks[fid] && !store.checks[fid].ok).map((fid) => store.fileById(fid)!);
@@ -71,6 +82,26 @@ export function ReportDetailView() {
     }
   }
 
+  function downloadPdf(fileId: string) {
+    const bytes = store.reportPdf(fileId);
+    if (!bytes) return;
+    downloadBytes(store.fileById(fileId)!.name, bytes);
+    store.logDownload(fileId);
+    toast("Download registrado no registro de acessos.");
+  }
+
+  function openReview() {
+    safely(() => {
+      store.startReview(report!.id);
+      setEditing(true);
+    });
+  }
+
+  function closeReview() {
+    store.endReview(report!.id);
+    setEditing(false);
+  }
+
   function copyHash(hash: string) {
     (navigator.clipboard ? navigator.clipboard.writeText(hash) : Promise.reject()).then(
       () => toast("Hash copiado."),
@@ -85,11 +116,16 @@ export function ReportDetailView() {
         title={`Laudo ${report.id}`}
         description={
           <>
-            {SERVICE_LABELS[record.service]} · caso #{record.id} · {report.requester}
+            {serviceLabel(record.service, record.specialty)} · caso #{record.id} · {report.requester}
           </>
         }
         actions={
           <>
+            {canReview && (
+              <Button variant="outline" onClick={openReview} disabled={editing}>
+                Revisar laudo
+              </Button>
+            )}
             <Button onClick={verify} disabled={verifying}>
               Verificar integridade
             </Button>
@@ -143,7 +179,9 @@ export function ReportDetailView() {
             {expertLicense ? ` · ${expertLicense}` : ""}
           </Field>
           <Field label="Emitido em">{formatDate(report.issuedAt, true)}</Field>
-          <Field label="Conclusão">{CONCLUSION_LABELS[report.conclusion]}</Field>
+          <Field label="Conclusão">
+            {conclusionLabel(store.reportConclusion(report), areaOf(record.specialty), record.specialty)}
+          </Field>
           <Field label="Assinatura">Assinado digitalmente (ICP-Brasil) — ilustrativo</Field>
         </FieldGrid>
       </Panel>
@@ -169,21 +207,31 @@ export function ReportDetailView() {
         </p>
       </Panel>
 
-      <Panel title="PDF do laudo assinado">
-        <FileList
-          files={[store.fileById(report.reportFileId)!]}
-          mode="admin-detailed"
-          checks={store.checks}
-          verifying={store.verifying}
-          onCopyHash={copyHash}
-        />
-      </Panel>
+      <ReportVersions report={report} onDownload={downloadPdf} onCopyHash={copyHash} />
 
       <Panel title="Registro de custódia do caso">
         <Timeline items={record.custody.map((e) => ({ when: formatDate(e.at, true), content: e.text }))} />
       </Panel>
 
       <DialogPresence>
+        {editing && (
+          <ReportEditor
+            key="review"
+            mode="review"
+            service={record.service}
+            specialty={record.specialty}
+            kicker={`${report.id} · versão ${current.number}`}
+            initial={{ conclusion: current.conclusion, content: current.content }}
+            onCancel={closeReview}
+            onSubmit={({ justification, ...draft }) =>
+              safely(() => {
+                const version = store.saveRevision(report.id, { ...draft, justification: justification ?? "" });
+                setEditing(false);
+                toast(`Versão ${version.number} salva. A versão ${version.number - 1} fica guardada.`);
+              })
+            }
+          />
+        )}
         {packageOpen && (
           <Modal
             key="package"

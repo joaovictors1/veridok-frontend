@@ -14,10 +14,14 @@ import {
   useToast,
 } from "@/components/ui";
 import { STAGE_LABELS, STAGE_STEP, stageOfCase, turnOf } from "@/lib/case-flow";
-import { CONCLUSION_LABELS, PAYMENT_METHOD_LABELS, PAYMENT_STATUS, SERVICE_LABELS } from "@/lib/constants";
+import { draftContent } from "@/data/report-drafts";
+import { serviceLabel } from "@/lib/area-copy";
+import { areaOf } from "@/lib/areas";
+import { PAYMENT_METHOD_LABELS, PAYMENT_STATUS } from "@/lib/constants";
 import { formatCurrency, formatDate, shortHash } from "@/lib/format";
 import { useDemoStore } from "@/store/use-demo-store";
-import type { CaseRecord, Payment, ReportConclusion } from "@/types/domain";
+import type { CaseRecord, Payment } from "@/types/domain";
+import { ReportEditor } from "./report-editor";
 import styles from "./action-rail.module.css";
 
 type Dialog = "charge" | "supplement" | "payment" | "report" | null;
@@ -32,9 +36,8 @@ export function ActionRail({ record, custodyHref = "#custodia" }: { record: Case
   const headingId = useId();
   const [error, setError] = useState<string | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
-  const experts = store.experts();
+  const experts = store.experts(areaOf(record.specialty));
   const [expertId, setExpertId] = useState(experts.find((m) => m.role === "expert")?.id ?? experts[0]?.id ?? "");
-  const [conclusion, setConclusion] = useState<ReportConclusion>("authentic");
 
   const stage = stageOfCase(record, store.db.payments);
   const turn = turnOf(stage);
@@ -126,7 +129,11 @@ export function ActionRail({ record, custodyHref = "#custodia" }: { record: Case
       </>
     );
   } else if (stage === "paid") {
-    actions = canOperate ? (
+    actions = !canOperate ? (
+      <Blocked>A designação do perito é feita pelo atendimento.</Blocked>
+    ) : experts.length === 0 ? (
+      <Blocked>Nenhum perito ativo atende esta área.</Blocked>
+    ) : (
       <>
         <FormField label="Perito">
           {(id) => (
@@ -152,8 +159,6 @@ export function ActionRail({ record, custodyHref = "#custodia" }: { record: Case
           Designar perito
         </Button>
       </>
-    ) : (
-      <Blocked>A designação do perito é feita pelo atendimento.</Blocked>
     );
   } else if (stage === "examination") {
     actions = isExpert ? (
@@ -164,7 +169,7 @@ export function ActionRail({ record, custodyHref = "#custodia" }: { record: Case
       <Blocked>Esta etapa é do perito designado: {record.expert}.</Blocked>
     );
   } else if (report) {
-    const pdf = store.fileById(report.reportFileId);
+    const pdf = store.fileById(store.reportFileId(report));
     actions = (
       <>
         <dl className={styles.summary}>
@@ -269,30 +274,22 @@ export function ActionRail({ record, custodyHref = "#custodia" }: { record: Case
           />
         )}
         {dialog === "report" && (
-          <ConfirmDialog
+          <ReportEditor
             key="report"
-            title="Registrar exame e emitir laudo"
-            confirmLabel="Emitir laudo"
-            acknowledge="Conferi o exame e o laudo pode ser entregue ao cliente."
-            onClose={() => setDialog(null)}
-            onConfirm={() =>
-              confirm(() => {
-                const issued = store.issueReport(record.id, conclusion);
+            mode="issue"
+            service={record.service}
+            specialty={record.specialty}
+            kicker={`Caso ${record.id}`}
+            initial={{ conclusion: "positive", content: draftContent(record.service, record.specialty, "positive") }}
+            onCancel={() => setDialog(null)}
+            onSubmit={(draft) =>
+              run(() => {
+                const issued = store.issueReport(record.id, draft);
+                setDialog(null);
                 return `Laudo ${issued.id} emitido. O caso ${record.id} foi entregue.`;
               })
             }
-          >
-            <FormField label="Conclusão do exame">
-              {(id) => (
-                <Select id={id} value={conclusion} onChange={(e) => setConclusion(e.target.value as ReportConclusion)}>
-                  {selectOptions(Object.entries(CONCLUSION_LABELS))}
-                </Select>
-              )}
-            </FormField>
-            <p className={styles.hint}>
-              O PDF recebe hash na emissão e entra na cadeia de custódia. Depois de entregue, o laudo não muda.
-            </p>
-          </ConfirmDialog>
+          />
         )}
       </DialogPresence>
     </aside>
@@ -319,7 +316,7 @@ function Facts({ record, clientName }: { record: CaseRecord; clientName?: string
       <dd>{clientName}</dd>
       <dt>Serviço</dt>
       <dd>
-        {SERVICE_LABELS[record.service]}
+        {serviceLabel(record.service, record.specialty)}
         {record.urgent ? " · urgente (+50%)" : ""}
       </dd>
     </dl>

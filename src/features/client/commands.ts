@@ -1,5 +1,5 @@
+import { serviceLabel } from "@/lib/area-copy";
 import { FolderOpen, LayoutDashboard, ListChecks, UserRound } from "lucide-react";
-import { SERVICE_LABELS } from "@/lib/constants";
 import type { CommandItem } from "@/lib/command-search";
 import type { DemoStore } from "@/store/demo-store";
 
@@ -31,7 +31,7 @@ export function buildClientCommands(store: DemoStore, userId: string): CommandIt
     .filter((c) => c.userId === userId)
     .map((c) => ({
       id: `case-${c.id}`,
-      label: SERVICE_LABELS[c.service],
+      label: serviceLabel(c.service, c.specialty),
       group: "Casos",
       href: `/client/cases/${c.id}`,
       keywords: [c.id, c.lawsuit],

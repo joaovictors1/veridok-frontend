@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CountUp, Stagger, StaggerItem, useSafeReducedMotion } from "@/components/motion";
 import { HashInk } from "@/components/shared/hash-ink";
 import { Button, CellStack, DataTable, ExamSurface, Panel, StatusPill, useSafeAction, useToast } from "@/components/ui";
-import { FILE_TYPE_LABELS } from "@/lib/constants";
+import { fileTypeLabel } from "@/lib/area-copy";
 import { formatDate, pluralize, shortHash } from "@/lib/format";
 import { rowsRevealed } from "@/lib/scan";
 import { ROUTINE_SWEEP_AT } from "@/store/demo-store";
@@ -185,7 +185,8 @@ export function IntegrityView() {
                       </strong>
                       <span className={styles.divergentMeta}>
                         Caso <Link href={`/admin/cases/${file.caseId}`}>{file.caseId}</Link> ·{" "}
-                        {FILE_TYPE_LABELS[file.type]} · recebido em {formatDate(file.receivedAt, true)}
+                        {fileTypeLabel(file.type, store.areaOfCase(file.caseId))} · recebido em{" "}
+                        {formatDate(file.receivedAt, true)}
                       </span>
                       <dl className={styles.hashes}>
                         <dt>Registrado</dt>
@@ -244,7 +245,7 @@ export function IntegrityView() {
                         <Link className="mono" href={`/admin/cases/${f.caseId}`}>
                           {f.caseId}
                         </Link>{" "}
-                        · {FILE_TYPE_LABELS[f.type]}
+                        · {fileTypeLabel(f.type, store.areaOfCase(f.caseId))}
                       </>
                     }
                   >

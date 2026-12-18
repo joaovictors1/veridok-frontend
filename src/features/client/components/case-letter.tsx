@@ -78,7 +78,7 @@ export function CaseLetter({ record, greeting, files, onSupplement, onDownloadRe
   const payment = store.db.payments.find((p) => p.caseId === record.id && p.status !== "paid");
   const report = store.reportOfCase(record.id);
   const intact = files.filter((f) => f.sha256 === f.currentHash).length;
-  const reportFile = report ? store.fileById(report.reportFileId) : undefined;
+  const reportFile = report ? store.fileById(store.reportFileId(report)) : undefined;
   const letterRef = useFirstDelivery(record.id, stage === "delivered");
 
   let next: React.ReactNode;

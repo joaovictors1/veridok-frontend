@@ -11,9 +11,10 @@ export function visibleCases(store: DemoStore) {
 }
 
 export function visibleReports(store: DemoStore) {
-  return store.session.role === "expert"
-    ? store.db.reports.filter((r) => r.expert === store.session.actor)
-    : store.db.reports;
+  if (store.session.role !== "expert") return store.db.reports;
+  // An expert sees the reports they issued and every report of their areas, which they may review.
+  const areas = store.currentMember()?.areas ?? [];
+  return store.db.reports.filter((r) => r.expert === store.session.actor || areas.includes(store.areaOfCase(r.caseId)));
 }
 
 /** Links to the user's record when the profile may open it, plain text otherwise. */

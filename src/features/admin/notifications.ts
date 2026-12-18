@@ -1,4 +1,5 @@
-import { REQUEST_TYPE_LABELS, SERVICE_LABELS } from "@/lib/constants";
+import { serviceLabel } from "@/lib/area-copy";
+import { REQUEST_TYPE_LABELS } from "@/lib/constants";
 import type { DemoStore } from "@/store/demo-store";
 import { visibleCases } from "./helpers";
 
@@ -34,7 +35,7 @@ export function buildNotices(store: DemoStore, limit = 12): Notice[] {
             id,
             at: event.at,
             title,
-            detail: `${record.id} · ${client} · ${SERVICE_LABELS[record.service]}`,
+            detail: `${record.id} · ${client} · ${serviceLabel(record.service, record.specialty)}`,
             href,
           });
         }

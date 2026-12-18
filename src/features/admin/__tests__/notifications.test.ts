@@ -21,7 +21,7 @@ describe("admin notices", () => {
 
   it("leaves out the visitor's own moves", () => {
     const store = new DemoStore();
-    store.assignExpert("VD-1041", store.experts()[0].id);
+    store.assignExpert("VD-1041", store.experts(store.areaOfCase("VD-1041"))[0].id);
     expect(
       buildNotices(store, 100).some((n) => n.id.startsWith("VD-1041") && n.title === "Caso atribuído a você"),
     ).toBe(false);
