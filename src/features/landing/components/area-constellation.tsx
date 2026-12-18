@@ -4,10 +4,10 @@ import {
   ArrowUpRight,
   Calculator,
   ChartNoAxesCombined,
-  FileSearch,
-  Fingerprint,
+  HardDrive,
   Leaf,
   Signature,
+  Stethoscope,
   type LucideIcon,
 } from "lucide-react";
 import Image from "next/image";
@@ -16,17 +16,17 @@ import type { CSSProperties, PointerEvent } from "react";
 import { useFinePointer, useSafeReducedMotion } from "@/components/motion";
 import { BrandShield } from "@/components/ui";
 import type { AreaKey, PracticeArea, RequestedService } from "../content";
-import { PRACTICE_AREAS } from "../content";
+import { PRACTICE_AREAS, SPECIALTIES } from "../content";
 import { AreaFx } from "./area-fx";
 import styles from "./area-constellation.module.css";
 
 export const AREA_ICONS: Record<AreaKey, LucideIcon> = {
-  pjecalc: Calculator,
-  grafotecnica: Signature,
-  documentoscopia: FileSearch,
-  papiloscopia: Fingerprint,
-  ambiental: Leaf,
+  calculos: Calculator,
+  documentos: Signature,
+  medica: Stethoscope,
+  digital: HardDrive,
   contabil: ChartNoAxesCombined,
+  ambiental: Leaf,
 };
 
 /** How far each card drifts with the pointer: near cards move more than far ones. */
@@ -47,7 +47,7 @@ export function AreaConstellation({ onSelect }: AreaConstellationProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const reduce = useSafeReducedMotion();
   const finePointer = useFinePointer();
-  const [active, setActive] = useState(1);
+  const [active, setActive] = useState(0);
   const [held, setHeld] = useState(false);
   const hubRef = useRef<HTMLDivElement>(null);
   const lineRef = useRef<SVGPathElement>(null);
@@ -158,7 +158,8 @@ export function AreaConstellation({ onSelect }: AreaConstellationProps) {
       </div>
 
       <p className={styles.caption}>
-        <span className={styles.dot} aria-hidden="true" /> Central de perícias · {PRACTICE_AREAS.length} áreas ativas
+        <span className={styles.dot} aria-hidden="true" /> Central de perícias · {PRACTICE_AREAS.length} áreas ·{" "}
+        {SPECIALTIES.length} especialidades
         <span className={styles.counter} aria-hidden="true">
           {String(active + 1).padStart(2, "0")} / {String(PRACTICE_AREAS.length).padStart(2, "0")}
         </span>
@@ -223,7 +224,7 @@ function AreaCard({ area, index, active, tilt, onHold, onRelease, onSelect }: Ar
       type="button"
       className={styles.card}
       data-active={active ? "" : undefined}
-      onClick={() => onSelect(area.request)}
+      onClick={() => onSelect(area.specialties[0].key)}
       onPointerEnter={onHold}
       onPointerMove={onMove}
       onPointerLeave={onLeave}

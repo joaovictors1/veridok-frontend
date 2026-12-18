@@ -5,9 +5,9 @@ import { useFinePointer, useSafeReducedMotion } from "@/components/motion";
 import type { RequestedService } from "./content";
 import { ClientAreaSection } from "./components/client-area-section";
 import { Ebook } from "./components/ebook";
-import { ExamLab } from "./components/exam-lab";
 import { Faq } from "./components/faq";
 import { Hero } from "./components/hero";
+import { IntegrityBench } from "./components/integrity-bench";
 import { Manifesto } from "./components/manifesto";
 import { Method } from "./components/method";
 import { PracticeAreas } from "./components/practice-areas";
@@ -48,7 +48,7 @@ export function LandingPage() {
         <Manifesto />
         <PracticeAreas onSelect={selectService} />
         <Services onSelect={selectService} />
-        <ExamLab />
+        <IntegrityBench />
         <TraceBench />
         <Team />
         <Method />

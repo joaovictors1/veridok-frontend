@@ -8,6 +8,8 @@ type Tag = "div" | "section" | "li" | "p" | "h2" | "article" | "header";
 
 interface RevealProps {
   as?: Tag;
+  /** Anchor id, e.g. for in-page links. */
+  id?: string;
   /** Stagger index; delay is index * 100ms, capped at 100ms between items per the spec. */
   index?: number;
   className?: string;
@@ -20,7 +22,7 @@ interface RevealProps {
  * Content is fully visible until JS arms the effect, so nothing stays hidden if scripts fail.
  * Elements already in view at mount are left as they are.
  */
-export function Reveal({ as = "div", index = 0, className = "", style, children }: RevealProps) {
+export function Reveal({ as = "div", id, index = 0, className = "", style, children }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -46,6 +48,7 @@ export function Reveal({ as = "div", index = 0, className = "", style, children 
   return (
     <Tag
       ref={ref as RefObject<HTMLDivElement | null>}
+      id={id}
       className={`${styles.reveal} ${className}`}
       style={{ ...style, transitionDelay: `${Math.min(index, 4) * 100}ms` }}
     >

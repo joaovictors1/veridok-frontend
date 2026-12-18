@@ -1,22 +1,33 @@
 import type { ServiceKey } from "@/types/domain";
 
-/** The practice areas of the "central de perícias"; grafotécnica keeps its four detailed services. */
-export type AreaKey = "pjecalc" | "grafotecnica" | "documentoscopia" | "papiloscopia" | "ambiental" | "contabil";
+/** The six practice areas of the "central de perícias"; each one groups one or more specialties. */
+export type AreaKey = "calculos" | "documentos" | "medica" | "digital" | "contabil" | "ambiental";
 
-export type RequestedService = ServiceKey | "guidance" | Exclude<AreaKey, "grafotecnica">;
+/** The ten specialties a visitor can request; areas with a single specialty share its key. */
+export type SpecialtyKey =
+  | "pjecalc"
+  | "civel"
+  | "previdenciario"
+  | "grafotecnica"
+  | "documentoscopia"
+  | "papiloscopia"
+  | "medica"
+  | "digital"
+  | "contabil"
+  | "ambiental";
+
+export type RequestedService = ServiceKey | "guidance" | SpecialtyKey;
 
 /** Every landing photograph lives here; replacing an image = saving a new file at the same path. */
 export const IMAGES = {
   stroke: "/images/landing/stroke-macro.webp",
-  examA: "/images/landing/exam-a.webp",
-  examB: "/images/landing/exam-b.webp",
-  /** exam-a with the ink removed: the blank sheet the signature is written on */
-  examPaper: "/images/landing/exam-paper.webp",
 } as const;
 
 export interface LandingService {
   key: ServiceKey;
   title: string;
+  /** A short line of examples from different areas, always visible on the card. */
+  scope: string;
   description: string;
   image: string;
   alt: string;
@@ -25,38 +36,51 @@ export interface LandingService {
 export const LANDING_SERVICES: LandingService[] = [
   {
     key: "report",
-    title: "Laudo pericial grafotécnico",
-    description: "Exame comparativo de escritas e assinaturas, com apresentação dos elementos técnicos observados.",
+    title: "Laudo pericial",
+    scope: "Cálculo · prontuário · arquivo digital · assinatura",
+    description:
+      "Exame técnico do material da causa, na área que ele pede, com os elementos observados e a conclusão fundamentada.",
     image: "/images/landing/service-laudo.webp",
-    alt: "Mãos com luvas posicionam um documento sob um microscópio estereoscópico ao lado de uma peça de comparação.",
+    alt: "Perito folheia um laudo encadernado, cercado por calculadora, planilha, raio-X, pen drive lacrado e lupa.",
   },
   {
     key: "questions",
     title: "Elaboração de quesitos",
-    description: "Formulação de perguntas técnicas para orientar o esclarecimento dos pontos relevantes da perícia.",
+    scope: "Para o perito do juízo, em qualquer área",
+    description:
+      "Perguntas técnicas que levam o perito a responder o que importa: do critério de um cálculo ao nexo de uma lesão.",
     image: "/images/landing/service-quesitos.webp",
     alt: "Mesa com pasta de processo, lista numerada escrita à mão, caneta-tinteiro e óculos de leitura.",
   },
   {
     key: "challenge",
     title: "Impugnação técnica de laudo",
-    description: "Análise crítica da metodologia, da fundamentação e das conclusões apresentadas em um laudo.",
+    scope: "Método, cálculos e conclusões",
+    description:
+      "Análise crítica de um laudo já juntado: a metodologia, os números, a fundamentação e o que as conclusões não sustentam.",
     image: "/images/landing/service-impugnacao.webp",
-    alt: "Páginas de um laudo com anotações em azul, marcadores e uma régua sobre o detalhe de uma assinatura.",
+    alt: "Páginas de um laudo com gráfico e tabela, números circulados em azul, marcadores e uma régua.",
   },
   {
     key: "counterExam",
     title: "Impugnação com contraexame",
-    description: "Avaliação técnica acompanhada de novo exame do material disponibilizado, conforme sua adequação.",
+    scope: "Recálculo, reavaliação, novo confronto",
+    description:
+      "A impugnação acompanhada de um novo exame do material, conforme a área: refazer o cálculo, reavaliar o quadro ou repetir o confronto.",
     image: "/images/landing/service-contraexame.webp",
-    alt: "Documento examinado sob luz rasante em laboratório escuro, com lupa e régua de escala ao lado.",
+    alt: "Mãos comparam duas versões de um laudo com gráficos, diante de um notebook com planilha e uma calculadora.",
   },
 ];
 
+export interface Specialty {
+  key: SpecialtyKey;
+  title: string;
+  /** One line under the title; areas with a single specialty show the area's own text instead. */
+  text: string;
+}
+
 export interface PracticeArea {
   key: AreaKey;
-  /** What the request form preselects when the card is chosen. */
-  request: RequestedService;
   title: string;
   kicker: string;
   text: string;
@@ -65,70 +89,100 @@ export interface PracticeArea {
   /** object-position that keeps the subject in the (near-square) hero card. */
   position: string;
   alt: string;
+  specialties: Specialty[];
 }
 
 export const PRACTICE_AREAS: PracticeArea[] = [
   {
-    key: "pjecalc",
-    request: "pjecalc",
-    title: "Cálculos trabalhistas",
-    kicker: "PJe-Calc",
-    text: "Liquidação de sentença e cálculos de verbas trabalhistas no padrão do PJe-Calc.",
+    key: "calculos",
+    title: "Cálculos judiciais",
+    kicker: "Trabalhista, cível e previdenciário",
+    text: "Liquidação de sentença e cálculos no padrão do PJe-Calc, da Justiça cível e do INSS.",
     image: "/images/landing/area-pjecalc.webp",
     position: "58% 70%",
     alt: "Planilha de cálculo trabalhista aberta ao lado de uma calculadora e de uma folha de ponto.",
+    specialties: [
+      {
+        key: "pjecalc",
+        title: "Cálculos trabalhistas (PJe-Calc)",
+        text: "Verbas trabalhistas e liquidação no padrão do PJe-Calc.",
+      },
+      {
+        key: "civel",
+        title: "Liquidação de sentença cível",
+        text: "Atualização monetária, juros e apuração do valor devido na fase de liquidação.",
+      },
+      {
+        key: "previdenciario",
+        title: "Planejamento previdenciário",
+        text: "Tempo de contribuição, regras de transição e simulação do benefício.",
+      },
+    ],
   },
   {
-    key: "grafotecnica",
-    request: "report",
-    title: "Perícia grafotécnica",
-    kicker: "Assinaturas e escritas",
-    text: "Exame comparativo de assinaturas e escritas para apurar autoria e autenticidade.",
+    key: "documentos",
+    title: "Documentos e identificação",
+    kicker: "Grafotécnica, documentoscopia e papiloscopia",
+    text: "Exame de assinaturas, documentos e impressões digitais para apurar autoria e autenticidade.",
     image: "/images/landing/area-grafotecnica.webp",
     position: "62% 55%",
     alt: "Assinatura a tinta azul observada de perto sob uma lupa.",
+    specialties: [
+      { key: "grafotecnica", title: "Perícia grafotécnica", text: "Exame comparativo de assinaturas e escritas." },
+      { key: "documentoscopia", title: "Documentoscopia", text: "Suportes, impressões, rasuras e adulterações." },
+      { key: "papiloscopia", title: "Papiloscopia", text: "Confronto de impressões papilares." },
+    ],
   },
   {
-    key: "documentoscopia",
-    request: "documentoscopia",
-    title: "Documentoscopia",
-    kicker: "Documentos",
-    text: "Análise de suportes, impressões, rasuras e adulterações em documentos.",
-    image: "/images/landing/area-documentoscopia.webp",
-    position: "62% 50%",
-    alt: "Documento examinado sob luz ultravioleta revelando elementos de segurança.",
+    key: "medica",
+    title: "Perícia médica",
+    kicker: "Saúde e incapacidade",
+    text: "Avaliação de nexo causal, incapacidade e dano corporal em ações cíveis, trabalhistas e previdenciárias.",
+    image: "/images/landing/area-medica.webp",
+    position: "50% 50%",
+    alt: "Estetoscópio sobre a pasta de um prontuário, com o raio-X de um joelho no negatoscópio ao fundo.",
+    specialties: [{ key: "medica", title: "Perícia médica", text: "" }],
   },
   {
-    key: "papiloscopia",
-    request: "papiloscopia",
-    title: "Papiloscopia",
-    kicker: "Impressões digitais",
-    text: "Confronto de impressões papilares para identificação de pessoas.",
-    image: "/images/landing/area-papiloscopia.webp",
-    position: "48% 55%",
-    alt: "Impressão digital ampliada sobre papel, com régua de escala ao lado.",
-  },
-  {
-    key: "ambiental",
-    request: "ambiental",
-    title: "Perícia ambiental",
-    kicker: "Meio ambiente",
-    text: "Avaliação técnica de danos, passivos e conformidade ambiental.",
-    image: "/images/landing/area-ambiental.webp",
-    position: "55% 58%",
-    alt: "Técnico coleta amostra de solo em área de vegetação.",
+    key: "digital",
+    title: "Forense digital",
+    kicker: "Arquivos, mensagens e dispositivos",
+    text: "Preservação e exame de evidências digitais: integridade, metadados e autenticidade de arquivos e conversas.",
+    image: "/images/landing/area-digital.webp",
+    position: "50% 50%",
+    alt: "Disco rígido aberto ligado a um bloqueador de escrita, com um saco de evidência e um notebook fechado ao fundo.",
+    specialties: [{ key: "digital", title: "Forense digital", text: "" }],
   },
   {
     key: "contabil",
-    request: "contabil",
     title: "Perícia contábil",
     kicker: "Finanças e contas",
     text: "Apuração de haveres, revisão de contratos e análise de demonstrações financeiras.",
     image: "/images/landing/area-contabil.webp",
     position: "42% 55%",
     alt: "Livros contábeis e extratos sobre a mesa, com marcações a lápis.",
+    specialties: [{ key: "contabil", title: "Perícia contábil", text: "" }],
+  },
+  {
+    key: "ambiental",
+    title: "Perícia ambiental",
+    kicker: "Meio ambiente",
+    text: "Avaliação técnica de danos, passivos e conformidade ambiental.",
+    image: "/images/landing/area-ambiental.webp",
+    position: "55% 58%",
+    alt: "Técnico coleta amostra de solo em área de vegetação.",
+    specialties: [{ key: "ambiental", title: "Perícia ambiental", text: "" }],
   },
 ];
+
+export const SPECIALTIES: Specialty[] = PRACTICE_AREAS.flatMap((a) => a.specialties);
+
+/** The area a specialty belongs to. */
+export function areaOf(key: SpecialtyKey): PracticeArea {
+  const area = PRACTICE_AREAS.find((a) => a.specialties.some((s) => s.key === key));
+  if (!area) throw new Error(`Especialidade sem área: ${key}`);
+  return area;
+}
 
 export const EBOOK = {
   collection: "Coleção Veridok · Formação pericial",
@@ -171,7 +225,7 @@ export interface TeamMember {
   role: string;
   /** Professional registration, e.g. "CRC-SP 000000/O". */
   registration?: string;
-  areas: AreaKey[];
+  areas: SpecialtyKey[];
   bio: string;
   /** Short CV lines shown under "Ver currículo". */
   cv: string[];
@@ -195,8 +249,8 @@ export const TEAM: TeamMember[] = [
   },
   {
     name: "Nome do(a) perito(a)",
-    role: "Perito em cálculos trabalhistas",
-    areas: ["pjecalc"],
+    role: "Perito em cálculos judiciais",
+    areas: ["pjecalc", "civel", "previdenciario"],
     bio: "Resumo de duas linhas sobre a trajetória, a formação e a experiência em perícias.",
     cv: ["Formação acadêmica", "Especializações e cursos", "Atuação como assistente técnico / perito judicial"],
     draft: true,
@@ -227,6 +281,23 @@ export const TEAM: TeamMember[] = [
     cv: ["Formação acadêmica", "Especializações e cursos", "Atuação como assistente técnico / perito judicial"],
     draft: true,
   },
+  {
+    name: "Nome do(a) perito(a)",
+    role: "Perito médico",
+    registration: "CRM",
+    areas: ["medica"],
+    bio: "Resumo de duas linhas sobre a trajetória, a formação e a experiência em perícias.",
+    cv: ["Formação acadêmica", "Especializações e cursos", "Atuação como assistente técnico / perito judicial"],
+    draft: true,
+  },
+  {
+    name: "Nome do(a) perito(a)",
+    role: "Perito em forense digital",
+    areas: ["digital"],
+    bio: "Resumo de duas linhas sobre a trajetória, a formação e a experiência em perícias.",
+    cv: ["Formação acadêmica", "Especializações e cursos", "Atuação como assistente técnico / perito judicial"],
+    draft: true,
+  },
 ];
 
 export interface Audience {
@@ -252,7 +323,7 @@ export const AUDIENCES: Audience[] = [
   {
     key: "individuals",
     title: "Pessoas físicas",
-    text: "Um serviço avulso para esclarecer uma dúvida sobre uma assinatura ou um documento.",
+    text: "Um serviço avulso para esclarecer uma dúvida sobre um documento, um cálculo ou um laudo.",
     services: ["report"],
   },
 ];
@@ -285,19 +356,17 @@ export const RETURN_OPTIONS = [
   ["email", "E-mail"],
 ] as const;
 
-/** The service select, grouped so people who don't know the taxonomy start from "not sure yet". */
+/** The service select: "not sure yet" first, then the four services, then one group per area. */
 export const SERVICE_GROUPS: ReadonlyArray<{
   label: string | null;
   options: ReadonlyArray<readonly [RequestedService, string]>;
 }> = [
   { label: null, options: [["guidance", "Ainda não sei / preciso de orientação"]] },
-  { label: "Perícia grafotécnica", options: LANDING_SERVICES.map((s) => [s.key, s.title] as const) },
-  {
-    label: "Outras áreas periciais",
-    options: PRACTICE_AREAS.filter((a) => a.key !== "grafotecnica").map(
-      (a) => [a.request, a.key === "pjecalc" ? `${a.title} (PJe-Calc)` : a.title] as const,
-    ),
-  },
+  { label: "Serviços", options: LANDING_SERVICES.map((s) => [s.key, s.title] as const) },
+  ...PRACTICE_AREAS.map((a) => ({
+    label: a.title,
+    options: a.specialties.map((s) => [s.key, s.title] as const),
+  })),
 ];
 
 export const SERVICE_OPTIONS: ReadonlyArray<readonly [RequestedService | "", string]> = [
@@ -348,8 +417,7 @@ export const FAQ_ITEMS = [
 ] as const;
 
 export const NAV_LINKS = [
-  { href: "#areas", label: "Áreas" },
-  { href: "#servicos", label: "Grafotécnica" },
+  { href: "#servicos", label: "Serviços" },
   { href: "#equipe", label: "Equipe" },
   { href: "#ebook", label: "E-book" },
   { href: "#duvidas", label: "Dúvidas" },

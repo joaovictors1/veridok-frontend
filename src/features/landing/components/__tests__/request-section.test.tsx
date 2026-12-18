@@ -34,8 +34,13 @@ describe("RequestSection", () => {
     const select = screen.getByLabelText(/^Serviço/) as HTMLSelectElement;
     expect(select.options[1].textContent).toMatch(/Ainda não sei/);
     expect([...select.querySelectorAll("optgroup")].map((g) => g.label)).toEqual([
-      "Perícia grafotécnica",
-      "Outras áreas periciais",
+      "Serviços",
+      "Cálculos judiciais",
+      "Documentos e identificação",
+      "Perícia médica",
+      "Forense digital",
+      "Perícia contábil",
+      "Perícia ambiental",
     ]);
   });
 

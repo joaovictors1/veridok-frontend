@@ -39,115 +39,7 @@
   transition-duration: 0.6s;
 }
 
-/* ── Papiloscopia: scan and points of comparison ── */
-.scan {
-  position: absolute;
-  left: -0.85rem;
-  right: -0.85rem;
-  top: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--uv) 20%, var(--on-night) 50%, var(--uv) 80%, transparent);
-  box-shadow: 0 0 14px 3px color-mix(in srgb, var(--uv) 55%, transparent);
-  opacity: 0;
-}
-[data-active] .scan {
-  opacity: 1;
-  animation: scan 2.4s ease-in-out infinite alternate;
-}
-@keyframes scan {
-  to {
-    top: 100%;
-  }
-}
-.point {
-  position: absolute;
-  width: 1.1rem;
-  height: 1.1rem;
-  margin: -0.55rem 0 0 -0.55rem;
-  border: 1.5px solid var(--uv);
-  border-radius: 50%;
-  box-shadow: 0 0 10px color-mix(in srgb, var(--uv) 70%, transparent);
-  opacity: 0;
-  transform: scale(1.8);
-  transition:
-    opacity 250ms ease,
-    transform 250ms ease;
-}
-.point small {
-  position: absolute;
-  left: 1.2rem;
-  top: -0.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  color: var(--uv-ink);
-  text-shadow: 0 1px 3px var(--night);
-}
-[data-active] .point {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 400ms ease var(--d, 0ms),
-    transform 500ms var(--ease) var(--d, 0ms);
-}
-
-/* ── Documentoscopia: a UV sweep reveals the security print ── */
-.uv {
-  position: absolute;
-  inset: -0.5rem -0.85rem;
-  opacity: 0;
-  transition: opacity 500ms ease;
-  -webkit-mask-image: radial-gradient(closest-side, var(--night) 30%, transparent);
-  mask-image: radial-gradient(closest-side, var(--night) 30%, transparent);
-  -webkit-mask-size: 55% 140%;
-  mask-size: 55% 140%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: -60% 50%;
-  mask-position: -60% 50%;
-}
-.uv svg {
-  width: 100%;
-  height: 100%;
-}
-.uv path {
-  fill: none;
-  stroke: var(--uv-bright);
-  stroke-width: 0.8;
-  filter: drop-shadow(0 0 3px var(--uv-bright));
-}
-[data-active] .uv {
-  opacity: 1;
-  animation: uv-sweep 3s ease-in-out infinite alternate;
-}
-@keyframes uv-sweep {
-  from {
-    -webkit-mask-position: -40% 50%;
-    mask-position: -40% 50%;
-  }
-  to {
-    -webkit-mask-position: 140% 50%;
-    mask-position: 140% 50%;
-  }
-}
-.tag {
-  position: absolute;
-  right: 0;
-  top: 0;
-  padding: 0.15rem 0.45rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid color-mix(in srgb, var(--uv-bright) 50%, transparent);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  color: var(--uv-ink);
-  opacity: 0;
-  transition: opacity 400ms ease;
-}
-[data-active] .tag {
-  opacity: 1;
-}
-
-/* ── Shared glass panel for the three "readout" areas ── */
+/* ── Shared glass panel for the "readout" areas ── */
 .sheet,
 .ledger,
 .sample {
@@ -221,6 +113,22 @@
 }
 .total b {
   color: var(--exam-accent);
+}
+
+/* ── Forense digital: each file gets its verdict ── */
+.ok,
+.altered {
+  font-style: normal;
+  margin-left: 0.25rem;
+  padding: 0 0.35rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid currentColor;
+}
+.ok {
+  color: var(--live);
+}
+.altered {
+  color: var(--amber-line);
 }
 
 /* ── Contábil: the balance rises ── */

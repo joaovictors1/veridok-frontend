@@ -8,12 +8,13 @@ import { Logo } from "@/components/ui";
 import { NAV_LINKS } from "../content";
 import { headerMode, pickActiveSection, type HeaderMode } from "../lib/header-mode";
 import { scrollToTop, setSmoothScrollPaused } from "../lib/smooth-scroll";
+import { AreasMenu } from "./areas-menu";
 import styles from "./site-header.module.css";
 
 const SECTION_IDS = [
   "areas",
   "servicos",
-  "exame",
+  "integridade",
   "equipe",
   "como-funciona",
   "ebook",
@@ -31,6 +32,8 @@ export function SiteHeader() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const openRef = useRef(false);
+  /** The desktop "Áreas" panel hangs from the header, so the header must not hide while it is open. */
+  const areasOpenRef = useRef(false);
   const lastY = useRef(0);
   const sections = useRef<{ id: string; top: number }[]>([]);
   const { scrollY, scrollYProgress } = useScroll();
@@ -69,7 +72,8 @@ export function SiteHeader() {
 
   // Only React state that changes rarely (mode, active section) is set from the scroll stream.
   useMotionValueEvent(scrollY, "change", (y) => {
-    const next = openRef.current ? "visible" : headerMode(mode, lastY.current, y, 80, reduce);
+    const auto = headerMode(mode, lastY.current, y, 80, reduce);
+    const next = openRef.current || (areasOpenRef.current && auto === "hidden") ? "visible" : auto;
     lastY.current = y;
     setMode((prev) => (prev === next ? prev : next));
     updateActive(pickActiveSection(sections.current, y, ACTIVE_OFFSET));
@@ -86,6 +90,7 @@ export function SiteHeader() {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        if (e.defaultPrevented) return; // the "Áreas" list closed itself first
         setOpen(false);
         return;
       }
@@ -127,6 +132,13 @@ export function SiteHeader() {
           <Logo href="/" variant={compact ? "light" : "dark"} onClick={onLogoClick} />
 
           <nav className={styles.nav} aria-label="Principal">
+            <AreasMenu
+              variant="bar"
+              current={activeId === "areas"}
+              onOpenChange={(o) => {
+                areasOpenRef.current = o;
+              }}
+            />
             {NAV_LINKS.map((l) => (
               <a key={l.href} href={l.href} aria-current={activeId === l.href.slice(1) ? "true" : undefined}>
                 {l.label}
@@ -160,7 +172,9 @@ export function SiteHeader() {
             </span>
           </button>
         </div>
-        <motion.span className={styles.progress} style={{ scaleX: scrollYProgress }} aria-hidden="true" />
+        <span className={styles.progressTrack} aria-hidden="true">
+          <motion.span className={styles.progress} style={{ scaleX: scrollYProgress }} />
+        </span>
       </header>
 
       <div
@@ -171,6 +185,7 @@ export function SiteHeader() {
         inert={!open}
       >
         <nav aria-label="Menu móvel">
+          <AreasMenu variant="overlay" onNavigate={() => setOpen(false)} />
           {NAV_LINKS.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
               {l.label}

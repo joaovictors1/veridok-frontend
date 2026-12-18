@@ -17,7 +17,7 @@ export function SiteFooter() {
 
           <nav aria-label="Rodapé" className={styles.nav}>
             <a href="#areas">Áreas periciais</a>
-            <a href="#servicos">Perícia grafotécnica</a>
+            <a href="#servicos">Serviços</a>
             <a href="#equipe">Equipe</a>
             <a href="#como-funciona">Como funciona</a>
             <a href="#ebook">E-book</a>

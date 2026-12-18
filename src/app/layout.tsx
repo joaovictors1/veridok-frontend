@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     template: "%s — Veridok",
   },
   description:
-    "Veridok, central de perícias em Aracaju/SE: cálculos trabalhistas (PJe-Calc), perícia grafotécnica, documentoscopia, papiloscopia, perícia ambiental e contábil, com perito responsável por área.",
+    "Veridok, central de perícias em Aracaju/SE: cálculos judiciais (trabalhistas, cíveis e previdenciários), perícia médica, forense digital, grafotécnica, documentoscopia, papiloscopia, perícia contábil e ambiental, com perito responsável por área.",
   twitter: { card: "summary_large_image" },
 };
 

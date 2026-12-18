@@ -112,7 +112,8 @@
 
 @media (min-width: 56.25rem) {
   .row {
-    grid-template-columns: 3rem 2.5rem minmax(0, 1.1fr) minmax(0, 1.3fr) auto;
+    /* the last column keeps its width when a composite row has no "Solicitar", so texts align */
+    grid-template-columns: 3rem 2.5rem minmax(0, 1.1fr) minmax(0, 1.3fr) 5.5rem;
     gap: 1.5rem;
     padding-block: 1.6rem;
   }
@@ -129,5 +130,106 @@
   .row:hover .go svg,
   .row:focus-visible .go svg {
     opacity: 1;
+  }
+}
+
+/* Anchors from the header's "Áreas" menu land below the floating header, like the sections do. */
+.item,
+.sub {
+  scroll-margin-top: 4.5rem;
+}
+
+/* An area that groups several specialties: the row is not a button, its specialties are. */
+.group {
+  cursor: default;
+}
+.group:hover {
+  background: none;
+  padding-inline: 0.5rem;
+}
+.subs {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.sub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.1rem 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.9rem 0.6rem 1rem;
+  background: var(--paper);
+  border: 1px solid var(--fiber);
+  border-radius: var(--radius-md);
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 250ms var(--ease),
+    background-color 250ms var(--ease);
+}
+.sub:hover {
+  border-color: color-mix(in srgb, var(--blue) 45%, var(--fiber));
+}
+.sub:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.subName {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.subText {
+  grid-column: 1;
+  color: var(--graphite);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.subGo {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  color: var(--blue-ink);
+  transition: transform 250ms var(--ease);
+}
+.sub:hover .subGo,
+.sub:focus-visible .subGo {
+  transform: translateX(3px);
+}
+
+/* Landing from the menu: the chosen area or specialty is outlined for a moment. */
+.item:target .row,
+.sub:target {
+  animation: target-flash 1.6s var(--ease);
+}
+@keyframes target-flash {
+  0%,
+  60% {
+    box-shadow: 0 0 0 2px var(--blue);
+  }
+  100% {
+    box-shadow: 0 0 0 2px transparent;
+  }
+}
+
+@media (min-width: 56.25rem) {
+  .subs {
+    grid-column: 3 / -1;
+    margin-top: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item:target .row,
+  .sub:target {
+    animation: none;
+    box-shadow: 0 0 0 2px var(--blue);
   }
 }

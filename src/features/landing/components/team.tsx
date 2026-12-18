@@ -3,13 +3,13 @@
 import { ChevronDown, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
-import { PRACTICE_AREAS, TEAM, type TeamMember } from "../content";
+import { SPECIALTIES, TEAM, type TeamMember } from "../content";
 import { Reveal } from "./reveal";
 import { RevealLines } from "./reveal-lines";
 import shared from "./shared.module.css";
 import styles from "./team.module.css";
 
-const AREA_TITLE = Object.fromEntries(PRACTICE_AREAS.map((a) => [a.key, a.title]));
+const AREA_TITLE = Object.fromEntries(SPECIALTIES.map((s) => [s.key, s.title]));
 
 /** Who signs the reports: photo, registration, a short bio and the CV behind a disclosure. */
 export function Team() {

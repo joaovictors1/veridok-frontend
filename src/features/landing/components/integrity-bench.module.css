@@ -1,0 +1,179 @@
+/* "Mude uma vírgula": the night bench of the digital lab. A receipt on paper, its SHA-256 in the lamp light. */
+.section {
+  background: var(--grid-dark), var(--navy);
+  color: var(--exam-ink);
+}
+.section :focus-visible {
+  outline-color: var(--exam-accent);
+}
+.section .lead {
+  color: var(--exam-muted);
+}
+.grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+.text {
+  min-width: 0;
+}
+.text > p:not(:first-child) {
+  margin-top: 1.25rem;
+}
+.bench {
+  min-width: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* The receipt: a sheet of paper on the dark bench */
+.field {
+  display: grid;
+  gap: 0.6rem;
+}
+.fieldHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.fieldHead label,
+.hashes dt,
+.fileLabel {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--exam-muted);
+}
+.textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--fiber);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.textarea:focus-visible {
+  outline: 2px solid var(--exam-accent);
+  outline-offset: 2px;
+}
+.reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border-radius: var(--radius-button);
+  border: 1px solid var(--exam-line);
+  background: none;
+  color: var(--exam-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition:
+    border-color 200ms var(--ease),
+    opacity 200ms var(--ease);
+}
+.reset:hover:not(:disabled) {
+  border-color: var(--exam-accent);
+}
+.reset:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* The two fingerprints */
+.result {
+  display: grid;
+  gap: 0.9rem;
+}
+.hashes {
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+.hashes dd {
+  margin: 0.35rem 0 0;
+}
+.hash {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem);
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  word-break: break-all;
+  color: var(--exam-ink);
+}
+.hash mark {
+  background: color-mix(in srgb, var(--exam-accent) 28%, transparent);
+  color: var(--on-night, var(--exam-ink));
+  border-radius: 2px;
+}
+.status {
+  margin: 0;
+  min-height: 1.5rem;
+  font-weight: 500;
+  color: var(--live);
+}
+.status[data-changed] {
+  color: var(--exam-accent);
+}
+.unsupported {
+  margin: 0;
+  color: var(--exam-muted);
+}
+
+/* Your own file */
+.file {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--exam-line);
+}
+.fileInput {
+  color: var(--exam-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  min-height: 2.75rem;
+}
+.fileInput::file-selector-button {
+  margin-right: 0.9rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: var(--radius-button);
+  border: 1px solid var(--exam-accent);
+  background: none;
+  color: var(--exam-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.note {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--exam-muted);
+}
+.fileResult {
+  margin: 0.25rem 0 0;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--exam-muted);
+}
+.fileError {
+  margin: 0.25rem 0 0;
+  color: var(--flag);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 62rem) {
+  .grid {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 4rem;
+  }
+}
