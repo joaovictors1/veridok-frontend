@@ -32,7 +32,7 @@ export function Hero({ onSelect }: { onSelect: (service: RequestedService) => vo
               </span>
             </h1>
             <p className={`${styles.lead} ${styles.fade}`} style={{ animationDelay: "450ms" }}>
-              Cálculos trabalhistas, grafotecnia, documentoscopia, papiloscopia, perícia ambiental e contábil em um só
+              Cálculos judiciais, perícia médica, forense digital, documentos, contabilidade e meio ambiente em um só
               lugar, com peritos responsáveis por área e cada caso acompanhado do envio ao laudo.
             </p>
             <div className={`${styles.ctas} ${styles.fade}`} style={{ animationDelay: "600ms" }}>

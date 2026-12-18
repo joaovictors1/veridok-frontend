@@ -21,7 +21,7 @@ describe("Audiences", () => {
     render(<Audiences onSelect={onSelect} />);
     await userEvent.click(
       within(screen.getByRole("article", { name: "Pessoas físicas" })).getByRole("button", {
-        name: /Laudo pericial grafotécnico/,
+        name: /^Laudo pericial/,
       }),
     );
     expect(onSelect).toHaveBeenCalledWith("report");

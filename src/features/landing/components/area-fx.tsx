@@ -14,10 +14,10 @@ import styles from "./area-fx.module.css";
 export function AreaFx({ area, active }: { area: AreaKey; active: boolean }) {
   return (
     <span className={styles.fx} aria-hidden="true">
-      {area === "grafotecnica" && <SignatureFx />}
-      {area === "papiloscopia" && <MinutiaeFx />}
-      {area === "documentoscopia" && <UvFx />}
-      {area === "pjecalc" && <CalcFx active={active} />}
+      {area === "documentos" && <SignatureFx />}
+      {area === "calculos" && <CalcFx active={active} />}
+      {area === "medica" && <MedicalFx />}
+      {area === "digital" && <DigitalFx />}
       {area === "contabil" && <LedgerFx />}
       {area === "ambiental" && <SampleFx />}
     </span>
@@ -34,45 +34,6 @@ function SignatureFx() {
       />
       <path pathLength={1} className={styles.underline} d="M30 80c50-6 110-8 170-12" />
     </svg>
-  );
-}
-
-/** A scan line passes over the print and marks the points of comparison. */
-function MinutiaeFx() {
-  return (
-    <>
-      <span className={styles.scan} />
-      {[
-        [34, 38],
-        [52, 56],
-        [44, 26],
-        [62, 44],
-      ].map(([x, y], i) => (
-        <span
-          key={i}
-          className={styles.point}
-          style={{ left: `${x}%`, top: `${y}%`, "--d": `${500 + i * 280}ms` } as CSSProperties}
-        >
-          <small>{String(i + 1).padStart(2, "0")}</small>
-        </span>
-      ))}
-    </>
-  );
-}
-
-/** An ultraviolet lamp sweeps the paper and reveals the hidden security print. */
-function UvFx() {
-  return (
-    <>
-      <span className={styles.uv}>
-        <svg viewBox="0 0 200 120" preserveAspectRatio="none">
-          {Array.from({ length: 9 }, (_, i) => (
-            <path key={i} d={`M0 ${20 + i * 10} C 40 ${i * 10}, 80 ${40 + i * 10}, 120 ${18 + i * 10} S 180 ${i * 10}, 200 ${24 + i * 10}`} />
-          ))}
-        </svg>
-      </span>
-      <span className={styles.tag}>UV · 365 nm</span>
-    </>
   );
 }
 
@@ -116,6 +77,46 @@ function CalcFx({ active }: { active: boolean }) {
         <span>Total</span>
         <b>R$ {BRL.format(total)}</b>
       </span>
+    </span>
+  );
+}
+
+/** A medical examination form fills in its findings (sample values). */
+function MedicalFx() {
+  return (
+    <span className={styles.sheet}>
+      <small>Exame pericial</small>
+      {[
+        ["Nexo causal", "presente"],
+        ["Incapacidade", "parcial · 25%"],
+        ["Data de início", "03/2024"],
+      ].map(([label, value], i) => (
+        <span key={label} className={styles.row} style={{ "--d": `${250 + i * 260}ms` } as CSSProperties}>
+          <span>{label}</span>
+          <b>{value}</b>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Three files are hashed one by one; two check out, the third was altered (sample hashes). */
+function DigitalFx() {
+  return (
+    <span className={styles.sheet}>
+      <small>Hash SHA-256</small>
+      {(
+        [
+          ["a3f1…9c2e", true],
+          ["7b0d…41fa", true],
+          ["e95c…0b37", false],
+        ] as const
+      ).map(([hash, ok], i) => (
+        <span key={hash} className={styles.row} style={{ "--d": `${250 + i * 300}ms` } as CSSProperties}>
+          <span>{hash}</span>
+          <em className={ok ? styles.ok : styles.altered}>{ok ? "íntegro" : "alterado"}</em>
+        </span>
+      ))}
     </span>
   );
 }

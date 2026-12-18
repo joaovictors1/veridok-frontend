@@ -8,7 +8,6 @@
   z-index: 60;
   color: #fff;
   border-radius: var(--radius-pill);
-  overflow: hidden;
   background: color-mix(in srgb, var(--ink) 72%, transparent);
   border: 1px solid rgba(255, 255, 255, 0.08);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
@@ -24,6 +23,14 @@
 }
 .header[data-mode="hidden"] {
   transform: translateY(calc(-100% - var(--inset-gap) - 2px));
+}
+/* The pill clips only the progress line: the header itself must not clip the "Áreas" panel. */
+.progressTrack {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
 }
 .progress {
   position: absolute;
@@ -139,6 +146,8 @@
 .overlay {
   position: fixed;
   inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 55;
   background: var(--navy);
   display: flex;

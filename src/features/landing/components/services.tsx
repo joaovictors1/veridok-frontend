@@ -27,7 +27,7 @@ export function Services({ onSelect }: ServicesProps) {
             </RevealLines>
           </div>
           <Reveal as="p" index={2} className={styles.intro}>
-            Perícia grafotécnica em quatro serviços, do exame da assinatura à revisão de um laudo já apresentado no
+            Quatro formas de apoio técnico, em qualquer área: do exame inicial à revisão de um laudo já apresentado no
             processo.
           </Reveal>
         </header>
@@ -64,6 +64,7 @@ function ServiceCard({ service, onSelect }: { service: LandingService; onSelect:
         className={styles.photo}
       />
       <span className={styles.body}>
+        <small className={styles.scope}>{service.scope}</small>
         <span className={styles.name}>{service.title}</span>
         <span className={styles.description}>{service.description}</span>
         <span className={styles.go}>

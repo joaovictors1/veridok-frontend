@@ -86,6 +86,14 @@
   display: flex;
   flex-direction: column;
 }
+.scope {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--exam-accent);
+}
 .name {
   font-family: var(--font-serif);
   font-weight: var(--serif-weight, 400);

@@ -9,12 +9,12 @@ export function Manifesto() {
     <section id="manifesto" className={`${styles.section} ${shared.section}`} aria-labelledby="manifesto-title">
       <div className={`${shared.container} ${styles.grid}`}>
         <div>
-          <RevealLines id="manifesto-title" className={`${shared.title} ${styles.title}`} emphasis="cada traço.">
-            Onde um olhar vê uma assinatura, a perícia investiga
+          <RevealLines id="manifesto-title" className={`${shared.title} ${styles.title}`} emphasis="cada detalhe.">
+            Onde um olhar vê só um documento, uma conta ou um arquivo, a perícia investiga
           </RevealLines>
           <Reveal as="p" index={2} className={`${shared.lead} ${styles.lead}`}>
-            Forma, pressão, ritmo e continuidade são comparados com padrões de confronto. O laudo apresenta os elementos
-            técnicos observados, dentro do escopo examinado.
+            Assinaturas, cálculos, prontuários e arquivos digitais são confrontados com padrões, normas e registros. O
+            laudo apresenta os elementos técnicos observados, dentro do escopo examinado.
           </Reveal>
         </div>
 

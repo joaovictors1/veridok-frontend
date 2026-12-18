@@ -191,7 +191,7 @@ Tables: sticky header in the table's own scroll region, Plex Sans 12px/500, 56px
 North Star: "A Bancada de Exame"
 Rules:
 - The One Signal Rule. O azul de investigação é o único acento de ação.
-- The Earned Dark Rule. A Sala de exame aparece só em momentos que a merecem: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue. Na landing: herói, laboratório de exame, Solicitação e rodapé.
+- The Earned Dark Rule. A Sala de exame aparece só em momentos que a merecem: login, cabeçalho da visão geral, integridade de arquivos e laudo entregue. Na landing: herói, bancada de integridade (forense digital), Solicitação e rodapé.
 - The No-Gold Rule. Nada de dourado, roxo ou lavanda. O âmbar é semântico (atenção), nunca decorativo.
 - The Moments Rule. A serifada aparece nos momentos: a landing (Playfair Display 600, escopada em .landing), login, carta do caso e recibo, laudo, os cabeçalhos escuros da Sala de exame (visão geral e integridade) e o motivo citado na triagem. Nos painéis, títulos e números usam Plex Sans 600 com tracking −0,02em, via `--font-title`. Spectral nunca em negrito. Reverter D1 leva duas linhas: `--font-title` de volta à serifada e `--title-weight` a 400 (só a Spectral 300/400 está carregada).
 - The Lift On Response Rule. A elevação responde à interação.
@@ -217,7 +217,7 @@ Do:
 - Do usar o azul de investigação só para a ação principal, o foco e o ponto que pede atenção.
 - Do escrever hashes, IDs de caso, datas técnicas e rótulos de seção em IBM Plex Mono.
 - (+7 more)
-Landing: Playfair Display 600 e papel milimetrado (--grid-light/--grid-dark), como laudo e e-book; cabeçalho flutuante em pílula; herói com a constelação das seis áreas (efeitos de exame aria-hidden, paleta "instrumentos da noite" em landing.module.css); "Para quem" por público; "Segure a luz" (lanterna WebGL) e "Escreva e veja"; Solicitação como pico: noite do herói, título em escala de herói, formulário como folha de papel sobre a bancada; fundo escuro só no herói, no laboratório, na Solicitação e no rodapé; nada pulsa para simular atividade; sem rótulo acima dos títulos.
+Landing: Playfair Display 600 e papel milimetrado (--grid-light/--grid-dark), como laudo e e-book; cabeçalho flutuante em pílula; cabeçalho com o menu "Áreas" (disclosure, painel de papel com as seis áreas e dez especialidades); herói com a constelação das seis áreas (efeitos de exame aria-hidden, paleta "instrumentos da noite" em landing.module.css); "Para quem" por público; "Mude uma vírgula" (bancada de integridade, SHA-256 no navegador) e "Escreva e veja"; Solicitação como pico: noite do herói, título em escala de herói, formulário como folha de papel sobre a bancada; fundo escuro só no herói, na bancada de integridade, na Solicitação e no rodapé; nada pulsa para simular atividade; sem rótulo acima dos títulos.
 Admin overview: faixa de StatCards (só contagens, sem zeros, por permissão) acima da fila de decisões.
 Referências: portal SaaS (produto como herói, abas-pílula), dashboard com canvas e painéis flutuantes, páginas de clientes (só o padrão; sem logos nem depoimentos inventados). Detalhe em docs/superpowers/specs/2026-12-06-refino-visual-design.md.
 Full: .impeccable/design-full.md (read a section when you need its detail)

@@ -246,6 +246,10 @@
   overflow: hidden;
   min-height: 0;
 }
+/* On the card in the spotlight the description takes the kicker's place, so the text stays clear of the exam effect. */
+.card[data-active] .kicker {
+  display: none;
+}
 
 .hub,
 .link {

@@ -1,0 +1,298 @@
+/* The header's "Áreas" disclosure. The bar panel is a sheet of paper hanging under the floating header;
+   in the mobile overlay the same list opens in the flow, on the navy. */
+
+.root {
+  display: flex;
+  align-items: center;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+}
+.chevron {
+  transition: transform 350ms var(--ease);
+}
+.button[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+/* ── Desktop header ── */
+.bar .button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 1.3rem;
+  bottom: 0.5rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms var(--ease);
+}
+.bar .button:hover::after,
+.bar .button[data-current]::after,
+.bar .button[aria-expanded="true"]::after {
+  transform: scaleX(1);
+}
+/* Positioned against the fixed header (the nearest containing block), full header width. */
+.bar .panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  /* On a short window the lower links stay reachable inside the panel. */
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.5rem clamp(1rem, 0.5rem + 2vw, 1.75rem) 1.25rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--fiber);
+  border-radius: var(--radius-lg, 1.25rem);
+  box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--navy) 45%, transparent);
+  /* Closed: a sheet tucked just under the header. It slides down and settles when opened. */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px) scale(0.985);
+  transform-origin: top center;
+  transition:
+    opacity 180ms ease,
+    transform 240ms var(--ease),
+    visibility 0s linear 240ms;
+}
+.bar[data-open] .panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 260ms var(--ease),
+    transform 420ms var(--ease),
+    visibility 0s;
+}
+.bar .panelInner {
+  display: grid;
+  gap: 1rem;
+}
+/* Columns arrive one after another, left to right. */
+.bar .area {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+.bar[data-open] .area {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 380ms var(--ease) calc(70ms + var(--i, 0) * 40ms),
+    transform 460ms var(--ease) calc(70ms + var(--i, 0) * 40ms);
+}
+.bar .areas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--fiber);
+}
+.area {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+/* The header's `.nav a` rules (underline, 44px height) must not reach the panel's links. */
+.bar .panel a {
+  min-height: 0;
+  display: inline;
+  color: inherit;
+  text-decoration: none;
+}
+.bar .panel a::after {
+  content: none;
+}
+.bar .panel .areaLink {
+  align-self: flex-start;
+  font-family: var(--font-serif);
+  font-weight: var(--serif-weight, 400);
+  font-size: 1.125rem;
+  line-height: 1.25;
+  padding-block: 0.25rem;
+  /* the underline draws in from the left on hover */
+  background: linear-gradient(currentColor, currentColor) left calc(100% - 0.15rem) / 0 1px no-repeat;
+  transition:
+    color 250ms var(--ease),
+    background-size 350ms var(--ease);
+}
+.bar .panel .areaLink:hover,
+.bar .panel .areaLink:focus-visible {
+  background-size: 100% 1px;
+}
+.bar .panel a:hover {
+  color: var(--blue-ink);
+}
+.bar .panel a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.specialties {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0 0 0 0.75rem;
+  border-left: 1px solid var(--fiber);
+  display: grid;
+  gap: 0.2rem;
+}
+.bar .panel .specialtyLink {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--graphite);
+  padding-block: 0.15rem;
+  transition:
+    color 200ms var(--ease),
+    transform 300ms var(--ease);
+}
+.bar .panel .specialtyLink:hover,
+.bar .panel .specialtyLink:focus-visible {
+  transform: translateX(4px);
+}
+.specialties li {
+  position: relative;
+}
+/* the rail lights up beside the specialty under the pointer */
+.bar .specialties li::before {
+  content: "";
+  position: absolute;
+  left: calc(-0.75rem - 1px);
+  top: 0.2rem;
+  bottom: 0.2rem;
+  width: 1px;
+  background: var(--blue);
+  transform: scaleY(0);
+  transition: transform 250ms var(--ease);
+}
+.bar .specialties li:hover::before,
+.bar .specialties li:focus-within::before {
+  transform: scaleY(1);
+}
+.bar .panel .all {
+  justify-self: start;
+  transition: color 200ms var(--ease);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--blue-ink);
+}
+.bar .panel .all:hover {
+  text-decoration: underline;
+}
+/* ── Mobile overlay ── */
+.overlay {
+  flex-direction: column;
+  align-items: stretch;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.overlay .button {
+  justify-content: space-between;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 1.2rem + 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  padding: 0.5rem 0;
+  text-align: left;
+}
+/* Mobile: the list unfolds in place. */
+.overlay .panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 380ms var(--ease),
+    opacity 250ms ease,
+    visibility 0s linear 380ms;
+}
+.overlay[data-open] .panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 450ms var(--ease),
+    opacity 350ms var(--ease) 80ms,
+    visibility 0s;
+}
+.overlay .panelInner {
+  min-height: 0;
+  overflow: hidden;
+}
+.overlay .areas {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 1rem;
+  display: grid;
+  gap: 0.9rem;
+}
+/* Beats the overlay's big serif `a` rule. */
+.overlay .panel a {
+  font-family: var(--font-sans);
+  border: 0;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+.overlay .panel .areaLink {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.overlay .kicker {
+  color: rgba(255, 255, 255, 0.6);
+}
+.overlay .specialties {
+  border-left-color: rgba(255, 255, 255, 0.2);
+}
+.overlay .panel .specialtyLink {
+  font-size: 1rem;
+  min-height: 2.5rem;
+}
+.overlay .panel .all {
+  font-size: 1rem;
+  color: #9db5ee;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar .panel,
+  .bar .area,
+  .overlay .panel,
+  .chevron,
+  .bar .panel .specialtyLink,
+  .bar .specialties li::before {
+    transition: none !important;
+  }
+  .bar .panel,
+  .bar .area,
+  .bar .panel .specialtyLink {
+    transform: none !important;
+  }
+}
