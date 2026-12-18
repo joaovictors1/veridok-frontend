@@ -77,7 +77,12 @@ export function AccessLogView() {
                 </CellStack>
               ),
             },
-            { header: "Quem", cell: (a) => <CellStack sub={ROLE_LABELS[a.role] ?? "—"}>{a.actor}</CellStack> },
+            {
+              header: "Quem",
+              cell: (a) => (
+                <CellStack sub={a.role === "client" ? "Cliente" : (ROLE_LABELS[a.role] ?? "—")}>{a.actor}</CellStack>
+              ),
+            },
             {
               header: "Ação",
               wrap: true,

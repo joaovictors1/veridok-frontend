@@ -1,5 +1,6 @@
+import { serviceLabel } from "@/lib/area-copy";
 import { stageOfCase } from "@/lib/case-flow";
-import { REQUEST_TYPE_LABELS, SERVICE_LABELS } from "@/lib/constants";
+import { REQUEST_TYPE_LABELS } from "@/lib/constants";
 import { formatCurrency } from "@/lib/format";
 import type { CommandItem } from "@/lib/command-search";
 import type { DemoStore } from "@/store/demo-store";
@@ -17,7 +18,7 @@ export function buildAdminCommands(store: DemoStore): CommandItem[] {
   const cases: CommandItem[] = store.can("view.cases")
     ? store.db.cases.map((c) => ({
         id: `case-${c.id}`,
-        label: SERVICE_LABELS[c.service],
+        label: serviceLabel(c.service, c.specialty),
         group: "Casos",
         href: `/admin/cases/${c.id}`,
         keywords: [c.id, store.user(c.userId)?.name ?? "", c.lawsuit],
@@ -68,7 +69,7 @@ export function buildAdminActions(store: DemoStore): CommandItem[] {
         store.db.cases.filter((c) => c.expert === m.name && c.status === "examination").length;
       // the team's experts first (the Admin also holds a license), then whoever has fewer cases in exam
       const expert = store
-        .experts()
+        .experts(store.areaOfCase(record.id))
         .sort((a, b) => Number(a.role !== "expert") - Number(b.role !== "expert") || load(a) - load(b))[0];
       if (expert) {
         actions.push({

@@ -97,3 +97,17 @@ export function businessDaysSince(since: string, today: string = TODAY): number 
 export function pluralize(count: number, singular: string, plural: string): string {
   return count === 1 ? singular : plural;
 }
+
+const BYTE_UNITS = ["B", "KB", "MB", "GB"];
+const BYTE_NUMBER = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
+
+/** A byte count for people: base 1024, pt-BR decimal comma ("1,5 KB"). */
+export function formatBytes(n: number): string {
+  let value = n;
+  let unit = 0;
+  while (value >= 1024 && unit < BYTE_UNITS.length - 1) {
+    value /= 1024;
+    unit++;
+  }
+  return `${BYTE_NUMBER.format(value)} ${BYTE_UNITS[unit]}`;
+}

@@ -1,3 +1,5 @@
+import { usesSignatures } from "@/lib/area-copy";
+import { SPECIALTY_TITLES } from "@/lib/areas";
 import { SERVICE_LABELS } from "@/lib/constants";
 import type { CaseRecord, CustodyEvent } from "@/types/domain";
 
@@ -22,6 +24,7 @@ export function caseTitle(record: CaseRecord): string {
 }
 
 export function caseDetail(record: CaseRecord): string {
+  if (!usesSignatures(record.specialty)) return SPECIALTY_TITLES[record.specialty];
   if (record.signatures) {
     return `${record.signatures} ${record.signatures === 1 ? "escrita" : "escritas"}`;
   }
@@ -55,6 +58,11 @@ export function clientTimeline(events: CustodyEvent[]): CustodyEvent[] {
       out.push({ at: e.at, text: text.replace("Caso atribuído ao perito", "Perito designado:") });
     } else if (text.startsWith("Início do exame")) {
       out.push({ at: e.at, text: "Exame iniciado" });
+    } else if (text.startsWith("Revisão do laudo")) {
+      // The expert opening a review is internal; the client sees the saved version.
+    } else if (/^Laudo \S+ revisado — versão (\d+)/.test(text)) {
+      const version = text.match(/versão (\d+)/)![1];
+      out.push({ at: e.at, text: `Laudo revisado — versão ${version} vigente` });
     } else if (text.startsWith("Laudo ")) {
       out.push({ at: e.at, text: text.replace(" — hash do PDF registrado", "") });
     } else if (text.startsWith("Triagem: material insuficiente")) {

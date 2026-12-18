@@ -4,7 +4,7 @@
  */
 
 /** Files above this size are refused on the landing; large evidence goes through the client area. */
-export const MAX_FILE_BYTES = 100 * 1024 * 1024;
+export { MAX_FILE_BYTES } from "@/lib/sha256";
 
 /** Web Crypto's digest exists only in secure contexts (https, localhost). */
 export function canHash(): boolean {
@@ -23,16 +23,4 @@ export function diffMask(a: string, b: string): boolean[] {
   return Array.from(b, (ch, i) => ch !== a[i]);
 }
 
-const UNITS = ["B", "KB", "MB", "GB"];
-const NUMBER = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
-
-/** A byte count for people: base 1024, pt-BR decimal comma ("1,5 KB"). */
-export function formatBytes(n: number): string {
-  let value = n;
-  let unit = 0;
-  while (value >= 1024 && unit < UNITS.length - 1) {
-    value /= 1024;
-    unit++;
-  }
-  return `${NUMBER.format(value)} ${UNITS[unit]}`;
-}
+export { formatBytes } from "@/lib/format";

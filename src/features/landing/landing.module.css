@@ -6,6 +6,11 @@
 .landing {
   --font-serif: var(--font-playfair), Georgia, serif;
   --serif-weight: 600;
+  /*
+   * Playfair's "fi" ligature hides the dot of the i under the hook of the f ("identificação" read as "identifcação").
+   * Letters stay separate on the whole landing; the sans text loses nothing visible.
+   */
+  font-variant-ligatures: no-common-ligatures;
   /* Graph paper: a 32px grid, as on the report letterhead */
   --grid-light:
     linear-gradient(rgba(21, 83, 232, 0.07) 1px, transparent 1px) 0 0 / 32px 32px,

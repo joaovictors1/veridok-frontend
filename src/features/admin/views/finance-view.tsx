@@ -1,5 +1,7 @@
 "use client";
 
+import { serviceLabel, usesSignatures } from "@/lib/area-copy";
+import type { SpecialtyKey } from "@/lib/areas";
 import { useState } from "react";
 import {
   Button,
@@ -33,10 +35,12 @@ import type { Payment } from "@/types/domain";
 import { CaseLink } from "../helpers";
 import styles from "./finance-view.module.css";
 
-/** "Laudo pericial grafotécnico · 2 escritas · urgente": what was charged, under the client's name. */
-function serviceLine(p: Payment): string {
-  const parts: string[] = [SERVICE_LABELS[p.service]];
-  if (p.signatures) parts.push(`${p.signatures} ${p.signatures === 1 ? "escrita" : "escritas"}`);
+/** "Laudo pericial · Grafotécnica · 2 escritas · urgente": what was charged, under the client's name. */
+function serviceLine(p: Payment, specialty: SpecialtyKey | undefined): string {
+  const parts: string[] = [serviceLabel(p.service, specialty)];
+  if (p.signatures && (!specialty || usesSignatures(specialty)))
+    parts.push(`${p.signatures} ${p.signatures === 1 ? "escrita" : "escritas"}`);
+  else if (specialty && !usesSignatures(specialty)) parts.push("sob orçamento");
   if (p.urgent) parts.push("urgente");
   return parts.join(" · ");
 }
@@ -64,7 +68,7 @@ export function FinanceView() {
     <>
       <PageHeader
         title="Financeiro"
-        description="Recebimentos por caso, com valores calculados pela tabela pública (preço por escrita; urgência +50%)."
+        description="Recebimentos por caso. Documentos seguem a tabela pública por escrita; as demais áreas, orçamento. Urgência +50%."
       />
 
       <StatGrid>
@@ -147,7 +151,11 @@ export function FinanceView() {
               header: "Cliente e serviço",
               wrap: true,
               minWidth: "10rem",
-              cell: (p) => <CellStack sub={serviceLine(p)}>{store.user(p.userId)?.name}</CellStack>,
+              cell: (p) => (
+                <CellStack sub={serviceLine(p, store.caseById(p.caseId)?.specialty)}>
+                  {store.user(p.userId)?.name}
+                </CellStack>
+              ),
             },
             {
               header: "Valor",

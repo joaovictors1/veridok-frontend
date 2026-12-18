@@ -5,6 +5,7 @@ import { ViewTransition } from "react";
 import { Alert, Button, StatusPill, useToast } from "@/components/ui";
 import { CLIENT_CASE_STATUS } from "@/lib/constants";
 import { caseDetail, caseTitle } from "@/lib/client-case";
+import { downloadBytes } from "@/lib/download";
 import { formatDate } from "@/lib/format";
 import { NAV_FORWARD, caseTitleName } from "@/lib/view-transitions";
 import type { CaseRecord } from "@/types/domain";
@@ -70,7 +71,10 @@ export function CaseCard({
             {caseDetail(record)} · {dateText}
           </span>
         </div>
-        <StatusPill status={CLIENT_CASE_STATUS[record.status]} />
+        <div className={styles.pills}>
+          {report && report.versions.length > 1 && <StatusPill label="Laudo revisado" tone="blue" />}
+          <StatusPill status={CLIENT_CASE_STATUS[record.status]} />
+        </div>
       </div>
 
       <CaseTrack record={record} size={trackSize} />
@@ -84,7 +88,17 @@ export function CaseCard({
           </Button>
         )}
         {report && showReportAction && (
-          <Button size="sm" onClick={() => toast("Arquivo de exemplo — o protótipo não inclui o PDF.", "warning")}>
+          <Button
+            size="sm"
+            onClick={() => {
+              const fileId = store.reportFileId(report);
+              const bytes = store.reportPdf(fileId);
+              if (bytes) {
+                downloadBytes(store.fileById(fileId)!.name, bytes);
+                store.logClientDownload(record.userId, fileId);
+              } else toast("O PDF deste laudo não está disponível.", "warning");
+            }}
+          >
             Baixar laudo (PDF)
           </Button>
         )}

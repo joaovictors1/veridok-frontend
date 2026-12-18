@@ -1,20 +1,8 @@
 import type { ServiceKey } from "@/types/domain";
 
-/** The six practice areas of the "central de perícias"; each one groups one or more specialties. */
-export type AreaKey = "calculos" | "documentos" | "medica" | "digital" | "contabil" | "ambiental";
+import type { AreaKey, SpecialtyKey } from "@/lib/areas";
 
-/** The ten specialties a visitor can request; areas with a single specialty share its key. */
-export type SpecialtyKey =
-  | "pjecalc"
-  | "civel"
-  | "previdenciario"
-  | "grafotecnica"
-  | "documentoscopia"
-  | "papiloscopia"
-  | "medica"
-  | "digital"
-  | "contabil"
-  | "ambiental";
+export type { AreaKey, SpecialtyKey } from "@/lib/areas";
 
 export type RequestedService = ServiceKey | "guidance" | SpecialtyKey;
 

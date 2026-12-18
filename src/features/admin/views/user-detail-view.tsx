@@ -1,5 +1,6 @@
 "use client";
 
+import { serviceLabel } from "@/lib/area-copy";
 import Link from "next/link";
 import { NAV_FORWARD } from "@/lib/view-transitions";
 import { useParams } from "next/navigation";
@@ -20,7 +21,7 @@ import {
   TabNav,
   useToast,
 } from "@/components/ui";
-import { CASE_STATUS, REQUEST_TYPE_LABELS, SERVICE_LABELS, USER_STATUS } from "@/lib/constants";
+import { CASE_STATUS, REQUEST_TYPE_LABELS, USER_STATUS } from "@/lib/constants";
 import { formatCurrency, formatDate, maskIp } from "@/lib/format";
 import { useDemoStore } from "@/store/use-demo-store";
 import { segmentForStatus } from "./change-requests-view";
@@ -159,7 +160,7 @@ export function UserDetailView() {
                 wrap: true,
                 minWidth: "12rem",
                 cell: (c) => (
-                  <CellStack sub={SERVICE_LABELS[c.service]}>
+                  <CellStack sub={serviceLabel(c.service, c.specialty)}>
                     {store.can("view.cases") ? (
                       <Link
                         href={`/admin/cases/${c.id}`}

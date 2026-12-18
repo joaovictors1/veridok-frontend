@@ -1,14 +1,19 @@
 import { createSeedDatabase, DEMO_OWNER_NAME } from "@/data/seed";
+import { conclusionLabel, fileTypeLabel } from "@/lib/area-copy";
+import { AREA_TITLES, AREAS, areaOf, type AreaKey } from "@/lib/areas";
 import {
   CLIENT_FIELD_LABELS,
   FIELDS_REQUIRING_ATTACHMENT,
-  FILE_TYPE_LABELS,
   PAYMENT_METHOD_LABELS,
   REQUEST_TYPE_LABELS,
   ROLE_LABELS,
   SERVICE_LABELS,
 } from "@/lib/constants";
-import { formatCurrency, nowIso, TODAY } from "@/lib/format";
+import { formatBytes, formatCurrency, nowIso, TODAY } from "@/lib/format";
+import { diffReport, normalizeDraft, type ReportDraft } from "@/lib/report-diff";
+import { toPdfDocument } from "@/lib/report-document";
+import { buildReportPdf } from "@/lib/report-pdf";
+import { sha256 } from "@/lib/sha256";
 import { fakeHash } from "@/lib/hash";
 import { OWNER_ONLY_PERMISSIONS, PERMISSION_LABELS, ROLE_PERMISSIONS, permissionsOf } from "@/lib/permissions";
 import type {
@@ -24,11 +29,26 @@ import type {
   Payment,
   Permission,
   ReportConclusion,
+  ReportVersion,
   Role,
   TeamMember,
 } from "@/types/domain";
 
 type Listener = () => void;
+
+export type HashMatch =
+  | { kind: "currentReport"; reportId: string; version: number; caseId: string; issuedAt: string; expert: string }
+  | {
+      kind: "supersededReport";
+      reportId: string;
+      version: number;
+      caseId: string;
+      supersededAt: string;
+      currentVersion: number;
+    }
+  | { kind: "caseFile"; fileId: string; caseId: string; name: string; receivedAt: string }
+  | { kind: "foreignReport" }
+  | { kind: "none" };
 
 /** Time of the demo's routine integrity sweep (illustrative: there is no scheduler in the prototype). */
 export const ROUTINE_SWEEP_AT = `${TODAY}T03:00:00`;
@@ -48,6 +68,7 @@ function sweepChecks(files: CaseFile[], checkedAt: string): Record<string, Integ
 }
 
 export interface InviteInput {
+  areas?: AreaKey[];
   name: string;
   email: string;
   role: Role;
@@ -83,6 +104,8 @@ export class DemoStore {
   verifying: Record<string, boolean> = {};
   /** When a divergence was formally registered as a custody incident, by file id. */
   incidents: Record<string, string> = {};
+  /** Reviews open right now, by report id: who opened them and when. */
+  reviewing: Record<string, { actor: string; startedAt: string }> = {};
   /** Last reminder sent to the client, by case id (simulated: nothing is sent). */
   reminders: Record<string, string> = {};
 
@@ -111,6 +134,11 @@ export class DemoStore {
   requestById = (id: string): ChangeRequest | undefined => this.db.requests.find((r) => r.id === id);
   paymentById = (id: string): Payment | undefined => this.db.payments.find((p) => p.id === id);
   memberById = (id: string): TeamMember | undefined => this.db.team.find((m) => m.id === id);
+  currentVersion = (report: ExpertReport): ReportVersion => report.versions[report.versions.length - 1];
+  reportConclusion = (report: ExpertReport): ReportConclusion => this.currentVersion(report).conclusion;
+  reportFileId = (report: ExpertReport): string => this.currentVersion(report).fileId;
+  reportPdf = (fileId: string): Uint8Array | undefined => this.db.reportPdfs[fileId];
+  areaOfCase = (caseId: string): AreaKey => areaOf(this.caseById(caseId)!.specialty);
   deliveredCount = (userId: string): number =>
     this.db.cases.filter((c) => c.userId === userId && c.status === "delivered").length;
 
@@ -149,6 +177,22 @@ export class DemoStore {
       detail,
       ip: "10.0.**.12",
     });
+  }
+
+  /** A client downloads a report PDF of their own case: logged under their name, with the "client" role. */
+  logClientDownload(userId: string, fileId: string): void {
+    const user = this.user(userId);
+    const file = this.fileById(fileId);
+    if (!user || !file || this.caseById(file.caseId)?.userId !== userId) return;
+    this.db.accessLog.push({
+      at: nowIso(),
+      actor: user.name,
+      role: "client",
+      action: file.type === "report" ? "Download de laudo" : "Download de arquivo",
+      detail: `${file.name} · ${file.caseId}`,
+      ip: user.logins.at(-1)?.ip ?? "—",
+    });
+    this.emit();
   }
 
   // ------------------------------------------------------------ client actions
@@ -250,8 +294,10 @@ export class DemoStore {
     return request;
   }
 
-  sendSupplement(caseId: string, fileName: string): CaseFile {
+  /** `sha256` and `sizeBytes` come from the file the client picked; without them the hash is illustrative. */
+  sendSupplement(caseId: string, fileName: string, sha256?: string, sizeBytes?: number): CaseFile {
     if (!fileName) throw new Error("Selecione o arquivo complementar");
+    if (sizeBytes === 0) throw new Error("O arquivo está vazio. Escolha outro arquivo.");
     const record = this.caseById(caseId);
     if (!record) throw new Error("Caso não encontrado");
     const at = nowIso();
@@ -260,9 +306,9 @@ export class DemoStore {
       caseId,
       name: fileName,
       type: "supplement",
-      size: "—",
+      size: sizeBytes === undefined ? "—" : formatBytes(sizeBytes),
       receivedAt: at,
-      sha256: fakeHash(caseId + fileName + Date.now()),
+      sha256: sha256 ?? fakeHash(caseId + fileName + Date.now()),
       currentHash: "",
     };
     file.currentHash = file.sha256;
@@ -277,6 +323,45 @@ export class DemoStore {
     record.clientNote = undefined;
     this.emit();
     return file;
+  }
+
+  /**
+   * What a hash computed in the client's browser corresponds to: a report version (any client: someone else's report
+   * is only acknowledged as Veridok's), then the files of this client's own cases.
+   */
+  matchHash(hash: string, userId: string): HashMatch {
+    const wanted = hash.toLowerCase();
+    for (const report of this.db.reports) {
+      const index = report.versions.findIndex((v) => this.fileById(v.fileId)?.sha256 === wanted);
+      if (index < 0) continue;
+      const record = this.caseById(report.caseId)!;
+      if (record.userId !== userId) return { kind: "foreignReport" };
+      const version = report.versions[index];
+      const next = report.versions[index + 1];
+      return next
+        ? {
+            kind: "supersededReport",
+            reportId: report.id,
+            version: version.number,
+            caseId: report.caseId,
+            supersededAt: next.issuedAt,
+            currentVersion: report.versions.length,
+          }
+        : {
+            kind: "currentReport",
+            reportId: report.id,
+            version: version.number,
+            caseId: report.caseId,
+            issuedAt: version.issuedAt,
+            expert: version.issuedBy,
+          };
+    }
+    const file = this.db.files.find(
+      (f) => f.sha256 === wanted && f.type !== "report" && this.caseById(f.caseId)?.userId === userId,
+    );
+    if (file)
+      return { kind: "caseFile", fileId: file.id, caseId: file.caseId, name: file.name, receivedAt: file.receivedAt };
+    return { kind: "none" };
   }
 
   // ------------------------------------------------------------- admin: users
@@ -411,10 +496,34 @@ export class DemoStore {
 
   // --------------------------------------------------------- admin: case flow
   /** Team members who can be designated as the case's expert: active, with a professional licence. */
-  experts(): TeamMember[] {
+  /** Active members who examine and issue reports; only those of `area` when given. */
+  experts(area?: AreaKey): TeamMember[] {
     return this.db.team.filter(
-      (m) => m.status === "active" && m.license && (m.role === "expert" || m.role === "owner"),
+      (m) =>
+        m.status === "active" &&
+        m.license &&
+        (m.role === "expert" || m.role === "owner") &&
+        (!area || m.areas.includes(area)),
     );
+  }
+
+  /** Whether the current member may review reports of `area`: issues reports and examines that area. */
+  canReviewArea = (area: AreaKey): boolean => {
+    if (!this.can("report.issue")) return false;
+    const member = this.currentMember();
+    return Boolean(member && member.role === this.session.role && member.areas.includes(area));
+  };
+
+  setMemberAreas(memberId: string, areas: AreaKey[]): void {
+    this.require("team.manage");
+    const member = this.memberById(memberId);
+    if (!member) throw new Error("Membro não encontrado");
+    if (areas.length === 0) throw new Error("Um perito precisa atender ao menos uma área");
+    const titles = (list: AreaKey[]) => list.map((a) => AREA_TITLES[a]).join(", ") || "—";
+    const before = titles(member.areas);
+    member.areas = AREAS.map((a) => a.key).filter((k) => areas.includes(k));
+    this.log("Áreas do perito alteradas", `${member.name} · ${before} → ${titles(member.areas)}`);
+    this.emit();
   }
 
   private caseOrThrow(caseId: string): CaseRecord {
@@ -489,6 +598,8 @@ export class DemoStore {
     if (record.status !== "paid") throw new Error("Só casos pagos podem receber perito");
     const expert = this.experts().find((m) => m.id === memberId);
     if (!expert) throw new Error("Escolha um perito ativo");
+    const area = areaOf(record.specialty);
+    if (!expert.areas.includes(area)) throw new Error(`Este perito não atende a área ${AREA_TITLES[area]}`);
     const at = nowIso();
     record.expert = expert.name;
     record.status = "examination";
@@ -497,8 +608,47 @@ export class DemoStore {
     this.emit();
   }
 
+  /** Generates the PDF of a new report version, registers its real hash and keeps its bytes. */
+  private addReportVersion(
+    report: ExpertReport,
+    record: CaseRecord,
+    draft: ReportDraft,
+    extra: { issuedAt: string; justification?: string; changes?: ReportVersion["changes"] },
+  ): ReportVersion {
+    const number = report.versions.length + 1;
+    const previous = report.versions.at(-1);
+    const version: ReportVersion = {
+      number,
+      issuedAt: extra.issuedAt,
+      issuedBy: this.session.actor,
+      fileId: `a-${record.id}-laudo-v${number}`,
+      conclusion: draft.conclusion,
+      content: draft.content,
+      ...(extra.justification ? { justification: extra.justification, changes: extra.changes } : {}),
+    };
+    report.versions.push(version);
+    const license = this.db.team.find((m) => m.name === version.issuedBy)?.license ?? "";
+    const bytes = buildReportPdf(toPdfDocument({ report, version, record, expertLicense: license, previous }));
+    const hash = sha256(bytes);
+    const file: CaseFile = {
+      id: version.fileId,
+      caseId: record.id,
+      name: `laudo_${report.id}_v${number}.pdf`,
+      type: "report",
+      size: formatBytes(bytes.length),
+      receivedAt: version.issuedAt,
+      sha256: hash,
+      currentHash: hash,
+    };
+    this.db.files.push(file);
+    this.db.reportPdfs[file.id] = bytes;
+    this.checks[file.id] = checkOf(file, version.issuedAt);
+    record.fileIds.push(file.id);
+    return version;
+  }
+
   /** The designated expert records the exam and issues the report: the case is delivered. */
-  issueReport(caseId: string, conclusion: ReportConclusion): ExpertReport {
+  issueReport(caseId: string, input: ReportDraft): ExpertReport {
     this.require("report.issue");
     const record = this.caseOrThrow(caseId);
     if (record.status !== "examination") throw new Error("Só casos em exame podem receber laudo");
@@ -506,37 +656,82 @@ export class DemoStore {
       throw new Error(`Só o perito designado (${record.expert}) emite este laudo`);
     const at = nowIso();
     const id = `L-2026-${caseId.slice(-3)}`;
-    const file: CaseFile = {
-      id: `a-${caseId}-laudo`,
-      caseId,
-      name: `laudo_${id}.pdf`,
-      type: "report",
-      size: "8,4 MB",
-      receivedAt: at,
-      sha256: fakeHash(caseId + id + at),
-      currentHash: "",
-    };
-    file.currentHash = file.sha256;
-    this.db.files.push(file);
-    this.checks[file.id] = checkOf(file, at);
     const report: ExpertReport = {
       id,
       caseId,
       requester: this.user(record.userId)?.name ?? "",
       expert: record.expert,
       issuedAt: at,
-      conclusion,
-      reportFileId: file.id,
       examinedFileIds: record.fileIds.slice(),
+      versions: [],
     };
     this.db.reports.push(report);
-    record.fileIds.push(file.id);
+    this.addReportVersion(report, record, normalizeDraft(input), { issuedAt: at });
     record.status = "delivered";
     record.deliveredAt = at;
     record.custody.push({ at, text: `Laudo ${id} emitido e assinado digitalmente — hash do PDF registrado` });
     this.log("Laudo emitido", `${id} · ${caseId}`);
     this.emit();
     return report;
+  }
+
+  // ------------------------------------------------------- admin: report review
+  private reviewTarget(reportId: string) {
+    const report = this.reportById(reportId);
+    if (!report) throw new Error("Laudo não encontrado");
+    const record = this.caseOrThrow(report.caseId);
+    const area = areaOf(record.specialty);
+    if (!this.canReviewArea(area)) throw new Error(`Só um perito da área ${AREA_TITLES[area]} pode revisar este laudo`);
+    return { report, record };
+  }
+
+  /** Opens a review: who and when go to the access log and the custody log, even if nothing is saved. */
+  startReview(reportId: string): void {
+    const { report, record } = this.reviewTarget(reportId);
+    if (this.reviewing[reportId]) return;
+    const at = nowIso();
+    const version = this.currentVersion(report).number;
+    this.reviewing[reportId] = { actor: this.session.actor, startedAt: at };
+    record.custody.push({ at, text: `Revisão do laudo ${report.id} iniciada por ${this.session.actor}` });
+    this.log("Revisão de laudo iniciada", `${report.id} · versão ${version}`);
+    this.emit();
+  }
+
+  /** Saves the review as a new version, with its own PDF and hash; the previous version stays as it was. */
+  saveRevision(reportId: string, input: ReportDraft & { justification: string }): ReportVersion {
+    const { report, record } = this.reviewTarget(reportId);
+    if (!this.reviewing[reportId]) throw new Error("Abra a revisão antes de salvar uma nova versão");
+    const justification = input.justification.trim();
+    if (justification.length < 15) throw new Error("A justificativa precisa ter ao menos 15 caracteres");
+    const current = this.currentVersion(report);
+    const draft = normalizeDraft(input);
+    const changes = diffReport(current, draft, record.specialty);
+    if (changes.length === 0) throw new Error(`Nenhuma alteração em relação à versão ${current.number}`);
+    const at = nowIso();
+    const version = this.addReportVersion(report, record, draft, { issuedAt: at, justification, changes });
+    delete this.reviewing[reportId];
+    record.custody.push({
+      at,
+      text: `Laudo ${report.id} revisado — versão ${version.number} por ${this.session.actor}. Justificativa: ${justification}`,
+    });
+    const short = (text: string) => (text.length > 60 ? `${text.slice(0, 60)}…` : text) || "—";
+    changes.forEach((c) =>
+      this.log(
+        "Laudo revisado",
+        `${report.id} · v${version.number} · ${c.label}: ${short(c.before)} → ${short(c.after)}`,
+      ),
+    );
+    this.emit();
+    return version;
+  }
+
+  /** Closes an open review without saving; does nothing when no review is open. */
+  endReview(reportId: string): void {
+    if (!this.reviewing[reportId]) return;
+    const report = this.reportById(reportId)!;
+    delete this.reviewing[reportId];
+    this.log("Revisão encerrada sem alterações", `${report.id} · versão ${this.currentVersion(report).number}`);
+    this.emit();
   }
 
   // ----------------------------------------------------------- admin: finance
@@ -639,7 +834,7 @@ export class DemoStore {
 
   logDownload(fileId: string): void {
     const file = this.fileById(fileId)!;
-    this.log("Download de original", `${file.name} · ${file.caseId}`);
+    this.log(file.type === "report" ? "Download de laudo" : "Download de original", `${file.name} · ${file.caseId}`);
     this.emit();
   }
 
@@ -647,25 +842,38 @@ export class DemoStore {
     const report = this.reportById(reportId)!;
     const record = this.caseById(report.caseId)!;
     const owner = this.user(record.userId)!;
-    const pdf = this.fileById(report.reportFileId)!;
+    const area = areaOf(record.specialty);
+    const current = this.currentVersion(report);
+    const pdf = this.fileById(current.fileId)!;
     return JSON.stringify(
       {
         aviso: "Manifesto de exemplo gerado por protótipo — dados fictícios",
         laudo: {
           id: report.id,
           caso: record.id,
+          especialidade: record.specialty,
           solicitante: report.requester,
           solicitanteAtual: owner.name,
           perito: report.expert,
           emitidoEm: report.issuedAt,
-          conclusao: report.conclusion,
+          versaoVigente: current.number,
+          conclusao: conclusionLabel(current.conclusion, area, record.specialty),
           pdf: { nome: pdf.name, sha256: pdf.sha256 },
         },
+        versoes: report.versions.map((v) => ({
+          numero: v.number,
+          emitidoEm: v.issuedAt,
+          emitidoPor: v.issuedBy,
+          conclusao: conclusionLabel(v.conclusion, area, record.specialty),
+          pdf: { nome: this.fileById(v.fileId)!.name, sha256: this.fileById(v.fileId)!.sha256 },
+          justificativa: v.justification ?? null,
+          alteracoes: v.changes ?? [],
+        })),
         arquivos: report.examinedFileIds.map((id) => {
           const f = this.fileById(id)!;
           return {
             nome: f.name,
-            tipo: FILE_TYPE_LABELS[f.type],
+            tipo: fileTypeLabel(f.type, area),
             tamanho: f.size,
             recebidoEm: f.receivedAt,
             sha256: f.sha256,
@@ -732,6 +940,7 @@ export class DemoStore {
     if (!input.name.trim()) throw new Error("Informe o nome");
     if (!/^\S+@\S+\.\S+$/.test(input.email || "")) throw new Error("Informe um e-mail válido");
     if (input.role === "owner") throw new Error("Escolha um perfil");
+    if (input.role === "expert" && !input.areas?.length) throw new Error("Escolha ao menos uma área");
     const member: TeamMember = {
       id: "e-" + String(this.db.team.length + 1).padStart(2, "0") + "-" + Date.now().toString(36).slice(-3),
       name: input.name.trim(),
@@ -742,6 +951,7 @@ export class DemoStore {
       lastAccessAt: null,
       extraPermissions: [],
       removedPermissions: [],
+      areas: input.role === "expert" ? input.areas! : [],
     };
     this.db.team.push(member);
     this.log("Convite enviado", `${member.name} · ${ROLE_LABELS[member.role]} · ${member.email}`);

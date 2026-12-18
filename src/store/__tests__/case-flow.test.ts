@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { businessDaysSince } from "@/lib/format";
 import { isStalled, stageOfCase, turnOf } from "@/lib/case-flow";
+import { draftContent } from "@/data/report-drafts";
 import { DemoStore } from "../demo-store";
+
+const draftFor = (record: {
+  service: Parameters<typeof draftContent>[0];
+  specialty: Parameters<typeof draftContent>[1];
+}) => ({
+  conclusion: "positive" as const,
+  content: draftContent(record.service, record.specialty, "positive"),
+});
 
 const caseIn = (store: DemoStore, status: string) => store.db.cases.find((c) => c.status === status)!;
 
@@ -29,16 +38,16 @@ describe("case flow", () => {
     store.confirmPayment(payment.id);
     expect(record.status).toBe("paid");
 
-    const expert = store.experts().find((m) => m.role === "expert")!;
+    const expert = store.experts(store.areaOfCase(record.id)).find((m) => m.role === "expert")!;
     store.assignExpert(record.id, expert.id);
     expect(record.status).toBe("examination");
     expect(record.expert).toBe(expert.name);
 
-    store.setRole("expert");
-    const report = store.issueReport(record.id, "authentic");
+    store.session = { role: "expert", actor: expert.name, memberId: expert.id };
+    const report = store.issueReport(record.id, draftFor(record));
     expect(record.status).toBe("delivered");
     expect(store.reportOfCase(record.id)).toBe(report);
-    expect(store.checks[report.reportFileId].ok).toBe(true);
+    expect(store.checks[store.reportFileId(report)].ok).toBe(true);
     expect(record.custody.length).toBe(before + 4);
   });
 
@@ -46,15 +55,15 @@ describe("case flow", () => {
     const store = new DemoStore();
     store.setRole("support");
     const paid = caseIn(store, "paid");
-    store.assignExpert(paid.id, store.experts()[0].id);
+    store.assignExpert(paid.id, store.experts(store.areaOfCase(paid.id))[0].id);
     expect(paid.status).toBe("examination");
-    expect(() => store.issueReport(paid.id, "authentic")).toThrow();
+    expect(() => store.issueReport(paid.id, draftFor(paid))).toThrow();
   });
 
   it("only the designated expert issues the report", () => {
     const store = new DemoStore();
     const exam = store.db.cases.find((c) => c.status === "examination" && c.expert !== store.session.actor)!;
-    expect(() => store.issueReport(exam.id, "authentic")).toThrow(/perito designado/);
+    expect(() => store.issueReport(exam.id, draftFor(exam))).toThrow(/perito designado/);
   });
 
   it("refuses a second charge and actions out of stage", () => {

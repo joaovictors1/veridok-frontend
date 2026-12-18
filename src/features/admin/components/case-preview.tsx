@@ -1,8 +1,8 @@
 "use client";
 
+import { serviceLabel } from "@/lib/area-copy";
 import { TriangleAlert } from "lucide-react";
 import { Button, Sheet } from "@/components/ui";
-import { SERVICE_LABELS } from "@/lib/constants";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { NAV_FORWARD } from "@/lib/view-transitions";
 import { useDemoStore } from "@/store/use-demo-store";
@@ -35,7 +35,7 @@ export function CasePreview({ record, onClose }: { record: CaseRecord; onClose: 
       <dl className={styles.facts}>
         <dt>Serviço</dt>
         <dd>
-          {SERVICE_LABELS[record.service]}
+          {serviceLabel(record.service, record.specialty)}
           {record.urgent ? " · urgente" : ""}
         </dd>
         <dt>Enviado em</dt>

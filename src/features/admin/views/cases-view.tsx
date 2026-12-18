@@ -24,6 +24,7 @@ import type { Stage, Turn } from "@/lib/case-flow";
 import { STAGE_LABELS, STAGE_TONE, daysInStage, isStalled, stageOfCase, turnOf } from "@/lib/case-flow";
 import { SERVICE_LABELS } from "@/lib/constants";
 import { normalizeText } from "@/lib/format";
+import { serviceLabel } from "@/lib/area-copy";
 import { NAV_FORWARD } from "@/lib/view-transitions";
 import type { DemoStore } from "@/store/demo-store";
 import { useDemoStore } from "@/store/use-demo-store";
@@ -177,7 +178,7 @@ export function CasesView() {
                             >
                               {c.id}
                             </Link>{" "}
-                            · {SERVICE_LABELS[c.service]}
+                            · {serviceLabel(c.service, c.specialty)}
                           </>
                         }
                       >

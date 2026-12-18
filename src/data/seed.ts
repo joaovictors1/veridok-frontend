@@ -1,5 +1,11 @@
 import { PAYMENT_METHOD_LABELS, priceForSignatures } from "@/lib/constants";
-import { addMinutes, maskIp } from "@/lib/format";
+import type { AreaKey, SpecialtyKey } from "@/lib/areas";
+import { addMinutes, formatBytes, maskIp } from "@/lib/format";
+import { diffReport } from "@/lib/report-diff";
+import { toPdfDocument } from "@/lib/report-document";
+import { buildReportPdf } from "@/lib/report-pdf";
+import { sha256 } from "@/lib/sha256";
+import { draftContent } from "./report-drafts";
 import { fakeHash } from "@/lib/hash";
 import type {
   AccessLogEntry,
@@ -15,6 +21,8 @@ import type {
   PaymentMethod,
   PaymentStatus,
   ReportConclusion,
+  ReportContent,
+  ReportVersion,
   ServiceKey,
   TeamMember,
   CaseStatus,
@@ -27,6 +35,11 @@ export const DEMO_OWNER_NAME = "José Barbosa Silva Neto";
 
 const login = (at: string, ip: string): LoginEntry => ({ at, ip });
 
+const MEDICA = "Lívia Andrade Campos";
+const DIGITAL = "Tiago Rezende Nunes";
+const CALCULOS = "Paulo Vasconcelos Reis";
+const AMBIENTAL = "Fernanda Lopes Matos";
+
 const team: TeamMember[] = [
   member(
     "e-01",
@@ -36,6 +49,7 @@ const team: TeamMember[] = [
     "CONPEJ 00.004.0292",
     "active",
     "2026-11-13T08:52:10",
+    ["documentos"],
   ),
   member(
     "e-02",
@@ -45,10 +59,40 @@ const team: TeamMember[] = [
     "CONPEJ 00.004.0517",
     "active",
     "2026-11-12T17:31:44",
+    ["documentos"],
   ),
   member("e-03", "Carla Mendes", "carla.mendes@veridok.com.br", "support", "", "active", "2026-11-13T08:10:02"),
   member("e-04", "Rafael Tavares", "rafael.tavares@veridok.com.br", "finance", "", "active", "2026-11-11T14:05:37"),
-  member("e-05", "Bruno Lima Fontes", "bruno.fontes@veridok.com.br", "expert", "CONPEJ 00.004.0688", "invited", null),
+  member("e-05", "Bruno Lima Fontes", "bruno.fontes@veridok.com.br", "expert", "CONPEJ 00.004.0688", "invited", null, [
+    "documentos",
+  ]),
+  member("e-06", MEDICA, "livia.campos@veridok.com.br", "expert", "CRM/SE 4.812", "active", "2026-11-12T10:14:09", [
+    "medica",
+  ]),
+  member(
+    "e-07",
+    DIGITAL,
+    "tiago.nunes@veridok.com.br",
+    "expert",
+    "CONPEJ 00.004.0731",
+    "active",
+    "2026-11-12T16:02:55",
+    ["digital"],
+  ),
+  member("e-08", CALCULOS, "paulo.reis@veridok.com.br", "expert", "CRC/SE 7.215", "active", "2026-11-11T09:47:21", [
+    "calculos",
+    "contabil",
+  ]),
+  member(
+    "e-09",
+    AMBIENTAL,
+    "fernanda.matos@veridok.com.br",
+    "expert",
+    "CREA/SE 2.744.118",
+    "active",
+    "2026-11-10T13:30:02",
+    ["ambiental"],
+  ),
 ];
 
 function member(
@@ -59,8 +103,9 @@ function member(
   license: string,
   status: TeamMember["status"],
   lastAccessAt: string | null,
+  areas: AreaKey[] = [],
 ): TeamMember {
-  return { id, name, email, role, license, status, lastAccessAt, extraPermissions: [], removedPermissions: [] };
+  return { id, name, email, role, license, status, lastAccessAt, extraPermissions: [], removedPermissions: [], areas };
 }
 
 function user(p: Omit<ClientUser, "history"> & { history?: ClientUser["history"] }): ClientUser {
@@ -189,10 +234,19 @@ const users: ClientUser[] = [
 /** [name, type, size, minutes after sending] */
 type RawFile = [string, FileType, string, number];
 
+interface RawRevision {
+  issuedAt: string;
+  conclusion: ReportConclusion;
+  headline: string;
+  section: { key: string; body: string };
+  justification: string;
+}
+
 interface RawCase {
   id: string;
   userId: string;
   service: ServiceKey;
+  specialty: SpecialtyKey;
   signatures: number | null;
   urgent: boolean;
   amount?: number;
@@ -203,7 +257,7 @@ interface RawCase {
   lawsuit: string;
   paymentMethod: PaymentMethod | null;
   files: RawFile[];
-  report?: { id: string; issuedAt: string; conclusion: ReportConclusion };
+  report?: { id: string; issuedAt: string; conclusion: ReportConclusion; revision?: RawRevision };
 }
 
 const JOSE = "José Barbosa Silva Neto";
@@ -214,6 +268,7 @@ const rawCases: RawCase[] = [
     id: "VD-1020",
     userId: "u-001",
     service: "report",
+    specialty: "grafotecnica",
     signatures: 1,
     urgent: false,
     sentAt: "2026-08-18T10:04:12",
@@ -227,32 +282,112 @@ const rawCases: RawCase[] = [
       ["contrato_locacao_2021.pdf", "standard", "2,6 MB", 4],
       ["rg_copia_autenticada.jpg", "standard", "0,9 MB", 5],
     ],
-    report: { id: "L-2026-020", issuedAt: "2026-08-28T16:40:00", conclusion: "notAuthentic" },
+    report: {
+      id: "L-2026-020",
+      issuedAt: "2026-08-28T16:40:00",
+      conclusion: "inconclusive",
+      revision: {
+        issuedAt: "2026-09-04T11:20:00",
+        conclusion: "negative",
+        headline: "Escrita divergente dos padrões",
+        section: {
+          key: "limitacoes",
+          body: "O exame do documento original, entregue depois da primeira versão, permitiu medir a pressão e a velocidade do traço. A limitação da cópia digital deixou de existir.",
+        },
+        justification: "Exame do documento original, entregue em cartório depois da primeira emissão.",
+      },
+    },
+  },
+  {
+    id: "VD-1021",
+    userId: "u-001",
+    service: "report",
+    specialty: "previdenciario",
+    signatures: null,
+    urgent: false,
+    amount: 1200,
+    sentAt: "2026-08-20T09:12:40",
+    ip: "191.34.112.204",
+    status: "delivered",
+    expert: CALCULOS,
+    lawsuit: "",
+    paymentMethod: "pix",
+    files: [
+      ["extrato_previdenciario_2026.pdf", "questioned", "0,8 MB", 2],
+      ["carteira_trabalho_digital.pdf", "questioned", "1,1 MB", 3],
+      ["ppp_periodo_insalubre.pdf", "standard", "0,6 MB", 5],
+    ],
+    report: { id: "L-2026-021", issuedAt: "2026-08-30T15:10:00", conclusion: "positive" },
+  },
+  {
+    id: "VD-1025",
+    userId: "u-007",
+    service: "report",
+    specialty: "contabil",
+    signatures: null,
+    urgent: false,
+    amount: 1800,
+    sentAt: "2026-08-24T11:02:10",
+    ip: "200.98.14.77",
+    status: "delivered",
+    expert: CALCULOS,
+    lawsuit: "8002145-33.2026.8.25.0001 — 3ª Vara Cível de Aracaju/SE",
+    paymentMethod: "bankSlip",
+    files: [
+      ["balancos_2023_2025.pdf", "questioned", "4,2 MB", 3],
+      ["livro_razao_2024.xlsx", "questioned", "2,8 MB", 4],
+      ["extratos_bancarios.pdf", "standard", "3,6 MB", 6],
+    ],
+    report: { id: "L-2026-025", issuedAt: "2026-09-10T17:20:00", conclusion: "negative" },
+  },
+  {
+    id: "VD-1029",
+    userId: "u-003",
+    service: "report",
+    specialty: "ambiental",
+    signatures: null,
+    urgent: false,
+    amount: 2400,
+    sentAt: "2026-09-01T08:40:00",
+    ip: "187.11.92.30",
+    status: "delivered",
+    expert: AMBIENTAL,
+    lawsuit: "8004410-08.2026.8.25.0034 — Vara Única de Itaporanga d'Ajuda/SE",
+    paymentMethod: "pix",
+    files: [
+      ["auto_infracao_2026.pdf", "questioned", "1,3 MB", 2],
+      ["imagens_satelite_2024_2026.zip", "questioned", "18,4 MB", 5],
+      ["licenca_operacao.pdf", "standard", "0,9 MB", 7],
+    ],
+    report: { id: "L-2026-029", issuedAt: "2026-09-24T14:00:00", conclusion: "positive" },
   },
   {
     id: "VD-1027",
     userId: "u-004",
     service: "report",
-    signatures: 2,
+    specialty: "medica",
+    signatures: null,
+    amount: 650,
     urgent: false,
     sentAt: "2026-08-25T15:31:02",
     ip: "138.97.10.201",
     status: "delivered",
-    expert: ANA,
+    expert: MEDICA,
     lawsuit: "",
     paymentMethod: "card",
     files: [
-      ["termo_quitacao.pdf", "questioned", "1,6 MB", 2],
-      ["cheque_0381_frente.jpg", "questioned", "0,7 MB", 3],
-      ["procuracao_publica_2019.pdf", "standard", "3,4 MB", 6],
-      ["contrato_trabalho.pdf", "standard", "2,1 MB", 7],
+      ["prontuario_2023_2026.pdf", "questioned", "1,6 MB", 2],
+      ["ressonancia_ombro_direito.pdf", "questioned", "0,7 MB", 3],
+      ["atestados_afastamento.pdf", "standard", "3,4 MB", 6],
+      ["laudo_ortopedico_2025.pdf", "standard", "2,1 MB", 7],
     ],
-    report: { id: "L-2026-027", issuedAt: "2026-09-02T11:15:00", conclusion: "authentic" },
+    report: { id: "L-2026-027", issuedAt: "2026-09-02T11:15:00", conclusion: "positive" },
   },
   {
     id: "VD-1031",
     userId: "u-006",
     service: "report",
+    specialty: "grafotecnica",
     signatures: 1,
     urgent: false,
     sentAt: "2026-09-12T09:20:44",
@@ -266,25 +401,27 @@ const rawCases: RawCase[] = [
       ["ficha_cadastral_associado.pdf", "standard", "1,1 MB", 5],
       ["declaracao_residencia.pdf", "standard", "0,8 MB", 6],
     ],
-    report: { id: "L-2026-031", issuedAt: "2026-09-25T17:05:00", conclusion: "notAuthentic" },
+    report: { id: "L-2026-031", issuedAt: "2026-09-25T17:05:00", conclusion: "negative" },
   },
   {
     id: "VD-1033",
     userId: "u-002",
     service: "report",
-    signatures: 4,
+    specialty: "pjecalc",
+    signatures: null,
+    amount: 1030,
     urgent: false,
     sentAt: "2026-09-16T13:48:20",
     ip: "177.21.40.88",
     status: "delivered",
-    expert: JOSE,
-    lawsuit: "8003377-40.2026.8.25.0001 — 5ª Vara Cível de Aracaju/SE",
+    expert: CALCULOS,
+    lawsuit: "0000512-47.2026.5.20.0001 — 1ª Vara do Trabalho de Aracaju/SE",
     paymentMethod: "bankSlip",
     files: [
-      ["contrato_cessao_quotas.pdf", "questioned", "6,8 MB", 4],
-      ["alteracao_contratual_2020.pdf", "standard", "4,0 MB", 7],
-      ["procuracao_2021.pdf", "standard", "1,9 MB", 8],
-      ["peca_teste_socio.pdf", "test", "2,7 MB", 10],
+      ["sentenca_e_acordao.pdf", "questioned", "6,8 MB", 4],
+      ["planilha_reclamante.xlsx", "standard", "4,0 MB", 7],
+      ["fichas_financeiras.pdf", "standard", "1,9 MB", 8],
+      ["cartoes_ponto_2022_2024.pdf", "test", "2,7 MB", 10],
     ],
     report: { id: "L-2026-033", issuedAt: "2026-10-08T15:22:00", conclusion: "inconclusive" },
   },
@@ -292,25 +429,28 @@ const rawCases: RawCase[] = [
     id: "VD-1036",
     userId: "u-006",
     service: "report",
-    signatures: 2,
+    specialty: "digital",
+    signatures: null,
+    amount: 975,
     urgent: true,
     sentAt: "2026-09-18T08:05:51",
     ip: "189.45.3.120",
     status: "delivered",
-    expert: ANA,
+    expert: DIGITAL,
     lawsuit: "",
     paymentMethod: "pix",
     files: [
-      ["nota_promissoria_frente_verso.pdf", "questioned", "2,2 MB", 3],
-      ["cartao_autografos.jpg", "standard", "1,4 MB", 4],
-      ["contrato_abertura_conta.pdf", "standard", "3,1 MB", 5],
+      ["exportacao_conversa.zip", "questioned", "2,2 MB", 3],
+      ["imagens_conversa.zip", "standard", "1,4 MB", 4],
+      ["termo_coleta_aparelho.pdf", "standard", "3,1 MB", 5],
     ],
-    report: { id: "L-2026-036", issuedAt: "2026-10-21T10:48:00", conclusion: "authentic" },
+    report: { id: "L-2026-036", issuedAt: "2026-10-21T10:48:00", conclusion: "positive" },
   },
   {
     id: "VD-1038",
     userId: "u-005",
     service: "report",
+    specialty: "documentoscopia",
     signatures: 5,
     urgent: false,
     sentAt: "2026-09-05T16:55:09",
@@ -325,12 +465,13 @@ const rawCases: RawCase[] = [
       ["ficha_firma_outorgado.jpg", "standard", "1,2 MB", 8],
       ["procuracao_livro17.pdf", "standard", "4,4 MB", 9],
     ],
-    report: { id: "L-2026-038", issuedAt: "2026-11-04T14:30:00", conclusion: "notAuthentic" },
+    report: { id: "L-2026-038", issuedAt: "2026-11-04T14:30:00", conclusion: "negative" },
   },
   {
     id: "VD-1039",
     userId: "u-004",
     service: "questions",
+    specialty: "medica",
     signatures: null,
     urgent: false,
     amount: 450,
@@ -346,6 +487,7 @@ const rawCases: RawCase[] = [
     id: "VD-1040",
     userId: "u-003",
     service: "report",
+    specialty: "grafotecnica",
     signatures: 1,
     urgent: false,
     sentAt: "2026-11-11T14:03:15",
@@ -363,6 +505,7 @@ const rawCases: RawCase[] = [
     id: "VD-1041",
     userId: "u-002",
     service: "counterExam",
+    specialty: "digital",
     signatures: null,
     urgent: false,
     amount: 850,
@@ -381,6 +524,7 @@ const rawCases: RawCase[] = [
     id: "VD-1042",
     userId: "u-001",
     service: "report",
+    specialty: "grafotecnica",
     signatures: 3,
     urgent: false,
     sentAt: "2026-09-07T14:12:03",
@@ -400,6 +544,7 @@ const rawCases: RawCase[] = [
     id: "VD-1043",
     userId: "u-005",
     service: "report",
+    specialty: "documentoscopia",
     signatures: 4,
     urgent: false,
     sentAt: "2026-11-10T10:12:40",
@@ -418,6 +563,7 @@ const rawCases: RawCase[] = [
     id: "VD-1044",
     userId: "u-002",
     service: "report",
+    specialty: "grafotecnica",
     signatures: 2,
     urgent: true,
     sentAt: "2026-11-11T08:22:18",
@@ -436,6 +582,7 @@ const rawCases: RawCase[] = [
     id: "VD-1045",
     userId: "u-005",
     service: "report",
+    specialty: "papiloscopia",
     signatures: 3,
     urgent: false,
     sentAt: "2026-10-20T11:40:05",
@@ -453,6 +600,7 @@ const rawCases: RawCase[] = [
     id: "VD-1046",
     userId: "u-001",
     service: "counterExam",
+    specialty: "civel",
     signatures: null,
     urgent: false,
     amount: 850,
@@ -468,6 +616,7 @@ const rawCases: RawCase[] = [
     id: "VD-1047",
     userId: "u-003",
     service: "report",
+    specialty: "grafotecnica",
     signatures: 2,
     urgent: false,
     sentAt: "2026-11-10T08:44:30",
@@ -486,6 +635,7 @@ const rawCases: RawCase[] = [
     id: "VD-1048",
     userId: "u-002",
     service: "questions",
+    specialty: "previdenciario",
     signatures: null,
     urgent: false,
     amount: 450,
@@ -501,6 +651,7 @@ const rawCases: RawCase[] = [
     id: "VD-1049",
     userId: "u-006",
     service: "report",
+    specialty: "documentoscopia",
     signatures: 1,
     urgent: true,
     sentAt: "2026-11-11T16:05:00",
@@ -518,6 +669,7 @@ const rawCases: RawCase[] = [
     id: "VD-1050",
     userId: "u-004",
     service: "report",
+    specialty: "grafotecnica",
     signatures: 3,
     urgent: false,
     sentAt: "2026-11-12T11:30:48",
@@ -540,10 +692,11 @@ const FIXED_RECEIVED_AT: Record<string, string[]> = {
 
 const CLIENT_NOTES: Record<string, string> = {
   "VD-1046":
-    "A triagem identificou que o laudo impugnado foi enviado sem as pranchas fotográficas completas. Envie o arquivo complementar para que o exame prossiga — nenhum valor foi cobrado até a complementação.",
+    "A triagem identificou que o laudo impugnado foi enviado sem a memória de cálculo completa. Envie o arquivo complementar para que o exame prossiga — nenhum valor foi cobrado até a complementação.",
 };
 
 function buildCasesAndFiles() {
+  const reportPdfs: Record<string, Uint8Array> = {};
   const files: CaseFile[] = [];
   const cases: CaseRecord[] = [];
   const reports: ExpertReport[] = [];
@@ -567,30 +720,11 @@ function buildCasesAndFiles() {
       });
     });
     const examined = fileIds.slice();
-    if (raw.report) {
-      const pdf = addFile({
-        id: `a-${raw.id}-laudo`,
-        caseId: raw.id,
-        name: `laudo_${raw.report.id}.pdf`,
-        type: "report",
-        size: "8,4 MB",
-        receivedAt: raw.report.issuedAt,
-      });
-      reports.push({
-        id: raw.report.id,
-        caseId: raw.id,
-        requester: users.find((u) => u.id === raw.userId)!.name,
-        expert: raw.expert,
-        issuedAt: raw.report.issuedAt,
-        conclusion: raw.report.conclusion,
-        reportFileId: pdf.id,
-        examinedFileIds: examined,
-      });
-    }
-    cases.push({
+    const record: CaseRecord = {
       id: raw.id,
       userId: raw.userId,
       service: raw.service,
+      specialty: raw.specialty,
       signatures: raw.signatures,
       urgent: raw.urgent,
       amount: raw.amount ?? priceForSignatures(raw.signatures, raw.urgent) ?? 0,
@@ -604,7 +738,69 @@ function buildCasesAndFiles() {
       custody: [],
       clientNote: CLIENT_NOTES[raw.id],
       deliveredAt: raw.report?.issuedAt,
-    });
+    };
+    cases.push(record);
+    if (raw.report) {
+      const report: ExpertReport = {
+        id: raw.report.id,
+        caseId: raw.id,
+        requester: users.find((u) => u.id === raw.userId)!.name,
+        expert: raw.expert,
+        issuedAt: raw.report.issuedAt,
+        examinedFileIds: examined,
+        versions: [],
+      };
+      reports.push(report);
+      const license = team.find((m) => m.name === raw.expert)?.license ?? "";
+      const addVersion = (version: Omit<ReportVersion, "fileId" | "number">) => {
+        const number = report.versions.length + 1;
+        const full: ReportVersion = { ...version, number, fileId: `a-${raw.id}-laudo-v${number}` };
+        const previous = report.versions.at(-1);
+        report.versions.push(full);
+        const bytes = buildReportPdf(
+          toPdfDocument({ report, version: full, record, expertLicense: license, previous }),
+        );
+        const sha = sha256(bytes);
+        files.push({
+          id: full.fileId,
+          caseId: raw.id,
+          name: `laudo_${report.id}_v${number}.pdf`,
+          type: "report",
+          size: formatBytes(bytes.length),
+          receivedAt: full.issuedAt,
+          sha256: sha,
+          currentHash: sha,
+        });
+        fileIds.push(full.fileId);
+        reportPdfs[full.fileId] = bytes;
+      };
+      const v1 = {
+        conclusion: raw.report.conclusion,
+        content: draftContent(raw.service, raw.specialty, raw.report.conclusion),
+      };
+      addVersion({ issuedAt: raw.report.issuedAt, issuedBy: raw.expert, ...v1 });
+      const rev = raw.report.revision;
+      if (rev) {
+        // The reviewed version is written for its own conclusion, then carries the expert's own words.
+        const revised = draftContent(raw.service, raw.specialty, rev.conclusion);
+        const content: ReportContent = {
+          ...revised,
+          headline: rev.headline,
+          degree: revised.degree ? "moderate" : undefined,
+          sections: revised.sections.map((sec) =>
+            sec.key === rev.section.key ? { ...sec, body: rev.section.body } : sec,
+          ),
+        };
+        const v2 = { conclusion: rev.conclusion, content };
+        addVersion({
+          issuedAt: rev.issuedAt,
+          issuedBy: raw.expert,
+          ...v2,
+          justification: rev.justification,
+          changes: diffReport(v1, v2, raw.specialty),
+        });
+      }
+    }
   }
 
   // Demo: one standard of VD-1031 whose current hash diverges from the registered one.
@@ -656,10 +852,20 @@ function buildCasesAndFiles() {
         at: report.issuedAt,
         text: `Laudo ${report.id} emitido e assinado digitalmente — hash do PDF registrado`,
       });
+      report.versions.slice(1).forEach((v) => {
+        events.push({
+          at: addMinutes(v.issuedAt, -25),
+          text: `Revisão do laudo ${report.id} iniciada por ${v.issuedBy}`,
+        });
+        events.push({
+          at: v.issuedAt,
+          text: `Laudo ${report.id} revisado — versão ${v.number} por ${v.issuedBy}. Justificativa: ${v.justification}`,
+        });
+      });
     }
     c.custody = events;
   }
-  return { cases, files, reports };
+  return { cases, files, reports, reportPdfs };
 }
 
 type RawPayment = [
@@ -686,15 +892,15 @@ const rawPayments: RawPayment[] = [
   ["F-308", "VD-1019", "u-002", "report", 6, false, "2026-08-12", "pix", "paid"],
   ["F-309", "VD-1020", "u-001", "report", 1, false, "2026-08-18", "pix", "paid"],
   ["F-310", "VD-1023", "u-008", "report", 1, false, "2026-08-20", "card", "refunded"],
-  ["F-311", "VD-1027", "u-004", "report", 2, false, "2026-08-25", "card", "paid"],
+  ["F-311", "VD-1027", "u-004", "report", null, false, "2026-08-25", "card", "paid", 650],
   ["F-312", "VD-1038", "u-005", "report", 5, false, "2026-09-05", "bankSlip", "paid"],
   ["F-313", "VD-1034", "u-008", "report", 2, false, "2026-10-14", "card", "paid"],
   ["F-314", "VD-1040", "u-003", "report", 1, false, "2026-11-11", "bankSlip", "pending"],
   ["F-315", "VD-1041", "u-002", "counterExam", null, false, "2026-11-12", "pix", "paid", 850],
   ["F-316", "VD-1042", "u-001", "report", 3, false, "2026-09-07", "pix", "paid"],
   ["F-317", "VD-1031", "u-006", "report", 1, false, "2026-09-12", "pix", "paid"],
-  ["F-318", "VD-1033", "u-002", "report", 4, false, "2026-09-17", "bankSlip", "paid"],
-  ["F-319", "VD-1036", "u-006", "report", 2, true, "2026-09-18", "pix", "paid"],
+  ["F-318", "VD-1033", "u-002", "report", null, false, "2026-09-17", "bankSlip", "paid", 1030],
+  ["F-319", "VD-1036", "u-006", "report", null, true, "2026-09-18", "pix", "paid", 975],
   ["F-320", "VD-1044", "u-002", "report", 2, true, "2026-11-11", "card", "paid"],
   ["F-321", "VD-1045", "u-005", "report", 3, false, "2026-10-20", "bankSlip", "overdue"],
   ["F-322", "VD-1047", "u-003", "report", 2, false, "2026-11-10", "pix", "paid"],
@@ -703,6 +909,9 @@ const rawPayments: RawPayment[] = [
   ["F-325", "VD-1049", "u-006", "report", 1, true, "2026-11-11", "pix", "pending"],
   ["F-326", "VD-1050", "u-004", "report", 3, false, "2026-11-12", "bankSlip", "pending"],
   ["F-327", "VD-1037", "u-004", "report", 3, false, "2026-10-28", "pix", "paid"],
+  ["F-328", "VD-1021", "u-001", "report", null, false, "2026-08-20", "pix", "paid", 1200],
+  ["F-329", "VD-1025", "u-007", "report", null, false, "2026-08-24", "bankSlip", "paid", 1800],
+  ["F-330", "VD-1029", "u-003", "report", null, false, "2026-09-01", "pix", "paid", 2400],
 ];
 
 const payments: Payment[] = rawPayments.map(
@@ -898,7 +1107,7 @@ const accessLog: AccessLogEntry[] = [
 ];
 
 export function createSeedDatabase(): Database {
-  const { cases, files, reports } = buildCasesAndFiles();
+  const { cases, files, reports, reportPdfs } = buildCasesAndFiles();
 
   const byId = (id: string) => users.find((u) => u.id === id)!;
   byId("u-005").history.push({
@@ -934,5 +1143,5 @@ export function createSeedDatabase(): Database {
     },
   );
 
-  return structuredClone({ team, users, cases, files, reports, payments, requests, accessLog });
+  return { ...structuredClone({ team, users, cases, files, reports, payments, requests, accessLog }), reportPdfs };
 }

@@ -77,3 +77,6 @@
   border-top: 1px solid var(--fiber);
   background: var(--paper);
 }
+.wide {
+  width: min(46rem, 100%);
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { serviceLabel } from "@/lib/area-copy";
 import { Lock } from "lucide-react";
 import Link from "next/link";
 import { NAV_FORWARD } from "@/lib/view-transitions";
@@ -21,16 +22,51 @@ import {
   useSafeAction,
   useToast,
 } from "@/components/ui";
-import { CASE_STATUS, MEMBER_STATUS, ROLE_LABELS, SERVICE_LABELS } from "@/lib/constants";
+import { CASE_STATUS, MEMBER_STATUS, ROLE_LABELS } from "@/lib/constants";
 import { formatDate } from "@/lib/format";
 import { OWNER_ONLY_PERMISSIONS, PERMISSION_GROUPS, PERMISSION_LABELS, permissionsOf } from "@/lib/permissions";
 import { useDemoStore } from "@/store/use-demo-store";
+import type { AreaKey } from "@/lib/areas";
 import type { Permission, Role } from "@/types/domain";
+import { AreaPicker } from "../components/area-picker";
 import styles from "./member-detail-view.module.css";
 
 const ASSIGNABLE_ROLES = (Object.keys(ROLE_LABELS) as Role[])
   .filter((r) => r !== "owner")
   .map((r) => [r, `Perfil base: ${ROLE_LABELS[r]}`] as const);
+
+function MemberAreas({ memberId }: { memberId: string }) {
+  const store = useDemoStore();
+  const toast = useToast();
+  const safely = useSafeAction();
+  const member = store.memberById(memberId)!;
+  const [draft, setDraft] = useState<AreaKey[]>(member.areas);
+  const editable = store.can("team.manage") && member.status !== "deactivated";
+  const changed = draft.join() !== member.areas.join();
+
+  return (
+    <Panel title="Áreas de atuação" subtitle="Só peritos destas áreas recebem e revisam os casos delas">
+      <AreaPicker legend="Áreas de atuação" value={draft} onChange={setDraft} disabled={!editable} />
+      {editable && (
+        <div className={styles.areaActions}>
+          {draft.length === 0 && <p className={styles.note}>Um perito precisa atender ao menos uma área.</p>}
+          <Button
+            size="sm"
+            disabled={draft.length === 0 || !changed}
+            onClick={() =>
+              safely(() => {
+                store.setMemberAreas(member.id, draft);
+                toast("Áreas atualizadas e registradas.");
+              })
+            }
+          >
+            Salvar áreas
+          </Button>
+        </div>
+      )}
+    </Panel>
+  );
+}
 
 export function MemberDetailView() {
   const { id } = useParams<{ id: string }>();
@@ -147,6 +183,9 @@ export function MemberDetailView() {
         </Panel>
 
         <div>
+          {(member.role === "expert" || member.role === "owner") && (
+            <MemberAreas key={member.areas.join()} memberId={member.id} />
+          )}
           <Panel title="Casos atribuídos" subtitle={String(cases.length)} padded={false}>
             <DataTable
               caption="Casos atribuídos"
@@ -167,7 +206,7 @@ export function MemberDetailView() {
                     </Link>
                   ),
                 },
-                { header: "Serviço", cell: (c) => SERVICE_LABELS[c.service] },
+                { header: "Serviço", cell: (c) => serviceLabel(c.service, c.specialty) },
                 { header: "Status", cell: (c) => <StatusPill status={CASE_STATUS[c.status]} /> },
               ]}
             />

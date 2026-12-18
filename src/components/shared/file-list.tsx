@@ -1,5 +1,6 @@
 import { Check, FileText, ImageIcon } from "lucide-react";
-import { FILE_TYPE_LABELS } from "@/lib/constants";
+import { fileTypeLabel } from "@/lib/area-copy";
+import type { AreaKey } from "@/lib/areas";
 import { formatDate, shortHash } from "@/lib/format";
 import type { CaseFile, IntegrityCheck } from "@/types/domain";
 import { TextButton } from "@/components/ui";
@@ -17,9 +18,19 @@ interface FileListProps {
   verifying?: Record<string, boolean>;
   onDownload?: (fileId: string) => void;
   onCopyHash?: (hash: string) => void;
+  /** Area of the case: names the file types (e.g. "Prontuário e exames"). */
+  area?: AreaKey;
 }
 
-export function FileList({ files, mode, checks = {}, verifying = {}, onDownload, onCopyHash }: FileListProps) {
+export function FileList({
+  files,
+  mode,
+  checks = {},
+  verifying = {},
+  onDownload,
+  onCopyHash,
+  area = "documentos",
+}: FileListProps) {
   const detailed = mode === "admin-detailed";
   const hashHeader = mode === "client" ? "Integridade" : "SHA-256 · recebimento";
 
@@ -52,7 +63,7 @@ export function FileList({ files, mode, checks = {}, verifying = {}, onDownload,
                     </div>
                   )}
                 </td>
-                <td>{FILE_TYPE_LABELS[file.type]}</td>
+                <td>{fileTypeLabel(file.type, area)}</td>
                 <td>{file.size}</td>
                 <td>
                   {detailed ? (
