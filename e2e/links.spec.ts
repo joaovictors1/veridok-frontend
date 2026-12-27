@@ -1,6 +1,6 @@
 import { expect, open, ROUTES, test } from "./support";
 
-test("every internal link leads to a page that exists, and every #anchor to a section", async ({ page, request }) => {
+test("every internal link leads to a page that exists, and every #anchor to a section", async ({ page }) => {
   test.setTimeout(120_000);
   const links = new Map<string, string>();
   for (const route of ROUTES) {
@@ -19,7 +19,7 @@ test("every internal link leads to a page that exists, and every #anchor to a se
   for (const [link, from] of links) {
     const [path, anchor] = link.split("#");
     if (!pages.has(path)) {
-      const response = await request.get(path);
+      const response = await page.request.get(path);
       pages.set(path, response.ok() ? await response.text() : "");
     }
     const html = pages.get(path)!;

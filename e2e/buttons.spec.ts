@@ -19,7 +19,8 @@ for (const { route, part, of } of PARTS) {
     test.setTimeout(120_000);
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     const scope =
-      /^\/(client|admin)\/(?!login|register)/.test(route) && !PANEL_SHELL_ROUTES.includes(route)
+      /^\/(client|admin)\/(?!login|register|reset-password|confirm-email)/.test(route) &&
+      !PANEL_SHELL_ROUTES.includes(route)
         ? "main button"
         : "button";
 

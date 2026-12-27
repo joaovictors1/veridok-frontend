@@ -1,13 +1,15 @@
 import { defineConfig, devices } from "@playwright/test";
+import { API_URL } from "./e2e/api";
 
 const PORT = 3200;
 
 /**
- * End-to-end tests over the production build. `npm run e2e` builds, serves and tests; `npm run e2e:ui` opens the
- * visual runner. Set E2E_BASE_URL to test a deployed environment instead (never production: the tests click everything).
+ * End-to-end tests over the production build and the real API, with a throwaway database. `npm run e2e` builds, serves
+ * and tests; `npm run e2e:ui` opens the visual runner.
  */
 export default defineConfig({
   testDir: "./e2e",
+  globalSetup: "./e2e/global-setup.ts",
   outputDir: "./test-results",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
@@ -15,7 +17,7 @@ export default defineConfig({
   workers: process.env.CI ? 2 : 4,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: process.env.E2E_BASE_URL ?? `http://127.0.0.1:${PORT}`,
+    baseURL: `http://127.0.0.1:${PORT}`,
     locale: "pt-BR",
     timezoneId: "America/Sao_Paulo",
     contextOptions: { reducedMotion: "reduce" },
@@ -26,12 +28,11 @@ export default defineConfig({
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile", testMatch: /(pages|journeys)\.spec\.ts/, use: { ...devices["Pixel 7"] } },
   ],
-  webServer: process.env.E2E_BASE_URL
-    ? undefined
-    : {
-        command: `npm run build && npx next start -p ${PORT}`,
-        port: PORT,
-        timeout: 180_000,
-        reuseExistingServer: false,
-      },
+  webServer: {
+    command: `npm run build && npx next start -p ${PORT}`,
+    port: PORT,
+    timeout: 180_000,
+    reuseExistingServer: false,
+    env: { VERIDOK_API_URL: API_URL },
+  },
 });

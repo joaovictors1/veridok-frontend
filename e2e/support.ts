@@ -1,14 +1,19 @@
 import { test as base, expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import { newAddress } from "./api";
+import type { Account } from "./api";
 
-/** Every screen of the site, the client area and the panel. A new page belongs here. */
+/** Every screen of the site, the client area and the panel. A new page belongs here. ":case" is a real case's id. */
 export const ROUTES = [
   "/",
   "/client/login",
   "/client/register",
+  "/client/reset-password",
+  "/client/confirm-email",
   "/client/dashboard",
   "/client/cases",
-  "/client/cases/VD-1042",
+  "/client/cases/new",
+  "/client/cases/:case",
   "/client/profile",
   "/client/requests",
   "/admin/login",
@@ -52,9 +57,25 @@ export const test = base.extend<{ problems: string[] }>({
 
 export { expect };
 
-/** Opens a page and waits until React answers to clicks. */
+const OPEN_PAGES = /^\/client\/(login|register|reset-password|confirm-email)/;
+
+/** Signs in without the form; by default, the client prepared for the whole run. */
+export async function signIn(page: Page, account: Account = JSON.parse(process.env.E2E_CLIENT!)) {
+  const response = await page.request.post("/api/session", {
+    data: { email: account.email, password: account.password },
+    headers: { "x-forwarded-for": newAddress() },
+  });
+  expect(response.ok(), "sign-in").toBe(true);
+}
+
+/** Opens a page and waits until React answers to clicks and the data arrived. Signs in when the page needs it. */
 export async function open(page: Page, route: string) {
-  await page.goto(route, { waitUntil: "load" });
+  if (route.startsWith("/client/") && !OPEN_PAGES.test(route)) {
+    const cookies = await page.context().cookies();
+    if (!cookies.some((c) => c.name === "veridok_client_refresh")) await signIn(page);
+  }
+  await page.goto(route.replace(":case", process.env.E2E_CASE_ID!), { waitUntil: "load" });
+  await expect(page.getByText(/^Carregando/)).toHaveCount(0);
   await page.waitForFunction(() => {
     const element = document.querySelector("main button, main a, main input");
     return !element || Object.keys(element).some((key) => key.startsWith("__reactProps"));
