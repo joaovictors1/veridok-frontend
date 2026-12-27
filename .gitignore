@@ -51,3 +51,7 @@ next-env.d.ts
 
 # original photographs (only the WebP derivatives are committed)
 /images/
+
+# end-to-end tests
+/test-results/
+/playwright-report/
