@@ -14,4 +14,12 @@ export function validatePhone(value: string): string | undefined {
   return undefined;
 }
 
-export const MIN_PASSWORD = 8;
+const MIN_PASSWORD = 8;
+
+export const PASSWORD_HINT = `Mínimo de ${MIN_PASSWORD} caracteres, com letras e números.`;
+
+export function validatePassword(value: string): string | undefined {
+  if (value.length < MIN_PASSWORD) return `Use ao menos ${MIN_PASSWORD} caracteres.`;
+  if (!/\p{L}/u.test(value) || !/\d/.test(value)) return "Use letras e números.";
+  return undefined;
+}

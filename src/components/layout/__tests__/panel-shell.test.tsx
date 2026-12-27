@@ -1,13 +1,20 @@
 // @vitest-environment happy-dom
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ToastProvider } from "@/components/ui";
-import { DEMO_CLIENT_ID } from "@/data/seed";
 import { demoStore } from "@/store/demo-store";
 import { setPathname } from "@/test/next-mocks";
 import { AdminShell } from "../admin-shell";
 import { ClientShell } from "../client-shell";
 import { resetSidebarChoice } from "../use-sidebar-collapse";
+
+const CASE = { id: "c-1", code: "VD-1046", service: "report" };
+vi.stubGlobal(
+  "fetch",
+  vi.fn(async (url: string) =>
+    Response.json(url.endsWith("/profile") ? { name: "Ana" } : url.endsWith("/cases") ? [CASE] : []),
+  ),
+);
 
 function renderClient() {
   return render(
@@ -174,12 +181,12 @@ describe("Command palette in the shells", () => {
     expect(within(screen.getByRole("listbox")).getAllByRole("option")[0]).toHaveTextContent("Financeiro");
   });
 
-  it("finds the client's cases by id", () => {
+  it("finds the client's cases by code", async () => {
     setPathname("/client/dashboard");
     renderClient();
+    await screen.findByText("Ana");
     fireEvent.keyDown(document, { key: "k", metaKey: true });
-    const first = demoStore.db.cases.find((c) => c.userId === DEMO_CLIENT_ID) ?? demoStore.db.cases[0];
-    fireEvent.change(screen.getByRole("combobox", { name: /Buscar páginas/ }), { target: { value: first.id } });
-    expect(within(screen.getByRole("listbox")).getAllByRole("option")[0]).toHaveTextContent(first.id);
+    fireEvent.change(screen.getByRole("combobox", { name: /Buscar páginas/ }), { target: { value: CASE.code } });
+    expect(within(screen.getByRole("listbox")).getAllByRole("option")[0]).toHaveTextContent(CASE.code);
   });
 });

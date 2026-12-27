@@ -1,0 +1,90 @@
+.field {
+  display: grid;
+  gap: 1rem;
+}
+.drop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  border: 1px dashed var(--field-line);
+  border-radius: var(--radius-md);
+  background: var(--paper-2);
+  color: var(--blue-ink);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.drop:hover,
+.drop[data-over] {
+  background: var(--blue-light);
+}
+.drop:focus-within {
+  border-color: var(--blue);
+  box-shadow: var(--ring-field);
+}
+.drop label {
+  font-weight: 500;
+}
+/* The input covers the whole area: a click, a drop and the keyboard all reach the real control */
+.drop input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.drop p {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--graphite);
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+.item:first-child {
+  border-top: 0;
+}
+.text {
+  flex: 1 1 18rem;
+  min-width: 0;
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+}
+.text strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.meta,
+.received {
+  font-size: var(--text-xs);
+  color: var(--graphite);
+  overflow-wrap: anywhere;
+}
+.received > svg {
+  color: var(--green);
+  vertical-align: -0.15em;
+}
+.error {
+  font-size: var(--text-xs);
+  color: var(--red);
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.controls select {
+  width: auto;
+}

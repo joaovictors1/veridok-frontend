@@ -25,6 +25,29 @@ export function formatDate(iso?: string | null, withTime = false): string {
   return out;
 }
 
+const MOMENT = new Intl.DateTimeFormat("pt-BR", {
+  timeZone: "America/Maceio",
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+});
+
+/** An instant from the API (with offset), in Sergipe's time: "27/12/2026" or "27/12/2026 15:04:05". */
+export function formatMoment(instant?: string | null, withTime = false): string {
+  if (!instant) return "—";
+  const parts = Object.fromEntries(MOMENT.formatToParts(new Date(instant)).map((part) => [part.type, part.value]));
+  const date = `${parts.day}/${parts.month}/${parts.year}`;
+  return withTime ? `${date} ${parts.hour}:${parts.minute}:${parts.second}` : date;
+}
+
+export function formatBytes(bytes: number): string {
+  const [value, unit] = bytes < 1024 * 1024 ? [bytes / 1024, "KB"] : [bytes / (1024 * 1024), "MB"];
+  return `${value.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} ${unit}`;
+}
+
 export function formatDateTimeShort(iso: string): string {
   return formatDate(iso, true).slice(0, 16);
 }

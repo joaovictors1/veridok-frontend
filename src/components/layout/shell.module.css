@@ -525,7 +525,10 @@
     padding-inline: 0;
   }
   /* only the shield mark of the logo stays (the wordmark is an svg too, so match by position) */
-  :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar) .brand a > :not(:first-child) {
+  :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar)
+    .brand
+    a
+    > :not(:first-child) {
     display: none;
   }
   :is(.sidebar[data-collapsed="true"], :global(:root[data-sidebar="collapsed"]) .sidebar) .label {
@@ -633,4 +636,10 @@
   .sidebar .groupTitle {
     animation: none;
   }
+}
+.topButton {
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
 }

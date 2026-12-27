@@ -1,26 +1,31 @@
 "use client";
 
-import { ArrowUpRight, CircleHelp, LogOut } from "lucide-react";
+import { CircleHelp, LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Avatar } from "@/components/ui";
 import { buildClientCommands, CLIENT_DATA_TABS, CLIENT_NAV } from "@/features/client/commands";
-import { DEMO_CLIENT_ID } from "@/data/seed";
-import { useDemoStore } from "@/store/use-demo-store";
+import { signOut } from "@/features/auth/session";
+import { useCases, useChangeRequests, useProfile } from "@/features/client/api/client-api";
 import { PanelShell } from "./panel-shell";
 import type { ShellNavGroup } from "./panel-shell";
 import { SectionTabs } from "./section-tabs";
 import styles from "./shell.module.css";
 
+/** Pages for whoever is not signed in: they render full-bleed, without the client chrome or its data. */
+const OPEN_PAGES = ["/client/login", "/client/register", "/client/reset-password", "/client/confirm-email"];
+
 export function ClientShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const store = useDemoStore();
-  const user = store.user(DEMO_CLIENT_ID)!;
-  const awaiting = store.db.requests.filter((r) => r.userId === user.id && r.status === "awaitingConfirmation").length;
+  return OPEN_PAGES.includes(pathname) ? children : <SignedInShell pathname={pathname}>{children}</SignedInShell>;
+}
 
-  // Authentication screens render full-bleed, without the client chrome
-  if (pathname === "/client/login" || pathname === "/client/register") return <>{children}</>;
+function SignedInShell({ pathname, children }: { pathname: string; children: ReactNode }) {
+  const profile = useProfile().data;
+  const cases = useCases().data ?? [];
+  const requests = useChangeRequests().data ?? [];
+  const awaiting = requests.filter((r) => r.status === "awaitingConfirmation").length;
 
   const groups: ShellNavGroup[] = [
     {
@@ -56,19 +61,15 @@ export function ClientShell({ children }: { children: ReactNode }) {
   return (
     <PanelShell
       area="client"
-      notice="Protótipo da área do cliente, com dados fictícios ilustrativos — não representa casos reais."
       brand={{ href: "/client/dashboard" }}
       navLabel="Área do cliente"
       groups={groups}
-      commands={buildClientCommands(store, user.id)}
+      commands={buildClientCommands(cases)}
       subnav={subnav}
       sideFooter={
         <>
           <span>Veridok — perícia grafotécnica e documentoscopia</span>
           <Link href="/">Site institucional</Link>
-          <Link href="/admin/change-requests">
-            Ver pedidos no admin (demonstração) <ArrowUpRight size={13} aria-hidden="true" />
-          </Link>
         </>
       }
       topbar={
@@ -77,17 +78,19 @@ export function ClientShell({ children }: { children: ReactNode }) {
             <CircleHelp size={16} aria-hidden="true" />
             <span className={styles.topLinkLabel}>Ajuda</span>
           </Link>
-          <Link href="/client/login" className={styles.topLink}>
+          <button type="button" className={`${styles.topLink} ${styles.topButton}`} onClick={() => void signOut()}>
             <LogOut size={16} aria-hidden="true" />
             <span className={styles.topLinkLabel}>Sair</span>
-          </Link>
-          <div className={styles.who}>
-            <Avatar name={user.name} />
-            <div>
-              <strong>{user.name}</strong>
-              <small>Cliente</small>
+          </button>
+          {profile && (
+            <div className={styles.who}>
+              <Avatar name={profile.name} />
+              <div>
+                <strong>{profile.name}</strong>
+                <small>Cliente</small>
+              </div>
             </div>
-          </div>
+          )}
         </>
       }
     >

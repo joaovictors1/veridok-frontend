@@ -1,7 +1,7 @@
-import { FolderOpen, LayoutDashboard, ListChecks, UserRound } from "lucide-react";
+import { FilePlus2, FolderOpen, LayoutDashboard, ListChecks, UserRound } from "lucide-react";
 import { SERVICE_LABELS } from "@/lib/constants";
 import type { CommandItem } from "@/lib/command-search";
-import type { DemoStore } from "@/store/demo-store";
+import type { ClientCase } from "./api/types";
 
 /** The client's menu: three places. "Meus dados" also holds the change requests, as a tab. */
 export const CLIENT_NAV = [
@@ -17,25 +17,27 @@ export const CLIENT_DATA_TABS = [
 ];
 
 /** Every page the palette can open, the change requests included. */
-const CLIENT_PAGES = [...CLIENT_NAV, { href: "/client/requests", label: "Pedidos de alteração", icon: ListChecks }];
+const CLIENT_PAGES = [
+  ...CLIENT_NAV,
+  { href: "/client/cases/new", label: "Enviar novo caso", icon: FilePlus2 },
+  { href: "/client/requests", label: "Pedidos de alteração", icon: ListChecks },
+];
 
-/** Pages plus the cases of one client. */
-export function buildClientCommands(store: DemoStore, userId: string): CommandItem[] {
+/** Pages plus the client's own cases. */
+export function buildClientCommands(cases: ClientCase[]): CommandItem[] {
   const pages: CommandItem[] = CLIENT_PAGES.map((p) => ({
     id: `page-${p.href}`,
     label: p.label,
     group: "Páginas",
     href: p.href,
   }));
-  const cases: CommandItem[] = store.db.cases
-    .filter((c) => c.userId === userId)
-    .map((c) => ({
-      id: `case-${c.id}`,
-      label: SERVICE_LABELS[c.service],
-      group: "Casos",
-      href: `/client/cases/${c.id}`,
-      keywords: [c.id, c.lawsuit],
-      hint: c.id,
-    }));
-  return [...pages, ...cases];
+  const found: CommandItem[] = cases.map((c) => ({
+    id: `case-${c.id}`,
+    label: SERVICE_LABELS[c.service],
+    group: "Casos",
+    href: `/client/cases/${c.id}`,
+    keywords: [c.code],
+    hint: c.code,
+  }));
+  return [...pages, ...found];
 }

@@ -2,71 +2,69 @@
 
 import { ArrowRight, FileCheck, FolderOpen } from "lucide-react";
 import { Stagger, StaggerItem } from "@/components/motion";
-import { Alert, Button, Panel, StatCard, useToast } from "@/components/ui";
-import { stageOfCase } from "@/lib/case-flow";
+import { Alert, Button, Panel, StatCard } from "@/components/ui";
 import { SERVICE_LABELS } from "@/lib/constants";
-import { DEMO_CLIENT_ID } from "@/data/seed";
 import { pluralize } from "@/lib/format";
-import { useDemoStore } from "@/store/use-demo-store";
+import { useCase, useCases, useChangeRequests, useProfile } from "../api/client-api";
+import type { ClientCase, ClientProfile } from "../api/types";
 import { CaseCard } from "../components/case-card";
 import { CaseLetter, pickLetterCase } from "../components/case-letter";
+import { PendingValidation } from "../components/pending-validation";
+import { ResourceGate } from "../components/resource-gate";
 import { useSupplementDialog } from "../components/supplement-dialog";
 import styles from "./dashboard-view.module.css";
 
 export function DashboardView() {
-  const store = useDemoStore();
-  const toast = useToast();
+  const profile = useProfile();
+  const cases = useCases();
+  return (
+    <ResourceGate resource={profile}>
+      {(client) => <ResourceGate resource={cases}>{(list) => <Dashboard client={client} cases={list} />}</ResourceGate>}
+    </ResourceGate>
+  );
+}
+
+function Dashboard({ client, cases }: { client: ClientProfile; cases: ClientCase[] }) {
   const supplement = useSupplementDialog();
+  const awaiting = (useChangeRequests().data ?? []).filter((r) => r.status === "awaitingConfirmation");
+  const letterCase = pickLetterCase(cases);
+  const letter = useCase(letterCase?.id ?? null);
 
-  const user = store.user(DEMO_CLIENT_ID)!;
-  const cases = store.db.cases.filter((c) => c.userId === user.id).sort((a, b) => b.sentAt.localeCompare(a.sentAt));
-  const requests = store.db.requests.filter((r) => r.userId === user.id);
-  const awaiting = requests.filter((r) => r.status === "awaitingConfirmation");
-  const letterCase = pickLetterCase(cases, (c) => stageOfCase(c, store.db.payments));
-  const files = cases.flatMap((c) => c.fileIds.map((id) => store.fileById(id)!));
-
-  const inProgress = cases.filter((c) => c.status !== "delivered").length;
-  const reports = cases.filter((c) => store.reportOfCase(c.id)).length;
+  const firstName = client.name.split(" ")[0];
+  const reports = cases.filter((c) => c.status === "delivered").length;
+  const inProgress = cases.length - reports;
 
   return (
     <Stagger>
       <StaggerItem>
         {letterCase ? (
-          <CaseLetter
-            record={letterCase}
-            greeting={
-              <>
-                Olá, {user.name.split(" ")[0]} · caso <span className="mono">{letterCase.id}</span> ·{" "}
-                {SERVICE_LABELS[letterCase.service]}
-              </>
-            }
-            files={files}
-            onSupplement={supplement.open}
-          />
+          <ResourceGate resource={letter}>
+            {(record) => (
+              <CaseLetter
+                record={record}
+                greeting={
+                  <>
+                    Olá, {firstName} · caso <span className="mono">{record.code}</span> ·{" "}
+                    {SERVICE_LABELS[record.service]}
+                  </>
+                }
+                onSupplement={supplement.open}
+              />
+            )}
+          </ResourceGate>
         ) : (
           <section className={styles.welcome}>
-            <h1>Olá, {user.name.split(" ")[0]}.</h1>
+            <h1>Olá, {firstName}.</h1>
             <p>Você ainda não enviou nenhum caso. Quando enviar, ele aparece aqui com a etapa e o que fazer.</p>
           </section>
         )}
       </StaggerItem>
 
+      <PendingValidation status={client.status} />
       {awaiting.map((r) => (
         <Alert key={r.id} tone="blue">
-          <span>
-            <strong>Confirme seu novo e-mail.</strong> Enviamos um link para {r.after}. Seu login só muda depois da
-            confirmação.
-          </span>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => {
-              store.confirmEmailChange(r.id);
-              toast("E-mail confirmado. Seu novo login já está valendo.");
-            }}
-          >
-            Simular clique no link
-          </Button>
+          <strong>Confirme seu novo e-mail.</strong> Enviamos um link para {r.after}. Seu login só muda depois da
+          confirmação.
         </Alert>
       ))}
 
@@ -90,7 +88,7 @@ export function DashboardView() {
               <h2>Enviar um novo caso</h2>
               <p>Seus dados de cadastro já vêm preenchidos.</p>
             </div>
-            <Button variant="light" size="sm" href="/#solicitar">
+            <Button variant="light" size="sm" href="/client/cases/new">
               Enviar novo caso
               <ArrowRight size={16} aria-hidden="true" />
             </Button>
@@ -98,21 +96,23 @@ export function DashboardView() {
         </div>
       </StaggerItem>
 
-      <StaggerItem>
-        <Panel
-          title="Casos recentes"
-          padded={false}
-          actions={
-            <Button size="sm" variant="outline" href="/client/cases">
-              Ver todos
-            </Button>
-          }
-        >
-          {cases.map((c) => (
-            <CaseCard key={c.id} record={c} inList onSupplement={supplement.open} />
-          ))}
-        </Panel>
-      </StaggerItem>
+      {cases.length > 0 && (
+        <StaggerItem>
+          <Panel
+            title="Casos recentes"
+            padded={false}
+            actions={
+              <Button size="sm" variant="outline" href="/client/cases">
+                Ver todos
+              </Button>
+            }
+          >
+            {cases.slice(0, 5).map((c) => (
+              <CaseCard key={c.id} record={c} onSupplement={supplement.open} />
+            ))}
+          </Panel>
+        </StaggerItem>
+      )}
       {supplement.dialog}
     </Stagger>
   );

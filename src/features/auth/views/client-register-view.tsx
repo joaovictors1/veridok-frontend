@@ -5,7 +5,9 @@ import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { AuthShell } from "@/components/layout/auth-shell";
 import { AuthField, AuthSelect, PasswordField } from "../components/auth-field";
-import { isEmail, MIN_PASSWORD, validateDocument, validatePhone } from "../validation";
+import { register } from "../session";
+import { isEmail, validateDocument, validatePassword, validatePhone, PASSWORD_HINT } from "../validation";
+import { ApiError } from "@/lib/api/request";
 import styles from "../components/auth-form.module.css";
 
 const QUALIFICATIONS: ReadonlyArray<readonly [string, string]> = [
@@ -33,6 +35,8 @@ export function ClientRegisterView() {
   const [qualification, setQualification] = useState("");
   const [phase, setPhase] = useState<"form" | "done">("form");
   const [name, setName] = useState("");
+  const [failure, setFailure] = useState("");
+  const [busy, setBusy] = useState(false);
 
   const needsBarId = qualification.startsWith("lawyer");
   const isLast = step === STEPS.length - 1;
@@ -66,8 +70,8 @@ export function ClientRegisterView() {
           else if (!isEmail(get("email"))) found.email = "Informe um e-mail válido, como nome@exemplo.com.";
           break;
         case "password":
-          if (String(data.get("password") ?? "").length < MIN_PASSWORD)
-            found.password = `Use ao menos ${MIN_PASSWORD} caracteres.`;
+          found.password = validatePassword(String(data.get("password") ?? ""));
+          if (!found.password) delete found.password;
           break;
         case "confirm":
           if (String(data.get("confirm") ?? "") !== String(data.get("password") ?? ""))
@@ -78,7 +82,16 @@ export function ClientRegisterView() {
     return found;
   }
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  /** The API refused a field: go back to the step that has it. */
+  function showRefusal(error: ApiError) {
+    const refused = Object.keys(error.fields) as Field[];
+    const at = STEPS.findIndex((s) => s.fields.some((f) => refused.includes(f)));
+    if (at < 0) return setFailure(error.message);
+    setErrors(error.fields as Errors);
+    setStep(at);
+  }
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
@@ -99,29 +112,44 @@ export function ClientRegisterView() {
       });
       return;
     }
-    setName(String(data.get("name") ?? "").trim());
-    setPhase("done");
+    const get = (field: Field) => String(data.get(field) ?? "").trim();
+    setFailure("");
+    setBusy(true);
+    try {
+      await register({
+        name: get("name"),
+        document: get("document"),
+        phone: get("phone"),
+        qualification: QUALIFICATIONS.find(([key]) => key === qualification)![1],
+        barId: needsBarId ? get("barId") : null,
+        email: get("email"),
+        password: String(data.get("password")),
+      });
+      setName(get("name"));
+      setPhase("done");
+    } catch (error) {
+      if (error instanceof ApiError) showRefusal(error);
+    } finally {
+      setBusy(false);
+    }
   }
 
   if (phase === "done") {
     return (
-      <AuthShell
-        variant="client"
-        title="Cadastro demonstrativo concluído"
-        description="Nenhum dado foi enviado ou armazenado."
-      >
+      <AuthShell variant="client" title="Cadastro recebido" description="Falta só a validação da equipe.">
         <div className={styles.success} role="status">
           <p>
-            {name.split(" ")[0]}, em produção o seu cadastro ficaria aguardando a validação dos documentos pela equipe
-            antes de liberar o acesso. Nesta demonstração, você pode seguir para a área do cliente de exemplo.
+            {name.split(" ")[0]}, a equipe da Veridok vai conferir os seus dados e avisar por e-mail. Depois disso, você
+            já pode enviar casos. Enquanto isso, conheça a sua área.
           </p>
-          <Link
+          {/* A full page load: the area may have been prefetched before there was a session. */}
+          <a
             href="/client/dashboard"
             className={styles.submit}
             style={{ display: "grid", placeItems: "center", textDecoration: "none" }}
           >
             Ir para a área do cliente
-          </Link>
+          </a>
         </div>
       </AuthShell>
     );
@@ -149,7 +177,7 @@ export function ClientRegisterView() {
         </div>
       </div>
 
-      <form ref={formRef} onSubmit={handleSubmit} noValidate>
+      <form ref={formRef} onSubmit={(e) => void handleSubmit(e)} noValidate>
         {/* All steps stay mounted (just hidden) so typed values survive going back and forth */}
         <fieldset className={styles.stepPanel} data-step="0" hidden={step !== 0}>
           <legend className={styles.stepTitle}>{STEPS[0].title}</legend>
@@ -198,12 +226,15 @@ export function ClientRegisterView() {
             label="Senha"
             name="password"
             autoComplete="new-password"
-            hint={`Mínimo de ${MIN_PASSWORD} caracteres.`}
+            hint={PASSWORD_HINT}
             error={errors.password}
           />
           <PasswordField label="Confirmar senha" name="confirm" autoComplete="new-password" error={errors.confirm} />
         </fieldset>
 
+        <p className={failure ? styles.failure : undefined} role="alert">
+          {failure}
+        </p>
         <div className={styles.actions}>
           {step > 0 && (
             <button
@@ -217,8 +248,8 @@ export function ClientRegisterView() {
               Voltar
             </button>
           )}
-          <button type="submit" className={styles.submit}>
-            {isLast ? "Criar conta" : "Continuar"}
+          <button type="submit" className={styles.submit} disabled={busy}>
+            {busy ? "Criando…" : isLast ? "Criar conta" : "Continuar"}
           </button>
         </div>
       </form>

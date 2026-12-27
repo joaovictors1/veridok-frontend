@@ -3,40 +3,26 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Stagger, StaggerItem } from "@/components/motion";
-import { Button, EmptyState, Field, FieldGrid, Panel, Timeline, useToast } from "@/components/ui";
-import { DocumentViewer } from "@/components/shared/document-viewer";
-import { DEMO_CLIENT_ID } from "@/data/seed";
-import { caseDetail, caseTitle, clientTimeline } from "@/lib/client-case";
-import { formatCurrency, formatDate } from "@/lib/format";
-import { useDemoStore } from "@/store/use-demo-store";
+import { Field, FieldGrid, Panel, Timeline } from "@/components/ui";
+import { caseDetail, caseTitle } from "@/lib/client-case";
+import { formatCurrency, formatMoment } from "@/lib/format";
+import { fileUrl, useCase } from "../api/client-api";
+import type { ClientCaseDetail } from "../api/types";
 import { CaseLetter } from "../components/case-letter";
+import { ReceivedFiles } from "../components/received-files";
+import { ResourceGate } from "../components/resource-gate";
 import { useSupplementDialog } from "../components/supplement-dialog";
 import styles from "./case-detail-view.module.css";
 
 export function CaseDetailView() {
   const { id } = useParams<{ id: string }>();
-  const store = useDemoStore();
+  const resource = useCase(id);
+  return <ResourceGate resource={resource}>{(record) => <CaseDetail record={record} />}</ResourceGate>;
+}
+
+function CaseDetail({ record }: { record: ClientCaseDetail }) {
   const supplement = useSupplementDialog();
-  const toast = useToast();
-  const record = store.caseById(id);
-
-  if (!record || record.userId !== DEMO_CLIENT_ID) {
-    return (
-      <EmptyState
-        title="Não encontrado"
-        action={
-          <Button variant="outline" href="/client/cases">
-            Voltar aos meus casos
-          </Button>
-        }
-      >
-        Este caso não existe ou não pertence ao seu cadastro.
-      </EmptyState>
-    );
-  }
-
-  const report = store.reportOfCase(record.id);
-  const files = record.fileIds.map((fid) => store.fileById(fid)!);
+  const { report } = record;
 
   return (
     <Stagger>
@@ -45,20 +31,20 @@ export function CaseDetailView() {
           <Link href="/client/cases">Meus casos</Link>
           <span aria-hidden="true">/</span>
           <span className="mono" aria-current="page">
-            {record.id}
+            {record.code}
           </span>
         </nav>
         <CaseLetter
           record={record}
           greeting={
             <>
-              Caso <span className="mono">{record.id}</span> · {caseTitle(record)} · {caseDetail(record)} · enviado em{" "}
-              {formatDate(record.sentAt)}
+              Caso <span className="mono">{record.code}</span> · {caseTitle(record)} · {caseDetail(record)} · enviado em{" "}
+              {formatMoment(record.submittedAt)}
             </>
           }
-          files={files}
           onSupplement={supplement.open}
-          onDownloadReport={() => toast("Arquivo de exemplo — o protótipo não inclui o PDF.", "warning")}
+          reportUrl={report ? fileUrl(record.id, report.fileId) : undefined}
+          ownPage
         />
       </StaggerItem>
 
@@ -68,16 +54,14 @@ export function CaseDetailView() {
             <Field label="Processo">
               {record.lawsuit ? <span className="mono">{record.lawsuit}</span> : "Sem processo informado"}
             </Field>
-            <Field label="Valor">
-              {record.status === "insufficient" ? "Nada cobrado até a complementação" : formatCurrency(record.amount)}
-            </Field>
-            <Field label="Perito responsável">{record.expert || "Designado após a triagem"}</Field>
-            {report && <Field label="Laudo">{report.id} · assinado digitalmente</Field>}
+            <Field label="Valor">{amountOf(record)}</Field>
+            <Field label="Perito responsável">{record.expertName || "Designado após a triagem"}</Field>
+            {report && <Field label="Laudo">{report.code} · assinado digitalmente</Field>}
           </FieldGrid>
         </Panel>
 
-        <Panel title="Arquivos enviados" subtitle="Registro de integridade de cada arquivo">
-          <DocumentViewer files={files} />
+        <Panel title="Arquivos" subtitle="Registro de integridade de cada arquivo">
+          <ReceivedFiles caseId={record.id} files={record.files} />
           <p className={styles.hashNote}>
             Se você precisar contestar algo, a Veridok consegue provar, pelo hash, que o arquivo examinado é exatamente
             o que você enviou.
@@ -85,12 +69,15 @@ export function CaseDetailView() {
         </Panel>
 
         <Panel title="Andamento">
-          <Timeline
-            items={clientTimeline(record.custody).map((e) => ({ when: formatDate(e.at, true), content: e.text }))}
-          />
+          <Timeline items={record.timeline.map((e) => ({ when: formatMoment(e.at, true), content: e.text }))} />
         </Panel>
       </StaggerItem>
       {supplement.dialog}
     </Stagger>
   );
+}
+
+function amountOf(record: ClientCaseDetail): string {
+  if (record.status === "insufficient") return "Nada cobrado até a complementação";
+  return record.amount === null ? "Orçado pela equipe após a triagem" : formatCurrency(record.amount);
 }

@@ -16,7 +16,8 @@ export type { ShellNavGroup, ShellNavItem } from "./shell-sidebar";
 
 interface PanelShellProps {
   area: "client" | "admin";
-  notice: string;
+  /** Shown above everything, while the area runs on demonstration data. */
+  notice?: string;
   brand: { href: string; suffix?: string };
   navLabel: string;
   groups: ShellNavGroup[];
@@ -49,7 +50,7 @@ export function PanelShell({
 
   return (
     <div className={styles.page}>
-      <div className={styles.notice}>{notice}</div>
+      {notice && <div className={styles.notice}>{notice}</div>}
 
       <div className={styles.shell} data-collapsed={collapsed}>
         {open && <div className={styles.scrim} onClick={() => setOpen(false)} aria-hidden="true" />}
