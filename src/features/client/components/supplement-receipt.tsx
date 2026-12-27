@@ -1,11 +1,11 @@
 import { HashInk } from "@/components/shared/hash-ink";
-import { formatDate } from "@/lib/format";
-import type { CaseFile } from "@/types/domain";
+import { formatMoment } from "@/lib/format";
+import type { ReceivedFile } from "../api/types";
 import styles from "./supplement-receipt.module.css";
 
 /** What the client keeps after sending a supplement: the file, the time and its fingerprint, sealed. */
-export function SupplementReceipt({ file }: { file: CaseFile }) {
-  const received = formatDate(file.receivedAt, true);
+export function SupplementReceipt({ caseCode, file }: { caseCode: string; file: ReceivedFile }) {
+  const received = formatMoment(file.receivedAt, true);
   return (
     <div className={styles.receipt}>
       <div className={styles.head}>
@@ -22,7 +22,7 @@ export function SupplementReceipt({ file }: { file: CaseFile }) {
         <dt>Arquivo</dt>
         <dd>{file.name}</dd>
         <dt>Caso</dt>
-        <dd className="mono">{file.caseId}</dd>
+        <dd className="mono">{caseCode}</dd>
         <dt>Recebido em</dt>
         <dd className="mono">{received}</dd>
         <dt>SHA-256</dt>

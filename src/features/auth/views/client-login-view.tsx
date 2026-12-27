@@ -1,23 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { AuthShell } from "@/components/layout/auth-shell";
 import { AuthField, PasswordField } from "../components/auth-field";
+import { askPasswordReset, enterClientArea, signIn } from "../session";
 import { isEmail } from "../validation";
 import styles from "../components/auth-form.module.css";
 
 type Errors = Partial<Record<"email" | "password", string>>;
 
-export function ClientLoginView() {
-  const router = useRouter();
+export function ClientLoginView({ next }: { next?: string }) {
   const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
-  const [recovery, setRecovery] = useState(false);
+  const [failure, setFailure] = useState("");
+  const [notice, setNotice] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const found: Errors = {};
@@ -31,8 +32,32 @@ export function ClientLoginView() {
       e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
+    setFailure("");
     setBusy(true);
-    router.push("/client/dashboard");
+    try {
+      await signIn(email.trim(), String(data.get("password")));
+      enterClientArea(next);
+    } catch (error) {
+      setFailure((error as Error).message);
+      setBusy(false);
+    }
+  }
+
+  async function recover() {
+    const email = String(new FormData(formRef.current!).get("email") ?? "").trim();
+    setNotice("");
+    if (!isEmail(email)) {
+      setErrors({ email: "Informe o seu e-mail para receber o link." });
+      formRef.current?.querySelector<HTMLElement>('[name="email"]')?.focus();
+      return;
+    }
+    setErrors({});
+    try {
+      await askPasswordReset(email);
+      setNotice(`Se houver cadastro com ${email}, enviamos um link para criar a nova senha. Confira também o spam.`);
+    } catch (error) {
+      setFailure((error as Error).message);
+    }
   }
 
   return (
@@ -46,26 +71,21 @@ export function ClientLoginView() {
         </>
       }
     >
-      <form onSubmit={handleSubmit} noValidate>
+      <form ref={formRef} onSubmit={(e) => void handleSubmit(e)} noValidate>
         <AuthField label="E-mail" name="email" type="email" autoComplete="email" error={errors.email} />
         <PasswordField label="Senha" name="password" autoComplete="current-password" error={errors.password} />
 
         <div className={styles.inline}>
-          <button
-            type="button"
-            className={styles.linkButton}
-            onClick={() => setRecovery((r) => !r)}
-            aria-expanded={recovery}
-          >
+          <button type="button" className={styles.linkButton} onClick={() => void recover()}>
             Esqueci minha senha
           </button>
         </div>
-        {recovery && (
-          <p className={styles.notice} role="status">
-            Nesta demonstração não há recuperação de senha. Em produção, a troca é feita por pedido, com um link enviado
-            ao e-mail cadastrado.
-          </p>
-        )}
+        <p className={notice ? styles.notice : undefined} role="status">
+          {notice}
+        </p>
+        <p className={failure ? styles.failure : undefined} role="alert">
+          {failure}
+        </p>
 
         <button type="submit" className={styles.submit} disabled={busy}>
           {busy ? "Entrando…" : "Entrar"}

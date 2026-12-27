@@ -6,11 +6,11 @@ import { useLayoutEffect, useRef } from "react";
 import { HashInk } from "@/components/shared/hash-ink";
 import { Button, StatusPill } from "@/components/ui";
 import type { Stage } from "@/lib/case-flow";
-import { STAGE_LABELS, STAGE_TONE, stageOfCase } from "@/lib/case-flow";
-import { formatCurrency, formatDate, TODAY } from "@/lib/format";
-import { useDemoStore } from "@/store/use-demo-store";
-import type { CaseFile, CaseRecord } from "@/types/domain";
+import { STAGE_LABELS, STAGE_TONE } from "@/lib/case-flow";
+import { formatCurrency, formatDate, formatMoment, pluralize } from "@/lib/format";
+import type { ClientCase, ClientCaseDetail } from "../api/types";
 import { CaseTrack } from "./case-track";
+import { PayButton } from "./pay-button";
 import styles from "./case-letter.module.css";
 
 /** The situation in one sentence, in the client's words; the last words carry the emphasis. */
@@ -48,37 +48,36 @@ function useFirstDelivery(caseId: string, delivered: boolean) {
 }
 
 /** Picks the case the client should look at: the one waiting on them, else the most recent open one. */
-export function pickLetterCase(cases: CaseRecord[], stageOf: (c: CaseRecord) => Stage): CaseRecord | undefined {
-  const sorted = cases.slice().sort((a, b) => b.sentAt.localeCompare(a.sentAt));
+export function pickLetterCase(cases: ClientCase[]): ClientCase | undefined {
+  const sorted = cases.slice().sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
   return (
-    sorted.find((c) => ["insufficient", "awaitingPayment"].includes(stageOf(c))) ??
+    sorted.find((c) => ["insufficient", "awaitingPayment"].includes(c.stage)) ??
     sorted.find((c) => c.status !== "delivered") ??
     sorted[0]
   );
 }
 
 interface CaseLetterProps {
-  record: CaseRecord;
+  record: ClientCaseDetail;
   /** First line above the sentence, e.g. "Olá, Marcos · caso VD-1046 · Contraexame". */
   greeting: React.ReactNode;
-  files: CaseFile[];
-  onSupplement: (caseId: string) => void;
-  /** On the case's own page: the report downloads here, and there is no "see the case" link. */
-  onDownloadReport?: () => void;
+  onSupplement: (record: ClientCase) => void;
+  /** On the case's own page: where the report downloads from. There is no "see the case" link there. */
+  reportUrl?: string;
+  /** The case's own page. */
+  ownPage?: boolean;
 }
 
 /**
  * The client's dashboard opens as a short letter about their case: where it stands, the case's pen-stroke
  * line, and, only when it is their move, the one blue button.
  */
-export function CaseLetter({ record, greeting, files, onSupplement, onDownloadReport }: CaseLetterProps) {
-  const store = useDemoStore();
-  const stage = stageOfCase(record, store.db.payments);
+export function CaseLetter({ record, greeting, onSupplement, reportUrl, ownPage = false }: CaseLetterProps) {
+  const { stage, report } = record;
   const [lead, emphasis] = SENTENCE[stage];
-  const payment = store.db.payments.find((p) => p.caseId === record.id && p.status !== "paid");
-  const report = store.reportOfCase(record.id);
-  const intact = files.filter((f) => f.sha256 === f.currentHash).length;
-  const reportFile = report ? store.fileById(report.reportFileId) : undefined;
+  const payment = record.payments.find((p) => p.status === "pending" || p.status === "overdue");
+  const sent = record.files.filter((f) => f.type !== "report").length;
+  const reportFile = record.files.find((f) => f.id === report?.fileId);
   const letterRef = useFirstDelivery(record.id, stage === "delivered");
 
   let next: React.ReactNode;
@@ -89,23 +88,24 @@ export function CaseLetter({ record, greeting, files, onSupplement, onDownloadRe
           Envie o complemento pedido pelo perito.
           {record.clientNote && <small>{record.clientNote}</small>}
         </p>
-        <Button onClick={() => onSupplement(record.id)}>Enviar complemento</Button>
+        <Button onClick={() => onSupplement(record)}>Enviar complemento</Button>
       </div>
     );
   } else if (stage === "awaitingPayment" && payment) {
     next = (
       <div className={`${styles.next} ${styles.yourMove}`}>
         <p>
-          Pague {formatCurrency(payment.amount)} pelo link enviado ao seu e-mail.
+          O valor é {formatCurrency(payment.amount)}, com vencimento em {formatDate(payment.dueOn)}.
           <small>Assim que o pagamento cair, designamos o perito. Nada mais a enviar.</small>
         </p>
+        <PayButton caseId={record.id} />
       </div>
     );
   } else if (stage === "delivered" && report) {
     next = (
       <div className={styles.next}>
         <p>
-          Laudo {report.id}, emitido em {formatDate(report.issuedAt)}.
+          Laudo {report.code}, emitido em {formatMoment(report.issuedAt)}.
           <small>O PDF tem código de integridade: qualquer alteração aparece na verificação.</small>
           {reportFile && (
             <span className={styles.code}>
@@ -114,8 +114,8 @@ export function CaseLetter({ record, greeting, files, onSupplement, onDownloadRe
             </span>
           )}
         </p>
-        {onDownloadReport ? (
-          <Button variant="outline" onClick={onDownloadReport}>
+        {reportUrl ? (
+          <Button variant="outline" href={reportUrl} external>
             Baixar laudo (PDF)
           </Button>
         ) : (
@@ -129,7 +129,7 @@ export function CaseLetter({ record, greeting, files, onSupplement, onDownloadRe
     next = (
       <div className={styles.next}>
         <p className={styles.nothing}>Nada a fazer agora. Avisamos por e-mail quando o caso andar.</p>
-        {!onDownloadReport && (
+        {!ownPage && (
           <Link href={`/client/cases/${record.id}`} className={styles.link}>
             Ver o caso <ArrowRight size={14} aria-hidden="true" />
           </Link>
@@ -147,15 +147,15 @@ export function CaseLetter({ record, greeting, files, onSupplement, onDownloadRe
             {lead} <em>{emphasis}</em>
           </h1>
           <p className={styles.sign}>
-            Equipe Veridok, {formatDate(TODAY)} ·{" "}
+            Equipe Veridok, {formatMoment(new Date().toISOString())} ·{" "}
             <StatusPill label={STAGE_LABELS[stage].client} tone={STAGE_TONE[stage]} />
           </p>
         </div>
-        <Seal intact={intact} total={files.length} />
+        <Seal files={sent} />
       </div>
 
       <div className={styles.track}>
-        <CaseTrack record={record} size="lg" share={false} />
+        <CaseTrack record={{ id: record.code, status: record.status }} size="lg" share={false} />
       </div>
 
       {next}
@@ -163,17 +163,13 @@ export function CaseLetter({ record, greeting, files, onSupplement, onDownloadRe
   );
 }
 
-/** Integrity seal: how many of the client's files are identical to what they sent. */
-function Seal({ intact, total }: { intact: number; total: number }) {
-  const ok = intact === total;
-  const label = ok
-    ? "ARQUIVOS ÍNTEGROS · SHA-256 VERIFICADO · CUSTÓDIA · "
-    : "ARQUIVO EM VERIFICAÇÃO · CUSTÓDIA VERIDOK · ";
+/** Integrity seal: the files that arrived identical to what the client sent. The API refuses any other. */
+function Seal({ files }: { files: number }) {
   return (
     <Link
       href="/client/cases"
-      className={`${styles.seal} ${ok ? "" : styles.sealWarn}`}
-      aria-label={`${intact} de ${total} arquivos idênticos ao que você enviou`}
+      className={styles.seal}
+      aria-label={`${files} ${pluralize(files, "arquivo recebido idêntico", "arquivos recebidos idênticos")} ao que você enviou`}
     >
       <svg viewBox="0 0 200 200" aria-hidden="true">
         <defs>
@@ -184,15 +180,13 @@ function Seal({ intact, total }: { intact: number; total: number }) {
         <text className={styles.sealText}>
           {/* stretched to the ring's circumference (2π·78) so the words meet end to start */}
           <textPath href="#seal-ring" textLength={486} lengthAdjust="spacing">
-            {label}
+            {"RECEBIDOS ÍNTEGROS · SHA-256 REGISTRADO · CUSTÓDIA · "}
           </textPath>
         </text>
       </svg>
       <span className={styles.sealCenter} aria-hidden="true">
-        <b>
-          {intact}/{total}
-        </b>
-        <span>{ok ? "idênticos ao envio" : "em verificação"}</span>
+        <b>{files}</b>
+        <span>{pluralize(files, "idêntico ao envio", "idênticos ao envio")}</span>
       </span>
     </Link>
   );

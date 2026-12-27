@@ -12,7 +12,7 @@ import type { CaseRecord } from "@/types/domain";
 import styles from "./case-track.module.css";
 
 interface CaseTrackProps {
-  record: CaseRecord;
+  record: Pick<CaseRecord, "id" | "status">;
   /** "lg" for the case detail page. */
   size?: "md" | "lg";
   /** Let the track travel between the list and the detail page (off for previews that never navigate). */

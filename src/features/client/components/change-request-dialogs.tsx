@@ -4,14 +4,17 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { DialogPresence, FormField, Input, Modal, Select, Textarea, selectOptions, useToast } from "@/components/ui";
 import { CLIENT_FIELD_LABELS, FIELDS_REQUIRING_ATTACHMENT } from "@/lib/constants";
-import { maskEmail } from "@/lib/format";
-import { DEMO_CLIENT_ID } from "@/data/seed";
-import { useDemoStore } from "@/store/use-demo-store";
-import type { ChangeRequestType, ClientUser } from "@/types/domain";
+import { askPasswordReset } from "@/features/auth/session";
+import type { ChangeRequestType } from "@/types/domain";
+import { openChangeRequest, useProfile } from "../api/client-api";
+import type { ClientProfile } from "../api/types";
+import { ACCEPTED_FILES, uploadFile } from "../api/upload-file";
+import { UploadProgress, useUploadStep } from "./upload-progress";
 
 const EDITABLE_FIELDS = (Object.keys(CLIENT_FIELD_LABELS) as ChangeRequestType[]).filter((k) => k !== "password");
 
-function currentValue(user: ClientUser, field: string): string {
+function currentValue(user: ClientProfile | undefined, field: string): string {
+  if (!user) return "—";
   const map: Record<string, string> = {
     phone: user.phone,
     email: user.email,
@@ -24,10 +27,10 @@ function currentValue(user: ClientUser, field: string): string {
 }
 
 function RequestChangeDialog({ onClose }: { onClose: () => void }) {
-  const store = useDemoStore();
   const toast = useToast();
   const router = useRouter();
-  const user = store.user(DEMO_CLIENT_ID)!;
+  const user = useProfile().data;
+  const { step, onStep, signal } = useUploadStep();
   const [field, setField] = useState<string>("phone");
   const needsAttachment = FIELDS_REQUIRING_ATTACHMENT.includes(field as ChangeRequestType);
 
@@ -36,13 +39,21 @@ function RequestChangeDialog({ onClose }: { onClose: () => void }) {
       title="Solicitar alteração de cadastro"
       submitLabel="Enviar pedido"
       onClose={onClose}
-      onSubmit={(data) => {
+      onSubmit={async (data) => {
+        const after = String(data.get("after") ?? "").trim();
+        const reason = String(data.get("reason") ?? "").trim();
         const attachment = data.get("attachment");
-        store.requestChange(DEMO_CLIENT_ID, {
-          field,
-          after: String(data.get("after") ?? ""),
-          reason: String(data.get("reason") ?? ""),
-          attachment: attachment instanceof File && attachment.name ? attachment.name : null,
+        const file = attachment instanceof File && attachment.name ? attachment : null;
+        if (!after) throw new Error("Informe o novo valor");
+        if (!reason) throw new Error("Explique o motivo da alteração");
+        if (needsAttachment && !file) throw new Error("Anexe um documento comprobatório");
+        const upload = file && (await uploadFile(file, { onStep, signal: signal() }));
+        onStep(null);
+        await openChangeRequest({
+          type: field as ChangeRequestType,
+          after,
+          reason,
+          attachmentUploadId: upload && upload.id,
         });
         toast(
           field === "email"
@@ -65,8 +76,9 @@ function RequestChangeDialog({ onClose }: { onClose: () => void }) {
         label="Documento comprobatório"
         hint={needsAttachment ? "Obrigatório para nome e CPF/CNPJ." : "Opcional."}
       >
-        {(id) => <input id={id} name="attachment" type="file" />}
+        {(id) => <input id={id} name="attachment" type="file" accept={ACCEPTED_FILES} />}
       </FormField>
+      <UploadProgress step={step} />
       <p style={{ fontSize: "0.875rem", color: "var(--graphite)" }}>
         O pedido é conferido pela equipe antes de valer. Alterações não modificam laudos já emitidos.
       </p>
@@ -75,28 +87,22 @@ function RequestChangeDialog({ onClose }: { onClose: () => void }) {
 }
 
 function PasswordDialog({ onClose }: { onClose: () => void }) {
-  const store = useDemoStore();
   const toast = useToast();
-  const user = store.user(DEMO_CLIENT_ID)!;
+  const email = useProfile().data?.email;
 
   return (
     <Modal
-      title="Solicitar troca de senha"
-      submitLabel="Solicitar"
+      title="Trocar senha"
+      submitLabel="Enviar link"
       onClose={onClose}
-      onSubmit={() => {
-        const { alreadyOpen } = store.requestPasswordChange(DEMO_CLIENT_ID);
-        toast(
-          alreadyOpen
-            ? "Você já tem um pedido de troca de senha em análise."
-            : `Pedido enviado. Após a conferência, você receberá um link de redefinição em ${maskEmail(user.email)}.`,
-          alreadyOpen ? "warning" : "ok",
-        );
+      onSubmit={async () => {
+        if (!email) throw new Error("Não foi possível ler o seu cadastro. Tente de novo.");
+        await askPasswordReset(email);
+        toast("Link enviado. Confira também a caixa de spam.");
       }}
     >
       <p>
-        Após a conferência, enviaremos um link para <strong>{user.email}</strong>. Pelo link, você mesmo cria a nova
-        senha.
+        Enviaremos um link para <strong>{email}</strong>. Pelo link, você mesmo cria a nova senha.
       </p>
       <p style={{ fontSize: "0.875rem", color: "var(--graphite)" }}>Ninguém da Veridok vê ou define a sua senha.</p>
     </Modal>
@@ -105,7 +111,7 @@ function PasswordDialog({ onClose }: { onClose: () => void }) {
 
 type Kind = "change" | "password" | null;
 
-/** Opens the client's "request change" and "request password reset" dialogs. */
+/** Opens the client's "request change" and "new password link" dialogs. */
 export function useChangeRequestDialogs() {
   const [kind, setKind] = useState<Kind>(null);
   const close = () => setKind(null);

@@ -158,3 +158,12 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+.failure {
+  background: var(--red-bg);
+  border: 1px solid var(--red-line);
+  border-radius: var(--radius-button);
+  color: var(--red-ink);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  margin-bottom: 1.125rem;
+}

@@ -40,9 +40,11 @@ export function AuthShell({ variant, title, description, children, footer }: Aut
         <div className={styles.card}>
           <h1>{title}</h1>
           <p className={styles.description}>{description}</p>
-          <div className={styles.demo} role="note">
-            Acesso demonstrativo: nenhuma credencial é verificada, enviada ou armazenada.
-          </div>
+          {admin && (
+            <div className={styles.demo} role="note">
+              Acesso demonstrativo: nenhuma credencial é verificada, enviada ou armazenada.
+            </div>
+          )}
           {children}
           {footer && <div className={styles.footer}>{footer}</div>}
         </div>
