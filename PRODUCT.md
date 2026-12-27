@@ -38,8 +38,8 @@ A Veridok junta três coisas:
 
 ## Capabilities and Constraints
 
-- O projeto hoje é **somente frontend**: Next 16.4.6 (App Router), React 19.3, TypeScript, CSS Modules e `src/styles/tokens.css`, sem Tailwind. Os dados são fictícios e ficam em um store em memória (`src/data/seed.ts`). Autenticação e pagamentos ainda não são reais.
-- O backend da proposta comercial (VM, PostgreSQL, Stripe) ainda não existe.
+- Este repositório é o frontend: Next 16.4.6 (App Router), React 19.3, TypeScript, CSS Modules e `src/styles/tokens.css`, sem Tailwind. A API (`veridok-backend`: .NET, PostgreSQL, Stripe) fica em outro repositório.
+- A **área do cliente** usa a API: login, cadastro, casos, arquivos e pedidos são reais. O **painel admin** ainda é demonstração, com dados fictícios em um store em memória (`src/data/seed.ts`).
 - Todo texto é em português do Brasil.
 - Os avisos de "protótipo / dados fictícios" ficam visíveis enquanto os dados forem fictícios.
 - As regras de negócio, as permissões por perfil e o modelo de dados (`src/types/domain.ts`) não mudam por causa de trabalho visual.
